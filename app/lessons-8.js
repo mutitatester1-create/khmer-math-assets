@@ -252,9 +252,12 @@ l លើ $[1,\ 4]$៖ នៅចន្លោះ $x-2$ និង $\sqrt x$ ¦ On $
 L S=\int_0^12\sqrt x\,dx ; \quad+\int_1^4(\sqrt x-x+2)\,dx ; =\left[\frac{4}{3}x^{\frac{3}{2}}\right]_0^1+\left[\frac{2}{3}x^{\frac{3}{2}}-\frac{x^2}{2}+2x\right]_1^4 ; =\frac{4}{3}+\frac{16}{3}-\frac{13}{6}=\frac{9}{2}
 l ដូចនេះ $S=\frac{9}{2}$ ឯកតាផ្ទៃក្រឡា។ ¦ So $S=\frac{9}{2}$ units of area.
 *
-p ក្នុងសៀវភៅ រូបមន្តនៃ $f(x)$ បាត់ ដូចនេះគេមិនអាចរកចម្លើយជាចំនួនបានទេ។ ¦ In the book the formula of $f(x)$ is missing, so no number can be found.
-p ក្រាបតាង $g(x)=\sqrt{2-x}$ ជួបអ័ក្ស $x'ox$ ត្រង់ $x=2$។ បើក្រាបតាង $f$ កើន ជួប $x'ox$ ត្រង់ $x=a$ ហើយជួបក្រាបតាង $g$ ត្រង់ $x=c$ ($a\lt c\lt2$) នោះ ¦ The graph of $g(x)=\sqrt{2-x}$ meets the axis $x'ox$ at $x=2$. If the graph of $f$ rises, meets $x'ox$ at $x=a$ and meets the graph of $g$ at $x=c$ ($a\lt c\lt2$), then
-L S=\int_a^cf(x)\,dx+\int_c^2\sqrt{2-x}\,dx ; =\int_a^cf(x)\,dx+\frac{2}{3}(2-c)^{\frac{3}{2}}
+p ក្នុងសៀវភៅ រូបមន្តនៃ $f(x)$ បាត់។ ការបោះពុម្ពថ្មីមាន «$=-x$» លើសនៅលំហាត់បន្ទាប់ ដូច្នេះយើងយក $f(x)=-x$។ ¦ In the book the formula of $f(x)$ is missing. The newest printing has an extra “$=-x$” in the next exercise, so we take $f(x)=-x$.
+p ចំណុចប្រសព្វ៖ $-x=\sqrt{2-x}$ ដែល $x\le0$ ¦ Common point: $-x=\sqrt{2-x}$ with $x\le0$
+L x^2=2-x ; (x+2)(x-1)=0 ; x=-2
+p ក្រាបតាង $f$ ជួបអ័ក្ស $x'ox$ ត្រង់ $x=0$ ហើយក្រាបតាង $g$ ជួប $x'ox$ ត្រង់ $x=2$។ លើ $[-2,\ 0]$ គេមាន $\sqrt{2-x}\ge-x$។ ¦ The graph of $f$ meets the axis $x'ox$ at $x=0$ and the graph of $g$ meets $x'ox$ at $x=2$. On $[-2,\ 0]$ we have $\sqrt{2-x}\ge-x$.
+L S=\int_{-2}^0(\sqrt{2-x}+x)\,dx ; \quad+\int_0^2\sqrt{2-x}\,dx ; =\int_{-2}^2\sqrt{2-x}\,dx+\int_{-2}^0x\,dx ; =\left[-\frac{2}{3}(2-x)^{\frac{3}{2}}\right]_{-2}^2+\left[\frac{x^2}{2}\right]_{-2}^0 ; =\frac{16}{3}-2=\frac{10}{3}
+l ដូចនេះ $S=\frac{10}{3}$ ឯកតាផ្ទៃក្រឡា។ ¦ So $S=\frac{10}{3}$ units of area.
 *
 p លើ $[0,\ 4]$៖ $\frac{1}{x+1}\le1\le e^{0.7x}$ ¦ On $[0,\ 4]$: $\frac{1}{x+1}\le1\le e^{0.7x}$
 L S=\int_0^4\left(e^{0.7x}-\frac{1}{x+1}\right)\,dx ; =\left[\frac{e^{0.7x}}{0.7}-\ln|x+1|\right]_0^4 ; =\frac{e^{2.8}-1}{0.7}-\ln5\approx20.45
@@ -799,9 +802,9 @@ const f1=DW('Axis from O to x; the object P is at A and moves to the right',320,
 // f(x) = 38 e^(x/70): the distance PH is 70 at every point, as the lesson says
 f2=DW('Curve (C), its tangent at M cuts the x-axis at P; H is the foot of the perpendicular from M',270,225,g=>{const X=x=>115+x,Y=y=>140-y,F=x=>38*Math.exp(x/70),m=F(40);g.a(6,140,262,140,1.6).a(115,220,115,6,1.6).t(257,157,'x',14).t(104,14,'y',14).t(105,157,'O',14);let d='';for(let x=-100;x<=88;x+=4)d+=(d?'L':'M')+rd(X(x))+' '+rd(Y(F(x)));g.p(d,2.4).l(X(-98),Y(-68*m/70),X(100),Y(130*m/70),1.8).l(X(40),Y(m),X(40),140,1.5,1).p(`M${X(40)} 132h8v8`,1.3).p('M115 132h8v8',1.3).dot(X(40),Y(m)).t(X(40)-12,Y(m)-8,'M').t(X(40),157,'H').t(X(-30)-6,132,'P').t(X(66),20,'(C)')}),
 f3=cart([-4,8],[-7,8],[],[[Math.E,'e']],P=>{const c=(f,a,b)=>{const p=[];for(let i=0;i<=80;i++){const x=a+(b-a)*i/80;p.push([x,f(x)])}P.go(p)};c(x=>Math.exp(-x),-Math.log(8),7.8);c(x=>Math.exp(1-x),1-Math.log(8),7.8);c(x=>-Math.exp(-x),-Math.log(7),7.8);P.nm(-3.6,-.75,'x′').nm(.6,-6.6,'y′')},300,'The curves y = e^(−x), y = e^(−x+1) and y = −e^(−x)');
-chapter('g12-diff-eq','5.1',_`សមីការឌីផេរ៉ង់ស្យែលលំដាប់ទី១ ¦ First-order differential equations`,['g12-linear-de','g12-separable-de','g12-variation-constant','g12-de-models'],MD`
-goal កំណត់សញ្ញាណសមីការឌីផេរ៉ង់ស្យែលលំដាប់ទី $1$ ¦ Say what a differential equation of order $1$ is || កំណត់ចម្លើយនៃសមីការឌីផេរ៉ង់ស្យែលលំដាប់ទី $1$ ¦ Say what a solution of a differential equation of order $1$ is || ដោះស្រាយសមីការឌីផេរ៉ង់ស្យែលលំដាប់ទី $1$ ¦ Solve differential equations of order $1$ || រកចម្លើយនៃសមីការឌីផេរ៉ង់ស្យែលលំដាប់ទី $1$ តាមលក្ខខណ្ឌដើម ¦ Find the solution of a differential equation of order $1$ from an initial condition || សង់ខ្សែកោងតាងអនុគមន៍ចម្លើយនៃសមីការឌីផេរ៉ង់ស្យែលលំដាប់ទី $1$ ¦ Draw the curves of the solutions of a differential equation of order $1$ || បកស្រាយបាតុភូតធម្មជាតិជាសមីការឌីផេរ៉ង់ស្យែល។ ¦ Describe natural phenomena with differential equations.
-h1 1 សញ្ញាណនៃសមីការឌីផេរ៉ង់ស្យែលលំដាប់ទី $1$ ¦ What a differential equation of order $1$ is
+chapter('g12-diff-eq','5.1',_`សមីការឌីផេរ៉ង់ស្យែលលីនេអ៊ែលំដាប់ទី១ ¦ First-order linear differential equations`,['g12-linear-de','g12-separable-de','g12-variation-constant','g12-de-models'],MD`
+goal កំណត់សញ្ញាណសមីការឌីផេរ៉ង់ស្យែលលីនេអ៊ែលំដាប់ទី $1$ ¦ Say what a linear differential equation of order $1$ is || កំណត់ចម្លើយនៃសមីការឌីផេរ៉ង់ស្យែលលីនេអ៊ែលំដាប់ទី $1$ ¦ Say what a solution of a linear differential equation of order $1$ is || ដោះស្រាយសមីការឌីផេរ៉ង់ស្យែលលីនេអ៊ែលំដាប់ទី $1$ ¦ Solve linear differential equations of order $1$ || រកចម្លើយនៃសមីការឌីផេរ៉ង់ស្យែលលីនេអ៊ែលំដាប់ទី $1$ តាមលក្ខខណ្ឌដើម ¦ Find the solution of a linear differential equation of order $1$ from an initial condition || សង់ខ្សែកោងតាងអនុគមន៍ចម្លើយនៃសមីការឌីផេរ៉ង់ស្យែលលីនេអ៊ែលំដាប់ទី $1$ ¦ Draw the curves of the solutions of a linear differential equation of order $1$ || បកស្រាយបាតុភូតធម្មជាតិជាសមីការឌីផេរ៉ង់ស្យែល។ ¦ Describe natural phenomena with differential equations.
+h1 1 សញ្ញាណនៃសមីការឌីផេរ៉ង់ស្យែលលីនេអ៊ែលំដាប់ទី $1$ ¦ What a linear differential equation of order $1$ is
 ex - គេមានអនុគមន៍ $y=cx-3$ កំណត់លើ $\mathbb{R}$ ចំពោះគ្រប់ចំនួនពិត $c$។ គណនាដេរីវេទី $1$ $y'$ រួចសរសេរទំនាក់ទំនងរវាង $y$ និង $y'$។ ¦ The function $y=cx-3$ is defined on $\mathbb{R}$ for every real number $c$. Find the derivative of order $1$, $y'$, then write a relation between $y$ and $y'$.
 ans
 p • គណនាដេរីវេទី $1$ $y'$ ¦ • Find the derivative of order $1$, $y'$
@@ -810,7 +813,7 @@ p • សរសេរទំនាក់ទំនងរវាង $y$ និង $y
 l គេបាន $y=xy'-3$ ¦ We get $y=xy'-3$
 L y+3=xy'
 l $y'=\frac{1}{x}y+\frac{3}{x}$ ឬ $y'-\frac{1}{x}y=\frac{3}{x}$។ ¦ $y'=\frac{1}{x}y+\frac{3}{x}$ or $y'-\frac{1}{x}y=\frac{3}{x}$.
-p សមីការ $y'-\frac{1}{x}y=\frac{3}{x}$ ហៅថាសមីការឌីផេរ៉ង់ស្យែលលំដាប់ទី $1$ ដែលមានអនុគមន៍ $y=cx-3$ ជាចម្លើយទូទៅនៃសមីការឌីផេរ៉ង់ស្យែលនេះ។ ¦ The equation $y'-\frac{1}{x}y=\frac{3}{x}$ is called a differential equation of order $1$. The function $y=cx-3$ is the general solution of this differential equation.
+p សមីការ $y'-\frac{1}{x}y=\frac{3}{x}$ ហៅថាសមីការឌីផេរ៉ង់ស្យែលលីនេអ៊ែលំដាប់ទី $1$ ដែលមានអនុគមន៍ $y=cx-3$ ជាចម្លើយទូទៅនៃសមីការឌីផេរ៉ង់ស្យែលនេះ។ ¦ The equation $y'-\frac{1}{x}y=\frac{3}{x}$ is called a linear differential equation of order $1$. The function $y=cx-3$ is the general solution of this differential equation.
 boxt និយមន័យ ¦ Definition || សមីការឌីផេរ៉ង់ស្យែលលំដាប់ទី $1$ ជាទំនាក់ទំនងរវាងអនុគមន៍ ដេរីវេទី $1$ របស់អនុគមន៍នេះ អថេរ និងចំនួនថេរ។ ¦ A differential equation of order $1$ is a relation between a function, the derivative of order $1$ of this function, the variable and constants. || ចម្លើយនៃសមីការឌីផេរ៉ង់ស្យែល ជាអនុគមន៍មួយ ដែលអនុគមន៍នេះ និងដេរីវេរបស់វាផ្ទៀងផ្ទាត់សមីការ។ ¦ A solution of a differential equation is a function which, together with its derivative, satisfies the equation. || លំដាប់នៃសមីការឌីផេរ៉ង់ស្យែល គឺជាលំដាប់នៃដេរីវេខ្ពស់ជាងគេក្នុងសមីការ។ ¦ The order of a differential equation is the order of the highest derivative in the equation.
 note អនុគមន៍ចម្លើយនៃសមីការឌីផេរ៉ង់ស្យែលមានច្រើនរាប់មិនអស់។ គ្រប់ខ្សែកោងដែលតាងចម្លើយនីមួយៗនៃសមីការ បង្កើតបានជា **គ្រួសារនៃខ្សែកោង**។ ¦ A differential equation has infinitely many solutions. The curves of all these solutions form a **family of curves**.
 model - គេមានអនុគមន៍ $y=ke^{-3x}$ កំណត់លើ $\mathbb{R}$ ចំពោះគ្រប់ចំនួនពិត $k$។ សរសេរសមីការឌីផេរ៉ង់ស្យែល ដែលមាន $y=ke^{-3x}$ ជាចម្លើយទូទៅ។ ¦ The function $y=ke^{-3x}$ is defined on $\mathbb{R}$ for every real number $k$. Write the differential equation that has $y=ke^{-3x}$ as its general solution.
@@ -819,7 +822,7 @@ l គេបាន $y'+3y=0$ ជាសមីការឌីផេរ៉ង់ស�
 do - បង្ហាញថាអនុគមន៍ខាងក្រោម ជាចម្លើយនៃសមីការឌីផេរ៉ង់ស្យែលត្រូវគ្នារបស់វា៖ ¦ Show that each function below is a solution of the differential equation next to it:
 - អនុគមន៍ $y=Ke^{-{\frac{x}{2}}}$ សមីការ $2y'+y=0$ ¦ function $y=Ke^{-{\frac{x}{2}}}$, equation $2y'+y=0$
 - អនុគមន៍ $y=5\tan5x$ សមីការ $y'-y^2=25$។ ¦ function $y=5\tan5x$, equation $y'-y^2=25$.
-h1 2 ដំណោះស្រាយសមីការឌីផេរ៉ង់ស្យែលលំដាប់ទី $1$ ¦ Solving differential equations of order $1$
+h1 2 ដំណោះស្រាយសមីការឌីផេរ៉ង់ស្យែលលីនេអ៊ែលំដាប់ទី $1$ ¦ Solving linear differential equations of order $1$
 h2 2.1 សមីការមានទម្រង់ $\frac{dy}{dx}=f(x)$ ¦ Equations of the form $\frac{dy}{dx}=f(x)$
 ex - វត្ថុ $P$ មួយផ្លាស់ទីតាមអ័ក្ស $\ov{Ox}$ ដែលមានចំណុច $O$ ជាគល់ដោយល្បឿនថេរ $a$ (គិតជា $\text{m}$ ក្នុង $1$ នាទី)។ ¦ An object $P$ moves along the axis $\ov{Ox}$ with origin $O$ at a constant speed $a$ (in $\text{m}$ per $1$ minute).
 p តាង $x(t)$ ជាចម្ងាយដែល $P$ ផ្លាស់ទីចេញពីចំណុច $O$ នៅលើអ័ក្សអស់រយៈពេល $t$។ ¦ Let $x(t)$ be the distance of $P$ from the point $O$ on the axis after the time $t$.
@@ -841,7 +844,7 @@ p បើនៅពេល $t=0$ ហើយ $P$ មានចម្ងាយ $2\ \tex
 l នោះគេបាន $x(0)=a(0)+c$ ដោយ $x(0)=2$ នោះ $c=2$ ¦ so $x(0)=a(0)+c$; since $x(0)=2$, we get $c=2$
 p ដូចនេះ $x(t)=at+2$ ជាចម្លើយមួយនៃសមីការឌីផេរ៉ង់ស្យែល $\frac{dx}{dt}=a$ ក្នុងករណី ($t=0,\ x=2$) បើ $t=3$ នោះ $x(3)=3a+2$។ ¦ So $x(t)=at+2$ is one solution of the differential equation $\frac{dx}{dt}=a$, in the case ($t=0,\ x=2$). If $t=3$, then $x(3)=3a+2$.
 // book: x(O) = 2 with the letter O
-list សមីការ $x'(t)=a$ ហៅថាសមីការឌីផេរ៉ង់ស្យែលលំដាប់ទី $1$ ដែលមានទម្រង់ទូទៅ $\frac{dy}{dx}=f(x)$ ¦ The equation $x'(t)=a$ is called a differential equation of order $1$ with the general form $\frac{dy}{dx}=f(x)$ || អនុគមន៍ $x(t)=at+c$ ហៅថាចម្លើយទូទៅនៃសមីការឌីផេរ៉ង់ស្យែល $x'(t)=a$ ¦ The function $x(t)=at+c$ is called the general solution of the differential equation $x'(t)=a$ || អនុគមន៍ $x(t)=at+2$ ជាចម្លើយមួយនៃសមីការក្នុងករណី ($t=0,\ x=2$) ហៅថាចម្លើយពិសេសនៃសមីការឌីផេរ៉ង់ស្យែលលំដាប់ទី $1$ តាមលក្ខខណ្ឌដើម $x(0)=2$ ¦ The function $x(t)=at+2$, one solution of the equation in the case ($t=0,\ x=2$), is called the particular solution of the differential equation of order $1$ with the initial condition $x(0)=2$
+list សមីការ $x'(t)=a$ ហៅថាសមីការឌីផេរ៉ង់ស្យែលលំដាប់ទី $1$ ដែលមានទម្រង់ទូទៅ $\frac{dy}{dx}=f(x)$ ¦ The equation $x'(t)=a$ is called a differential equation of order $1$ with the general form $\frac{dy}{dx}=f(x)$ || អនុគមន៍ $x(t)=at+c$ ហៅថាចម្លើយទូទៅនៃសមីការឌីផេរ៉ង់ស្យែល $x'(t)=a$ ¦ The function $x(t)=at+c$ is called the general solution of the differential equation $x'(t)=a$ || អនុគមន៍ $x(t)=at+2$ ជាចម្លើយមួយនៃសមីការក្នុងករណី ($t=0,\ x=2$) ហៅថាចម្លើយពិសេសនៃសមីការឌីផេរ៉ង់ស្យែលលីនេអ៊ែលំដាប់ទី $1$ តាមលក្ខខណ្ឌដើម $x(0)=2$ ¦ The function $x(t)=at+2$, one solution of the equation in the case ($t=0,\ x=2$), is called the particular solution of the linear differential equation of order $1$ with the initial condition $x(0)=2$
 p **របៀបដោះស្រាយសមីការឌីផេរ៉ង់ស្យែលមានទម្រង់** $\frac{dy}{dx}=f(x)$៖ ¦ **How to solve a differential equation of the form** $\frac{dy}{dx}=f(x)$:
 list សរសេរ $\frac{dy}{dx}=f(x)$ ជា $dy=f(x)dx$ ¦ Write $\frac{dy}{dx}=f(x)$ as $dy=f(x)dx$ || រកអាំងតេក្រាលអង្គទាំងពីរ៖ $\int dy=\int f(x)dx$ ឬ $y=\int f(x)dx+c$ , $c$ ជាចំនួនថេរ ¦ Integrate both sides: $\int dy=\int f(x)dx$ or $y=\int f(x)dx+c$ , $c$ is a constant || $y=\int f(x)dx+c$ ជាចម្លើយទូទៅនៃសមីការឌីផេរ៉ង់ស្យែល $\frac{dy}{dx}=f(x)$ ¦ $y=\int f(x)dx+c$ is the general solution of the differential equation $\frac{dy}{dx}=f(x)$ || រកចម្លើយពិសេសតាមលក្ខខណ្ឌដើម $y(x_0)=y_0$ គឺយក $x_0$ និង $y_0$ ទៅជំនួសក្នុងចម្លើយទូទៅ រួចទាញយក $c=y_0-F(x_0)$ ¦ To find the particular solution with the initial condition $y(x_0)=y_0$, put $x_0$ and $y_0$ in the general solution, then get $c=y_0-F(x_0)$
 p $y=\int f(x)dx+y_0-F(x_0)$ ជាចម្លើយពិសេសតាមលក្ខខណ្ឌ $y(x_0)=y_0$។ ¦ $y=\int f(x)dx+y_0-F(x_0)$ is the particular solution with the condition $y(x_0)=y_0$.
@@ -865,7 +868,7 @@ p សមីការ $y\frac{dy}{dx}=-x$ ជាសមីការឌីផេរ
 ex 2 រកសមីការឌីផេរ៉ង់ស្យែលនៃគ្រួសារបន្ទាត់មានសមីការ $y=cx+1$។ ¦ Find the differential equation of the family of lines with the equation $y=cx+1$.
 ans $y=cx+1$ នាំឱ្យ $y'=c$ ¦ $y=cx+1$ gives $y'=c$
 L y=xy'+1
-l $y-1=xy'$ ឬ $xy'-y=-1$ ជាសមីការឌីផេរ៉ង់ស្យែលនៃគ្រួសារបន្ទាត់ $y=cx+1$ ¦ $y-1=xy'$ or $xy'-y=-1$ is the differential equation of the family of lines $y=cx+1$
+l $y-1=xy'$ ឬ $xy'-y=-1$ ជាសមីការឌីផេរ៉ង់ស្យែលលីនេអ៊ែនៃគ្រួសារបន្ទាត់ $y=cx+1$ ¦ $y-1=xy'$ or $xy'-y=-1$ is the linear differential equation of the family of lines $y=cx+1$
 p • សមីការ $xy'-y=-1$ អាចសរសេរ៖ $xy'=y-1$ ¦ • The equation $xy'-y=-1$ can be written: $xy'=y-1$
 p $\frac{1}{y-1}\cdot\frac{dy}{dx}=\frac{1}{x}$ ជាសមីការឌីផេរ៉ង់ស្យែលលំដាប់ទី $1$ ដែលអាចញែកអថេរបាន។ ¦ $\frac{1}{y-1}\cdot\frac{dy}{dx}=\frac{1}{x}$ is a differential equation of order $1$ with separable variables.
 boxt និយមន័យ ¦ Definition || សមីការឌីផេរ៉ង់ស្យែលលំដាប់ទី $1$ ដែលអាចញែកអថេរបាន ជាសមីការដែលក្រោយពីសម្រួលរួចមានទម្រង់ទូទៅ៖ $g(y)\frac{dy}{dx}=f(x)$។ ¦ A differential equation of order $1$ with separable variables is an equation that, once simplified, has the general form: $g(y)\frac{dy}{dx}=f(x)$.
@@ -925,29 +928,29 @@ ex - ក្នុងតម្រុយអរតូនរម៉ាល់គេម
 - ទាញបង្ហាញថា អនុគមន៍ $f$ កំណត់លើ $\mathbb{R}$ ដោយ $f(x)=Ae^{-ax}$ ជាចម្លើយនៃសមីការឌីផេរ៉ង់ស្យែល $y'+ay=0$។ ¦ Then show that the function $f$ defined on $\mathbb{R}$ by $f(x)=Ae^{-ax}$ is a solution of the differential equation $y'+ay=0$.
 ans
 k1 ចំណុច $P$ កើតមានកាលណាបន្ទាត់ប៉ះខ្សែកោង $(C)$ មិនស្របនឹងអ័ក្សអាប់ស៊ីស។ ¦ The point $P$ exists when the tangent to the curve $(C)$ is not parallel to the $x$-axis.
-p មេគុណប្រាប់ទិសនៃបន្ទាត់ $(MP)$ គឺ $\frac{y_M-y_P}{x_M-x_P}$ ដោយ $M(x,\ f(x))$ និង $P(x_0,\ 0)$ ¦ The slope of the line $(MP)$ is $\frac{y_M-y_P}{x_M-x_P}$, with $M(x,\ f(x))$ and $P(x_0,\ 0)$
+p មេគុណប្រាប់ទិសនៃបន្ទាត់ $MP$ គឺ $\frac{y_M-y_P}{x_M-x_P}$ ដោយ $M(x,\ f(x))$ និង $P(x_0,\ 0)$ ¦ The slope of the line $MP$ is $\frac{y_M-y_P}{x_M-x_P}$, with $M(x,\ f(x))$ and $P(x_0,\ 0)$
 l នោះ $\frac{y_M-y_P}{x_M-x_P}=\frac{f(x)}{x-x_0}$ ¦ so $\frac{y_M-y_P}{x_M-x_P}=\frac{f(x)}{x-x_0}$
 @f2
-p ដោយ $(MP)$ ជាបន្ទាត់ប៉ះខ្សែកោង $(C)$ នោះមេគុណប្រាប់ទិសនៃបន្ទាត់ $(MP)$ គឺ $f'(x)$ ¦ $(MP)$ is the tangent to the curve $(C)$, so the slope of the line $(MP)$ is $f'(x)$
+p ដោយ $MP$ ជាបន្ទាត់ប៉ះខ្សែកោង $(C)$ នោះមេគុណប្រាប់ទិសនៃបន្ទាត់ $MP$ គឺ $f'(x)$ ¦ $MP$ is the tangent to the curve $(C)$, so the slope of the line $MP$ is $f'(x)$
 p គេបាន $f'(x)=\frac{f(x)}{x-x_0}=\frac{f(x)}{k}$ ($k$ ជាចំនួនពិត) ¦ We get $f'(x)=\frac{f(x)}{x-x_0}=\frac{f(x)}{k}$ ($k$ is a real number)
 l ដូចនេះ $f'(x)=\frac{1}{k}f(x)$។ ¦ So $f'(x)=\frac{1}{k}f(x)$.
 p ដោយ $f'(x)=\frac{1}{k}f(x)$ នោះ $f'(x)-\frac{1}{k}f(x)=0$ ជាសមីការឌីផេរ៉ង់ស្យែល ¦ Since $f'(x)=\frac{1}{k}f(x)$, we get $f'(x)-\frac{1}{k}f(x)=0$, a differential equation
 p ដូចនេះ $f(x)$ ជាចម្លើយនៃសមីការឌីផេរ៉ង់ស្យែល $y'+ay=0$ ដែល $a=-\frac{1}{k}$។ ¦ So $f(x)$ is a solution of the differential equation $y'+ay=0$ with $a=-\frac{1}{k}$.
 k2 ដោយ $f'(x)=\frac{1}{k}f(x)$ នោះ $\frac{f'(x)}{f(x)}=\frac{1}{k}$ ឬ $\frac{f'(x)}{f(x)}=-a$ ¦ Since $f'(x)=\frac{1}{k}f(x)$, we get $\frac{f'(x)}{f(x)}=\frac{1}{k}$ or $\frac{f'(x)}{f(x)}=-a$
-p ដោយ $\int\frac{f'(x)}{f(x)}dx=\ln|f(x)|$ និង $\int(-a\,dx)=-ax+c$ បើ $a$ ជាចំនួនថេរ។ ¦ $\int\frac{f'(x)}{f(x)}dx=\ln|f(x)|$, and $\int(-a\,dx)=-ax+c$ if $a$ is a constant.
-p ដូចនេះ $\ln|f(x)|=-ax+c$ ក្នុងករណីដែលប្រវែងអង្កត់ $PH$ ថេរ ¦ So $\ln|f(x)|=-ax+c$ in the case where the length of the segment $PH$ is constant
+p ដោយ $\int\frac{f'(x)}{f(x)}dx=\ln|f(x)|$ និង $\int(-a\,dx)=-ax+c$ ¦ Since $\int\frac{f'(x)}{f(x)}dx=\ln|f(x)|$ and $\int(-a\,dx)=-ax+c$,
+p គេបាន $\ln|f(x)|=-ax+c$ ក្នុងករណីដែលប្រវែងអង្កត់ $PH$ ថេរ ¦ we get $\ln|f(x)|=-ax+c$ in the case where the length of the segment $PH$ is constant
 k3 ដោយ $f(x)$ ផ្ទៀងផ្ទាត់សមីការ $f'(x)+af(x)=0$ នោះគេបាន ¦ $f(x)$ satisfies the equation $f'(x)+af(x)=0$, so
 L \ln|f(x)|=-ax+c ; |f(x)|=e^{-ax+c} ; f(x)=\pm e^c\cdot e^{-ax}
 l $f(x)=Ae^{-ax}$ ($A=\pm e^c$)
 p ដូចនេះ $f(x)=Ae^{-ax}$ ជាចម្លើយនៃសមីការឌីផេរ៉ង់ស្យែល $y'+ay=0$ ¦ So $f(x)=Ae^{-ax}$ is a solution of the differential equation $y'+ay=0$
-p • សមីការ $y'+ay=0$ ដែលបានពីសមីការ $f'(x)=\frac{1}{k}f(x)$ ដែល $a=-\frac{1}{k}$ ហៅថាសមីការឌីផេរ៉ង់ស្យែលលីនេអ៊ែលំដាប់ទី $1$ មេគុណថេរអូម៉ូសែន (អង្គទី $2$ ស្មើសូន្យ)។ ចម្លើយទូទៅនៃសមីការជា អនុគមន៍ $y=Ae^{-ax}$។ ¦ • The equation $y'+ay=0$, which comes from the equation $f'(x)=\frac{1}{k}f(x)$ with $a=-\frac{1}{k}$, is called a homogeneous linear differential equation of order $1$ with constant coefficients (side $2$ equals zero). The general solution of the equation is the function $y=Ae^{-ax}$.
-boxt និយមន័យ ¦ Definition || សមីការឌីផេរ៉ង់ស្យែលលីនេអ៊ែលំដាប់ទី $1$ មេគុណថេរអូម៉ូសែន (អង្គទី $2$ ស្មើសូន្យ) ជាសមីការដែលមានរាងទូទៅ $y'+ay=0$ ($a$ ជាចំនួនថេរ)។ ¦ A homogeneous linear differential equation of order $1$ with constant coefficients (side $2$ equals zero) is an equation of the general form $y'+ay=0$ ($a$ is a constant). || ចម្លើយទូទៅនៃសមីការគឺ $y=Ae^{-ax}$ ដែល $A$ ជាចំនួនថេរណាមួយក៏បាន។ ¦ The general solution of the equation is $y=Ae^{-ax}$, where $A$ is any constant.
+p • សមីការ $y'+ay=0$ ដែលបានពីសមីការ $f'(x)=\frac{1}{k}f(x)$ ដែល $a=-\frac{1}{k}$ ហៅថាសមីការឌីផេរ៉ង់ស្យែលលីនេអ៊ែលំដាប់ទី $1$ មេគុណថេរអូម៉ូសែន (អង្គទី $2$ ស្មើនឹងសូន្យ)។ ចម្លើយទូទៅនៃសមីការជា អនុគមន៍ $y=Ae^{-ax}$។ ¦ • The equation $y'+ay=0$, which comes from the equation $f'(x)=\frac{1}{k}f(x)$ with $a=-\frac{1}{k}$, is called a homogeneous linear differential equation of order $1$ with constant coefficients (side $2$ equals zero). The general solution of the equation is the function $y=Ae^{-ax}$.
+boxt និយមន័យ ¦ Definition || សមីការឌីផេរ៉ង់ស្យែលលីនេអ៊ែលំដាប់ទី $1$ មេគុណថេរអូម៉ូសែន (អង្គទី $2$ ស្មើនឹងសូន្យ) ជាសមីការដែលមានរាងទូទៅ $y'+ay=0$ ($a$ ជាចំនួនថេរ)។ ¦ A homogeneous linear differential equation of order $1$ with constant coefficients (side $2$ equals zero) is an equation of the general form $y'+ay=0$ ($a$ is a constant). || ចម្លើយទូទៅនៃសមីការគឺ $y=Ae^{-ax}$ ដែល $A$ ជាចំនួនថេរណាមួយក៏បាន។ ¦ The general solution of the equation is $y=Ae^{-ax}$, where $A$ is any constant.
 h3 ខ របៀបដោះស្រាយសមីការ $y'+ay=0$ ¦ How to solve the equation $y'+ay=0$
 p គេអាចសរសេរ៖ $\frac{dy}{dx}=-ay$ តាមវិធីញែកអថេរគេបាន $\frac{dy}{y}=-a\,dx$ ¦ We can write: $\frac{dy}{dx}=-ay$. Separating the variables gives $\frac{dy}{y}=-a\,dx$
 l ធ្វើអាំងតេក្រាលលើអង្គទាំង $2$ $\int\frac{dy}{y}=\int-a\,dx$ ¦ Integrate the $2$ sides: $\int\frac{dy}{y}=\int-a\,dx$
 L \ln|y|=-ax+c ; |y|=e^{-ax+c} ; y=\pm e^c\cdot e^{-ax}
 l យក $A=\pm e^c$៖ $y=Ae^{-ax}$ ($A$ ជាចំនួនថេរណាមួយក៏បាន) ¦ Let $A=\pm e^c$: $y=Ae^{-ax}$ ($A$ is any constant)
-p $y=Ae^{-ax}$ ជាចម្លើយទូទៅនៃសមីការឌីផេរ៉ង់ស្យែលលីនេអ៊ែលំដាប់ទី $1$ មេគុណថេរអង្គទី $2$ ស្មើសូន្យ។ ¦ $y=Ae^{-ax}$ is the general solution of the linear differential equation of order $1$ with constant coefficients whose side $2$ equals zero.
+p $y=Ae^{-ax}$ ជាចម្លើយទូទៅនៃសមីការឌីផេរ៉ង់ស្យែលលីនេអ៊ែលំដាប់ទី $1$ មេគុណថេរអង្គទី $2$ ស្មើនឹងសូន្យ។ ¦ $y=Ae^{-ax}$ is the general solution of the linear differential equation of order $1$ with constant coefficients whose side $2$ equals zero.
 model - រកចម្លើយទូទៅនៃសមីការ $y'+y=0$។ រកចម្លើយពិសេសនៃសមីការនេះតាមលក្ខខណ្ឌ $y(0)=-1$ , $y(0)=1$ , $y(1)=1$ រួចសង់ខ្សែកោងតាងអនុគមន៍ចម្លើយនីមួយៗ។ ¦ Find the general solution of the equation $y'+y=0$. Find the particular solutions of this equation with the conditions $y(0)=-1$ , $y(0)=1$ , $y(1)=1$, then draw the curve of each solution.
 ans រកចម្លើយទូទៅ៖ ¦ Find the general solution:
 L y'+y=0
@@ -991,9 +994,39 @@ p $3.$ ដោះស្រាយសមីការ $y'-3y=0$ ¦ $3.$ Solve the eq
 l $\frac{dy}{dx}=3y$ នាំឱ្យ $\frac{dy}{y}=3dx$ ¦ $\frac{dy}{dx}=3y$ gives $\frac{dy}{y}=3dx$
 L \ln|y|=3x+c ; y=\pm e^{3x+c}=\pm e^c\cdot e^{3x}
 l ដូចនេះ $h(x)=Ae^{3x}$ ¦ So $h(x)=Ae^{3x}$
-p ដោយ $f=h+g$ នោះ $f(x)=Ae^{3x}-x-1$ ជាចម្លើយទូទៅនៃសមីការ $(E)$។ ¦ Since $f=h+g$, $f(x)=Ae^{3x}-x-1$ is the general solution of the equation $(E)$.
+p ដោយ $f=h+g$ នោះ $f(x)=Ae^{3x}-x-1;\ A\in\mathbb{R}$ ជាចម្លើយទូទៅនៃសមីការ $(E)$។ ¦ Since $f=h+g$, $f(x)=Ae^{3x}-x-1;\ A\in\mathbb{R}$ is the general solution of the equation $(E)$.
 note បើ $h$ ជាចម្លើយនៃសមីការ $y'+ay=0$ និង $g$ ជាចម្លើយពិសេសមួយនៃសមីការ $y'+ay=p(x)$ នោះគេបាន៖ $f(x)=h(x)+g(x)$ ជាចម្លើយទូទៅនៃសមីការ $y'+ay=p(x)$។ ¦ If $h$ is the solution of the equation $y'+ay=0$ and $g$ is one particular solution of the equation $y'+ay=p(x)$, then $f(x)=h(x)+g(x)$ is the general solution of the equation $y'+ay=p(x)$.
 box ដើម្បីដោះស្រាយសមីការឌីផេរ៉ង់ស្យែលលីនេអ៊ែលំដាប់ទី $1$ មេគុណថេរមិនអូម៉ូសែន $y'+ay=p(x)$ , $p(x)\ne0$ គេត្រូវ៖ ¦ To solve the non-homogeneous linear differential equation of order $1$ with constant coefficients $y'+ay=p(x)$ , $p(x)\ne0$: || – រកអនុគមន៍ចម្លើយទូទៅនៃសមីការ $y'+ay=0$ តាងដោយ $y_c$ ¦ – Find the general solution of the equation $y'+ay=0$, written $y_c$ || – រកអនុគមន៍ចម្លើយពិសេសនៃសមីការ $y'+ay=p(x)$ តាងដោយ $y_p$ ¦ – Find a particular solution of the equation $y'+ay=p(x)$, written $y_p$ || – ចម្លើយទូទៅនៃសមីការ $y'+ay=p(x)$ គឺអនុគមន៍ $y$ ដែល៖ $y=y_c+y_p$។ ¦ – The general solution of the equation $y'+ay=p(x)$ is the function $y$ with: $y=y_c+y_p$.
+h3 ខ ដំណោះស្រាយសមីការ $y'+ay=p(x)$ ¦ Solving the equation $y'+ay=p(x)$
+ex - គេមានសមីការឌីផេរ៉ង់ស្យែល $y'+2y=3e^{-3x}$ $(E)$។ ¦ We have the differential equation $y'+2y=3e^{-3x}$ $(E)$.
+- រកចម្លើយទូទៅនៃសមីការ $y'+2y=0$ $(E')$។ ¦ Find the general solution of the equation $y'+2y=0$ $(E')$.
+- តាងអនុគមន៍ $f$ កំណត់ដោយ $f(x)=e^{-2x}g(x)$។ គណនា $f'(x)$ ជាអនុគមន៍នៃ $g(x)$ និង $g'(x)$។ គណនា $g'(x)$ បើ $f(x)$ ជាចម្លើយនៃ $(E)$។ ¦ Let the function $f$ be defined by $f(x)=e^{-2x}g(x)$. Find $f'(x)$ in terms of $g(x)$ and $g'(x)$. Find $g'(x)$ if $f(x)$ is a solution of $(E)$.
+- ទាញរក $g(x)$ រួច $f(x)$ ដើម្បីឱ្យ $f(x)$ ជាចម្លើយនៃសមីការ $(E)$។ ¦ Then find $g(x)$ and $f(x)$ so that $f(x)$ is a solution of the equation $(E)$.
+ans
+k1 រកចម្លើយនៃសមីការ $y'+2y=0$ $(E')$ ¦ Find the solution of the equation $y'+2y=0$ $(E')$
+l $\frac{dy}{dx}=-2y$ នាំឱ្យ $\frac{dy}{y}=-2dx$ ¦ $\frac{dy}{dx}=-2y$ gives $\frac{dy}{y}=-2dx$
+L \ln|y|=-2x+c ; y=\pm e^{-2x+c}
+p ដូចនេះ $y=Ae^{-2x};\ A\in\mathbb{R}$ ជាចម្លើយទូទៅនៃសមីការ $(E')$។ ¦ So $y=Ae^{-2x};\ A\in\mathbb{R}$ is the general solution of the equation $(E')$.
+k2 គណនា $f'(x)$ និង $g'(x)$ ¦ Find $f'(x)$ and $g'(x)$
+L f(x)=e^{-2x}g(x) ; f'(x)=-2e^{-2x}g(x)+e^{-2x}g'(x)
+p បើ $f(x)$ ជាចម្លើយនៃ $(E)$ នោះគេបាន ¦ If $f(x)$ is a solution of $(E)$, then
+L f'(x)+2f(x)=3e^{-3x} ; \small-2e^{-2x}g(x)+e^{-2x}g'(x)+2e^{-2x}g(x)=3e^{-3x} ; e^{-2x}g'(x)=3e^{-3x} ; g'(x)=\frac{3e^{-3x}}{e^{-2x}}=3e^{-x}
+k3 ដោយ $g'(x)=3e^{-x}$ នោះ $g(x)=\int3e^{-x}dx=-3e^{-x}+c$ ¦ Since $g'(x)=3e^{-x}$, $g(x)=\int3e^{-x}dx=-3e^{-x}+c$
+p ដោយ $f(x)$ ជាចម្លើយនៃ $(E)$ កាលណា $g'(x)=3e^{-x}$ នោះ ¦ $f(x)$ is a solution of $(E)$ when $g'(x)=3e^{-x}$, so
+L f(x)=e^{-2x}g(x) ; =e^{-2x}(-3e^{-x}+c)
+p ដូចនេះ $f(x)=ce^{-2x}-3e^{-3x}$ ជាចម្លើយទូទៅនៃ $(E)$។ ¦ So $f(x)=ce^{-2x}-3e^{-3x}$ is the general solution of $(E)$.
+note ចម្លើយទូទៅនៃសមីការ $y'+2y=3e^{-3x}$ គឺ $f(x)=ce^{-2x}-3e^{-3x}$ ដែលបានពី $f(x)=e^{-2x}g(x)$។ ¦ The general solution of the equation $y'+2y=3e^{-3x}$ is $f(x)=ce^{-2x}-3e^{-3x}$, which comes from $f(x)=e^{-2x}g(x)$.
+p ចម្លើយទូទៅនៃសមីការ $y'+2y=0$ គឺ $f(x)=Ae^{-2x}$។ ¦ The general solution of the equation $y'+2y=0$ is $f(x)=Ae^{-2x}$.
+p ដូចនេះ បើគេជំនួសចំនួនថេរ $A$ ដោយអនុគមន៍ $g(x)$ នោះតាមចម្លើយទូទៅនៃសមីការ $y'+2y=0$ គេអាចគណនាបានចម្លើយទូទៅនៃសមីការ $y'+2y=3e^{-3x}$។ ¦ So if we replace the constant $A$ by a function $g(x)$, the general solution of the equation $y'+2y=0$ lets us find the general solution of the equation $y'+2y=3e^{-3x}$.
+boxt វិធីបម្រែបម្រួលចំនួនថេរ ¦ Variation of the constant || ដើម្បីដោះស្រាយសមីការ $y'+ay=p(x)$ $(E)$ , $p(x)\ne0$ នោះគេត្រូវ៖ ¦ To solve the equation $y'+ay=p(x)$ $(E)$ , $p(x)\ne0$: || – រកចម្លើយទូទៅនៃសមីការ $y'+ay=0$ គឺ $y=Ae^{-ax}$ ($A$ ជាចំនួនថេរណាមួយក៏បាន) ¦ – Find the general solution of the equation $y'+ay=0$, which is $y=Ae^{-ax}$ ($A$ is any constant) || – ក្នុងចម្លើយ $y=Ae^{-ax}$ ជំនួសចំនួនថេរ $A$ ដោយអនុគមន៍ $A(x)$ ¦ – In the solution $y=Ae^{-ax}$ replace the constant $A$ by a function $A(x)$ || – ពី $y=A(x)e^{-ax}$ ទាញរក $y'$ រួចយក $y$ និង $y'$ ជំនួសក្នុងសមីការ $y'+ay=p(x)$ ដើម្បីទាញរក $A(x)$។ ¦ – From $y=A(x)e^{-ax}$ find $y'$, then put $y$ and $y'$ in the equation $y'+ay=p(x)$ to find $A(x)$.
+p គេបាន៖ ¦ We get:
+// book: y' = A(x)e^(-ax) - aA(x)e^(-ax), the first A without its prime
+L y=A(x)e^{-ax} ; y'=A'(x)e^{-ax}-aA(x)e^{-ax}
+l $(E)$៖ $\small A'(x)e^{-ax}-aA(x)e^{-ax}+aA(x)e^{-ax}=p(x)$ ¦ $(E)$: $\small A'(x)e^{-ax}-aA(x)e^{-ax}+aA(x)e^{-ax}=p(x)$
+L A'(x)e^{-ax}=p(x) ; A'(x)=e^{ax}p(x) ; A(x)=\int e^{ax}p(x)dx+c
+l ដូចនេះ $y=e^{-ax}\left[\int e^{ax}p(x)dx+c\right]$ ¦ So $y=e^{-ax}\left[\int e^{ax}p(x)dx+c\right]$
+p ចម្លើយទូទៅនៃ $(E)$ គឺ $\boxed{y=ce^{-ax}+e^{-ax}\int e^{ax}p(x)dx}$ ¦ The general solution of $(E)$ is $\boxed{y=ce^{-ax}+e^{-ax}\int e^{ax}p(x)dx}$
+p ដែល $y_c=ce^{-ax}$ និង $y_p=e^{-ax}\int e^{ax}p(x)dx$។ ¦ where $y_c=ce^{-ax}$ and $y_p=e^{-ax}\int e^{ax}p(x)dx$.
 model - ដោះស្រាយសមីការ $y'-2y=8x^2-8x$ $(E)$ ¦ Solve the equation $y'-2y=8x^2-8x$ $(E)$
 ans
 p • ដោះស្រាយសមីការ $y'-2y=0$ ¦ • Solve the equation $y'-2y=0$
@@ -1007,30 +1040,7 @@ L 2ax+b-2ax^2-2bx-2c=8x^2-8x ; -2ax^2+(2a-2b)x+b-2c=8x^2-8x
 l $\begin{cases}-2a=8\\2a-2b=-8\\b-2c=0\end{cases}$ ឬ $\begin{cases}a=-4\\b=0\\c=0\end{cases}$ ¦ $\begin{cases}-2a=8\\2a-2b=-8\\b-2c=0\end{cases}$ or $\begin{cases}a=-4\\b=0\\c=0\end{cases}$
 L y_p=-4x^2
 p ដូចនេះ ចម្លើយទូទៅនៃសមីការ $(E)$ គឺ $y=y_c+y_p$៖ ¦ So the general solution of the equation $(E)$ is $y=y_c+y_p$:
-L \boxed{y=Ae^{2x}-4x^2}
-h3 ខ ដំណោះស្រាយសមីការ $y'+ay=p(x)$ តាមវិធីបម្រែបម្រួលចំនួនថេរ ¦ Solving the equation $y'+ay=p(x)$ by variation of the constant
-ex - គេមានសមីការឌីផេរ៉ង់ស្យែល $y'+2y=3e^{-3x}$ $(E)$។ ¦ We have the differential equation $y'+2y=3e^{-3x}$ $(E)$.
-- រកចម្លើយទូទៅនៃសមីការ $y'+2y=0$ $(E')$។ ¦ Find the general solution of the equation $y'+2y=0$ $(E')$.
-- តាងអនុគមន៍ $f$ កំណត់ដោយ $f(x)=e^{-2x}g(x)$។ គណនា $f'(x)$ ជាអនុគមន៍នៃ $g(x)$ និង $g'(x)$។ គណនា $g'(x)$ បើ $f(x)$ ជាចម្លើយនៃ $(E)$។ ¦ Let the function $f$ be defined by $f(x)=e^{-2x}g(x)$. Find $f'(x)$ in terms of $g(x)$ and $g'(x)$. Find $g'(x)$ if $f(x)$ is a solution of $(E)$.
-- ទាញរក $g(x)$ រួច $f(x)$ ដើម្បីឱ្យ $f(x)$ ជាចម្លើយនៃសមីការ $(E)$។ ¦ Then find $g(x)$ and $f(x)$ so that $f(x)$ is a solution of the equation $(E)$.
-ans
-k1 រកចម្លើយនៃសមីការ $y'+2y=0$ $(E')$ ¦ Find the solution of the equation $y'+2y=0$ $(E')$
-l $\frac{dy}{dx}=-2y$ នាំឱ្យ $\frac{dy}{y}=-2dx$ ¦ $\frac{dy}{dx}=-2y$ gives $\frac{dy}{y}=-2dx$
-L \ln|y|=-2x+c ; y=\pm e^{-2x+c}
-l $y=Ae^{-2x}$ ជាចម្លើយទូទៅនៃសមីការ $(E')$។ ¦ $y=Ae^{-2x}$ is the general solution of the equation $(E')$.
-k2 គណនា $f'(x)$ និង $g'(x)$ ¦ Find $f'(x)$ and $g'(x)$
-L f(x)=e^{-2x}g(x) ; f'(x)=-2e^{-2x}g(x)+e^{-2x}g'(x)
-p បើ $f(x)$ ជាចម្លើយនៃ $(E)$ នោះគេបាន ¦ If $f(x)$ is a solution of $(E)$, then
-L f'(x)+2f(x)=3e^{-3x} ; \small-2e^{-2x}g(x)+e^{-2x}g'(x)+2e^{-2x}g(x)=3e^{-3x} ; e^{-2x}g'(x)=3e^{-3x} ; g'(x)=\frac{3e^{-3x}}{e^{-2x}}=3e^{-x}
-k3 ដោយ $g'(x)=3e^{-x}$ នោះ $g(x)=\int3e^{-x}dx=-3e^{-x}+c$ ¦ Since $g'(x)=3e^{-x}$, $g(x)=\int3e^{-x}dx=-3e^{-x}+c$
-p ដោយ $f(x)$ ជាចម្លើយនៃ $(E)$ កាលណា $g'(x)=3e^{-x}$ នោះ ¦ $f(x)$ is a solution of $(E)$ when $g'(x)=3e^{-x}$, so
-L f(x)=e^{-2x}g(x) ; =e^{-2x}(-3e^{-x}+c)
-p ដូចនេះ $f(x)=ce^{-2x}-3e^{-3x}$ ជាចម្លើយទូទៅនៃ $(E)$។ ¦ So $f(x)=ce^{-2x}-3e^{-3x}$ is the general solution of $(E)$.
-note ចម្លើយទូទៅនៃសមីការ $y'+2y=3e^{-3x}$ គឺ $f(x)=ce^{-2x}-3e^{-3x}$ ដែលបានពី $f(x)=e^{-2x}g(x)$។ ¦ The general solution of the equation $y'+2y=3e^{-3x}$ is $f(x)=ce^{-2x}-3e^{-3x}$, which comes from $f(x)=e^{-2x}g(x)$.
-p ចម្លើយទូទៅនៃសមីការ $y'+2y=0$ គឺ $f(x)=Ae^{-2x}$។ ¦ The general solution of the equation $y'+2y=0$ is $f(x)=Ae^{-2x}$.
-p ដូចនេះ បើគេជំនួសចំនួនថេរ $A$ ដោយអនុគមន៍ $g(x)$ នោះតាមចម្លើយទូទៅនៃសមីការ $y'+2y=0$ គេអាចគណនាបានចម្លើយទូទៅនៃសមីការ $y'+2y=3e^{-3x}$។ ¦ So if we replace the constant $A$ by a function $g(x)$, the general solution of the equation $y'+2y=0$ lets us find the general solution of the equation $y'+2y=3e^{-3x}$.
-// book: y' = A(x)e^(-ax) - aA(x)e^(-ax), the first A without its prime
-boxt វិធីបម្រែបម្រួលចំនួនថេរ ¦ Variation of the constant || ដើម្បីដោះស្រាយសមីការ $y'+ay=p(x)$ $(E)$ , $p(x)\ne0$ នោះគេត្រូវ៖ ¦ To solve the equation $y'+ay=p(x)$ $(E)$ , $p(x)\ne0$: || – រកចម្លើយទូទៅនៃសមីការ $y'+ay=0$ គឺ $y=Ae^{-ax}$ ($A$ ជាចំនួនថេរណាមួយក៏បាន) ¦ – Find the general solution of the equation $y'+ay=0$, which is $y=Ae^{-ax}$ ($A$ is any constant) || – ក្នុងចម្លើយ $y=Ae^{-ax}$ ជំនួសចំនួនថេរ $A$ ដោយអនុគមន៍ $A(x)$ ¦ – In the solution $y=Ae^{-ax}$ replace the constant $A$ by a function $A(x)$ || – ពី $y=A(x)e^{-ax}$ ទាញរក $y'$ រួចយក $y$ និង $y'$ ជំនួសក្នុងសមីការ $y'+ay=p(x)$ ដើម្បីទាញរក $A(x)$ គេបាន៖ ¦ – From $y=A(x)e^{-ax}$ find $y'$, then put $y$ and $y'$ in the equation $y'+ay=p(x)$ to find $A(x)$: || $y=A(x)e^{-ax}$ || $y'=A'(x)e^{-ax}-aA(x)e^{-ax}$ || $(E)$៖ $\small A'(x)e^{-ax}-aA(x)e^{-ax}+aA(x)e^{-ax}=p(x)$ ¦ $(E)$: $\small A'(x)e^{-ax}-aA(x)e^{-ax}+aA(x)e^{-ax}=p(x)$ || $A'(x)e^{-ax}=p(x)$ || $A'(x)=e^{ax}p(x)$ || $A(x)=\int e^{ax}p(x)dx+c$ || ដូចនេះ $y=e^{-ax}\left[\int e^{ax}p(x)dx+c\right]$ ¦ So $y=e^{-ax}\left[\int e^{ax}p(x)dx+c\right]$ || ចម្លើយទូទៅនៃ $(E)$ គឺ $\boxed{y=ce^{-ax}+e^{-ax}\int e^{ax}p(x)dx}$ ¦ The general solution of $(E)$ is $\boxed{y=ce^{-ax}+e^{-ax}\int e^{ax}p(x)dx}$ || ដែល $y_c=ce^{-ax}$ និង $y_p=e^{-ax}\int e^{ax}p(x)dx$។ ¦ where $y_c=ce^{-ax}$ and $y_p=e^{-ax}\int e^{ax}p(x)dx$.
+L \boxed{y=Ae^{2x}-4x^2};\ A\in\mathbb{R}
 do - ដោះស្រាយសមីការ ¦ Solve the equations
 - $y'+y=2e^x$
 - $y'+2y=x^2$ តាមលក្ខខណ្ឌដើម $y(0)=2$ ¦ $y'+2y=x^2$ with the initial condition $y(0)=2$
@@ -1046,7 +1056,7 @@ L \int\frac{dN}{N}=-k\int dt ; \ln|N|=-kt+c ; |N|=e^{-kt+c}
 l $N=Ae^{-kt}$ (យក $A=\pm e^c$) $A$ ជាចំនួនថេរណាមួយក៏បាន ¦ $N=Ae^{-kt}$ (let $A=\pm e^c$), $A$ is any constant
 p $N(t)=Ae^{-kt}$ តាមលក្ខខណ្ឌដើម $N(0)=N_0$ គេបាន $N_0=Ae^{-k(0)}$ នាំឱ្យ $A=N_0$ ¦ $N(t)=Ae^{-kt}$; the initial condition $N(0)=N_0$ gives $N_0=Ae^{-k(0)}$, so $A=N_0$
 p $N(t)=N_0e^{-kt}$ ដូចនេះ នៅខណៈពេល $t$ សារធាតុនៃវិទ្យុសកម្មនៅសល់ណ្វៃយ៉ូចំនួន $N_0e^{-kt}$។ ¦ $N(t)=N_0e^{-kt}$. So at the time $t$ the radioactive substance has $N_0e^{-kt}$ nuclei left.
-do - ការវិភាគតាមគីមីវិទ្យាបានកំណត់ឱ្យឃើញថា បរិមាណកាបូន $\text{C-14}$ នៅសល់ក្នុងធ្យូងកូកពេលយកចេញពីរូងស្មើនឹង $15\%$ នៃបរិមាណកាបូន មានជាដំបូងនៅពេលដើមឈើងាប់។ គេដឹងច្បាស់ថា រយៈពេលដែលចំនួនកាបូន $\text{C-14}$ ថយនៅសល់ពាក់កណ្តាល ចំនួនកាបូន $\text{C-14}$ ដែលមានកាលពីដំបូង គឺប្រមាណជា $5600$ ឆ្នាំ។ គេដឹងទៀតថា បរិមាណ $Q$ នៃកាបូន $\text{C-14}$ ដែលមាននៅក្នុងធ្យូងកូក ផ្ទៀងផ្ទាត់សមីការ $\frac{dQ}{dt}=-kQ$។ ¦ A chemical analysis shows that the amount of carbon $\text{C-14}$ left in a piece of charcoal taken from a cave is $15\%$ of the amount of carbon it had when the tree died. It is known that the time after which half of the first amount of carbon $\text{C-14}$ is left, out of the $\text{C-14}$ there was at the start, is about $5600$ years. The amount $Q$ of carbon $\text{C-14}$ in the charcoal satisfies the equation $\frac{dQ}{dt}=-kQ$.
+do - ការវិភាគតាមគីមីវិទ្យាបានកំណត់ឱ្យឃើញថា បរិមាណកាបូន $\text{C-14}$ នៅសល់ក្នុងធ្យូងកូកពេលយកចេញពីរូងស្មើនឹង $15\%$ នៃបរិមាណកាបូន មានជាដំបូងនៅពេលដើមឈើងាប់។ គេដឹងច្បាស់ថា ពាក់កណ្តាលជីវិតនៃកាបូន $\text{C-14}$ ឬមានន័យថារយៈពេលដែលចំនួនកាបូន $\text{C-14}$ ថយនៅសល់ពាក់កណ្តាល ចំនួនកាបូន $\text{C-14}$ មានកាលពីដំបូងគឺប្រមាណជា $5600$ ឆ្នាំ។ គេដឹងទៀតថា បរិមាណ $Q$ នៃកាបូន $\text{C-14}$ ដែលមាននៅក្នុងធ្យូងកូក ផ្ទៀងផ្ទាត់សមីការ $\frac{dQ}{dt}=-kQ$។ ¦ A chemical analysis shows that the amount of carbon $\text{C-14}$ left in a piece of charcoal taken from a cave is $15\%$ of the amount of carbon it had when the tree died. It is known that the half-life of carbon $\text{C-14}$, that is, the time after which half of the carbon $\text{C-14}$ is left, out of the $\text{C-14}$ there was at the start, is about $5600$ years. The amount $Q$ of carbon $\text{C-14}$ in the charcoal satisfies the equation $\frac{dQ}{dt}=-kQ$.
 - គណនាមេគុណថេរ $k$។ ¦ Find the constant $k$.
 - បើបរិមាណកាបូន $\text{C-14}$ មានកាលពីដំបូង $Q_0$ ចូរគណនាបរិមាណកាបូន $\text{C-14}$ $Q(t)$ ក្នុងខណៈពេល $t$។ ¦ If the first amount of carbon $\text{C-14}$ is $Q_0$, find the amount of carbon $\text{C-14}$, $Q(t)$, at the time $t$.
 - គណនាអាយុនៃធ្យូងកូករកឃើញ។ ¦ Find the age of the charcoal that was found.
@@ -1134,6 +1144,7 @@ q
 - $y'=\frac{x}{x^2-1}$ កំណត់លើ $(-1,\ 1)$ ¦ $y'=\frac{x}{x^2-1}$ defined on $(-1,\ 1)$
 - $xy'=1$ កំណត់លើ $(0,\ +\infty)$។ ¦ $xy'=1$ defined on $(0,\ +\infty)$.
 * ដោះស្រាយសមីការឌីផេរ៉ង់ស្យែលតាមលក្ខខណ្ឌដែលឱ្យ៖ ¦ Solve the differential equations with the given conditions:
+// book (newest printing): y(pi/2) = 0, which is impossible; the older printing has e
 - $\frac{y'}{y}=\cos x$ , $y\left(\frac{\pi}{2}\right)=e$
 - $y'=e^{2x}$ , $y(0)=5$
 - $(3x^2-2)y'=6x$ , $y(1)=4$
@@ -1146,7 +1157,7 @@ q
 * ដោះស្រាយសមីការឌីផេរ៉ង់ស្យែលលីនេអ៊ែលំដាប់ទី $1$ តាមលក្ខខណ្ឌដែលឱ្យ៖ ¦ Solve the linear differential equations of order $1$ with the given conditions:
 - $-y'+2y=0$ , $y(3)=-2$
 - $2y'+y=0$ , $y(\ln4)=\frac{1}{5}$
-- $7y'+4y=0$ , $y(7)=e^{-4}$
+- $7y'+4y=0$ , $y(7)=e^5$
 - $2y'-5y=0$ , $y(1)=-3$
 * ចូរបង្ហាញថាអនុគមន៍នីមួយៗខាងក្រោមនេះជាចម្លើយនៃសមីការឌីផេរ៉ង់ស្យែលនៅខាងស្តាំ៖ ¦ Show that each function below is a solution of the differential equation on its right:
 - $y=x+e^x$ , $y'-y=1-x$
@@ -1157,6 +1168,7 @@ q
 - កំណត់ពហុធា $g$ មានដឺក្រេទី $2$ ដែលជាចម្លើយពិសេសនៃ $(E)$។ ¦ Find the polynomial $g$ of degree $2$ that is a particular solution of $(E)$.
 - តាង $h$ ជាអនុគមន៍ដែល $h(x)=f(x)-g(x)$។ បើ $h$ ជាចម្លើយនៃសមីការឌីផេរ៉ង់ស្យែល $y'+2y=0$ នោះបង្ហាញថា $f$ ជាចម្លើយទូទៅនៃសមីការ $(E)$។ ¦ Let $h$ be the function with $h(x)=f(x)-g(x)$. If $h$ is a solution of the differential equation $y'+2y=0$, show that $f$ is the general solution of the equation $(E)$.
 - ដោះស្រាយសមីការ $y'+2y=0$ រួចទាញរកអនុគមន៍ $f$ ដែលជាចម្លើយទូទៅនៃ $(E)$។ ¦ Solve the equation $y'+2y=0$, then find the function $f$ that is the general solution of $(E)$.
+// book (newest printing): 1 + e^(2x), against its own part 3; the older printing has e^(-2x)
 * គេមានសមីការឌីផេរ៉ង់ស្យែល $(E)$៖ $y'-2y=\frac{-2}{1+e^{-2x}}$ ¦ We have the differential equation $(E)$: $y'-2y=\frac{-2}{1+e^{-2x}}$
 - ដោះស្រាយសមីការឌីផេរ៉ង់ស្យែល $y'-2y=0$ ដែលផ្ទៀងផ្ទាត់ $y(0)=1$។ ¦ Solve the differential equation $y'-2y=0$ with $y(0)=1$.
 - តាង $f$ ជាអនុគមន៍មានដេរីវេលើ $\mathbb{R}$ ដែល $f(x)=e^{2x}g(x)$។ គណនា $f'(x)$ ជាអនុគមន៍នៃ $g(x)$ និង $g'(x)$។ ¦ Let $f$ be a function with a derivative on $\mathbb{R}$ such that $f(x)=e^{2x}g(x)$. Find $f'(x)$ in terms of $g(x)$ and $g'(x)$.
@@ -1176,9 +1188,10 @@ q
 - $e^x\frac{dy}{dx}=2x$
 - $(x+1)\frac{dy}{dx}=x+6$
 - $\frac{dy}{dx}-y^2=-9$ , $y(0)=3$
-* គេដាក់ទឹក $100$ លីត្រក្នុងធុងមួយនិងអំបិល $10\ \text{kg}$ ដែលត្រូវរលាយក្នុងធុងនោះ។ ល្បាយអំបិលមួយដែលមានអំបិល $0.3\ \text{kg}$ ក្នុងទឹកមួយលីត្រត្រូវបង្ហូរចូលក្នុងធុងនេះដោយអត្រា $8$ លីត្រក្នុងមួយនាទី។ ល្បាយចម្រុះនៅក្នុងធុងត្រូវគេកូរ រួចបង្ហូរចេញដោយអត្រា $8$ លីត្រក្នុងមួយនាទី។ ¦ $100$ litres of water are put in a tank with $10\ \text{kg}$ of salt, which dissolves in the tank. A salt solution with $0.3\ \text{kg}$ of salt in one litre of water flows into this tank at the rate of $8$ litres per minute. The mixture in the tank is stirred and flows out at the rate of $8$ litres per minute.
-- រកលក្ខខណ្ឌដើមនៃចំណោទ ដើម្បីគណនាបរិមាណអំបិល $Q(t)$ នៅក្នុងធុង ¦ Find the initial condition of the problem, to find the amount of salt $Q(t)$ in the tank
-- គណនាបរិមាណអំបិល $Q(t)$ ក្នុងធុង នៅខណៈ $t$ គឺក្រោយពេលបង្ហូរបាន $25$ នាទី។ ¦ Find the amount of salt $Q(t)$ in the tank at the time $t$, and then after $25$ minutes of flow.
+// book (newest printing): the solution flows into 'another tank'
+* គេដាក់ទឹក $100$ លីត្រក្នុងធុងមួយនិងអំបិល $10\ \text{kg}$ ដែលត្រូវរលាយក្នុងធុងនោះ។ ល្បាយអំបិលគឺ $0.03\ \text{kg}$ នៃអំបិលក្នុងទឹកមួយលីត្រត្រូវបង្ហូរចូលក្នុងធុងនេះដោយអត្រា $4$ លីត្រក្នុងមួយនាទី។ ល្បាយចម្រុះនៅក្នុងធុងត្រូវបង្ហូរចេញដោយអត្រា $8$ លីត្រក្នុងមួយនាទី។ ¦ $100$ litres of water are put in a tank with $10\ \text{kg}$ of salt, which dissolves in the tank. A salt solution with $0.03\ \text{kg}$ of salt in one litre of water flows into this tank at the rate of $4$ litres per minute. The mixture in the tank flows out at the rate of $8$ litres per minute.
+- រកលក្ខខណ្ឌដើមនៃចំណោទ ដើម្បីគណនាអំបិល $Q(t)$ នៅក្នុងធុង ¦ Find the initial condition of the problem, to find the amount of salt $Q(t)$ in the tank
+- គណនាអំបិល $Q(t)$ ក្នុងធុងរហូតធុងដើមបង្ហូតអស់។ ¦ Find the amount of salt $Q(t)$ in the tank until the first tank is empty.
 `({f1,f2,f3}));
 }
 
@@ -1290,6 +1303,7 @@ k1
 L \int\frac{dy}{y}=\int\cos x\,dx ; \ln|y|=\sin x+c ; y=Ae^{\sin x}
 l $y\left(\frac{\pi}{2}\right)=e$៖ $Ae=e$ នាំឱ្យ $A=1$ ¦ $y\left(\frac{\pi}{2}\right)=e$: $Ae=e$ gives $A=1$
 l ដូចនេះ $y=e^{\sin x}$ ¦ So $y=e^{\sin x}$
+p សៀវភៅបោះពុម្ពថ្មីសរសេរ $y\left(\frac{\pi}{2}\right)=0$ តែ $\frac{y'}{y}$ ត្រូវការ $y\ne0$ ដូច្នេះគេយកលក្ខខណ្ឌ $e$ នៃការបោះពុម្ពមុន។ ¦ The newest printing of the book has $y\left(\frac{\pi}{2}\right)=0$, but $\frac{y'}{y}$ needs $y\ne0$, so we use the condition $e$ of the older printing.
 k2 
 L y=\int e^{2x}dx=\frac{1}{2}e^{2x}+c
 l $y(0)=5$៖ $\frac{1}{2}+c=5$ នាំឱ្យ $c=\frac{9}{2}$ ¦ $y(0)=5$: $\frac{1}{2}+c=5$ gives $c=\frac{9}{2}$
@@ -1317,8 +1331,8 @@ L y(\ln4)=Ae^{-{\frac{\ln4}{2}}}=Ae^{-\ln2}=\frac{A}{2}
 l $\frac{A}{2}=\frac{1}{5}$ នាំឱ្យ $A=\frac{2}{5}$ ¦ $\frac{A}{2}=\frac{1}{5}$ gives $A=\frac{2}{5}$
 l ដូចនេះ $y=\frac{2}{5}e^{-{\frac{x}{2}}}$ ¦ So $y=\frac{2}{5}e^{-{\frac{x}{2}}}$
 k3 $y'+\frac{4}{7}y=0$៖ $y=Ae^{-{\frac{4x}{7}}}$ ¦ $y'+\frac{4}{7}y=0$: $y=Ae^{-{\frac{4x}{7}}}$
-l $y(7)=e^{-4}$៖ $Ae^{-4}=e^{-4}$ នាំឱ្យ $A=1$ ¦ $y(7)=e^{-4}$: $Ae^{-4}=e^{-4}$ gives $A=1$
-l ដូចនេះ $y=e^{-{\frac{4x}{7}}}$ ¦ So $y=e^{-{\frac{4x}{7}}}$
+l $y(7)=e^5$៖ $Ae^{-4}=e^5$ នាំឱ្យ $A=e^9$ ¦ $y(7)=e^5$: $Ae^{-4}=e^5$ gives $A=e^9$
+l ដូចនេះ $y=e^{9-{\frac{4x}{7}}}$ ¦ So $y=e^{9-{\frac{4x}{7}}}$
 k4 $y'-\frac{5}{2}y=0$៖ $y=Ae^{\frac{5x}{2}}$ ¦ $y'-\frac{5}{2}y=0$: $y=Ae^{\frac{5x}{2}}$
 l $y(1)=-3$៖ $Ae^{\frac{5}{2}}=-3$ នាំឱ្យ $A=-3e^{-{\frac{5}{2}}}$ ¦ $y(1)=-3$: $Ae^{\frac{5}{2}}=-3$ gives $A=-3e^{-{\frac{5}{2}}}$
 l ដូចនេះ $y=-3e^{\frac{5}{2}(x-1)}$ ¦ So $y=-3e^{\frac{5}{2}(x-1)}$
@@ -1388,14 +1402,20 @@ p តែត្រង់ $y=3$ គេមាន $y^2-9=0$។ អនុគមន៍
 l ដូចនេះ $y=3$ ¦ So $y=3$
 *
 k1 នៅ $t=0$ ក្នុងធុងមានអំបិល $10\ \text{kg}$ ដូចនេះលក្ខខណ្ឌដើមគឺ $Q(0)=10$ ¦ At $t=0$ there are $10\ \text{kg}$ of salt in the tank, so the initial condition is $Q(0)=10$
-k2 មាឌទឹកក្នុងធុងថេរ $100$ លីត្រ ព្រោះចូល $8$ លីត្រ និងចេញ $8$ លីត្រក្នុងមួយនាទី ¦ The tank always holds $100$ litres, because $8$ litres flow in and $8$ litres flow out per minute
-l អំបិលចូលក្នុងមួយនាទី៖ $0.3\times8=2.4\ \text{kg}$ ¦ Salt in per minute: $0.3\times8=2.4\ \text{kg}$
-l អំបិលចេញក្នុងមួយនាទី៖ $\frac{Q}{100}\times8=0.08Q$ ¦ Salt out per minute: $\frac{Q}{100}\times8=0.08Q$
-L \frac{dQ}{dt}=2.4-0.08Q ; Q'+0.08Q=2.4
-l $Q_c=Ae^{-0.08t}$ , $Q_p=\frac{2.4}{0.08}=30$ ¦ $Q_c=Ae^{-0.08t}$ , $Q_p=\frac{2.4}{0.08}=30$
-l $Q(0)=10$៖ $A+30=10$ នាំឱ្យ $A=-20$ ¦ $Q(0)=10$: $A+30=10$ gives $A=-20$
-L Q(t)=30-20e^{-0.08t} ; Q(25)=30-20e^{-2}\approx27.3
-l ដូចនេះ ក្រោយ $25$ នាទី ក្នុងធុងមានអំបិលប្រហែល $27.3\ \text{kg}$។ ¦ So after $25$ minutes there are about $27.3\ \text{kg}$ of salt in the tank.
+k2 ក្នុងមួយនាទី ចូល $4$ លីត្រ និងចេញ $8$ លីត្រ នោះមាឌនៅខណៈ $t$ (នាទី) គឺ ¦ In one minute $4$ litres flow in and $8$ litres flow out, so the volume at the time $t$ (minutes) is
+L V(t)=100+4t-8t=100-4t
+l ធុងអស់ពេល $100-4t=0$ គឺ $t=25$ ¦ The tank is empty when $100-4t=0$, that is $t=25$
+l អំបិលចូលក្នុងមួយនាទី៖ $0.03\times4=0.12\ \text{kg}$ ¦ Salt in per minute: $0.03\times4=0.12\ \text{kg}$
+l អំបិលចេញក្នុងមួយនាទី៖ $\frac{Q}{100-4t}\times8=\frac{2Q}{25-t}$ ¦ Salt out per minute: $\frac{Q}{100-4t}\times8=\frac{2Q}{25-t}$
+L Q'=0.12-\frac{2Q}{25-t} ; Q'+\frac{2}{25-t}Q=0.12
+p • ដោះស្រាយ $Q'+\frac{2}{25-t}Q=0$ ($0\le t\lt25$) ¦ • Solve $Q'+\frac{2}{25-t}Q=0$ ($0\le t\lt25$)
+L \frac{dQ}{Q}=-\frac{2}{25-t}dt ; \ln|Q|=2\ln(25-t)+c ; Q=A(25-t)^2
+p • ធ្វើបម្រែបម្រួលចំនួនថេរ $A$៖ $Q=A(t)(25-t)^2$ ¦ • Vary the constant $A$: $Q=A(t)(25-t)^2$
+L Q'=A'(t)(25-t)^2-2A(t)(25-t) ; A'(t)(25-t)^2=0.12 ; A'(t)=\frac{0.12}{(25-t)^2} ; A(t)=\frac{0.12}{25-t}+c
+L Q(t)=0.12(25-t)+c(25-t)^2
+l $Q(0)=10$៖ $3+625c=10$ នាំឱ្យ $c=0.0112$ ¦ $Q(0)=10$: $3+625c=10$ gives $c=0.0112$
+L Q(t)=0.12(25-t)+0.0112(25-t)^2 ; =10-0.68t+0.0112t^2
+p ដូចនេះ $Q(t)=10-0.68t+0.0112t^2$ (គិតជា $\text{kg}$) ចំពោះ $0\le t\le25$។ នៅ $t=25$ នាទី ធុងអស់ ហើយ $Q(25)=0$។ ¦ So $Q(t)=10-0.68t+0.0112t^2$ (in $\text{kg}$) for $0\le t\le25$. At $t=25$ minutes the tank is empty and $Q(25)=0$.
 `({}));
 
 ;
@@ -1410,7 +1430,7 @@ f2=DW('Three springs: at rest with length l; stretched by S with a mass, mg − 
 f3=DW('Light y0 falls on the water at x0 = 0; at the depth x the light y is left',345,190,g=>{let d='M92 62';for(let i=0;i<10;i++)d+='q8 7 16 0';g.p('M74 44Q90 44 92 62V160Q92 172 104 172H240Q252 172 252 160V62Q254 44 270 44',2.2).p(d,1.6);for(let y=76;y<168;y+=11)if(Math.abs(y-109)>4)g.l(98,y,248,y,1,1);g.l(92,109,252,109,1.8);g.p('M142 66Q147 66 147 72V80L151 86L147 92V100Q147 106 142 106',1.4).p('M202 66Q197 66 197 72V80L193 86L197 92V100Q197 106 202 106',1.4).a(200,16,178,58,2.6).a(184,72,170,102,2.2).v(158,36,'y_0').r(155,84,14,16,-1,0).v(162,97,'y').v(2,92,'y − y_0 = −dy',12,'start').v(262,66,'x_0 = 0',14,'start').v(262,86,'x − x_0 = dx',14,'start').v(260,114,'x',14,'start')}),
 f4=DW('Rain drop under a cloud: F = ma down, KV up, mg down',240,175,g=>{g.p('M34 88Q6 88 8 66Q12 46 40 50Q46 22 76 28Q96 4 126 16Q160 4 176 30Q206 24 212 48Q236 54 226 76Q216 94 192 86Q178 104 152 92Q130 110 108 94Q86 108 66 92Q48 100 34 88Z',2).p('M118 58Q120 36 142 38M60 46Q76 44 82 60Q88 50 100 52',1.6).a(118,100,118,126,1.8).p('M118 134Q112 146 118 148Q124 146 118 134Z',1.5).t(56,122,'F = ma').a(56,132,56,158,1.8).a(176,132,176,106,1.8).a(176,140,176,166,1.8).t(202,124,'KV').t(202,158,'mg')});
 chapter('g12-second-order','5.2',_`សមីការឌីផេរ៉ង់ស្យែលលីនេអ៊ែលំដាប់ទី២ ¦ Second-order linear differential equations`,['g12-nonhomogeneous','g12-spring-motion'],MD`
-goal កំណត់សញ្ញាណសមីការឌីផេរ៉ង់ស្យែលលីនេអ៊ែលំដាប់ទី $2$ ¦ Say what a linear differential equation of order $2$ is || កំណត់សមីការសំគាល់នៃសមីការឌីផេរ៉ង់ស្យែលលីនេអ៊ែលំដាប់ទី $2$ ¦ Find the characteristic equation of a linear differential equation of order $2$ || ដោះស្រាយសមីការឌីផេរ៉ង់ស្យែលលីនេអ៊ែលំដាប់ទី $2$ អូម៉ូសែននិងមានមេគុណថេរ ¦ Solve homogeneous linear differential equations of order $2$ with constant coefficients || ដោះស្រាយសមីការឌីផេរ៉ង់ស្យែលលីនេអ៊ែលំដាប់ទី $2$ មិនអូម៉ូសែននិងមានមេគុណថេរ ¦ Solve non-homogeneous linear differential equations of order $2$ with constant coefficients || បកស្រាយបាតុភូតធម្មជាតិនិងវិទ្យាសាស្ត្រខ្លះជាសមីការ រួចដោះស្រាយ។ ¦ Describe some phenomena of nature and science with equations, then solve them.
+goal កំណត់សញ្ញាណសមីការឌីផេរ៉ង់ស្យែលលីនេអ៊ែលំដាប់ទី $2$ ¦ Say what a linear differential equation of order $2$ is || កំណត់សមីការសម្គាល់នៃសមីការឌីផេរ៉ង់ស្យែលលីនេអ៊ែលំដាប់ទី $2$ ¦ Find the characteristic equation of a linear differential equation of order $2$ || ដោះស្រាយសមីការឌីផេរ៉ង់ស្យែលលីនេអ៊ែលំដាប់ទី $2$ អូម៉ូសែននិងមានមេគុណថេរ ¦ Solve homogeneous linear differential equations of order $2$ with constant coefficients || ដោះស្រាយសមីការឌីផេរ៉ង់ស្យែលលីនេអ៊ែលំដាប់ទី $2$ មិនអូម៉ូសែននិងមានមេគុណថេរ ¦ Solve non-homogeneous linear differential equations of order $2$ with constant coefficients || បកស្រាយបាតុភូតធម្មជាតិនិងវិទ្យាសាស្ត្រខ្លះជាសមីការ រួចដោះស្រាយ។ ¦ Describe some phenomena of nature and science with equations, then solve them.
 h1 1 សមីការឌីផេរ៉ង់ស្យែលលីនេអ៊ែលំដាប់ទី $2$ ¦ Linear differential equations of order $2$
 ex - គេមានអនុគមន៍ $f_1$ និង $f_2$ ដែលកំណត់លើ $\mathbb{R}$ ដោយ $f_1(x)=e^{-x}$ និង $f_2(x)=e^{3x}$។ ¦ The functions $f_1$ and $f_2$ are defined on $\mathbb{R}$ by $f_1(x)=e^{-x}$ and $f_2(x)=e^{3x}$.
 - គណនាដេរីវេទី $1$ និងដេរីវេទី $2$ នៃអនុគមន៍ $f_1$ និង $f_2$។ ¦ Find the derivatives of order $1$ and of order $2$ of the functions $f_1$ and $f_2$.
@@ -1434,9 +1454,9 @@ p ដូចនេះ អនុគមន៍ $y=c_1f_1(x)+c_2f_2(x)$ ផ្ទៀ�
 list សមីការ $f_1''(x)-2f_1'(x)-3f_1(x)=0$ និង $f_2''(x)-2f_2'(x)-3f_2(x)=0$ អាចសរសេរជាសមីការ $y''-2y'-3y=0$ ហៅថាសមីការឌីផេរ៉ង់ស្យែលលីនេអ៊ែលំដាប់ទី $2$ អូម៉ូសែន (អង្គទី $2$ ស្មើ $0$) និងមានមេគុណថេរ ($1,\ -2$ និង $-3$ ជាមេគុណរបស់សមីការ)។ ¦ The equations $f_1''(x)-2f_1'(x)-3f_1(x)=0$ and $f_2''(x)-2f_2'(x)-3f_2(x)=0$ can be written as the equation $y''-2y'-3y=0$. It is called a homogeneous linear differential equation of order $2$ (side $2$ equals $0$) with constant coefficients ($1,\ -2$ and $-3$ are the coefficients of the equation). || ដោយអនុគមន៍ $f_1$ , $f_2$ ដែលមានដេរីវេទី $1$ $f_1'$ , $f_2'$ និងដេរីវេទី $2$ $f_1''$ , $f_2''$ ផ្ទៀងផ្ទាត់សមីការ $y''-2y'-3y=0$ នោះគេថាអនុគមន៍ $f_1$ និង $f_2$ ជា **ចម្លើយគោល** នៃសមីការឌីផេរ៉ង់ស្យែលនេះ។ ¦ The functions $f_1$ , $f_2$ with their derivatives of order $1$, $f_1'$ , $f_2'$, and of order $2$, $f_1''$ , $f_2''$, satisfy the equation $y''-2y'-3y=0$. We say that the functions $f_1$ and $f_2$ are **basic solutions** of this differential equation. || ដោយអនុគមន៍ $y=c_1f_1+c_2f_2$ និងដេរីវេទី $1$ ដេរីវេទី $2$ នៃអនុគមន៍នេះផ្ទៀងផ្ទាត់សមីការ $y''-2y'-3y=0$ ចំពោះគ្រប់ចំនួនថេរ $c_1$ និង $c_2$ នោះគេថាអនុគមន៍ $y=c_1f_1+c_2f_2$ ជា **ចម្លើយទូទៅ** នៃសមីការឌីផេរ៉ង់ស្យែលនេះ។ ¦ The function $y=c_1f_1+c_2f_2$ and its derivatives of order $1$ and order $2$ satisfy the equation $y''-2y'-3y=0$ for all constants $c_1$ and $c_2$. We say that the function $y=c_1f_1+c_2f_2$ is the **general solution** of this differential equation.
 boxt និយមន័យ ¦ Definition || សមីការឌីផេរ៉ង់ស្យែលលីនេអ៊ែលំដាប់ទី $2$ អូម៉ូសែន និងមានមេគុណថេរជាសមីការដែលអាចសរសេរជារាងទូទៅ $ay''+by'+cy=0$ ដែល $a,\ b,\ c$ ជាចំនួនពិតនិង $a\ne0$។ ¦ A homogeneous linear differential equation of order $2$ with constant coefficients is an equation that can be written in the general form $ay''+by'+cy=0$, where $a,\ b,\ c$ are real numbers and $a\ne0$.
 p ដោះស្រាយសមីការ $ay''+by'+cy=0$ គឺរកគ្រប់អនុគមន៍ ដែលផ្ទៀងផ្ទាត់សមីការនេះ។ ¦ To solve the equation $ay''+by'+cy=0$ is to find all the functions that satisfy this equation.
-p ដើម្បីងាយសិក្សា គេបំលែងសមីការ $ay''+by'+cy=0$ ឱ្យទៅជារាង $y''+by'+cy=0$ ដែលមេគុណនៃ $y''$ ស្មើនឹង $1$។ ¦ To make the study easier, we change the equation $ay''+by'+cy=0$ to the form $y''+by'+cy=0$, where the coefficient of $y''$ equals $1$.
+p ដើម្បីងាយសិក្សា គេបំប្លែងសមីការ $ay''+by'+cy=0$ ឱ្យទៅជារាង $y''+by'+cy=0$ ដែលមេគុណនៃ $y''$ ស្មើនឹង $1$។ ¦ To make the study easier, we change the equation $ay''+by'+cy=0$ to the form $y''+by'+cy=0$, where the coefficient of $y''$ equals $1$.
 h1 2 ដំណោះស្រាយសមីការឌីផេរ៉ង់ស្យែលលីនេអ៊ែលំដាប់ទី $2$ អូម៉ូសែន និងមានមេគុណថេរ ¦ Solving homogeneous linear differential equations of order $2$ with constant coefficients
-h2 2.1 ការបង្កើតសមីការសំគាល់ ¦ Making the characteristic equation
+h2 2.1 ការបង្កើតសមីការសម្គាល់ ¦ Making the characteristic equation
 p គេយកវិធីដោះស្រាយសមីការឌីផេរ៉ង់ស្យែលលីនេអ៊ែលំដាប់ទី $1$ មកធ្វើជាលំនាំគំរូដើម្បីដោះស្រាយសមីការឌីផេរ៉ង់ស្យែលលីនេអ៊ែលំដាប់ទី $2$។ ¦ We take the way of solving linear differential equations of order $1$ as the model for solving linear differential equations of order $2$.
 ex - គេមានសមីការឌីផេរ៉ង់ស្យែលលំដាប់ទី $2$ $y''-5y'+6y=0$ និងសមីការឌីផេរ៉ង់ស្យែលលីនេអ៊ែលំដាប់ទី $1$ $y'-\alpha y=0$។ កំណត់រកចំនួនពិត $\alpha$ និង $\beta$ ដើម្បីឱ្យ $(y'-\alpha y)'-\beta(y'-\alpha y)=y''-5y'+6y$។ ¦ We have the differential equation of order $2$, $y''-5y'+6y=0$, and the linear differential equation of order $1$, $y'-\alpha y=0$. Find the real numbers $\alpha$ and $\beta$ so that $(y'-\alpha y)'-\beta(y'-\alpha y)=y''-5y'+6y$.
 ans
@@ -1448,14 +1468,14 @@ p សមីការ $\lambda^2-5\lambda+6=0$ មានឫស $2$ ផ្សេ�
 p ដូចនេះ $\alpha=2$ និង $\beta=3$ ឬ $\alpha=3$ និង $\beta=2$ ¦ So $\alpha=2$ and $\beta=3$, or $\alpha=3$ and $\beta=2$
 p គេបាន $y''-5y'+6y=(y'-2y)'-3(y'-2y)$ ឬ $y''-5y'+6y=(y'-3y)'-2(y'-3y)$ ¦ We get $y''-5y'+6y=(y'-2y)'-3(y'-2y)$ or $y''-5y'+6y=(y'-3y)'-2(y'-3y)$
 p បើគេតាង $Z=y'-2y$ (ឬ $Z=y'-3y$) នោះសមីការ $y''-5y'+6y=0$ អាចសរសេរជា $Z'-3Z=0$ (ឬ $Z'-2Z=0$)។ ¦ If we let $Z=y'-2y$ (or $Z=y'-3y$), the equation $y''-5y'+6y=0$ can be written $Z'-3Z=0$ (or $Z'-2Z=0$).
-p ធ្វើដូចនេះ គឺគេបានបំលែងអង្គទី $1$ នៃសមីការលំដាប់ទី $2$ $y''-5y'+6y=0$ ឱ្យទៅជាសមីការលំដាប់ទី $1$ $Z'-3Z=0$ (ឬ $Z'-2Z=0$)។ ¦ In this way we have changed side $1$ of the equation of order $2$, $y''-5y'+6y=0$, to an equation of order $1$, $Z'-3Z=0$ (or $Z'-2Z=0$).
-list សមីការ $\lambda^2-5\lambda+6=0$ ហៅថា សមីការសំគាល់នៃសមីការឌីផេរ៉ង់ស្យែល $y''-5y'+6y=0$ ¦ The equation $\lambda^2-5\lambda+6=0$ is called the characteristic equation of the differential equation $y''-5y'+6y=0$ || ដើម្បីដោះស្រាយសមីការ $y''-5y'+6y=0$ ដំបូងគេដោះស្រាយសមីការ $Z'-3Z=0$ (ឬ $Z'-2Z=0$) រួចបន្តទៅដោះស្រាយសមីការ $y'-2y=Z$ (ឬ $y'-3y=Z$)។ ¦ To solve the equation $y''-5y'+6y=0$, we first solve the equation $Z'-3Z=0$ (or $Z'-2Z=0$), then we solve the equation $y'-2y=Z$ (or $y'-3y=Z$).
-box សមីការឌីផេរ៉ង់ស្យែលលីនេអ៊ែលំដាប់ទី $2$ $y''+by'+cy=0$ អាចសរសេរជាសមីការ $(y'-\alpha y)'-\beta(y'-\alpha y)=0$ ដែល $\alpha$ និង $\beta$ ជាឫសនៃសមីការសំគាល់ $\lambda^2+b\lambda+c=0$ ($\lambda\in\mathbb{C}$)។ ¦ The linear differential equation of order $2$, $y''+by'+cy=0$, can be written as the equation $(y'-\alpha y)'-\beta(y'-\alpha y)=0$, where $\alpha$ and $\beta$ are the roots of the characteristic equation $\lambda^2+b\lambda+c=0$ ($\lambda\in\mathbb{C}$). || សមីការសំគាល់ $\lambda^2+b\lambda+c=0$ នៃសមីការឌីផេរ៉ង់ស្យែល $y''+by'+cy=0$ អាចមានឫស $2$ ជាចំនួនពិតផ្សេងគ្នា ឬមានឫសឌុបជាចំនួនពិត ឬមានឫស $2$ ជាចំនួនកុំផ្លិច។ ¦ The characteristic equation $\lambda^2+b\lambda+c=0$ of the differential equation $y''+by'+cy=0$ can have $2$ different real roots, or a real double root, or $2$ complex roots.
+p ធ្វើដូចនេះ គឺគេបានបំប្លែងអង្គទី $1$ នៃសមីការលំដាប់ទី $2$ $y''-5y'+6y=0$ ឱ្យទៅជាសមីការលំដាប់ទី $1$ $Z'-3Z=0$ (ឬ $Z'-2Z=0$)។ ¦ In this way we have changed side $1$ of the equation of order $2$, $y''-5y'+6y=0$, to an equation of order $1$, $Z'-3Z=0$ (or $Z'-2Z=0$).
+list សមីការ $\lambda^2-5\lambda+6=0$ ហៅថា សមីការសម្គាល់នៃសមីការឌីផេរ៉ង់ស្យែល $y''-5y'+6y=0$ ¦ The equation $\lambda^2-5\lambda+6=0$ is called the characteristic equation of the differential equation $y''-5y'+6y=0$ || ដើម្បីដោះស្រាយសមីការ $y''-5y'+6y=0$ ដំបូងគេដោះស្រាយសមីការ $Z'-3Z=0$ (ឬ $Z'-2Z=0$) រួចបន្តទៅដោះស្រាយសមីការ $y'-2y=Z$ (ឬ $y'-3y=Z$)។ ¦ To solve the equation $y''-5y'+6y=0$, we first solve the equation $Z'-3Z=0$ (or $Z'-2Z=0$), then we solve the equation $y'-2y=Z$ (or $y'-3y=Z$).
+box សមីការឌីផេរ៉ង់ស្យែលលីនេអ៊ែលំដាប់ទី $2$ $y''+by'+cy=0$ អាចសរសេរជាសមីការ $(y'-\alpha y)'-\beta(y'-\alpha y)=0$ ដែល $\alpha$ និង $\beta$ ជាឫសនៃសមីការសម្គាល់ $\lambda^2+b\lambda+c=0$ ($\lambda\in\mathbb{C}$)។ ¦ The linear differential equation of order $2$, $y''+by'+cy=0$, can be written as the equation $(y'-\alpha y)'-\beta(y'-\alpha y)=0$, where $\alpha$ and $\beta$ are the roots of the characteristic equation $\lambda^2+b\lambda+c=0$ ($\lambda\in\mathbb{C}$). || សមីការសម្គាល់ $\lambda^2+b\lambda+c=0$ នៃសមីការឌីផេរ៉ង់ស្យែល $y''+by'+cy=0$ អាចមានឫស $2$ ជាចំនួនពិតផ្សេងគ្នា ឬមានឫសឌុបជាចំនួនពិត ឬមានឫស $2$ ជាចំនួនកុំផ្លិច។ ¦ The characteristic equation $\lambda^2+b\lambda+c=0$ of the differential equation $y''+by'+cy=0$ can have $2$ different real roots, or a real double root, or $2$ complex roots.
 h2 2.2 វិធីដោះស្រាយសមីការឌីផេរ៉ង់ស្យែលលីនេអ៊ែលំដាប់ទី $2$ $y''+by'+cy=0$ ¦ How to solve the linear differential equation of order $2$, $y''+by'+cy=0$
-h3 ក ករណីដែលសមីការសំគាល់មានឫសពីរជាចំនួនពិតផ្សេងគ្នា ¦ When the characteristic equation has two different real roots
+h3 ក ករណីដែលសមីការសម្គាល់មានឫសពីរជាចំនួនពិតផ្សេងគ្នា ¦ When the characteristic equation has two different real roots
 ex - គេមានសមីការឌីផេរ៉ង់ស្យែល $y''+2y'-8y=0$ $(E)$។ ¦ We have the differential equation $y''+2y'-8y=0$ $(E)$.
-p • សមីការ $(E)$ មានសមីការសំគាល់ $\lambda^2+2\lambda-8=0$ ¦ • The equation $(E)$ has the characteristic equation $\lambda^2+2\lambda-8=0$
-p ដោយ $\Delta'=1-(-8)=9$ នោះសមីការសំគាល់មានឫស $2$ ជាចំនួនពិតផ្សេងគ្នាគឺ $-4$ និង $2$។ សមីការ $(E)$ អាចសរសេរជា៖ $(y'+4y)'-2(y'+4y)=0$ ¦ $\Delta'=1-(-8)=9$, so the characteristic equation has $2$ different real roots, $-4$ and $2$. The equation $(E)$ can be written: $(y'+4y)'-2(y'+4y)=0$
+p • សមីការ $(E)$ មានសមីការសម្គាល់ $\lambda^2+2\lambda-8=0$ ¦ • The equation $(E)$ has the characteristic equation $\lambda^2+2\lambda-8=0$
+p ដោយ $\Delta'=1-(-8)=9$ នោះសមីការសម្គាល់មានឫស $2$ ជាចំនួនពិតផ្សេងគ្នាគឺ $-4$ និង $2$។ សមីការ $(E)$ អាចសរសេរជា៖ $(y'+4y)'-2(y'+4y)=0$ ¦ $\Delta'=1-(-8)=9$, so the characteristic equation has $2$ different real roots, $-4$ and $2$. The equation $(E)$ can be written: $(y'+4y)'-2(y'+4y)=0$
 l តាង $Z=y'+4y$ គេបាន៖ $Z'-2Z=0$ ¦ Let $Z=y'+4y$: $Z'-2Z=0$
 l $Z'=2Z$ ឬ $\frac{dZ}{dx}=2Z$ ¦ $Z'=2Z$ or $\frac{dZ}{dx}=2Z$
 l តាមវិធីញែកអថេរ គេបាន៖ $\frac{dZ}{Z}=2dx$ ¦ Separate the variables: $\frac{dZ}{Z}=2dx$
@@ -1476,12 +1496,12 @@ l ដូចនេះ $y=(Be^{6x}+A)e^{-4x}=Ae^{-4x}+Be^{2x}$ ¦ So $y=(Be^{6x}+A
 p គេបានចម្លើយទូទៅនៃសមីការឌីផេរ៉ង់ស្យែល $y''+2y'-8y=0$ គឺ $y=Ae^{-4x}+Be^{2x}$ ដែល $A$ និង $B$ ជាចំនួនថេរណាមួយក៏បាន។ ¦ The general solution of the differential equation $y''+2y'-8y=0$ is $y=Ae^{-4x}+Be^{2x}$, where $A$ and $B$ are any constants.
 note
 list $y=Ae^{-4x}+Be^{2x}$ ជាចម្លើយទូទៅនៃសមីការ $y''+2y'-8y=0$ $(E)$ ¦ $y=Ae^{-4x}+Be^{2x}$ is the general solution of the equation $y''+2y'-8y=0$ $(E)$ || $y_1=e^{-4x}$ និង $y_2=e^{2x}$ ហៅថាចម្លើយគោលនៃសមីការ $y''+2y'-8y=0$ ព្រោះបើគេជំនួស $y_1$ , $y_1'$ និង $y_1''$ នៅក្នុងសមីការ $(E)$ គេនឹងបានសមភាពពិត ហើយបើគេជំនួស $y_2$ , $y_2'$ និង $y_2''$ ក្នុងសមីការ $(E)$ គេក៏បានសមភាពពិតដែរ។ ¦ $y_1=e^{-4x}$ and $y_2=e^{2x}$ are called basic solutions of the equation $y''+2y'-8y=0$, because if we put $y_1$ , $y_1'$ and $y_1''$ in the equation $(E)$ we get a true equality, and if we put $y_2$ , $y_2'$ and $y_2''$ in the equation $(E)$ we also get a true equality.
-box – រកសមីការសំគាល់ $\lambda^2+b\lambda+c=0$ នៃសមីការឌីផេរ៉ង់ស្យែល $y''+by'+cy=0$ ¦ – Find the characteristic equation $\lambda^2+b\lambda+c=0$ of the differential equation $y''+by'+cy=0$ || – បើសមីការសំគាល់មានឫស $2$ ជាចំនួនពិតផ្សេងគ្នា $\lambda_1=\alpha$ និង $\lambda_2=\beta$ នោះសមីការ $y''+by'+cy=0$ មានចម្លើយទូទៅ $y=Ae^{\alpha x}+Be^{\beta x}$ ដែល $A$ និង $B$ ជាចំនួនថេរណាមួយក៏បាន ¦ – If the characteristic equation has $2$ different real roots $\lambda_1=\alpha$ and $\lambda_2=\beta$, then the equation $y''+by'+cy=0$ has the general solution $y=Ae^{\alpha x}+Be^{\beta x}$, where $A$ and $B$ are any constants || – $y_1=e^{\alpha x}$ , $y_2=e^{\beta x}$ ជាចម្លើយគោល។ ¦ – $y_1=e^{\alpha x}$ , $y_2=e^{\beta x}$ are basic solutions.
+box – រកសមីការសម្គាល់ $\lambda^2+b\lambda+c=0$ នៃសមីការឌីផេរ៉ង់ស្យែល $y''+by'+cy=0$ ¦ – Find the characteristic equation $\lambda^2+b\lambda+c=0$ of the differential equation $y''+by'+cy=0$ || – បើសមីការសម្គាល់មានឫស $2$ ជាចំនួនពិតផ្សេងគ្នា $\lambda_1=\alpha$ និង $\lambda_2=\beta$ នោះសមីការ $y''+by'+cy=0$ មានចម្លើយទូទៅ $y=Ae^{\alpha x}+Be^{\beta x}$ ដែល $A$ និង $B$ ជាចំនួនថេរណាមួយក៏បាន ¦ – If the characteristic equation has $2$ different real roots $\lambda_1=\alpha$ and $\lambda_2=\beta$, then the equation $y''+by'+cy=0$ has the general solution $y=Ae^{\alpha x}+Be^{\beta x}$, where $A$ and $B$ are any constants || – $y_1=e^{\alpha x}$ , $y_2=e^{\beta x}$ ជាចម្លើយគោល។ ¦ – $y_1=e^{\alpha x}$ , $y_2=e^{\beta x}$ are basic solutions.
 model -
 - ដោះស្រាយសមីការឌីផេរ៉ង់ស្យែល $y''+y'-2y=0$ $(E)$។ ¦ Solve the differential equation $y''+y'-2y=0$ $(E)$.
 - រកចម្លើយពិសេសមួយនៃសមីការ $(E)$ បើខ្សែកោងតាងអនុគមន៍ចម្លើយកាត់តាមចំណុច ($x=0,\ y=1$) ហើយបន្ទាត់ប៉ះនឹងខ្សែកោងត្រង់ចំណុចនោះមានមេគុណប្រាប់ទិសស្មើនឹង $4$។ សង់ខ្សែកោងនោះ។ ¦ Find a particular solution of the equation $(E)$ if the curve of the solution passes through the point ($x=0,\ y=1$) and the tangent to the curve at that point has the slope $4$. Draw that curve.
 ans
-k1 សមីការ $(E)$ មានសមីការសំគាល់ $\lambda^2+\lambda-2=0$ ¦ The equation $(E)$ has the characteristic equation $\lambda^2+\lambda-2=0$
+k1 សមីការ $(E)$ មានសមីការសម្គាល់ $\lambda^2+\lambda-2=0$ ¦ The equation $(E)$ has the characteristic equation $\lambda^2+\lambda-2=0$
 l គេបាន៖ $\lambda_1=-2$ , $\lambda_2=1$ ជាចំនួនពិត $2$ ផ្សេងគ្នា ¦ We get: $\lambda_1=-2$ , $\lambda_2=1$, $2$ different real numbers
 p ដូចនេះ ចម្លើយទូទៅនៃសមីការ $(E)$ គឺ $y=Ae^{-2x}+Be^x$ $A$ និង $B$ ជាចំនួនថេរណាមួយក៏បាន។ ¦ So the general solution of the equation $(E)$ is $y=Ae^{-2x}+Be^x$, where $A$ and $B$ are any constants.
 k2 រកចម្លើយពិសេស ¦ Find the particular solution
@@ -1494,10 +1514,10 @@ p ដូចនេះ $y=-e^{-2x}+2e^x$ ជាចម្លើយពិសេស�
 do -
 - ដោះស្រាយសមីការ $3y''-10y'+3y=0$ និង $y''-2y'=0$។ ¦ Solve the equations $3y''-10y'+3y=0$ and $y''-2y'=0$.
 - ដោះស្រាយសមីការតាមលក្ខខណ្ឌដើម៖ $y''-2y'-3y=0$ , $y(0)=-1$ , $y'(1)=\frac{1}{e}$។ ¦ Solve the equation with the initial conditions: $y''-2y'-3y=0$ , $y(0)=-1$ , $y'(1)=\frac{1}{e}$.
-h3 ខ ករណីសមីការសំគាល់មានឫសឌុប ¦ When the characteristic equation has a double root
+h3 ខ ករណីសមីការសម្គាល់មានឫសឌុប ¦ When the characteristic equation has a double root
 ex - ដោះស្រាយសមីការឌីផេរ៉ង់ស្យែល $y''+4y'+4y=0$ $(E)$ ¦ Solve the differential equation $y''+4y'+4y=0$ $(E)$
-ans សមីការសំគាល់នៃសមីការ $(E)$ គឺ $\lambda^2+4\lambda+4=0$ ¦ The characteristic equation of the equation $(E)$ is $\lambda^2+4\lambda+4=0$
-p សមីការសំគាល់មានឫស $\lambda_1=\lambda_2=-2$ ¦ The characteristic equation has the root $\lambda_1=\lambda_2=-2$
+ans សមីការសម្គាល់នៃសមីការ $(E)$ គឺ $\lambda^2+4\lambda+4=0$ ¦ The characteristic equation of the equation $(E)$ is $\lambda^2+4\lambda+4=0$
+p សមីការសម្គាល់មានឫស $\lambda_1=\lambda_2=-2$ ¦ The characteristic equation has the root $\lambda_1=\lambda_2=-2$
 l $(E)$ អាចសរសេរជា $(y'+2y)'+2(y'+2y)=0$ $(i)$ ¦ $(E)$ can be written $(y'+2y)'+2(y'+2y)=0$ $(i)$
 l តាង $Z=y'+2y$ ¦ Let $Z=y'+2y$
 l $(i)$៖ $Z'+2Z=0$ ¦ $(i)$: $Z'+2Z=0$
@@ -1513,10 +1533,10 @@ L \small c_1'(x)e^{-2x}-2c_1(x)e^{-2x}+2c_1(x)e^{-2x}=Ae^{-2x} ; c_1'(x)e^{-2x}=
 l $c_1'(x)=A$ នាំឱ្យ $c_1(x)=Ax+B$ ($B$ ជាចំនួនថេរ) ¦ $c_1'(x)=A$ gives $c_1(x)=Ax+B$ ($B$ is a constant)
 l ដូចនេះ $y=(Ax+B)e^{-2x}=Axe^{-2x}+Be^{-2x}$។ ¦ So $y=(Ax+B)e^{-2x}=Axe^{-2x}+Be^{-2x}$.
 p គេបានចម្លើយទូទៅនៃសមីការឌីផេរ៉ង់ស្យែល $y''+4y'+4y=0$ គឺ $y=Axe^{-2x}+Be^{-2x}$ ដែល $A$ និង $B$ ជាចំនួនថេរណាមួយក៏បាន។ ¦ The general solution of the differential equation $y''+4y'+4y=0$ is $y=Axe^{-2x}+Be^{-2x}$, where $A$ and $B$ are any constants.
-box បើសមីការសំគាល់ $\lambda^2+b\lambda+c=0$ នៃសមីការឌីផេរ៉ង់ស្យែល $y''+by'+cy=0$ មានឫសឌុបជាចំនួនពិត គឺ $\lambda_1=\lambda_2=\alpha$ នោះគេបានចម្លើយទូទៅនៃសមីការឌីផេរ៉ង់ស្យែលនេះគឺ $y=Axe^{\alpha x}+Be^{\alpha x}$ ដែល $A$ និង $B$ ជាចំនួនថេរណាមួយក៏បាន។ $y_1=xe^{\alpha x}$ និង $y_2=e^{\alpha x}$ ជាចម្លើយគោល។ ¦ If the characteristic equation $\lambda^2+b\lambda+c=0$ of the differential equation $y''+by'+cy=0$ has a real double root $\lambda_1=\lambda_2=\alpha$, then the general solution of this differential equation is $y=Axe^{\alpha x}+Be^{\alpha x}$, where $A$ and $B$ are any constants. $y_1=xe^{\alpha x}$ and $y_2=e^{\alpha x}$ are basic solutions.
+box បើសមីការសម្គាល់ $\lambda^2+b\lambda+c=0$ នៃសមីការឌីផេរ៉ង់ស្យែល $y''+by'+cy=0$ មានឫសឌុបជាចំនួនពិត គឺ $\lambda_1=\lambda_2=\alpha$ នោះគេបានចម្លើយទូទៅនៃសមីការឌីផេរ៉ង់ស្យែលនេះគឺ $y=Axe^{\alpha x}+Be^{\alpha x}$ ដែល $A$ និង $B$ ជាចំនួនថេរណាមួយក៏បាន។ $y_1=xe^{\alpha x}$ និង $y_2=e^{\alpha x}$ ជាចម្លើយគោល។ ¦ If the characteristic equation $\lambda^2+b\lambda+c=0$ of the differential equation $y''+by'+cy=0$ has a real double root $\lambda_1=\lambda_2=\alpha$, then the general solution of this differential equation is $y=Axe^{\alpha x}+Be^{\alpha x}$, where $A$ and $B$ are any constants. $y_1=xe^{\alpha x}$ and $y_2=e^{\alpha x}$ are basic solutions.
 model - ដោះស្រាយសមីការ $(E)$៖ $y''+2y'+y=0$ តាមលក្ខខណ្ឌដើម $y(\ln2)=\frac{1}{2}$ និង $y'(\ln2)=-\frac{1}{2}$។ ¦ Solve the equation $(E)$: $y''+2y'+y=0$ with the initial conditions $y(\ln2)=\frac{1}{2}$ and $y'(\ln2)=-\frac{1}{2}$.
 ans
-p • សមីការ $y''+2y'+y=0$ មានសមីការសំគាល់ $\lambda^2+2\lambda+1=0$ មានឫសឌុបគឺ $\lambda_1=\lambda_2=-1$ ¦ • The equation $y''+2y'+y=0$ has the characteristic equation $\lambda^2+2\lambda+1=0$, with the double root $\lambda_1=\lambda_2=-1$
+p • សមីការ $y''+2y'+y=0$ មានសមីការសម្គាល់ $\lambda^2+2\lambda+1=0$ មានឫសឌុបគឺ $\lambda_1=\lambda_2=-1$ ¦ • The equation $y''+2y'+y=0$ has the characteristic equation $\lambda^2+2\lambda+1=0$, with the double root $\lambda_1=\lambda_2=-1$
 p ដូចនេះ ចម្លើយទូទៅនៃសមីការ $(E)$ គឺ $y=Axe^{-x}+Be^{-x}$ ដែល $A$ និង $B$ ជាចំនួនថេរណាមួយក៏បាន។ ¦ So the general solution of the equation $(E)$ is $y=Axe^{-x}+Be^{-x}$, where $A$ and $B$ are any constants.
 p • តាមលក្ខខណ្ឌដើម ¦ • From the initial conditions
 l $y(\ln2)=\frac{1}{2}$៖ $\frac{1}{2}=A\ln2e^{-\ln2}+Be^{-\ln2}$ ¦ $y(\ln2)=\frac{1}{2}$: $\frac{1}{2}=A\ln2e^{-\ln2}+Be^{-\ln2}$
@@ -1529,15 +1549,15 @@ l $-1=A-A\ln2-B$ $(ii)$
 p $(i)$ និង $(ii)$៖ $\begin{cases}A\ln2+B=1\\A-A\ln2-B=-1\end{cases}$ នាំឱ្យ $\begin{cases}A=0\\B=1\end{cases}$ ¦ $(i)$ and $(ii)$: $\begin{cases}A\ln2+B=1\\A-A\ln2-B=-1\end{cases}$ gives $\begin{cases}A=0\\B=1\end{cases}$
 p ដូចនេះ $y=e^{-x}$ ជាចម្លើយពិសេសនៃសមីការ $(E)$ តាមលក្ខខណ្ឌដើម $y(\ln2)=\frac{1}{2}$ និង $y'(\ln2)=-\frac{1}{2}$។ ¦ So $y=e^{-x}$ is the particular solution of the equation $(E)$ with the initial conditions $y(\ln2)=\frac{1}{2}$ and $y'(\ln2)=-\frac{1}{2}$.
 do - ដោះស្រាយសមីការឌីផេរ៉ង់ស្យែល $4y''-4y'+y=0$ តាមលក្ខខណ្ឌដើម $y(0)=-3$ និង $y'(0)=2$។ ¦ Solve the differential equation $4y''-4y'+y=0$ with the initial conditions $y(0)=-3$ and $y'(0)=2$.
-h3 គ ករណីសមីការសំគាល់មានឫសពីរជាចំនួនកុំផ្លិច ¦ When the characteristic equation has two complex roots
+h3 គ ករណីសមីការសម្គាល់មានឫសពីរជាចំនួនកុំផ្លិច ¦ When the characteristic equation has two complex roots
 ex 1 គេមានសមីការឌីផេរ៉ង់ស្យែល $(E)$៖ $y''+by'+cy=0$។ បង្ហាញថាបើអនុគមន៍ $y=y_1(x)+iy_2(x)$ ជាចម្លើយពិសេសនៃ $(E)$ នោះ $y_1(x)$ និង $y_2(x)$ ជាចម្លើយគោលនៃ $(E)$ រួចទាញរកចម្លើយទូទៅនៃ $(E)$។ ¦ We have the differential equation $(E)$: $y''+by'+cy=0$. Show that if the function $y=y_1(x)+iy_2(x)$ is a particular solution of $(E)$, then $y_1(x)$ and $y_2(x)$ are basic solutions of $(E)$. Then find the general solution of $(E)$.
 ans $y=y_1+iy_2$ នាំឱ្យ $y'=y_1'+iy_2'$ , $y''=y_1''+iy_2''$ ¦ $y=y_1+iy_2$ gives $y'=y_1'+iy_2'$ , $y''=y_1''+iy_2''$
 p ដោយ $y$ ជាចម្លើយនៃ $(E)$ នោះ៖ ¦ Since $y$ is a solution of $(E)$:
 L \small(y_1''+iy_2'')+b(y_1'+iy_2')+c(y_1+iy_2)=0 ; \small(y_1''+by_1'+cy_1)+i(y_2''+by_2'+cy_2)=0
 p ចំនួនកុំផ្លិចមួយស្មើនឹងសូន្យ កាលណាផ្នែកពិតស្មើនឹងសូន្យ និងផ្នែកនិមិត្តស្មើនឹងសូន្យព្រមគ្នា ¦ A complex number equals zero when its real part and its imaginary part are both zero
 p គេបាន៖ $y_1''+by_1'+cy_1=0$ និង $y_2''+by_2'+cy_2=0$ នោះបញ្ជាក់ថាគេបាន $y_1(x)$ និង $y_2(x)$ ជាចម្លើយគោលនៃ $(E)$។ ដូចនេះ ចម្លើយទូទៅនៃ $(E)$ គឺ $y=k_1y_1(x)+k_2y_2(x)$ ($k_1$ និង $k_2$ ជាចំនួនថេរណាមួយក៏បាន) ¦ We get: $y_1''+by_1'+cy_1=0$ and $y_2''+by_2'+cy_2=0$. This shows that $y_1(x)$ and $y_2(x)$ are basic solutions of $(E)$. So the general solution of $(E)$ is $y=k_1y_1(x)+k_2y_2(x)$ ($k_1$ and $k_2$ are any constants)
-ex 2 គេមានសមីការឌីផេរ៉ង់ស្យែល $(E)$៖ $y''+by'+cy=0$ ដែលសមីការសំគាល់ $\lambda^2+b\lambda+c=0$ មានឫស $2$ ជាចំនួនកុំផ្លិច $\lambda_1=\alpha-i\beta$ និង $\lambda_2=\alpha+i\beta$។ រកចម្លើយទូទៅនៃ $(E)$។ ¦ We have the differential equation $(E)$: $y''+by'+cy=0$, whose characteristic equation $\lambda^2+b\lambda+c=0$ has $2$ complex roots $\lambda_1=\alpha-i\beta$ and $\lambda_2=\alpha+i\beta$. Find the general solution of $(E)$.
-ans តាមវិធីដោះស្រាយសមីការឌីផេរ៉ង់ស្យែលលីនេអ៊ែលំដាប់ទី $2$ បើ $\lambda_1$ និង $\lambda_2$ ជាឫស $2$ ផ្សេងគ្នានៃសមីការសំគាល់នោះ គេបានចម្លើយទូទៅនៃ $(E)$ គឺ៖ $y=Ae^{\lambda_1x}+Be^{\lambda_2x}$ ¦ From the way of solving linear differential equations of order $2$, if $\lambda_1$ and $\lambda_2$ are $2$ different roots of the characteristic equation, the general solution of $(E)$ is: $y=Ae^{\lambda_1x}+Be^{\lambda_2x}$
+ex 2 គេមានសមីការឌីផេរ៉ង់ស្យែល $(E)$៖ $y''+by'+cy=0$ ដែលសមីការសម្គាល់ $\lambda^2+b\lambda+c=0$ មានឫស $2$ ជាចំនួនកុំផ្លិច $\lambda_1=\alpha-i\beta$ និង $\lambda_2=\alpha+i\beta$។ រកចម្លើយទូទៅនៃ $(E)$។ ¦ We have the differential equation $(E)$: $y''+by'+cy=0$, whose characteristic equation $\lambda^2+b\lambda+c=0$ has $2$ complex roots $\lambda_1=\alpha-i\beta$ and $\lambda_2=\alpha+i\beta$. Find the general solution of $(E)$.
+ans តាមវិធីដោះស្រាយសមីការឌីផេរ៉ង់ស្យែលលីនេអ៊ែលំដាប់ទី $2$ បើ $\lambda_1$ និង $\lambda_2$ ជាឫស $2$ ផ្សេងគ្នានៃសមីការសម្គាល់នោះ គេបានចម្លើយទូទៅនៃ $(E)$ គឺ៖ $y=Ae^{\lambda_1x}+Be^{\lambda_2x}$ ¦ From the way of solving linear differential equations of order $2$, if $\lambda_1$ and $\lambda_2$ are $2$ different roots of the characteristic equation, the general solution of $(E)$ is: $y=Ae^{\lambda_1x}+Be^{\lambda_2x}$
 p ដោយ $\lambda_1=\alpha-i\beta$ និង $\lambda_2=\alpha+i\beta$៖ ¦ With $\lambda_1=\alpha-i\beta$ and $\lambda_2=\alpha+i\beta$:
 L y=Ae^{(\alpha-i\beta)x}+Be^{(\alpha+i\beta)x} ; =Ae^{\alpha x}\cdot e^{-i\beta x}+Be^{\alpha x}\cdot e^{i\beta x}
 p តាមរូបមន្ត $\text{Euler}$៖ ¦ By the formula of $\text{Euler}$:
@@ -1550,19 +1570,19 @@ p ដូចនេះ ចម្លើយទូទៅនៃ $(E)$ គឺ៖ ¦ So 
 L \small y=k_1(A+B)e^{\alpha x}\cos\beta x+k_2(B-A)e^{\alpha x}\sin\beta x
 p ឬ $y=Ce^{\alpha x}\cos\beta x+De^{\alpha x}\sin\beta x$ (ដែល $C=k_1(A+B)$ , $D=k_2(B-A)$) ¦ or $y=Ce^{\alpha x}\cos\beta x+De^{\alpha x}\sin\beta x$ (where $C=k_1(A+B)$ , $D=k_2(B-A)$)
 p $y=e^{\alpha x}(C\cos\beta x+D\sin\beta x)$ ដែល $C$ និង $D$ ជាចំនួនថេរណាមួយក៏បាន។ ¦ $y=e^{\alpha x}(C\cos\beta x+D\sin\beta x)$, where $C$ and $D$ are any constants.
-box បើសមីការសំគាល់ $\lambda^2+b\lambda+c=0$ នៃសមីការឌីផេរ៉ង់ស្យែល $y''+by'+cy=0$ មានឫសកុំផ្លិច $\lambda_1=\alpha+i\beta$ និង $\lambda_2=\alpha-i\beta$ នោះគេបានចម្លើយទូទៅនៃសមីការឌីផេរ៉ង់ស្យែលនេះគឺ $y=e^{\alpha x}(C\cos\beta x+D\sin\beta x)$ ដែល $C$ និង $D$ ជាចំនួនថេរណាមួយក៏បាន។ ¦ If the characteristic equation $\lambda^2+b\lambda+c=0$ of the differential equation $y''+by'+cy=0$ has the complex roots $\lambda_1=\alpha+i\beta$ and $\lambda_2=\alpha-i\beta$, then the general solution of this differential equation is $y=e^{\alpha x}(C\cos\beta x+D\sin\beta x)$, where $C$ and $D$ are any constants.
+box បើសមីការសម្គាល់ $\lambda^2+b\lambda+c=0$ នៃសមីការឌីផេរ៉ង់ស្យែល $y''+by'+cy=0$ មានឫសកុំផ្លិច $\lambda_1=\alpha+i\beta$ និង $\lambda_2=\alpha-i\beta$ នោះគេបានចម្លើយទូទៅនៃសមីការឌីផេរ៉ង់ស្យែលនេះគឺ $y=e^{\alpha x}(C\cos\beta x+D\sin\beta x)$ ដែល $C$ និង $D$ ជាចំនួនថេរណាមួយក៏បាន។ ¦ If the characteristic equation $\lambda^2+b\lambda+c=0$ of the differential equation $y''+by'+cy=0$ has the complex roots $\lambda_1=\alpha+i\beta$ and $\lambda_2=\alpha-i\beta$, then the general solution of this differential equation is $y=e^{\alpha x}(C\cos\beta x+D\sin\beta x)$, where $C$ and $D$ are any constants.
 model - ដោះស្រាយសមីការ $(E)$៖ $y''+2y'+2y=0$។ ¦ Solve the equation $(E)$: $y''+2y'+2y=0$.
-ans សមីការសំគាល់នៃ $(E)$ គឺ៖ $\lambda^2+2\lambda+2=0$ ¦ The characteristic equation of $(E)$ is: $\lambda^2+2\lambda+2=0$
+ans សមីការសម្គាល់នៃ $(E)$ គឺ៖ $\lambda^2+2\lambda+2=0$ ¦ The characteristic equation of $(E)$ is: $\lambda^2+2\lambda+2=0$
 p $\Delta'=1-2=-1=i^2$ នាំឱ្យ $\lambda_1=-1-i$ , $\lambda_2=-1+i$ ¦ $\Delta'=1-2=-1=i^2$ gives $\lambda_1=-1-i$ , $\lambda_2=-1+i$
-p ចម្លើយទូទៅនៃ $(E)$ គឺ $y=e^{-x}(C\cos x+D\sin x)$។ ¦ The general solution of $(E)$ is $y=e^{-x}(C\cos x+D\sin x)$.
+p ចម្លើយទូទៅនៃ $(E)$ គឺ $y=e^{-x}(C\cos x+D\sin x);\ C,\ D\in\mathbb{R}$។ ¦ The general solution of $(E)$ is $y=e^{-x}(C\cos x+D\sin x);\ C,\ D\in\mathbb{R}$.
 do - ដោះស្រាយសមីការ $y''+4y'+8y=0$ តាមលក្ខខណ្ឌដើម $y(0)=1$ និង $y'(0)=2$។ ¦ Solve the equation $y''+4y'+8y=0$ with the initial conditions $y(0)=1$ and $y'(0)=2$.
-boxt សង្ខេប ¦ Summary || • សមីការឌីផេរ៉ង់ស្យែលលីនេអ៊ែលំដាប់ទី $2$ អូម៉ូសែន និងមានមេគុណថេរមានរាងទូទៅ៖ $y''+by'+cy=0$ $(E)$ ដែល $b$ និង $c$ ជាចំនួនថេរ។ ¦ • A homogeneous linear differential equation of order $2$ with constant coefficients has the general form: $y''+by'+cy=0$ $(E)$, where $b$ and $c$ are constants. || • សមីការ $(E)$ មានសមីការសំគាល់ $\lambda^2+b\lambda+c=0$ ដែលមានឫស $\lambda_1$ និង $\lambda_2$៖ ¦ • The equation $(E)$ has the characteristic equation $\lambda^2+b\lambda+c=0$ with the roots $\lambda_1$ and $\lambda_2$: || **ក.** បើសមីការសំគាល់មានឫសពីរ ជាចំនួនពិតផ្សេងគ្នាគឺ $\lambda_1=\alpha$ និង $\lambda_2=\beta$ នោះចម្លើយទូទៅនៃ $(E)$ គឺ $y=Ae^{\alpha x}+Be^{\beta x}$ , $A$ និង $B$ ជាចំនួនថេរណាមួយក៏បាន ¦ **a.** If the characteristic equation has two different real roots $\lambda_1=\alpha$ and $\lambda_2=\beta$, the general solution of $(E)$ is $y=Ae^{\alpha x}+Be^{\beta x}$ , $A$ and $B$ are any constants || **ខ.** បើសមីការសំគាល់មានឫសឌុបគឺ $\lambda_1=\lambda_2=\alpha$ នោះចម្លើយទូទៅនៃ $(E)$ គឺ $y=Axe^{\alpha x}+Be^{\alpha x}$ , $A$ និង $B$ ជាចំនួនថេរណាមួយក៏បាន ¦ **b.** If the characteristic equation has a double root $\lambda_1=\lambda_2=\alpha$, the general solution of $(E)$ is $y=Axe^{\alpha x}+Be^{\alpha x}$ , $A$ and $B$ are any constants || **គ.** បើសមីការសំគាល់មានឫសពីរ ជាចំនួនកុំផ្លិចគឺ $\lambda_1=\alpha+i\beta$ និង $\lambda_2=\alpha-i\beta$ នោះចម្លើយទូទៅនៃ $(E)$ គឺ $y=e^{\alpha x}(C\cos\beta x+D\sin\beta x)$ , $C$ និង $D$ ជាចំនួនថេរណាមួយក៏បាន។ ¦ **c.** If the characteristic equation has two complex roots $\lambda_1=\alpha+i\beta$ and $\lambda_2=\alpha-i\beta$, the general solution of $(E)$ is $y=e^{\alpha x}(C\cos\beta x+D\sin\beta x)$ , $C$ and $D$ are any constants.
+boxt សង្ខេប ¦ Summary || • សមីការឌីផេរ៉ង់ស្យែលលីនេអ៊ែលំដាប់ទី $2$ អូម៉ូសែន និងមានមេគុណថេរមានរាងទូទៅ៖ $y''+by'+cy=0$ $(E)$ ដែល $b$ និង $c$ ជាចំនួនថេរ។ ¦ • A homogeneous linear differential equation of order $2$ with constant coefficients has the general form: $y''+by'+cy=0$ $(E)$, where $b$ and $c$ are constants. || • សមីការ $(E)$ មានសមីការសម្គាល់ $\lambda^2+b\lambda+c=0$ ដែលមានឫស $\lambda_1$ និង $\lambda_2$៖ ¦ • The equation $(E)$ has the characteristic equation $\lambda^2+b\lambda+c=0$ with the roots $\lambda_1$ and $\lambda_2$: || **ក.** បើសមីការសម្គាល់មានឫសពីរ ជាចំនួនពិតផ្សេងគ្នាគឺ $\lambda_1=\alpha$ និង $\lambda_2=\beta$ នោះចម្លើយទូទៅនៃ $(E)$ គឺ $y=Ae^{\alpha x}+Be^{\beta x}$ , $A$ និង $B$ ជាចំនួនថេរណាមួយក៏បាន ¦ **a.** If the characteristic equation has two different real roots $\lambda_1=\alpha$ and $\lambda_2=\beta$, the general solution of $(E)$ is $y=Ae^{\alpha x}+Be^{\beta x}$ , $A$ and $B$ are any constants || **ខ.** បើសមីការសម្គាល់មានឫសឌុបគឺ $\lambda_1=\lambda_2=\alpha$ នោះចម្លើយទូទៅនៃ $(E)$ គឺ $y=Axe^{\alpha x}+Be^{\alpha x}$ , $A$ និង $B$ ជាចំនួនថេរណាមួយក៏បាន ¦ **b.** If the characteristic equation has a double root $\lambda_1=\lambda_2=\alpha$, the general solution of $(E)$ is $y=Axe^{\alpha x}+Be^{\alpha x}$ , $A$ and $B$ are any constants || **គ.** បើសមីការសម្គាល់មានឫសពីរ ជាចំនួនកុំផ្លិចគឺ $\lambda_1=\alpha+i\beta$ និង $\lambda_2=\alpha-i\beta$ នោះចម្លើយទូទៅនៃ $(E)$ គឺ $y=e^{\alpha x}(C\cos\beta x+D\sin\beta x)$ , $C$ និង $D$ ជាចំនួនថេរណាមួយក៏បាន។ ¦ **c.** If the characteristic equation has two complex roots $\lambda_1=\alpha+i\beta$ and $\lambda_2=\alpha-i\beta$, the general solution of $(E)$ is $y=e^{\alpha x}(C\cos\beta x+D\sin\beta x)$ , $C$ and $D$ are any constants.
 h1 3 ដំណោះស្រាយសមីការឌីផេរ៉ង់ស្យែលលីនេអ៊ែលំដាប់ទី $2$ មិនអូម៉ូសែន និងមានមេគុណថេរ ¦ Solving non-homogeneous linear differential equations of order $2$ with constant coefficients
 p សមីការឌីផេរ៉ង់ស្យែលលីនេអ៊ែលំដាប់ទី $2$ មិនអូម៉ូសែន និងមានមេគុណថេរ មានរាងទូទៅ៖ $y''+by'+cy=p(x)$ ដែល $p(x)$ ជាអនុគមន៍មួយខុសពីសូន្យ ហើយ $b$ និង $c$ ជាចំនួនពិតថេរ។ ¦ A non-homogeneous linear differential equation of order $2$ with constant coefficients has the general form: $y''+by'+cy=p(x)$, where $p(x)$ is a function that is not zero, and $b$ and $c$ are real constants.
 // book: y'' + by' + c = p(x), without the y
 h2 3.1 វិធីដោះស្រាយសមីការឌីផេរ៉ង់ស្យែលលីនេអ៊ែលំដាប់ទី $2$ មិនអូម៉ូសែន $y''+by'+cy=p(x)$ ¦ How to solve the non-homogeneous linear differential equation of order $2$, $y''+by'+cy=p(x)$
 ex - ដោះស្រាយសមីការ $y''-y=2x$ $(E)$។ ¦ Solve the equation $y''-y=2x$ $(E)$.
-ans សមីការ $y''-y=0$ មានសមីការសំគាល់ $\lambda^2-1=0$ ដែលមានឫស $\lambda_1=1$ , $\lambda_2=-1$ ¦ The equation $y''-y=0$ has the characteristic equation $\lambda^2-1=0$ with the roots $\lambda_1=1$ , $\lambda_2=-1$
+ans សមីការ $y''-y=0$ មានសមីការសម្គាល់ $\lambda^2-1=0$ ដែលមានឫស $\lambda_1=1$ , $\lambda_2=-1$ ¦ The equation $y''-y=0$ has the characteristic equation $\lambda^2-1=0$ with the roots $\lambda_1=1$ , $\lambda_2=-1$
 l សមីការ $(E)$ អាចសរសេរជា៖ $(y'-y)'+(y'-y)=2x$ ¦ The equation $(E)$ can be written: $(y'-y)'+(y'-y)=2x$
 l តាង $Z=y'-y$៖ $Z'+Z=2x$ $(1)$ ¦ Let $Z=y'-y$: $Z'+Z=2x$ $(1)$
 l សមីការ $Z'+Z=0$ មានចម្លើយ $Z=Ae^{-x}$ ¦ The equation $Z'+Z=0$ has the solution $Z=Ae^{-x}$
@@ -1593,8 +1613,8 @@ k1 បើ $\varphi(x)$ ជាចម្លើយនៃ $(E)$ នោះគេប�
 l ដោយ $\varphi(x)=-2x$ នោះ $\varphi'(x)=-2$ , $\varphi''(x)=0$ ¦ Since $\varphi(x)=-2x$, we get $\varphi'(x)=-2$ , $\varphi''(x)=0$
 p $\varphi''(x)-\varphi(x)=0-(-2x)=2x$ $\varphi(x)$ ផ្ទៀងផ្ទាត់សមីការ $(E)$ ¦ $\varphi''(x)-\varphi(x)=0-(-2x)=2x$: $\varphi(x)$ satisfies the equation $(E)$
 l ដូចនេះ $\varphi(x)=-2x$ ជាចម្លើយនៃ $(E)$។ ¦ So $\varphi(x)=-2x$ is a solution of $(E)$.
-k2 សមីការ $y''-y=0$ មានសមីការសំគាល់ $\lambda^2-1=0$ , $\lambda_1=-1$ , $\lambda_2=1$ ¦ The equation $y''-y=0$ has the characteristic equation $\lambda^2-1=0$ , $\lambda_1=-1$ , $\lambda_2=1$
-p ចម្លើយទូទៅនៃសមីការ $y''-y=0$ គឺ $g(x)=Ae^{-x}+Be^x$។ ¦ The general solution of the equation $y''-y=0$ is $g(x)=Ae^{-x}+Be^x$.
+k2 សមីការ $y''-y=0$ មានសមីការសម្គាល់ $\lambda^2-1=0$ , $\lambda_1=-1$ , $\lambda_2=1$ ¦ The equation $y''-y=0$ has the characteristic equation $\lambda^2-1=0$ , $\lambda_1=-1$ , $\lambda_2=1$
+p ចម្លើយទូទៅនៃសមីការ $y''-y=0$ គឺ $g(x)=Ae^{-x}+Be^x;\ A,\ B\in\mathbb{R}$។ ¦ The general solution of the equation $y''-y=0$ is $g(x)=Ae^{-x}+Be^x;\ A,\ B\in\mathbb{R}$.
 k3 $f=g+\varphi$ នាំឱ្យ $f'=g'+\varphi'$ , $f''=g''+\varphi''$ ¦ $f=g+\varphi$ gives $f'=g'+\varphi'$ , $f''=g''+\varphi''$
 L f''(x)-f(x)=(g''+\varphi'')(x)-(g+\varphi)(x) ; =g''(x)-g(x)+\varphi''(x)-\varphi(x)
 p ដោយ $g(x)$ ជាចម្លើយនៃ $y''-y=0$ នោះ $g''(x)-g(x)=0$ ¦ $g(x)$ is a solution of $y''-y=0$, so $g''(x)-g(x)=0$
@@ -1619,16 +1639,16 @@ L \small2a-4ax-2b-3ax^2-3bx-3c=6x^2-x ; \small-3ax^2-(4a+3b)x+2a-2b-3c=6x^2-x
 l $\begin{cases}-3a=6\\4a+3b=1\\2a-2b-3c=0\end{cases}$ $\begin{cases}a=-2\\b=3\\c=-\frac{10}{3}\end{cases}$
 p ដូចនេះ $y_p=-2x^2+3x-\frac{10}{3}$ ជាចម្លើយពិសេសនៃ $(E)$។ ¦ So $y_p=-2x^2+3x-\frac{10}{3}$ is a particular solution of $(E)$.
 k2 រកចម្លើយទូទៅនៃសមីការ $y''-2y'-3y=0$ ¦ Find the general solution of the equation $y''-2y'-3y=0$
-p សមីការ $y''-2y'-3y=0$ មានសមីការសំគាល់ $\lambda^2-2\lambda-3=0$ ដែលមានឫស $2$ ផ្សេងគ្នាគឺ $\lambda_1=-1$ , $\lambda_2=3$ ¦ The equation $y''-2y'-3y=0$ has the characteristic equation $\lambda^2-2\lambda-3=0$ with $2$ different roots $\lambda_1=-1$ , $\lambda_2=3$
+p សមីការ $y''-2y'-3y=0$ មានសមីការសម្គាល់ $\lambda^2-2\lambda-3=0$ ដែលមានឫស $2$ ផ្សេងគ្នាគឺ $\lambda_1=-1$ , $\lambda_2=3$ ¦ The equation $y''-2y'-3y=0$ has the characteristic equation $\lambda^2-2\lambda-3=0$ with $2$ different roots $\lambda_1=-1$ , $\lambda_2=3$
 // book: the general solution of the equation (E)
-p ដូចនេះ ចម្លើយទូទៅនៃសមីការនេះគឺ៖ $y_c=Ae^{-x}+Be^{3x}$។ ¦ So the general solution of this equation is: $y_c=Ae^{-x}+Be^{3x}$.
+p ដូចនេះ ចម្លើយទូទៅនៃសមីការនេះគឺ៖ $y_c=Ae^{-x}+Be^{3x};\ A,\ B\in\mathbb{R}$។ ¦ So the general solution of this equation is: $y_c=Ae^{-x}+Be^{3x};\ A,\ B\in\mathbb{R}$.
 k3 ផ្ទៀងផ្ទាត់ថា $y=y_c+y_p$ ជាចម្លើយនៃ $(E)$ ¦ Check that $y=y_c+y_p$ is a solution of $(E)$
 p ដោយ $y=Ae^{-x}+Be^{3x}-2x^2+3x-\frac{10}{3}$ នោះគេបាន៖ ¦ Since $y=Ae^{-x}+Be^{3x}-2x^2+3x-\frac{10}{3}$, we get:
 L y'=-Ae^{-x}+3Be^{3x}-4x+3 ; y''=Ae^{-x}+9Be^{3x}-4
 p $y''-2y'-3y$
 L =Ae^{-x}+9Be^{3x}-4 ; \quad+2Ae^{-x}-6Be^{3x}+8x-6 ; \quad-3Ae^{-x}-3Be^{3x}+6x^2-9x+10
 l $y''-2y'-3y=6x^2-x$៖ ផ្ទៀងផ្ទាត់ ¦ $y''-2y'-3y=6x^2-x$: satisfied
-p ដូចនេះ ចម្លើយទូទៅនៃ $(E)$ គឺ $y=Ae^{-x}+Be^{3x}-2x^2+3x-\frac{10}{3}$។ ¦ So the general solution of $(E)$ is $y=Ae^{-x}+Be^{3x}-2x^2+3x-\frac{10}{3}$.
+p ដូចនេះ ចម្លើយទូទៅនៃ $(E)$ គឺ $y=Ae^{-x}+Be^{3x}-2x^2+3x-\frac{10}{3};\ A,\ B\in\mathbb{R}$។ ¦ So the general solution of $(E)$ is $y=Ae^{-x}+Be^{3x}-2x^2+3x-\frac{10}{3};\ A,\ B\in\mathbb{R}$.
 do - គេមានសមីការឌីផេរ៉ង់ស្យែល $y''+4y'+4y=-4x$ $(E)$។ ¦ We have the differential equation $y''+4y'+4y=-4x$ $(E)$.
 - រកចម្លើយពិសេសនៃ $(E)$។ ¦ Find a particular solution of $(E)$.
 - ដោះស្រាយសមីការ $(E)$ តាមលក្ខខណ្ឌដើម $y(0)=2$ , $y'(0)=-2$។ ¦ Solve the equation $(E)$ with the initial conditions $y(0)=2$ , $y'(0)=-2$.
@@ -1655,9 +1675,9 @@ L \frac{d^2x}{dt^2}+\frac{k}{m}x=0
 l $\frac{d^2x}{dt^2}+\frac{49}{1}x=0$ ឬ $x''+49x=0$ ¦ $\frac{d^2x}{dt^2}+\frac{49}{1}x=0$ or $x''+49x=0$
 p គេដឹងថាក្នុងខណៈពេល $t=0$ , $x=0.40\ \text{m}$ នោះគេបាន $x(0)=0.4$ ហើយល្បឿននៅខណៈពេល $t=0$ គឺ $0.70\ \text{m/s}$ នោះគេបាន $x'(0)=-0.70$ ¦ At the time $t=0$ , $x=0.40\ \text{m}$, so $x(0)=0.4$; and the speed at the time $t=0$ is $0.70\ \text{m/s}$, so $x'(0)=-0.70$
 p ដោះស្រាយសមីការ $x''+49x=0$ តាមលក្ខខណ្ឌដើម $x(0)=0.4$ និង $x'(0)=-0.70$ ¦ Solve the equation $x''+49x=0$ with the initial conditions $x(0)=0.4$ and $x'(0)=-0.70$
-p សមីការសំគាល់នៃសមីការឌីផេរ៉ង់ស្យែល $x''+49x=0$ គឺ $\lambda^2+49=0$ ¦ The characteristic equation of the differential equation $x''+49x=0$ is $\lambda^2+49=0$
+p សមីការសម្គាល់នៃសមីការឌីផេរ៉ង់ស្យែល $x''+49x=0$ គឺ $\lambda^2+49=0$ ¦ The characteristic equation of the differential equation $x''+49x=0$ is $\lambda^2+49=0$
 l គេបាន $\lambda=\pm7i$ ¦ We get $\lambda=\pm7i$
-p ចម្លើយទូទៅនៃសមីការ $x''+49x=0$ គឺ $x(t)=A\cos7t+B\sin7t$ ¦ The general solution of the equation $x''+49x=0$ is $x(t)=A\cos7t+B\sin7t$
+p ចម្លើយទូទៅនៃសមីការ $x''+49x=0$ គឺ $x(t)=A\cos7t+B\sin7t;\ A,\ B\in\mathbb{R}$ ¦ The general solution of the equation $x''+49x=0$ is $x(t)=A\cos7t+B\sin7t;\ A,\ B\in\mathbb{R}$
 l ដោយ $x(0)=0.4$ នោះ៖ $0.4=A$ ឬ $A=\frac{2}{5}$ ¦ Since $x(0)=0.4$: $0.4=A$ or $A=\frac{2}{5}$
 // book: x'(t) = -7A sin7t + 7B sin7t
 L x'(t)=-7A\sin7t+7B\cos7t
@@ -1676,7 +1696,7 @@ L k=\frac{mg}{S}=\frac{0.25\times9.76}{0.61}=4\ \text{N/m}
 p សមីការឌីផេរ៉ង់ស្យែលនៃចលនានេះគឺ ¦ The differential equation of this motion is
 p $0.25\frac{d^2x}{dt^2}=-4x-2\frac{dx}{dt}$ ឬ $\frac{d^2x}{dt^2}+8\frac{dx}{dt}+16x=0$ ដែលមានលក្ខខណ្ឌដើម ¦ $0.25\frac{d^2x}{dt^2}=-4x-2\frac{dx}{dt}$ or $\frac{d^2x}{dt^2}+8\frac{dx}{dt}+16x=0$ with the initial conditions
 L x(0)=0 ; x'(0)=-0.9
-p គេបានសមីការសំគាល់នៃសមីការ $x''+8x'+16x=0$ គឺ ¦ The characteristic equation of the equation $x''+8x'+16x=0$ is
+p គេបានសមីការសម្គាល់នៃសមីការ $x''+8x'+16x=0$ គឺ ¦ The characteristic equation of the equation $x''+8x'+16x=0$ is
 p $\lambda^2+8\lambda+16=0$ ឬ $(\lambda+4)^2=0$ នាំឱ្យ $\lambda_1=\lambda_2=-4$ ¦ $\lambda^2+8\lambda+16=0$ or $(\lambda+4)^2=0$, which gives $\lambda_1=\lambda_2=-4$
 p ចម្លើយទូទៅនៃសមីការឌីផេរ៉ង់ស្យែលគឺ ¦ The general solution of the differential equation is
 L x(t)=Ae^{-4t}+Bte^{-4t}
@@ -1686,7 +1706,7 @@ l $-0.9=-4A+B$ នាំឱ្យ $B=-0.9$ ¦ $-0.9=-4A+B$ gives $B=-0.9$
 p ដូចនេះ $x(t)=-0.9te^{-4t}$ ឬ $x(t)=-\frac{9}{10}te^{-4t}$។ ¦ So $x(t)=-0.9te^{-4t}$ or $x(t)=-\frac{9}{10}te^{-4t}$.
 // book: the displacement x'(t)
 do - គេព្យួរម៉ាស $m=0.5\ \text{kg}$ នៅចុងរ៉ឺសរមួយដែលមានប្រវែង $0.5\ \text{m}$។ ក្នុងទីតាំងលំនឹងរ៉ឺសរមានប្រវែង $0.82\ \text{m}$។ គេរុញម៉ាសទៅលើឃ្លាតពីទីតាំងលំនឹង $0.2\ \text{m}$ រួចគេលែងឱ្យម៉ាសមានចលនា។ ប្រព័ន្ធចលនានេះឋិតក្នុងមជ្ឈដ្ឋានមានកម្លាំងកកិតស្មើនឹងល្បឿនដែលកំពុងចលនា (ក្នុងទឹក)។ រកសមីការបម្លាស់ទី $x(t)$។ ¦ A mass $m=0.5\ \text{kg}$ hangs at the end of a spring that is $0.5\ \text{m}$ long. In the equilibrium position the spring is $0.82\ \text{m}$ long. The mass is pushed up $0.2\ \text{m}$ from the equilibrium position, then let go. The motion is in a medium (water) where the force of friction equals the speed at each moment. Find the equation of the displacement $x(t)$.
-sum • សមីការឌីផេរ៉ង់ស្យែលលីនេអ៊ែលំដាប់ទី $2$ អូម៉ូសែនមានរាងទូទៅ $y''+by'+cy=0$ មានសមីការ $\lambda^2+b\lambda+c=0$ ជាសមីការសំគាល់។ ¦ • A homogeneous linear differential equation of order $2$ has the general form $y''+by'+cy=0$; the equation $\lambda^2+b\lambda+c=0$ is its characteristic equation. || • សមីការឌីផេរ៉ង់ស្យែលលីនេអ៊ែលំដាប់ទី $2$ មិនអូម៉ូសែនមានរាងទូទៅ $y''+by'+cy=p(x)$ $(E)$ ដែល $p(x)\ne0$។ ចម្លើយទូទៅនៃសមីការ $(E)$ គឺ $y=y_c+y_p$ ដែល $y_c$ ជាចម្លើយទូទៅនៃសមីការ $y''+by'+cy=0$ និង $y_p$ ជាចម្លើយពិសេសនៃ $(E)$។ ¦ • A non-homogeneous linear differential equation of order $2$ has the general form $y''+by'+cy=p(x)$ $(E)$, where $p(x)\ne0$. The general solution of the equation $(E)$ is $y=y_c+y_p$, where $y_c$ is the general solution of the equation $y''+by'+cy=0$ and $y_p$ is a particular solution of $(E)$.
+sum • សមីការឌីផេរ៉ង់ស្យែលលីនេអ៊ែលំដាប់ទី $2$ អូម៉ូសែនមានរាងទូទៅ $y''+by'+cy=0$ មានសមីការ $\lambda^2+b\lambda+c=0$ ជាសមីការសម្គាល់។ ¦ • A homogeneous linear differential equation of order $2$ has the general form $y''+by'+cy=0$; the equation $\lambda^2+b\lambda+c=0$ is its characteristic equation. || • សមីការឌីផេរ៉ង់ស្យែលលីនេអ៊ែលំដាប់ទី $2$ មិនអូម៉ូសែនមានរាងទូទៅ $y''+by'+cy=p(x)$ $(E)$ ដែល $p(x)\ne0$។ ចម្លើយទូទៅនៃសមីការ $(E)$ គឺ $y=y_c+y_p$ ដែល $y_c$ ជាចម្លើយទូទៅនៃសមីការ $y''+by'+cy=0$ និង $y_p$ ជាចម្លើយពិសេសនៃ $(E)$។ ¦ • A non-homogeneous linear differential equation of order $2$ has the general form $y''+by'+cy=p(x)$ $(E)$, where $p(x)\ne0$. The general solution of the equation $(E)$ is $y=y_c+y_p$, where $y_c$ is the general solution of the equation $y''+by'+cy=0$ and $y_p$ is a particular solution of $(E)$.
 q
 * ផ្ទៀងផ្ទាត់ថាអនុគមន៍ $f$ ជាចម្លើយនៃសមីការឌីផេរ៉ង់ស្យែលដែលគេឱ្យនៅខាងស្តាំ៖ ¦ Check that the function $f$ is a solution of the differential equation given on the right:
 - $f(x)=(2x+1)e^{-x}$ , $y''+2y'+y=0$
@@ -1713,7 +1733,7 @@ q
 - ដោះស្រាយសមីការ $y''-4y'+2y=4$ ¦ Solve the equation $y''-4y'+2y=4$
 - រកចម្លើយពិសេសនៃ $(E)$ ដែលផ្ទៀងផ្ទាត់លក្ខខណ្ឌដើម $y(0)=2\sqrt{2}$ , $y'(0)=0$។ ¦ Find the particular solution of $(E)$ that satisfies the initial conditions $y(0)=2\sqrt{2}$ , $y'(0)=0$.
 * គេមានសមីការឌីផេរ៉ង់ស្យែល $y''+3y'=5$ $(E)$ ¦ We have the differential equation $y''+3y'=5$ $(E)$
-- រកឫសនៃសមីការសំគាល់នៃសមីការ $(E)$ ¦ Find the roots of the characteristic equation of the equation $(E)$
+- រកឫសនៃសមីការសម្គាល់នៃសមីការ $(E)$ ¦ Find the roots of the characteristic equation of the equation $(E)$
 - រកអនុគមន៍ $g$ ដែល $g(x)=Ax$ ជាចម្លើយពិសេសនៃសមីការ $(E)$ ¦ Find the function $g$ such that $g(x)=Ax$ is a particular solution of the equation $(E)$
 - ដោះស្រាយសមីការ $y''+3y'=5$ ¦ Solve the equation $y''+3y'=5$
 - រកចម្លើយពិសេសនៃសមីការ កាលណា $y(0)=e^3$ , $y'(1)=\frac{2}{3}$។ ¦ Find the particular solution of the equation when $y(0)=e^3$ , $y'(1)=\frac{2}{3}$.
@@ -1752,7 +1772,7 @@ qc
 - រកចម្លើយមួយនៃ $(E)$ ដែលផ្ទៀងផ្ទាត់ $y(0)=0$ , $y'(\pi)=3$។ ¦ Find the solution of $(E)$ that satisfies $y(0)=0$ , $y'(\pi)=3$.
 * គេឱ្យសមីការឌីផេរ៉ង់ស្យែល $y''+y=\sin x$ $(E)$ ¦ We have the differential equation $y''+y=\sin x$ $(E)$
 - រកចំនួនពិត $\alpha$ ដែលអនុគមន៍ $\varphi$ កំណត់លើ $\mathbb{R}$ ដោយ $\varphi(x)=\alpha x\cos x$ ជាចម្លើយនៃ $(E)$។ ¦ Find the real number $\alpha$ such that the function $\varphi$ defined on $\mathbb{R}$ by $\varphi(x)=\alpha x\cos x$ is a solution of $(E)$.
-- តាង $f$ ជាចម្លើយទូទៅនៃ $(E)$។ បង្ហាញថា $(f-\varphi)''+(f-\varphi)=0$។ ¦ Let $f$ be the general solution of $(E)$. Show that $(f-\varphi)''+(f-\varphi)=0$.
+- បង្ហាញថា $f$ ជាចម្លើយទូទៅនៃ $(E)$ កាលណា $(f-\varphi)''+(f-\varphi)=0$។ ¦ Show that $f$ is the general solution of $(E)$ when $(f-\varphi)''+(f-\varphi)=0$.
 - ដោះស្រាយសមីការ៖ $y''+y=0$។ ទាញរកចម្លើយទូទៅ $f$ នៃ $(E)$។ ¦ Solve the equation: $y''+y=0$. Then find the general solution $f$ of $(E)$.
 * ដោះស្រាយសមីការ ¦ Solve the equations
 - $y''+4y'+5y=35e^{-4x}$ , $y(0)=-3$ , $y'(0)=1$
@@ -2025,9 +2045,11 @@ l ដូចនេះ $y=-\frac{1}{4}\cos3x-\sin3x+\frac{1}{4}\cos x$ ¦ So $y=-\
 k1 
 L \varphi'(x)=\alpha\cos x-\alpha x\sin x ; \varphi''(x)=-2\alpha\sin x-\alpha x\cos x ; \varphi''(x)+\varphi(x)=-2\alpha\sin x
 l $-2\alpha=1$ នាំឱ្យ $\alpha=-\frac{1}{2}$ ¦ $-2\alpha=1$ gives $\alpha=-\frac{1}{2}$
-k2 $f''+f=\sin x$ និង $\varphi''+\varphi=\sin x$ ¦ $f''+f=\sin x$ and $\varphi''+\varphi=\sin x$
-p ដកអង្គនិងអង្គ៖ ¦ Subtract side by side:
-L (f''-\varphi'')+(f-\varphi)=0 ; (f-\varphi)''+(f-\varphi)=0
+k2 បើ $(f-\varphi)''+(f-\varphi)=0$ នោះ ¦ If $(f-\varphi)''+(f-\varphi)=0$, then
+L f''+f-(\varphi''+\varphi)=0 ; f''+f=\varphi''+\varphi
+l ដោយ $\varphi''+\varphi=\sin x$ នោះ $f''+f=\sin x$ ¦ Since $\varphi''+\varphi=\sin x$, we get $f''+f=\sin x$
+p ច្រាសមកវិញ បើ $f$ ជាចម្លើយនៃ $(E)$ នោះដកអង្គនិងអង្គ $f''+f=\sin x$ និង $\varphi''+\varphi=\sin x$ គេបាន $(f-\varphi)''+(f-\varphi)=0$។ ¦ The other way round, if $f$ is a solution of $(E)$, subtract $f''+f=\sin x$ and $\varphi''+\varphi=\sin x$ side by side: $(f-\varphi)''+(f-\varphi)=0$.
+p ដូចនេះ $f$ ជាចម្លើយទូទៅនៃ $(E)$ កាលណា $f-\varphi$ ជាចម្លើយទូទៅនៃ $y''+y=0$។ ¦ So $f$ is the general solution of $(E)$ when $f-\varphi$ is the general solution of $y''+y=0$.
 k3 $\lambda^2+1=0$ , $\lambda=\pm i$ នាំឱ្យ $y=A\cos x+B\sin x$ ¦ $\lambda^2+1=0$ , $\lambda=\pm i$ gives $y=A\cos x+B\sin x$
 l $f-\varphi=A\cos x+B\sin x$ ដូចនេះ ¦ $f-\varphi=A\cos x+B\sin x$, so
 L f(x)=A\cos x+B\sin x-\frac{1}{2}x\cos x
@@ -2094,7 +2116,7 @@ chapter('g12-random-variable','6.1',_`បំណែងចែកប្រូបា
 goal កំណត់អថេរចៃដន្យ ¦ Identify a random variable || បង្កើតតារាងបំណែងចែកប្រូបាប ¦ Make a table of a probability distribution || គណនាសង្ឃឹមគណិតនិងវ៉ារ្យង់នៃអថេរ $X$។ ¦ Calculate the expected value and the variance of a variable $X$.
 h1 1 អថេរចៃដន្យនិងបំណែងចែកប្រូបាប ¦ Random variables and probability distributions
 h2 1.1 អថេរចៃដន្យ ¦ Random variable
-p កាក់មួយមានមុខពីរ មុខម្ខាងមានរូបក្បាលមនុស្ស តាងដោយមុខ $H$ និងមុខម្ខាងទៀតតាងដោយ $T$។ គេបោះកាក់នោះចំនួន $2$ ដង។ លទ្ធផលដែលអាចមានគឺ $TT$ , $TH$ , $HT$ និង $HH$។ តាង $X$ ជាចំនួនមុខ $H$ ដែលមាននៅក្នុងលទ្ធផលនីមួយៗ។ $X$ អាចយកតម្លៃ $0$ , $1$ ឬ $2$។ ¦ A coin has two sides. One side has a person's head, called side $H$, and the other side is called $T$. The coin is tossed $2$ times. The possible outcomes are $TT$ , $TH$ , $HT$ and $HH$. Let $X$ be the number of sides $H$ in each outcome. $X$ can take the values $0$ , $1$ or $2$.
+p កាក់មួយមានមុខពីរ មុខម្ខាងមានរូបក្បាលមនុស្ស តាងដោយមុខ $H$ និងមុខម្ខាងទៀតតាងដោយ $T$។ គេបោះកាក់នោះចំនួន $2$ ដង។ លទ្ធផលដែលអាចកើតមានឡើងគឺ $TT$ , $TH$ , $HT$ និង $HH$។ តាង $X$ ជាចំនួនមុខ $H$ ដែលមាននៅក្នុងលទ្ធផលនីមួយៗ។ $X$ អាចយកតម្លៃ $0$ , $1$ ឬ $2$។ ¦ A coin has two sides. One side has a person's head, called side $H$, and the other side is called $T$. The coin is tossed $2$ times. The possible outcomes are $TT$ , $TH$ , $HT$ and $HH$. Let $X$ be the number of sides $H$ in each outcome. $X$ can take the values $0$ , $1$ or $2$.
 p គេបានតារាងតម្លៃ $X$ ដែលត្រូវគ្នានឹងលទ្ធផលនីមួយៗដូចខាងក្រោម។ ¦ We get this table of the values of $X$ that go with each outcome.
 tab លទ្ធផលបោះកាក់ $2$ ដង ¦ Outcome of $2$ tosses | $TT$ | $TH$ | $HT$ | $HH$ ;; តម្លៃ $X$ ¦ Value of $X$ | $0$ | $1$ | $1$ | $2$
 p ឧបមាថាកាក់ដែលគេបោះជាកាក់ស្មើសាច់ល្អ ដែលក្នុងការបោះមួយលើកៗ គេបានប្រូបាប $P(H)=P(T)=0.5$។ ការបោះកាក់ទាំង $2$ លើកជាព្រឹត្តិការណ៍មិនទាក់ទងគ្នា។ ¦ Suppose that the coin is fair, so that in each toss the probability is $P(H)=P(T)=0.5$. The $2$ tosses are independent events.
@@ -2267,7 +2289,7 @@ h2 3.1 និយមន័យ ¦ Definition
 h3 ក តាមវិធីពិសោធន៍ ¦ By experiment
 p ចំពោះបំណែងចែកប្រេកង់ដែលមានតម្លៃមធ្យមស្មើនឹង $\mu$ និងវ៉ារ្យង់ស្មើនឹង $\sigma^2$ មានរូបមន្ត $\sigma^2=\frac{\Sigma f(X-\mu)^2}{\Sigma f}$ រូបមន្តនេះអាចសរសេរជា $\sigma^2=\frac{\Sigma fX^2}{\Sigma f}-\mu^2$។ ¦ For a frequency distribution with mean value $\mu$ and variance $\sigma^2$ there is the formula $\sigma^2=\frac{\Sigma f(X-\mu)^2}{\Sigma f}$. This formula can be written $\sigma^2=\frac{\Sigma fX^2}{\Sigma f}-\mu^2$.
 h3 ខ តាមទ្រឹស្តីបទ ¦ By theory
-boxt និយមន័យ ¦ Definition || វ៉ារ្យង់នៃអថេរចៃដន្យដាច់ $X$ តាងដោយ $Var(X)$ កំណត់ដោយ $Var(X)=E(X-\mu)^2$ ដែល $\mu=E(X)$។ $\sigma=\sqrt{Var(X)}$ ហៅថាគំលាតស្តង់ដា។ ¦ The variance of a discrete random variable $X$, written $Var(X)$, is $Var(X)=E(X-\mu)^2$ where $\mu=E(X)$. $\sigma=\sqrt{Var(X)}$ is called the standard deviation.
+boxt និយមន័យ ¦ Definition || វ៉ារ្យង់នៃអថេរចៃដន្យដាច់ $X$ តាងដោយ $Var(X)$ កំណត់ដោយ $Var(X)=E(X-\mu)^2$ ដែល $\mu=E(X)$។ $\sigma=\sqrt{Var(X)}$ ហៅថាគម្លាតស្តង់ដា។ ¦ The variance of a discrete random variable $X$, written $Var(X)$, is $Var(X)=E(X-\mu)^2$ where $\mu=E(X)$. $\sigma=\sqrt{Var(X)}$ is called the standard deviation.
 L Var(X)=E(X-\mu)^2 ; =E(X^2-2\mu X+\mu^2) ; =E(X^2)-2\mu E(X)+E(\mu^2) ; =E(X^2)-2\mu^2+\mu^2 ; =E(X^2)-\mu^2
 p ដូចនេះ $\boxed{Var(X)=E(X^2)-\mu^2}$ ដោយ $\mu=E(X)$ នោះ $\mu^2=E^2(X)$ ¦ So $\boxed{Var(X)=E(X^2)-\mu^2}$. Since $\mu=E(X)$, we have $\mu^2=E^2(X)$
 p ដូចនេះ $\boxed{Var(X)=E(X^2)-E^2(X)}$។ ¦ So $\boxed{Var(X)=E(X^2)-E^2(X)}$.
@@ -2312,9 +2334,9 @@ l ដូចនេះ $Var(2X+3)=144$។ ¦ So $Var(2X+3)=144$.
 do - តារាងបំណែងចែកប្រូបាបខាងក្រោមបង្ហាញពីចំនួនគ្រោះថ្នាក់ចរាចរណ៍ប្រចាំថ្ងៃនៅក្នុងទីក្រុងមួយ។ ¦ The probability distribution below shows the number of traffic accidents per day in a city.
 tab ចំនួនគ្រោះថ្នាក់ចរាចរណ៍ $x$ ¦ Number of traffic accidents $x$ | $P(X=x)$ ;; $0$ | $0.10$ ;; $1$ | $0.20$ ;; $2$ | $0.45$ ;; $3$ | $0.15$ ;; $4$ | $0.05$ ;; $5$ | $0.05$
 - គណនាមធ្យម ឬចំនួនគ្រោះថ្នាក់ចរាចរណ៍ដែលសង្ឃឹមទុកក្នុងមួយថ្ងៃ។ ¦ Calculate the mean, or the number of traffic accidents expected in one day.
-- គណនាគំលាតស្តង់ដា។ ¦ Calculate the standard deviation.
+- គណនាគម្លាតស្តង់ដា។ ¦ Calculate the standard deviation.
 // book: √Var(x); 2. Var(X) = a²Var(X); 3. a²var(X)
-sum បើ $X$ ជាអថេរចៃដន្យដាច់និង $p_1+p_2+p_3+\ldots+p_n=1$ នោះគេអាចសរសេរ $\Sigma p_i=1$ ដែល $i=1,\ 2,\ 3,\ldots,n$ ឬ $\Sigma P(X=x)=1$។ ¦ If $X$ is a discrete random variable and $p_1+p_2+p_3+\ldots+p_n=1$, we can write $\Sigma p_i=1$ where $i=1,\ 2,\ 3,\ldots,n$, or $\Sigma P(X=x)=1$. || អនុគមន៍ដែលអាចគណនាតម្លៃ $P(X=x)$ ចំពោះគ្រប់ $x$ ទាំងអស់ហៅថាអនុគមន៍ដង់ស៊ីតេប្រូបាបនៃអថេរចៃដន្យដាច់ $X$។ ¦ A function that gives the value $P(X=x)$ for every $x$ is called the probability density function of the discrete random variable $X$. || សង្ឃឹមគណិតនៃអថេរ $X$ ដែលតាងដោយ $E(X)$ ឱ្យដោយរូបមន្ត $E(X)=\Sigma xP(X=x)$ ឬសរសេរ $E(X)=\Sigma x_ip_i$ ដែល $i=1,\ 2,\ 3,\ldots,n$។ ¦ The expected value of a variable $X$, written $E(X)$, is given by the formula $E(X)=\Sigma xP(X=x)$, or $E(X)=\Sigma x_ip_i$ where $i=1,\ 2,\ 3,\ldots,n$. || បើ $f(x)$ ជាអនុគមន៍នៃអថេរចៃដន្យដាច់ $X$ នោះ $E[f(X)]=\Sigma[f(x)\times P(X=x)]$។ ¦ If $f(x)$ is a function of the discrete random variable $X$, then $E[f(X)]=\Sigma[f(x)\times P(X=x)]$. || លក្ខណៈនៃសង្ឃឹមគណិត ¦ Properties of the expected value || បើ $X$ ជាអថេរចៃដន្យដាច់ ហើយ $a$ និង $b$ ជាចំនួនថេរ នោះគេបាន៖ ¦ If $X$ is a discrete random variable and $a$ and $b$ are constants, then: || 1. $E(a)=a$ || 2. $E(aX)=aE(X)$ || 3. $E(aX+b)=aE(X)+b$។ ¦ 3. $E(aX+b)=aE(X)+b$. || វ៉ារ្យង់នៃអថេរចៃដន្យដាច់ $X$ តាងដោយ $Var(X)$ កំណត់ដោយ $Var(X)=E(X-\mu)^2$ ដែល $\mu=E(X)$។ $\sigma=\sqrt{Var(X)}$ ហៅថាគំលាតស្តង់ដា ¦ The variance of a discrete random variable $X$, written $Var(X)$, is $Var(X)=E(X-\mu)^2$ where $\mu=E(X)$. $\sigma=\sqrt{Var(X)}$ is called the standard deviation || លក្ខណៈនៃវ៉ារ្យង់ ¦ Properties of the variance || បើ $X$ ជាអថេរចៃដន្យដាច់ ហើយ $a$ និង $b$ ជាចំនួនថេរ នោះគេបាន៖ ¦ If $X$ is a discrete random variable and $a$ and $b$ are constants, then: || 1. $Var(a)=0$ || 2. $Var(aX)=a^2Var(X)$ || 3. $Var(aX+b)=a^2Var(X)$។ ¦ 3. $Var(aX+b)=a^2Var(X)$.
+sum បើ $X$ ជាអថេរចៃដន្យដាច់និង $p_1+p_2+p_3+\ldots+p_n=1$ នោះគេអាចសរសេរ $\Sigma p_i=1$ ដែល $i=1,\ 2,\ 3,\ldots,n$ ឬ $\Sigma P(X=x)=1$។ ¦ If $X$ is a discrete random variable and $p_1+p_2+p_3+\ldots+p_n=1$, we can write $\Sigma p_i=1$ where $i=1,\ 2,\ 3,\ldots,n$, or $\Sigma P(X=x)=1$. || អនុគមន៍ដែលអាចគណនាតម្លៃ $P(X=x)$ ចំពោះគ្រប់ $x$ ទាំងអស់ហៅថាអនុគមន៍ដង់ស៊ីតេប្រូបាបនៃអថេរចៃដន្យដាច់ $X$។ ¦ A function that gives the value $P(X=x)$ for every $x$ is called the probability density function of the discrete random variable $X$. || សង្ឃឹមគណិតនៃអថេរ $X$ ដែលតាងដោយ $E(X)$ ឱ្យដោយរូបមន្ត $E(X)=\Sigma xP(X=x)$ ឬសរសេរ $E(X)=\Sigma x_ip_i$ ដែល $i=1,\ 2,\ 3,\ldots,n$។ ¦ The expected value of a variable $X$, written $E(X)$, is given by the formula $E(X)=\Sigma xP(X=x)$, or $E(X)=\Sigma x_ip_i$ where $i=1,\ 2,\ 3,\ldots,n$. || បើ $f(x)$ ជាអនុគមន៍នៃអថេរចៃដន្យដាច់ $X$ នោះ $E[f(X)]=\Sigma[f(x)\times P(X=x)]$។ ¦ If $f(x)$ is a function of the discrete random variable $X$, then $E[f(X)]=\Sigma[f(x)\times P(X=x)]$. || លក្ខណៈនៃសង្ឃឹមគណិត ¦ Properties of the expected value || បើ $X$ ជាអថេរចៃដន្យដាច់ ហើយ $a$ និង $b$ ជាចំនួនថេរ នោះគេបាន៖ ¦ If $X$ is a discrete random variable and $a$ and $b$ are constants, then: || 1. $E(a)=a$ || 2. $E(aX)=aE(X)$ || 3. $E(aX+b)=aE(X)+b$។ ¦ 3. $E(aX+b)=aE(X)+b$. || វ៉ារ្យង់នៃអថេរចៃដន្យដាច់ $X$ តាងដោយ $Var(X)$ កំណត់ដោយ $Var(X)=E(X-\mu)^2$ ដែល $\mu=E(X)$។ $\sigma=\sqrt{Var(X)}$ ហៅថាគម្លាតស្តង់ដា ¦ The variance of a discrete random variable $X$, written $Var(X)$, is $Var(X)=E(X-\mu)^2$ where $\mu=E(X)$. $\sigma=\sqrt{Var(X)}$ is called the standard deviation || លក្ខណៈនៃវ៉ារ្យង់ ¦ Properties of the variance || បើ $X$ ជាអថេរចៃដន្យដាច់ ហើយ $a$ និង $b$ ជាចំនួនថេរ នោះគេបាន៖ ¦ If $X$ is a discrete random variable and $a$ and $b$ are constants, then: || 1. $Var(a)=0$ || 2. $Var(aX)=a^2Var(X)$ || 3. $Var(aX+b)=a^2Var(X)$។ ¦ 3. $Var(aX+b)=a^2Var(X)$.
 q
 * អថេរចៃដន្យដាច់ $R$ មានអនុគមន៍ដង់ស៊ីតេប្រូបាប $P(R=r)=c(3-r)$ ចំពោះ $r=0,\ 1,\ 2,\ 3$។ គណនាតម្លៃ $c$ រួចគូសក្រាបសសរតាងបំណែងចែកប្រូបាប។ ¦ A discrete random variable $R$ has the probability density function $P(R=r)=c(3-r)$ for $r=0,\ 1,\ 2,\ 3$. Calculate the value of $c$, then draw the column graph of the probability distribution.
 * អថេរចៃដន្យដាច់ $X$ មានអនុគមន៍ដង់ស៊ីតេប្រូបាប ដូចបង្ហាញតាមតារាងខាងក្រោម៖ ¦ A discrete random variable $X$ has the probability density function shown in the table below:
@@ -2351,12 +2373,12 @@ p គណនា៖ ¦ Calculate:
 - $Var(2X-3)$។ ¦ $Var(2X-3)$.
 * នៅក្នុងប្រអប់មួយមានឃ្លីពណ៌ក្រហម $3$ និងឃ្លីពណ៌ស $4$។ គេចាប់យកឃ្លី $2$ ដោយចៃដន្យ (ករណីចាប់ហើយមិនដាក់ចូលវិញ)។ បើ $X$ ជាអថេរចៃដន្យ “ចំនួនឃ្លីពណ៌ក្រហមដែលចាប់បាន”។ គណនា៖ ¦ A box holds $3$ red marbles and $4$ white marbles. $2$ marbles are taken at random (they are not put back). Let $X$ be the random variable “number of red marbles taken”. Calculate:
 - ចំនួនឃ្លីពណ៌ក្រហមដែលសង្ឃឹមទុក ¦ the expected number of red marbles
-- គំលាតស្តង់ដានៃ $X$។ ¦ the standard deviation of $X$.
+- គម្លាតស្តង់ដានៃ $X$។ ¦ the standard deviation of $X$.
 * គេជ្រើសរើសបង្កើតជាក្រុមមួយមានគ្នា $3$ នាក់ ចេញពីមនុស្សប្រុស $6$ នាក់និងមនុស្សស្រី $5$ នាក់។ បើ $X$ ជាអថេរចៃដន្យ “ចំនួនមនុស្សស្រីក្នុងក្រុម”។ គណនា ¦ A group of $3$ people is chosen from $6$ men and $5$ women. Let $X$ be the random variable “number of women in the group”. Calculate
 - $E(X)$
 - $E(X^2)$
 - $Var(X)$
-- គំលាតស្តង់ដានៃ $X$។ ¦ the standard deviation of $X$.
+- គម្លាតស្តង់ដានៃ $X$។ ¦ the standard deviation of $X$.
 * តារាងបំណែងចែកប្រូបាបខាងក្រោម បង្ហាញពីចំនួនគ្រោះថ្នាក់ចរាចរណ៍ប្រចាំថ្ងៃក្នុងទីក្រុងមួយ។ ¦ The probability distribution below shows the number of traffic accidents per day in a city.
 tab $x$ | $P(X=x)$ ;; $1$ | $0.20$ ;; $2$ | $0.40$ ;; $3$ | $0.20$ ;; $4$ | $0.15$ ;; $5$ | $0.05$
 p គណនា៖ ¦ Calculate:
@@ -2541,7 +2563,7 @@ do - ប្រូបាបដែលកីឡាករបាញ់ព្រួញ
 h1 2 សង្ឃឹមគណិតនិងវ៉ារ្យង់នៃអថេរចៃដន្យ $X$ ¦ Expected value and variance of the random variable $X$
 p បើអថេរចៃដន្យទ្វេធានៃបំណែងចែកទ្វេធា នោះគេអាចរកសង្ឃឹមគណិតនិងវ៉ារ្យង់នៃ $X$ តាមច្បាប់ទ្វេធានៃប្រូបាបខាងក្រោម៖ ¦ For a binomial random variable of a binomial distribution, the expected value and the variance of $X$ can be found with this binomial law of probability:
 boxt ច្បាប់ទ្វេធានៃប្រូបាប ¦ Binomial law of probability || បើ $X$ ជាអថេរចៃដន្យនៃ $Bin(n,\ p)$ នោះ $E(X)=np$ ហើយវ៉ារ្យង់តាងដោយ $Var(X)=np(1-p)$។ ¦ If $X$ is a random variable of $Bin(n,\ p)$, then $E(X)=np$ and the variance is $Var(X)=np(1-p)$.
-ex - ឧបមាថាប្រូបាបដែលជាថ្ងៃមានភ្លៀងស្មើនឹង $0.4$។ គណនាចំនួនថ្ងៃមានភ្លៀងដែលសង្ឃឹមទុកក្នុងមួយសប្តាហ៍និងគំលាតស្តង់ដា។ ¦ Suppose that the probability of a rainy day is $0.4$. Calculate the expected number of rainy days in one week and the standard deviation.
+ex - ឧបមាថាប្រូបាបដែលជាថ្ងៃមានភ្លៀងស្មើនឹង $0.4$។ គណនាចំនួនថ្ងៃមានភ្លៀងដែលសង្ឃឹមទុកក្នុងមួយសប្តាហ៍និងគម្លាតស្តង់ដា។ ¦ Suppose that the probability of a rainy day is $0.4$. Calculate the expected number of rainy days in one week and the standard deviation.
 p គេយក “ថ្ងៃមានភ្លៀង” ជាជោគជ័យ ¦ We take “a rainy day” as the success
 p គេបាន $p=0.4$ , $q=1-p=1-0.4=0.6$ ¦ We have $p=0.4$ , $q=1-p=1-0.4=0.6$
 p តាង $X$ ជាអថេរចៃដន្យដែលជា “ចំនួនថ្ងៃមានភ្លៀងក្នុងមួយសប្តាហ៍” ¦ Let $X$ be the random variable “number of rainy days in one week”
@@ -2549,8 +2571,8 @@ p នោះ $X$ ជាអថេរនៃ $Bin(n,\ p)$ ដែល $n=7$ ហើយ 
 p តាមច្បាប់ទ្វេធាខាងលើ ¦ By the binomial law above
 L E(X)=np=7\times0.4=2.8 ; Var(X)=np(1-p) ; =7\times0.4(1-0.4)=1.68
 // book: √Var(x)
-p គំលាតស្តង់ដា គឺជាឫសការេនៃវ៉ារ្យង់ គេបានគំលាតស្តង់ដា $\sqrt{Var(X)}=\sqrt{1.68}=1.30$ ថ្ងៃ។ ¦ The standard deviation is the square root of the variance, so the standard deviation is $\sqrt{Var(X)}=\sqrt{1.68}=1.30$ days.
-p ដូចនេះ ចំនួនថ្ងៃមានភ្លៀងដែលសង្ឃឹមទុកក្នុងមួយសប្តាហ៍ប្រហែល $3$ ថ្ងៃនិងគំលាតស្តង់ដាប្រហែល $1$ ថ្ងៃ។ ¦ So the expected number of rainy days in one week is about $3$ days and the standard deviation is about $1$ day.
+p គម្លាតស្តង់ដា គឺជាឫសការេនៃវ៉ារ្យង់ គេបានគម្លាតស្តង់ដា $\sqrt{Var(X)}=\sqrt{1.68}=1.30$ ថ្ងៃ។ ¦ The standard deviation is the square root of the variance, so the standard deviation is $\sqrt{Var(X)}=\sqrt{1.68}=1.30$ days.
+p ដូចនេះ ចំនួនថ្ងៃមានភ្លៀងដែលសង្ឃឹមទុកក្នុងមួយសប្តាហ៍ប្រហែល $3$ ថ្ងៃនិងគម្លាតស្តង់ដាប្រហែល $1$ ថ្ងៃ។ ¦ So the expected number of rainy days in one week is about $3$ days and the standard deviation is about $1$ day.
 model - នៅក្នុងថង់មួយមានបាល់ពណ៌ក្រហម $6$ បាល់ពណ៌លឿង $8$ និងបាល់ពណ៌ខៀវ $6$។ គេចាប់យកបាល់មួយដោយចៃដន្យចេញពីថង់នោះ ហើយកត់ទុកពណ៌របស់បាល់ រួចដាក់ចូលក្នុងថង់វិញ។ គេចាប់ហើយដាក់ចូលវិញចំនួន $10$ ដង។ ¦ A bag holds $6$ red balls, $8$ yellow balls and $6$ blue balls. One ball is taken from the bag at random, its colour is written down, and it is put back in the bag. This is done $10$ times.
 - រកចំនួនបាល់ពណ៌ក្រហមដែលសង្ឃឹមទុកនឹងចាប់បានទាំងអស់ ¦ Find the total number of red balls we expect to take
 - រកប្រូបាបដែលចាប់បានបាល់ពណ៌លឿងទាំងអស់មិនលើសពី $4$។ ¦ Find the probability of taking not more than $4$ yellow balls in all.
@@ -2627,8 +2649,8 @@ L P(X=4) ; =C(10,\ 4)\times(0.2)^4(0.8)^6=0.0881
 L P(X=5) ; =C(10,\ 5)\times(0.2)^5(0.8)^5=0.0264
 L P(X\lt 6)=0.1074+0.2684+0.3020 ; \quad+0.2013+0.0881+0.0264 ; =0.9936
 l ដូចនេះ $P(X\lt 6)=0.9936$។ ¦ So $P(X\lt 6)=0.9936$.
-model 2 នៅក្នុងភូមិមួយ គេដឹងថា $80\%$ នៃប្រជាជនមានជម្ងឺភ្នែក។ បើគេជ្រើសរើសយកមនុស្ស $12$ នាក់មកពិនិត្យ រកចំនួនអ្នកមានជម្ងឺភ្នែក។ ¦ In a village, $80\%$ of the people have an eye disease. If $12$ people are chosen for a check, find the number of people with the eye disease.
-ans តាង $X$ ជាអថេរចៃដន្យ “ចំនួនមនុស្សដែលមានជម្ងឺភ្នែក” នោះ $X$ ជាអថេរនៃ $Bin(n,\ p)$ ដែល $n=12$ និង $p=80\%=0.8$ ¦ Let $X$ be the random variable “number of people with the eye disease”. Then $X$ is a variable of $Bin(n,\ p)$ where $n=12$ and $p=80\%=0.8$
+model 2 នៅក្នុងភូមិមួយ គេដឹងថា $80\%$ នៃប្រជាជនមានជំងឺភ្នែក។ បើគេជ្រើសរើសយកមនុស្ស $12$ នាក់មកពិនិត្យ រកចំនួនអ្នកមានជំងឺភ្នែក។ ¦ In a village, $80\%$ of the people have an eye disease. If $12$ people are chosen for a check, find the number of people with the eye disease.
+ans តាង $X$ ជាអថេរចៃដន្យ “ចំនួនមនុស្សដែលមានជំងឺភ្នែក” នោះ $X$ ជាអថេរនៃ $Bin(n,\ p)$ ដែល $n=12$ និង $p=80\%=0.8$ ¦ Let $X$ be the random variable “number of people with the eye disease”. Then $X$ is a variable of $Bin(n,\ p)$ where $n=12$ and $p=80\%=0.8$
 p អនុគមន៍ដង់ស៊ីតេប្រូបាប $P(X=x)=C(12,\ x)\times(0.8)^x(0.2)^{12-x}$ , $x=0,\ 1,\ 2,\ldots,12$ ¦ Probability density function $P(X=x)=C(12,\ x)\times(0.8)^x(0.2)^{12-x}$ , $x=0,\ 1,\ 2,\ldots,12$
 p ដោយ $E(X)=np=12\times0.8=9.6$ នោះគេត្រូវយកតម្លៃ $x=9,\ 10,\ 11$។ ¦ Since $E(X)=np=12\times0.8=9.6$, we take the values $x=9,\ 10,\ 11$.
 L P(X=9) ; =C(12,\ 9)\times(0.8)^9(0.2)^3=0.2362
@@ -2637,7 +2659,7 @@ L P(X=10) ; =C(12,\ 10)\times(0.8)^{10}(0.2)^2=0.2835
 l (ធំជាងគេ) ¦ (the greatest)
 // book: 0.2061
 L P(X=11) ; =C(12,\ 11)\times(0.8)^{11}(0.2)^1=0.2062
-p ដូចនេះ ចំនួនអ្នកដែលមានជម្ងឺភ្នែកស្មើនឹង $10$ នាក់។ ¦ So the number of people with the eye disease is $10$.
+p ដូចនេះ ចំនួនអ្នកដែលមានជំងឺភ្នែកស្មើនឹង $10$ នាក់។ ¦ So the number of people with the eye disease is $10$.
 do - នៅក្នុងថង់មួយមានឃ្លីពណ៌ស $5$ គ្រាប់ ឃ្លីពណ៌ខ្មៅ $8$ និងឃ្លីពណ៌ក្រហម $7$។ គេចាប់យកឃ្លីមួយដោយចៃដន្យពីថង់នោះ គេកត់ត្រាពណ៌របស់ឃ្លីហើយដាក់ចូលវិញ។ គេចាប់ហើយដាក់វិញចំនួន $8$ ដង។ ¦ A bag holds $5$ white marbles, $8$ black marbles and $7$ red marbles. One marble is taken from the bag at random, its colour is written down and it is put back. This is done $8$ times.
 - រកចំនួនឃ្លីពណ៌ក្រហមដែលសង្ឃឹមទុក ¦ Find the expected number of red marbles
 - រកចំនួនឃ្លីពណ៌ខ្មៅ ដែលកើតឡើងញឹកញាប់ជាងគេ។ ¦ Find the number of black marbles that happens most often.
@@ -2659,7 +2681,7 @@ q
 * នៅលើបន្ទាត់ចំនួន គេចេញដំណើរពីគល់ $0$ ទៅទិសខាងស្តាំមួយប្រឡោះ បើគេបោះគ្រាប់ឡុកឡាក់មួយចេញបានលេខ $1$ ឬលេខ $2$។ គេនឹងទៅទិសខាងឆ្វេងមួយប្រឡោះ បើគេបោះបានលេខផ្សេងទៀត។ គេបោះគ្រាប់ឡុកឡាក់ $6$ ដង។ គណនាប្រូបាបដែលធ្វើឱ្យគេត្រឡប់មកដល់គល់ $0$ វិញនៅពេលគេបោះលើកទី $6$។ ¦ On a number line, a person starts from the origin $0$ and moves one step to the right if a die shows the number $1$ or the number $2$. The person moves one step to the left if another number comes up. The die is thrown $6$ times. Calculate the probability that the person is back at the origin $0$ at throw number $6$.
 * $X$ ជាអថេរចៃដន្យនៃ $Bin(10,\ 0.3)$។ គណនា ¦ $X$ is a random variable of $Bin(10,\ 0.3)$. Calculate
 - $E(X)$
-- គំលាតស្តង់ដា ¦ the standard deviation
+- គម្លាតស្តង់ដា ¦ the standard deviation
 - ម៉ូត។ ¦ the mode.
 * $X$ ជាអថេរចៃដន្យនៃ $Bin(8,\ 0.4)$។ គណនា ¦ $X$ is a random variable of $Bin(8,\ 0.4)$. Calculate
 - តម្លៃនៃ $X$ ដែលកើតឡើងញឹកញាប់ជាងគេ ¦ the value of $X$ that happens most often
@@ -2789,7 +2811,7 @@ ex - បុរសម្នាក់មានម៉ាសនៅចន្លោះ
 boxt និយមន័យ ¦ Definition || អថេរចៃដន្យជាប់ គឺជាអថេរចៃដន្យដែលយកតម្លៃណាមួយក៏បាននៅក្នុងចន្លោះនៃចំនួនពិតមួយ។ ¦ A continuous random variable is a random variable that can take any value in an interval of real numbers.
 h2 1.2 បំណែងចែកណរម៉ាល់ ¦ Normal distribution
 p បំណែងចែកណរម៉ាល់ គឺជាបំណែងចែកអថេរជាប់ដែលមានសារៈសំខាន់បំផុតនៅក្នុងស្ថិតិ។ រង្វាស់នៃបរិមាណជាច្រើនមានរាងជាបំណែងចែកណរម៉ាល់ដូចជា កម្ពស់ ម៉ាស អាយុ ...។ លើសពីនេះទៅទៀតគេប្រើបំណែងចែកណរម៉ាល់ដើម្បីធ្វើការប៉ាន់ស្មានទៅនឹងបំណែងចែកទ្វេធា។ ¦ The normal distribution is the most important distribution of a continuous variable in statistics. The measures of many quantities have the shape of a normal distribution, such as height, mass, age, ... Also, the normal distribution is used to approximate the binomial distribution.
-p អថេរណរម៉ាល់មានអនុគមន៍ដង់ស៊ីតេប្រូបាបស្មុគស្មាញណាស់។ ចំណែកឯរាងរបស់ខ្សែកោងណរម៉ាល់ទាក់ទងទៅនឹងតម្លៃប៉ារ៉ាម៉ែតពីរគឺ $\mu$ និង $\sigma^2$ ដែល $\mu$ ជាមធ្យមនៃបំណែងចែកនិង $\sigma^2$ ជាវ៉ារ្យង់នៃបំណែងចែក។ ¦ The probability density function of a normal variable is very complicated. The shape of the normal curve depends on two parameters, $\mu$ and $\sigma^2$, where $\mu$ is the mean of the distribution and $\sigma^2$ is the variance of the distribution.
+p អថេរណរម៉ាល់មានអនុគមន៍ដង់ស៊ីតេប្រូបាបស្មុគស្មាញណាស់។ ចំណែកឯរាងរបស់ខ្សែកោងណរម៉ាល់ទាក់ទងទៅនឹងតម្លៃប៉ារ៉ាម៉ែត្រពីរគឺ $\mu$ និង $\sigma^2$ ដែល $\mu$ ជាមធ្យមនៃបំណែងចែកនិង $\sigma^2$ ជាវ៉ារ្យង់នៃបំណែងចែក។ ¦ The probability density function of a normal variable is very complicated. The shape of the normal curve depends on two parameters, $\mu$ and $\sigma^2$, where $\mu$ is the mean of the distribution and $\sigma^2$ is the variance of the distribution.
 boxt និយមន័យ ¦ Definition || បើអថេរចៃដន្យជាប់ $X$ មានអនុគមន៍ដង់ស៊ីតេប្រូបាប $f(x)$ ដែល $f(x)=\dfrac{e^{\frac{-(x-\mu)^2}{2\sigma^2}}}{\sigma\sqrt{2\pi}}$ ហើយ $x\in(-\infty,\ +\infty)$ នោះគេថាអថេរ $X$ ជាអថេរចៃដន្យនៃបំណែងចែកណរម៉ាល់ ដែលមានមធ្យមស្មើនឹង $\mu$ និងវ៉ារ្យង់ស្មើនឹង $\sigma^2$។ ¦ If a continuous random variable $X$ has the probability density function $f(x)$ with $f(x)=\dfrac{e^{\frac{-(x-\mu)^2}{2\sigma^2}}}{\sigma\sqrt{2\pi}}$ and $x\in(-\infty,\ +\infty)$, then $X$ is called a random variable of the normal distribution with mean $\mu$ and variance $\sigma^2$. || បំណែងចែកណរម៉ាល់ដែលមានមធ្យម $\mu$ និងវ៉ារ្យង់ $\sigma^2$ កំណត់ដោយ $N(\mu,\ \sigma^2)$។ ¦ The normal distribution with mean $\mu$ and variance $\sigma^2$ is written $N(\mu,\ \sigma^2)$.
 p **លក្ខណៈពិសេសនៃខ្សែកោង** $f(x)$៖ ¦ **Special properties of the curve** $f(x)$:
 p 1. មានរាងដូចជួងនិងមានលក្ខណៈឆ្លុះធៀបនឹងម៉ូត ¦ 1. It has the shape of a bell and is symmetric about the mode
@@ -2801,27 +2823,27 @@ p – មានផ្ទៃក្រឡាប្រហែល $95\%$ នៃផ្
 p – មានផ្ទៃក្រឡាប្រហែល $99.73\%$ នៃផ្ទៃក្រឡាទាំងអស់ ស្ថិតនៅក្រោមខ្សែកោងណរម៉ាល់ដែលនៅចន្លោះ $\pm3\sigma$ ពីមធ្យម។ ក្នុងន័យនេះគេអាចសរសេរ $\mu\pm3\sigma=(\mu-3\sigma,\ \mu+3\sigma)$។ ¦ – About $99.73\%$ of the whole area is under the normal curve within $\pm3\sigma$ of the mean. In this sense we can write $\mu\pm3\sigma=(\mu-3\sigma,\ \mu+3\sigma)$.
 @f3
 p 3. តម្លៃអតិបរមានៃ $f(x)$ កើតឡើងនៅពេល $x=\mu$ ហើយតម្លៃអតិបរមានោះគឺ $f(\mu)=\dfrac{1}{\sigma\sqrt{2\pi}}$។ ទំហំនៃខ្សែកោងដែលមានរាងជាជួងនេះទាក់ទងទៅនឹងតម្លៃ $\mu$ និង $\sigma$។ ¦ 3. The greatest value of $f(x)$ is at $x=\mu$, and this greatest value is $f(\mu)=\dfrac{1}{\sigma\sqrt{2\pi}}$. The size of this bell-shaped curve depends on the values of $\mu$ and $\sigma$.
-ex - បំណែងចែកប្រាក់ចំណូលប្រចាំឆ្នាំរបស់ក្រុមអ្នកវិនិយោគមួយក្រុម ប្រហាក់ប្រហែលនឹងបំណែងចែកណរម៉ាល់ដែលមានមធ្យមស្មើនឹង $37200$ ដុល្លានិងមានគំលាតស្តង់ដាស្មើនឹង $800$ ដុល្លា។ ¦ The distribution of the yearly incomes of a group of investors is close to a normal distribution with mean $37200$ dollars and standard deviation $800$ dollars.
-- តើប្រាក់ចំណូលប្រហែល $68\%$ ស្ថិតនៅចន្លោះចំនួនប៉ុន្មានដុល្លា? ¦ Between which numbers of dollars are about $68\%$ of the incomes?
-- តើប្រាក់ចំណូលប្រហែល $95\%$ ស្ថិតនៅចន្លោះចំនួនប៉ុន្មានដុល្លា? ¦ Between which numbers of dollars are about $95\%$ of the incomes?
-- តើប្រាក់ចំណូលប្រហែល $99.73\%$ ស្ថិតនៅចន្លោះចំនួនប៉ុន្មានដុល្លា? ¦ Between which numbers of dollars are about $99.73\%$ of the incomes?
+ex - បំណែងចែកប្រាក់ចំណូលប្រចាំឆ្នាំរបស់ក្រុមអ្នកវិនិយោគមួយក្រុម ប្រហាក់ប្រហែលនឹងបំណែងចែកណរម៉ាល់ដែលមានមធ្យមស្មើនឹង $37200$ ដុល្លារនិងមានគម្លាតស្តង់ដាស្មើនឹង $800$ ដុល្លារ។ ¦ The distribution of the yearly incomes of a group of investors is close to a normal distribution with mean $37200$ dollars and standard deviation $800$ dollars.
+- តើប្រាក់ចំណូលប្រហែល $68\%$ ស្ថិតនៅចន្លោះចំនួនប៉ុន្មានដុល្លារ? ¦ Between which numbers of dollars are about $68\%$ of the incomes?
+- តើប្រាក់ចំណូលប្រហែល $95\%$ ស្ថិតនៅចន្លោះចំនួនប៉ុន្មានដុល្លារ? ¦ Between which numbers of dollars are about $95\%$ of the incomes?
+- តើប្រាក់ចំណូលប្រហែល $99.73\%$ ស្ថិតនៅចន្លោះចំនួនប៉ុន្មានដុល្លារ? ¦ Between which numbers of dollars are about $99.73\%$ of the incomes?
 - រកមេដ្យាននិងម៉ូតនៃបំណែងចែក។ ¦ Find the median and the mode of the distribution.
 ans
 k1 គេដឹងថាមានប្រហែល $68\%$ នៃផ្ទៃក្រឡាទាំងអស់ ស្ថិតនៅក្រោមខ្សែកោងណរម៉ាល់ដែលនៅចន្លោះ $\pm\sigma$ ពីមធ្យម។ ¦ We know that about $68\%$ of the whole area is under the normal curve within $\pm\sigma$ of the mean.
 l គេអាចសរសេរ $\mu\pm\sigma=(\mu-\sigma,\ \mu+\sigma)$ ដោយ $\mu=37200$ និង $\sigma=800$ ¦ We can write $\mu\pm\sigma=(\mu-\sigma,\ \mu+\sigma)$ with $\mu=37200$ and $\sigma=800$
 L =(37200-800,\ 37200+800) ; =(36400,\ 38000)
-l ដូចនេះ ប្រហែល $68\%$ នៃប្រាក់ចំណូលប្រចាំឆ្នាំទាំងអស់របស់ក្រុមអ្នកវិនិយោគ ស្ថិតនៅចន្លោះពី $36400$ ដុល្លានិង $38000$ ដុល្លា។ ¦ So about $68\%$ of all the yearly incomes of the investors are between $36400$ dollars and $38000$ dollars.
+l ដូចនេះ ប្រហែល $68\%$ នៃប្រាក់ចំណូលប្រចាំឆ្នាំទាំងអស់របស់ក្រុមអ្នកវិនិយោគ ស្ថិតនៅចន្លោះពី $36400$ ដុល្លារនិង $38000$ ដុល្លារ។ ¦ So about $68\%$ of all the yearly incomes of the investors are between $36400$ dollars and $38000$ dollars.
 k2 គេដឹងថាមានប្រហែល $95\%$ នៃផ្ទៃក្រឡាទាំងអស់ ស្ថិតនៅក្រោមខ្សែកោងណរម៉ាល់ដែលនៅចន្លោះ $\pm2\sigma$ ពីមធ្យម។ ¦ We know that about $95\%$ of the whole area is under the normal curve within $\pm2\sigma$ of the mean.
 l គេអាចសរសេរ ¦ We can write
 L \mu\pm2\sigma=(\mu-2\sigma,\ \mu+2\sigma) ; \small=(37200-2\times800,\ 37200+2\times800) ; =(35600,\ 38800)
-l ដូចនេះ ប្រហែល $95\%$ នៃប្រាក់ចំណូលប្រចាំឆ្នាំទាំងអស់របស់ក្រុមអ្នកវិនិយោគ ស្ថិតនៅចន្លោះពី $35600$ ដុល្លានិង $38800$ ដុល្លា។ ¦ So about $95\%$ of all the yearly incomes of the investors are between $35600$ dollars and $38800$ dollars.
+l ដូចនេះ ប្រហែល $95\%$ នៃប្រាក់ចំណូលប្រចាំឆ្នាំទាំងអស់របស់ក្រុមអ្នកវិនិយោគ ស្ថិតនៅចន្លោះពី $35600$ ដុល្លារនិង $38800$ ដុល្លារ។ ¦ So about $95\%$ of all the yearly incomes of the investors are between $35600$ dollars and $38800$ dollars.
 k3 គេដឹងថាមានប្រហែល $99.73\%$ នៃផ្ទៃក្រឡាទាំងអស់ ស្ថិតនៅក្រោមខ្សែកោងណរម៉ាល់ដែលនៅចន្លោះ $\pm3\sigma$ ពីមធ្យម។ ¦ We know that about $99.73\%$ of the whole area is under the normal curve within $\pm3\sigma$ of the mean.
 l គេអាចសរសេរ ¦ We can write
 L \mu\pm3\sigma=(\mu-3\sigma,\ \mu+3\sigma) ; \small=(37200-3\times800,\ 37200+3\times800) ; =(34800,\ 39600)
-l ដូចនេះ ប្រហែល $99.73\%$ នៃប្រាក់ចំណូលប្រចាំឆ្នាំទាំងអស់របស់ក្រុមអ្នកវិនិយោគ ស្ថិតនៅចន្លោះពី $34800$ ដុល្លានិង $39600$ ដុល្លា។ ¦ So about $99.73\%$ of all the yearly incomes of the investors are between $34800$ dollars and $39600$ dollars.
+l ដូចនេះ ប្រហែល $99.73\%$ នៃប្រាក់ចំណូលប្រចាំឆ្នាំទាំងអស់របស់ក្រុមអ្នកវិនិយោគ ស្ថិតនៅចន្លោះពី $34800$ ដុល្លារនិង $39600$ ដុល្លារ។ ¦ So about $99.73\%$ of all the yearly incomes of the investors are between $34800$ dollars and $39600$ dollars.
 k4 ដោយបំណែងចែកប្រាក់ចំណូលប្រចាំឆ្នាំទាំងអស់របស់ក្រុមអ្នកវិនិយោគប្រហាក់ប្រហែលបំណែងចែកណរម៉ាល់ នោះគេបានមធ្យម ម៉ូត និងមេដ្យាននៃបំណែងចែកស្មើគ្នា។ ¦ The distribution of all the yearly incomes of the investors is close to a normal distribution, so the mean, the mode and the median of the distribution are equal.
-l ដូចនេះ មេដ្យាននិងម៉ូតស្មើនឹង $37200$ ដុល្លា។ ¦ So the median and the mode are $37200$ dollars.
-model - មធ្យមនៃបំណែងចែកណរម៉ាល់មួយស្មើនឹង $60$ និងមានគំលាតស្តង់ដាស្មើនឹង $5$។ ¦ A normal distribution has mean $60$ and standard deviation $5$.
+l ដូចនេះ មេដ្យាននិងម៉ូតស្មើនឹង $37200$ ដុល្លារ។ ¦ So the median and the mode are $37200$ dollars.
+model - មធ្យមនៃបំណែងចែកណរម៉ាល់មួយស្មើនឹង $60$ និងមានគម្លាតស្តង់ដាស្មើនឹង $5$។ ¦ A normal distribution has mean $60$ and standard deviation $5$.
 - តើមានប៉ុន្មានភាគរយនៃការអង្កេតស្ថិតនៅចន្លោះ $55$ និង $65$? ¦ What percentage of the observations is between $55$ and $65$?
 - តើមានប៉ុន្មានភាគរយនៃការអង្កេតស្ថិតនៅចន្លោះ $50$ និង $70$? ¦ What percentage of the observations is between $50$ and $70$?
 - តើមានប៉ុន្មានភាគរយនៃការអង្កេតស្ថិតនៅចន្លោះ $45$ និង $75$? ¦ What percentage of the observations is between $45$ and $75$?
@@ -2836,7 +2858,7 @@ l ដោយ $95\%$ នៃការអង្កេតទាំងអស់ស្�
 k3 $\mu\pm3\sigma=(\mu-3\sigma,\ \mu+3\sigma)$
 L =(60-3\times5,\ 60+3\times5)=(45,\ 75)
 l ដោយ $99.73\%$ នៃការអង្កេតទាំងអស់ស្ថិតនៅចន្លោះ $(\mu-3\sigma,\ \mu+3\sigma)$ ដូចនេះ $99.73\%$ នៃការអង្កេតស្ថិតនៅចន្លោះ $45$ និង $75$។ ¦ $99.73\%$ of all the observations are in $(\mu-3\sigma,\ \mu+3\sigma)$, so $99.73\%$ of the observations are between $45$ and $75$.
-do - ប្រាក់ចំណូលប្រចាំខែរបស់បុគ្គលិកលក់កុំព្យូទ័ររបស់ក្រុមហ៊ុនមួយប្រហាក់ប្រហែលបំណែងចែកណរម៉ាល់ដែលមានមធ្យមស្មើនឹង $75$ ពាន់រៀលនិងមានគំលាតស្តង់ដាស្មើនឹង $6$ ពាន់រៀល។ ¦ The monthly incomes of the computer sellers of a company are close to a normal distribution with mean $75$ thousand riels and standard deviation $6$ thousand riels.
+do - ប្រាក់ចំណូលប្រចាំខែរបស់បុគ្គលិកលក់កុំព្យូទ័ររបស់ក្រុមហ៊ុនមួយប្រហាក់ប្រហែលបំណែងចែកណរម៉ាល់ដែលមានមធ្យមស្មើនឹង $75$ ពាន់រៀលនិងមានគម្លាតស្តង់ដាស្មើនឹង $6$ ពាន់រៀល។ ¦ The monthly incomes of the computer sellers of a company are close to a normal distribution with mean $75$ thousand riels and standard deviation $6$ thousand riels.
 - តើប្រាក់ចំណូលប្រហែល $68\%$ ស្ថិតនៅចន្លោះចំនួនប៉ុន្មានពាន់រៀល? ¦ Between which numbers of thousand riels are about $68\%$ of the incomes?
 - តើប្រាក់ចំណូលប្រហែល $95\%$ ស្ថិតនៅចន្លោះចំនួនប៉ុន្មានពាន់រៀល? ¦ Between which numbers of thousand riels are about $95\%$ of the incomes?
 - តើប្រាក់ចំណូលប្រហែល $99.73\%$ ស្ថិតនៅចន្លោះចំនួនប៉ុន្មានពាន់រៀល? ¦ Between which numbers of thousand riels are about $99.73\%$ of the incomes?
@@ -2845,12 +2867,12 @@ h1 2 ប្រូបាបដែលស្ថិតនៅក្រោមខ្ស
 p – ផ្ទៃក្រឡាដែលស្ថិតនៅក្រោមខ្សែកោងណរម៉ាល់ផ្នែកឆូតគឺ $X\gt\mu$ ស្មើនឹង $50\%$ នៃផ្ទៃក្រឡាទាំងអស់ ឬមានប្រូបាបស្មើនឹង $0.5$។ ¦ – The shaded area under the normal curve, $X\gt\mu$, is $50\%$ of the whole area, or has the probability $0.5$.
 p – ផ្ទៃក្រឡាដែលស្ថិតនៅក្រោមខ្សែកោងណរម៉ាល់ផ្នែកមិនឆូតគឺ $X\lt\mu$ ស្មើនឹង $50\%$ នៃផ្ទៃក្រឡាទាំងអស់ ឬមានប្រូបាបស្មើនឹង $0.5$។ ¦ – The area under the normal curve that is not shaded, $X\lt\mu$, is $50\%$ of the whole area, or has the probability $0.5$.
 @f4
-p ដើម្បីងាយស្រួលក្នុងការគណនាប្រូបាបដែលស្ថិតនៅក្រោមខ្សែកោងណរម៉ាល់ គេបង្កើតអ័ក្សថ្មីមួយទៀតដែលមានអថេរហៅថា **អថេរណរម៉ាល់ស្តង់ដា** ដោយកំណត់យក $0$ នៅចំតម្លៃ $\mu$ ហើយមួយឯកតាស្មើនឹងមួយគំលាតស្តង់ដា $\sigma$។ ¦ To make it easy to calculate probabilities under the normal curve, we use a new axis with a variable called the **standard normal variable**: $0$ is put at the value $\mu$, and one unit is one standard deviation $\sigma$.
+p ដើម្បីងាយស្រួលក្នុងការគណនាប្រូបាបដែលស្ថិតនៅក្រោមខ្សែកោងណរម៉ាល់ គេបង្កើតអ័ក្សថ្មីមួយទៀតដែលមានអថេរហៅថា **អថេរណរម៉ាល់ស្តង់ដា** ដោយកំណត់យក $0$ នៅចំតម្លៃ $\mu$ ហើយមួយឯកតាស្មើនឹងមួយគម្លាតស្តង់ដា $\sigma$។ ¦ To make it easy to calculate probabilities under the normal curve, we use a new axis with a variable called the **standard normal variable**: $0$ is put at the value $\mu$, and one unit is one standard deviation $\sigma$.
 p គេបាន $z=0$ , $z=1$ , $z=2$ និង $z=3$ គេសិក្សាតែចន្លោះពី $-3$ ទៅ $3$ ប៉ុណ្ណោះ។ ¦ We get $z=0$ , $z=1$ , $z=2$ and $z=3$. We only study the interval from $-3$ to $3$.
 @f5
 @f6
-box បើគេស្គាល់តម្លៃនៃអថេរ $X$ នោះគេអាចរកតម្លៃនៃអថេរណរម៉ាល់ស្តង់ដា $Z$ បានតាមរូបមន្តបំលែង $Z=\frac{X-\mu}{\sigma}$ ដែល $\mu$ ជាមធ្យមនៃបំណែងចែក ហើយ $\sigma$ ជាគំលាតស្តង់ដានៃបំណែងចែក។ ¦ If we know the value of the variable $X$, we can find the value of the standard normal variable $Z$ with the formula $Z=\frac{X-\mu}{\sigma}$, where $\mu$ is the mean of the distribution and $\sigma$ is the standard deviation of the distribution.
-ex - ប្រាក់ចំណូលប្រចាំឆ្នាំសម្រាប់ប្រធានក្រុមហ៊ុនតាមផ្នែកទាំងអស់របស់ក្រុមហ៊ុនមួយជាបំណែងចែកណរម៉ាល់ ដែលមានមធ្យមស្មើនឹង $1000$ ពាន់រៀលនិងគំលាតស្តង់ដាស្មើនឹង $100$ ពាន់រៀល។ ¦ The yearly incomes of all the heads of section of a company have a normal distribution with mean $1000$ thousand riels and standard deviation $100$ thousand riels.
+box បើគេស្គាល់តម្លៃនៃអថេរ $X$ នោះគេអាចរកតម្លៃនៃអថេរណរម៉ាល់ស្តង់ដា $Z$ បានតាមរូបមន្តបំលែង $Z=\frac{X-\mu}{\sigma}$ ដែល $\mu$ ជាមធ្យមនៃបំណែងចែក ហើយ $\sigma$ ជាគម្លាតស្តង់ដានៃបំណែងចែក។ ¦ If we know the value of the variable $X$, we can find the value of the standard normal variable $Z$ with the formula $Z=\frac{X-\mu}{\sigma}$, where $\mu$ is the mean of the distribution and $\sigma$ is the standard deviation of the distribution.
+ex - ប្រាក់ចំណូលប្រចាំឆ្នាំសម្រាប់ប្រធានក្រុមហ៊ុនតាមផ្នែកទាំងអស់របស់ក្រុមហ៊ុនមួយជាបំណែងចែកណរម៉ាល់ ដែលមានមធ្យមស្មើនឹង $1000$ ពាន់រៀលនិងគម្លាតស្តង់ដាស្មើនឹង $100$ ពាន់រៀល។ ¦ The yearly incomes of all the heads of section of a company have a normal distribution with mean $1000$ thousand riels and standard deviation $100$ thousand riels.
 - គណនាប្រូបាបដែលគេនឹងជ្រើសរើសបានប្រធានក្រុមតាមផ្នែកដែលមានប្រាក់ចំណូលប្រចាំឆ្នាំនៅចន្លោះ $790$ ពាន់រៀលនិង $1000$ ពាន់រៀល។ ¦ Calculate the probability of choosing a head of section whose yearly income is between $790$ thousand riels and $1000$ thousand riels.
 - គណនាប្រូបាបដែលគេជ្រើសរើសបានប្រធានក្រុមតាមផ្នែកមានប្រាក់ចំណូលតិចជាង $790$ ពាន់រៀល។ ¦ Calculate the probability of choosing a head of section whose income is less than $790$ thousand riels.
 ans
@@ -2861,7 +2883,7 @@ L P(-2.10\lt Z\lt 0)=0.4821
 @f7
 l ដូចនេះ ប្រូបាបដែលជ្រើសរើសបានប្រធានក្រុមតាមផ្នែកដែលមានប្រាក់ចំណូលប្រចាំឆ្នាំចន្លោះ $790$ ពាន់រៀលនិង $1000$ ពាន់រៀលស្មើនឹង $0.4821$។ ¦ So the probability of choosing a head of section whose yearly income is between $790$ thousand riels and $1000$ thousand riels is $0.4821$.
 k2 ប្រូបាបដែលជ្រើសរើសបានប្រធានក្រុមតាមផ្នែកដែលមានប្រាក់ចំណូលតិចជាង $790$ ពាន់រៀលស្មើនឹង $0.5-0.4821=0.0179$។ ¦ The probability of choosing a head of section whose income is less than $790$ thousand riels is $0.5-0.4821=0.0179$.
-note អថេរណរម៉ាល់ស្តង់ដា គឺជាអថេរណរម៉ាល់ដែលមានមធ្យមស្មើនឹង $0$ និងមានគំលាតស្តង់ដានឹង $1$។ ¦ The standard normal variable is the normal variable with mean $0$ and standard deviation $1$.
+note អថេរណរម៉ាល់ស្តង់ដា គឺជាអថេរណរម៉ាល់ដែលមានមធ្យមស្មើនឹង $0$ និងមានគម្លាតស្តង់ដានឹង $1$។ ¦ The standard normal variable is the normal variable with mean $0$ and standard deviation $1$.
 p ដូចនេះ បើ $Z$ ជាអថេរណរម៉ាល់ស្តង់ដា នោះគេសរសេរ $Z$ ជាអថេរនៃ $N(0,\ 1)$។ ¦ So if $Z$ is the standard normal variable, we write that $Z$ is a variable of $N(0,\ 1)$.
 p មើលតម្លៃ $Z$ នៅក្នុងតារាងខាងចុងជំពូក៖ ជាឧទាហរណ៍ $Z=1.43$ ¦ Read the value of $Z$ in the table at the end of the chapter. For example $Z=1.43$
 // book: row 1.43
@@ -2885,7 +2907,7 @@ model - បើ $X$ ជាអថេរនៃ $N(10,\ 25)$។ គណនាប្�
 - $P(X\lt 6)$
 - $P(6\lt X\lt 12)$។ ¦ $P(6\lt X\lt 12)$.
 ans
-k1 គេត្រូវបំលែងអថេរណរម៉ាល់ $X$ ឱ្យទៅជាអថេរណរម៉ាល់ស្តង់ដា $Z$។ ¦ We change the normal variable $X$ into the standard normal variable $Z$.
+k1 គេត្រូវបំប្លែងអថេរណរម៉ាល់ $X$ ឱ្យទៅជាអថេរណរម៉ាល់ស្តង់ដា $Z$។ ¦ We change the normal variable $X$ into the standard normal variable $Z$.
 l បើ $X$ ជាអថេរនៃ $N(10,\ 25)$ ដែល $\mu=10$ និង $\sigma^2=25$ ឬ $\sigma=5$ ¦ $X$ is a variable of $N(10,\ 25)$ with $\mu=10$ and $\sigma^2=25$, or $\sigma=5$
 l គេបាន $Z=\frac{X-10}{5}$ ¦ We get $Z=\frac{X-10}{5}$
 l $P(X\gt 12)=P\left(\frac{X-10}{5}\gt\frac{12-10}{5}\right)$ (លក្ខណៈវិសមភាព) ¦ $P(X\gt 12)=P\left(\frac{X-10}{5}\gt\frac{12-10}{5}\right)$ (property of inequalities)
@@ -2923,7 +2945,7 @@ L =0.7357
 l ដូចនេះ $a=-0.63$។ ¦ So $a=-0.63$.
 @f9
 // book: N(100, σ)
-ex 2 បើ $X$ ជាអថេរនៃ $N(100,\ \sigma^2)$ និង $P(X\lt 106)=0.8849$។ គណនាគំលាតស្តង់ដា $\sigma$។ ¦ $X$ is a variable of $N(100,\ \sigma^2)$ and $P(X\lt 106)=0.8849$. Calculate the standard deviation $\sigma$.
+ex 2 បើ $X$ ជាអថេរនៃ $N(100,\ \sigma^2)$ និង $P(X\lt 106)=0.8849$។ គណនាគម្លាតស្តង់ដា $\sigma$។ ¦ $X$ is a variable of $N(100,\ \sigma^2)$ and $P(X\lt 106)=0.8849$. Calculate the standard deviation $\sigma$.
 ans
 L P(X\lt 106)=0.8849
 l គេបាន $P\left(\frac{X-100}{\sigma}\lt\frac{106-100}{\sigma}\right)=0.8849$ ¦ We get $P\left(\frac{X-100}{\sigma}\lt\frac{106-100}{\sigma}\right)=0.8849$
@@ -2932,7 +2954,7 @@ L P\left(Z\lt\frac{6}{\sigma}\right)=0.8849
 l ដោយ $P(Z\lt 1.2)=0.5+0.3849$ (តាមតារាង) ¦ We have $P(Z\lt 1.2)=0.5+0.3849$ (from the table)
 L =0.8849
 l គេបាន $\frac{6}{\sigma}=1.2$ នាំឱ្យ $\sigma=\frac{6}{1.2}=5$ ¦ We get $\frac{6}{\sigma}=1.2$, which gives $\sigma=\frac{6}{1.2}=5$
-l ដូចនេះ គំលាតស្តង់ដានៃបំណែងចែកស្មើនឹង $5$។ ¦ So the standard deviation of the distribution is $5$.
+l ដូចនេះ គម្លាតស្តង់ដានៃបំណែងចែកស្មើនឹង $5$។ ¦ So the standard deviation of the distribution is $5$.
 model - បើ $X$ ជាអថេរនៃ $N(\mu,\ \sigma^2)$ និង $P(X\gt 80)=0.0113$ , $P(X\gt 30)=0.9713$។ គណនាតម្លៃ $\mu$ និង $\sigma$។ ¦ $X$ is a variable of $N(\mu,\ \sigma^2)$ and $P(X\gt 80)=0.0113$ , $P(X\gt 30)=0.9713$. Calculate the values of $\mu$ and $\sigma$.
 ans $P(X\gt 80)=0.0113$
 l $P\left(\frac{X-\mu}{\sigma}\gt\frac{80-\mu}{\sigma}\right)=0.0113$ ដោយ $Z=\frac{X-\mu}{\sigma}$ ¦ $P\left(\frac{X-\mu}{\sigma}\gt\frac{80-\mu}{\sigma}\right)=0.0113$ with $Z=\frac{X-\mu}{\sigma}$
@@ -2958,8 +2980,8 @@ l $50=4.18\sigma$ នាំឱ្យ $\sigma=11.96$ ¦ $50=4.18\sigma$, which gi
 l $-30+\mu=1.9\sigma$ នាំឱ្យ $\mu=1.9\sigma+30$ ¦ $-30+\mu=1.9\sigma$, which gives $\mu=1.9\sigma+30$
 L =1.9(11.96)+30 ; =52.72
 l ដូចនេះ $\mu=52.72$ និង $\sigma=11.96$។ ¦ So $\mu=52.72$ and $\sigma=11.96$.
-do - បើ $X$ ជាអថេរនៃ $N(\mu,\ \sigma^2)$ ហើយ $P(X\lt 57.84)=0.9015$ , $P(X\gt 50)=0.4960$។ គណនាតម្លៃមធ្យម $\mu$ និងគំលាតស្តង់ដា $\sigma$។ ¦ $X$ is a variable of $N(\mu,\ \sigma^2)$ and $P(X\lt 57.84)=0.9015$ , $P(X\gt 50)=0.4960$. Calculate the mean value $\mu$ and the standard deviation $\sigma$.
-sum បើអថេរចៃដន្យ $X$ មានអនុគមន៍ដង់ស៊ីតេប្រូបាប $f(x)$ ដែល $f(x)=\dfrac{e^{\frac{-(x-\mu)^2}{2\sigma^2}}}{\sigma\sqrt{2\pi}}$ ហើយ $x\in(-\infty,\ +\infty)$ នោះគេថាអថេរ $X$ ជាអថេរចៃដន្យនៃបំណែងចែកណរម៉ាល់ដែលមានមធ្យម $\mu$ និងមានគំលាតស្តង់ដា $\sigma$។ ¦ If a random variable $X$ has the probability density function $f(x)$ with $f(x)=\dfrac{e^{\frac{-(x-\mu)^2}{2\sigma^2}}}{\sigma\sqrt{2\pi}}$ and $x\in(-\infty,\ +\infty)$, then $X$ is called a random variable of the normal distribution with mean $\mu$ and standard deviation $\sigma$. || មានផ្ទៃក្រឡាប្រហែល $68\%$ នៃផ្ទៃក្រឡាទាំងអស់ ស្ថិតនៅក្រោមខ្សែកោងណរម៉ាល់ចន្លោះ $\pm\sigma$ ពីមធ្យម គេសរសេរ $\mu\pm\sigma=(\mu-\sigma,\ \mu+\sigma)$។ ¦ About $68\%$ of the whole area is under the normal curve within $\pm\sigma$ of the mean. We write $\mu\pm\sigma=(\mu-\sigma,\ \mu+\sigma)$. || មានផ្ទៃក្រឡាប្រហែល $95\%$ នៃផ្ទៃក្រឡាទាំងអស់ ស្ថិតនៅក្រោមខ្សែកោងណរម៉ាល់ចន្លោះ $\pm2\sigma$ ពីមធ្យម គេសរសេរ $\mu\pm2\sigma=(\mu-2\sigma,\ \mu+2\sigma)$។ ¦ About $95\%$ of the whole area is under the normal curve within $\pm2\sigma$ of the mean. We write $\mu\pm2\sigma=(\mu-2\sigma,\ \mu+2\sigma)$. || មានផ្ទៃក្រឡាប្រហែល $99.73\%$ នៃផ្ទៃក្រឡាទាំងអស់ ស្ថិតនៅក្រោមខ្សែកោងណរម៉ាល់ចន្លោះ $\pm3\sigma$ ពីមធ្យម គេសរសេរ $\mu\pm3\sigma=(\mu-3\sigma,\ \mu+3\sigma)$។ ¦ About $99.73\%$ of the whole area is under the normal curve within $\pm3\sigma$ of the mean. We write $\mu\pm3\sigma=(\mu-3\sigma,\ \mu+3\sigma)$. || រូបមន្ត $Z=\frac{X-\mu}{\sigma}$ ជារូបមន្តសម្រាប់ប្តូរពីអ័ក្សអថេរណរម៉ាល់ $X$ ទៅអ័ក្សអថេរណរម៉ាល់ស្តង់ដា $Z$ ពេលណាគេឱ្យតម្លៃនៃអថេរណរម៉ាល់ $X$។ $Z$ ហៅថាអថេរណរម៉ាល់ស្តង់ដា។ ¦ The formula $Z=\frac{X-\mu}{\sigma}$ changes from the axis of the normal variable $X$ to the axis of the standard normal variable $Z$ when the value of the normal variable $X$ is given. $Z$ is called the standard normal variable.
+do - បើ $X$ ជាអថេរនៃ $N(\mu,\ \sigma^2)$ ហើយ $P(X\lt 57.84)=0.9015$ , $P(X\gt 50)=0.4960$។ គណនាតម្លៃមធ្យម $\mu$ និងគម្លាតស្តង់ដា $\sigma$។ ¦ $X$ is a variable of $N(\mu,\ \sigma^2)$ and $P(X\lt 57.84)=0.9015$ , $P(X\gt 50)=0.4960$. Calculate the mean value $\mu$ and the standard deviation $\sigma$.
+sum បើអថេរចៃដន្យ $X$ មានអនុគមន៍ដង់ស៊ីតេប្រូបាប $f(x)$ ដែល $f(x)=\dfrac{e^{\frac{-(x-\mu)^2}{2\sigma^2}}}{\sigma\sqrt{2\pi}}$ ហើយ $x\in(-\infty,\ +\infty)$ នោះគេថាអថេរ $X$ ជាអថេរចៃដន្យនៃបំណែងចែកណរម៉ាល់ដែលមានមធ្យម $\mu$ និងមានគម្លាតស្តង់ដា $\sigma$។ ¦ If a random variable $X$ has the probability density function $f(x)$ with $f(x)=\dfrac{e^{\frac{-(x-\mu)^2}{2\sigma^2}}}{\sigma\sqrt{2\pi}}$ and $x\in(-\infty,\ +\infty)$, then $X$ is called a random variable of the normal distribution with mean $\mu$ and standard deviation $\sigma$. || មានផ្ទៃក្រឡាប្រហែល $68\%$ នៃផ្ទៃក្រឡាទាំងអស់ ស្ថិតនៅក្រោមខ្សែកោងណរម៉ាល់ចន្លោះ $\pm\sigma$ ពីមធ្យម គេសរសេរ $\mu\pm\sigma=(\mu-\sigma,\ \mu+\sigma)$។ ¦ About $68\%$ of the whole area is under the normal curve within $\pm\sigma$ of the mean. We write $\mu\pm\sigma=(\mu-\sigma,\ \mu+\sigma)$. || មានផ្ទៃក្រឡាប្រហែល $95\%$ នៃផ្ទៃក្រឡាទាំងអស់ ស្ថិតនៅក្រោមខ្សែកោងណរម៉ាល់ចន្លោះ $\pm2\sigma$ ពីមធ្យម គេសរសេរ $\mu\pm2\sigma=(\mu-2\sigma,\ \mu+2\sigma)$។ ¦ About $95\%$ of the whole area is under the normal curve within $\pm2\sigma$ of the mean. We write $\mu\pm2\sigma=(\mu-2\sigma,\ \mu+2\sigma)$. || មានផ្ទៃក្រឡាប្រហែល $99.73\%$ នៃផ្ទៃក្រឡាទាំងអស់ ស្ថិតនៅក្រោមខ្សែកោងណរម៉ាល់ចន្លោះ $\pm3\sigma$ ពីមធ្យម គេសរសេរ $\mu\pm3\sigma=(\mu-3\sigma,\ \mu+3\sigma)$។ ¦ About $99.73\%$ of the whole area is under the normal curve within $\pm3\sigma$ of the mean. We write $\mu\pm3\sigma=(\mu-3\sigma,\ \mu+3\sigma)$. || រូបមន្ត $Z=\frac{X-\mu}{\sigma}$ ជារូបមន្តសម្រាប់ប្តូរពីអ័ក្សអថេរណរម៉ាល់ $X$ ទៅអ័ក្សអថេរណរម៉ាល់ស្តង់ដា $Z$ ពេលណាគេឱ្យតម្លៃនៃអថេរណរម៉ាល់ $X$។ $Z$ ហៅថាអថេរណរម៉ាល់ស្តង់ដា។ ¦ The formula $Z=\frac{X-\mu}{\sigma}$ changes from the axis of the normal variable $X$ to the axis of the standard normal variable $Z$ when the value of the normal variable $X$ is given. $Z$ is called the standard normal variable.
 p **តារាងបំណែងចែកណរម៉ាល់ស្តង់ដា** ¦ **Table of the standard normal distribution**
 p ផ្ទៃក្រឡាស្ថិតនៅក្រោមខ្សែកោងណរម៉ាល់ ¦ Area under the normal curve
 p ឧទាហរណ៍៖ បើ $z=1.96$ នោះ $P(0$ ដល់ $z)=0.4750$ ¦ Example: if $z=1.96$ then $P(0$ to $z)=0.4750$
@@ -2967,8 +2989,8 @@ p ឧទាហរណ៍៖ បើ $z=1.96$ នោះ $P(0$ ដល់ $z)=0.4750$
 @z1
 @z2
 q
-* ប្រាក់ខែជាមធ្យមរបស់បុគ្គលិកក្រុមហ៊ុនមួយស្មើនឹង $250$ ដុល្លា និងមានគំលាតស្តង់ដាស្មើនឹង $10$ ដុល្លា។ គេដឹងថាបំណែងចែកប្រាក់ខែរបស់បុគ្គលិកទាំងអស់ តាមបំណែងចែកណរម៉ាល់។ តើមានប៉ុន្មានភាគរយនៃប្រាក់ចំណូលរបស់បុគ្គលិក ដែលមានប្រាក់ចំណូលច្រើនជាង $275$ ដុល្លា? ¦ The mean salary of the staff of a company is $250$ dollars and the standard deviation is $10$ dollars. The salaries of all the staff have a normal distribution. What percentage of the staff have an income of more than $275$ dollars?
-* ប្រាក់កម្រៃជើងសារប្រចាំឆ្នាំរបស់អ្នកលក់ម៉ាស៊ីនភ្លើងម្នាក់គិតជាមធ្យមស្មើនឹង $400$ ដុល្លានិងមានគំលាតស្តង់ដាស្មើនឹង $50$ ដុល្លា។ បើប្រាក់កម្រៃជើងសារប្រចាំឆ្នាំតាមបំណែងចែកណរម៉ាល់ តើមានប៉ុន្មានភាគរយដែលអ្នកលក់នោះរកបាននៅចន្លោះ $320$ ដុល្លានិង $420$ ដុល្លា។ ¦ The yearly commission of a seller of generators has mean $400$ dollars and standard deviation $50$ dollars. If the yearly commission has a normal distribution, what is the percentage that the seller earns between $320$ dollars and $420$ dollars?
+* ប្រាក់ខែជាមធ្យមរបស់បុគ្គលិកក្រុមហ៊ុនមួយស្មើនឹង $250$ ដុល្លារ និងមានគម្លាតស្តង់ដាស្មើនឹង $10$ ដុល្លារ។ គេដឹងថាបំណែងចែកប្រាក់ខែរបស់បុគ្គលិកទាំងអស់ តាមបំណែងចែកណរម៉ាល់។ តើមានប៉ុន្មានភាគរយនៃប្រាក់ចំណូលរបស់បុគ្គលិក ដែលមានប្រាក់ចំណូលច្រើនជាង $275$ ដុល្លារ? ¦ The mean salary of the staff of a company is $250$ dollars and the standard deviation is $10$ dollars. The salaries of all the staff have a normal distribution. What percentage of the staff have an income of more than $275$ dollars?
+* ប្រាក់កម្រៃជើងសារប្រចាំឆ្នាំរបស់អ្នកលក់ម៉ាស៊ីនភ្លើងម្នាក់គិតជាមធ្យមស្មើនឹង $400$ ដុល្លារនិងមានគម្លាតស្តង់ដាស្មើនឹង $50$ ដុល្លារ។ បើប្រាក់កម្រៃជើងសារប្រចាំឆ្នាំតាមបំណែងចែកណរម៉ាល់ តើមានប៉ុន្មានភាគរយដែលអ្នកលក់នោះរកបាននៅចន្លោះ $320$ ដុល្លារនិង $420$ ដុល្លារ។ ¦ The yearly commission of a seller of generators has mean $400$ dollars and standard deviation $50$ dollars. If the yearly commission has a normal distribution, what is the percentage that the seller earns between $320$ dollars and $420$ dollars?
 * $X$ អថេរចៃដន្យនៃ $N(300,\ 25)$។ គណនា ¦ $X$ is a random variable of $N(300,\ 25)$. Calculate
 - $P(X\gt 305)$
 - $P(X\lt 291)$
@@ -3012,7 +3034,7 @@ p គណនាតម្លៃនៃ $c$៖ ¦ Calculate the value of $c$:
 - $z=-1.2$
 - $z=0.6$។ ¦ $z=0.6$.
 * បើ $X$ ជាអថេរនៃ $N(70,\ 25)$ គណនាតម្លៃ $a$ ដែល $P(|X-70|\lt a)=0.8$។ ¦ $X$ is a variable of $N(70,\ 25)$. Calculate the value of $a$ such that $P(|X-70|\lt a)=0.8$.
-* ពិន្ទុនៃការប្រឡងវិញ្ញាសារគណិតវិទ្យាក្នុងថ្នាក់រៀនមួយ តាមបំណែងចែកណរម៉ាល់ដែលមានមធ្យមស្មើនឹង $\mu$ និងមានគំលាតស្តង់ដាស្មើនឹង $\sigma$។ គេដឹងថា $10\%$ នៃសិស្សទាំងអស់បានពិន្ទុលើសពី $75$ ពិន្ទុ ហើយ $20\%$ នៃសិស្សទាំងអស់បានពិន្ទុតិចជាង $40$ ពិន្ទុ។ គណនាតម្លៃ $\mu$ និង $\sigma$។ ¦ The scores of a maths exam in a class have a normal distribution with mean $\mu$ and standard deviation $\sigma$. $10\%$ of all the students have more than $75$ points and $20\%$ of all the students have less than $40$ points. Calculate the values of $\mu$ and $\sigma$.
+* ពិន្ទុនៃការប្រឡងវិញ្ញាសាគណិតវិទ្យាក្នុងថ្នាក់រៀនមួយ តាមបំណែងចែកណរម៉ាល់ដែលមានមធ្យមស្មើនឹង $\mu$ និងមានគម្លាតស្តង់ដាស្មើនឹង $\sigma$។ គេដឹងថា $10\%$ នៃសិស្សទាំងអស់បានពិន្ទុលើសពី $75$ ពិន្ទុ ហើយ $20\%$ នៃសិស្សទាំងអស់បានពិន្ទុតិចជាង $40$ ពិន្ទុ។ គណនាតម្លៃ $\mu$ និង $\sigma$។ ¦ The scores of a maths exam in a class have a normal distribution with mean $\mu$ and standard deviation $\sigma$. $10\%$ of all the students have more than $75$ points and $20\%$ of all the students have less than $40$ points. Calculate the values of $\mu$ and $\sigma$.
 `({f1,f2,f3,f4,f5,f6,f7,f8,f9,f10,f11,f12,z1,z2}));
 }
 
@@ -3059,7 +3081,7 @@ q
 *
 p $\mu=250$ , $\sigma=10$
 L P(X\gt 275)=P\left(Z\gt\frac{275-250}{10}\right) ; =P(Z\gt 2.5) ; =0.5-0.4938=0.0062
-l ដូចនេះ មានបុគ្គលិក $0.62\%$ ដែលមានប្រាក់ចំណូលច្រើនជាង $275$ ដុល្លា។ ¦ So $0.62\%$ of the staff have an income of more than $275$ dollars.
+l ដូចនេះ មានបុគ្គលិក $0.62\%$ ដែលមានប្រាក់ចំណូលច្រើនជាង $275$ ដុល្លារ។ ¦ So $0.62\%$ of the staff have an income of more than $275$ dollars.
 *
 p $\mu=400$ , $\sigma=50$
 L P(320\lt X\lt 420) ; \small=P\left(\frac{320-400}{50}\lt Z\lt\frac{420-400}{50}\right) ; =P(-1.6\lt Z\lt 0.4) ; =0.4452+0.1554=0.6006
@@ -3257,7 +3279,7 @@ p នាំឱ្យ ¦ so
 L (\v{u}\times\v{v})\cdot\v{w}=(u_2v_3-u_3v_2)w_1 ; \quad-(u_1v_3-u_3v_1)w_2+(u_1v_2-u_2v_1)w_3 ; =u_2v_3w_1-u_3v_2w_1-u_1v_3w_2 ; \quad+u_3v_1w_2+u_1v_2w_3-u_2v_1w_3\quad(2)
 l តាម $(1)$ និង $(2)$ គេបាន៖ $\v{u}\cdot(\v{v}\times\v{w})=(\v{u}\times\v{v})\cdot\v{w}$។ ¦ From $(1)$ and $(2)$ we get: $\v{u}\cdot(\v{v}\times\v{w})=(\v{u}\times\v{v})\cdot\v{w}$.
 h1 3 បំណកស្រាយផលគុណនៃពីរវ៉ិចទ័រតាមបែបធរណីមាត្រ ¦ Geometric meaning of the product of two vectors
-box បើ $\v{u}$ និង $\v{v}$ ជាវ៉ិចទ័រមិនសូន្យនៅក្នុងលំហ និងតាង $\theta$ ជាមុំរវាង $\v{u}$ និង $\v{v}$ នោះគេបាន៖ ¦ If $\v{u}$ and $\v{v}$ are non-zero vectors in space and $\theta$ is the angle between $\v{u}$ and $\v{v}$, then: || **ក.** $\v{u}\times\v{v}$ អរតូកូណាល់ទៅនឹង $\v{u}$ ផង និង $\v{v}$ ផង។ ¦ **a.** $\v{u}\times\v{v}$ is orthogonal to $\v{u}$ and also to $\v{v}$. || **ខ.** $|\v{u}\times\v{v}|=|\v{u}|\cdot|\v{v}|\sin\theta$ ¦ **b.** $|\v{u}\times\v{v}|=|\v{u}|\cdot|\v{v}|\sin\theta$ || **គ.** បើ $\v{u}\times\v{v}=\v{0}$ នោះ $\v{u}$ និង $\v{v}$ ជាវ៉ិចទ័រកូលីនេអ៊ែនឹងគ្នា។ ¦ **c.** If $\v{u}\times\v{v}=\v{0}$, then $\v{u}$ and $\v{v}$ are collinear vectors. || **ឃ.** $|\v{u}\times\v{v}|=$ ផ្ទៃក្រឡារបស់ប្រលេឡូក្រាមដែលសង់លើវ៉ិចទ័រ $\v{u}$ និង $\v{v}$។ ¦ **d.** $|\v{u}\times\v{v}|=$ the area of the parallelogram built on the vectors $\v{u}$ and $\v{v}$. || **ង.** $\frac{1}{2}|\v{u}\times\v{v}|=$ ផ្ទៃក្រឡារបស់ត្រីកោណដែលសង់លើវ៉ិចទ័រ $\v{u}$ និង $\v{v}$។ ¦ **e.** $\frac{1}{2}|\v{u}\times\v{v}|=$ the area of the triangle built on the vectors $\v{u}$ and $\v{v}$.
+box បើ $\v{u}$ និង $\v{v}$ ខុសពីវ៉ិចទ័រសូន្យនៅក្នុងលំហ និង $\theta$ ជាមុំផ្គុំរវាង $\v{u}$ និង $\v{v}$ នោះគេបាន៖ ¦ If $\v{u}$ and $\v{v}$ are different from the zero vector in space and $\theta$ is the angle between $\v{u}$ and $\v{v}$, then: || **ក.** $\v{u}\times\v{v}$ អរតូកូណាល់ទៅនឹង $\v{u}$ ផង និង $\v{v}$ ផង។ ¦ **a.** $\v{u}\times\v{v}$ is orthogonal to $\v{u}$ and also to $\v{v}$. || **ខ.** $|\v{u}\times\v{v}|=|\v{u}|\cdot|\v{v}|\sin\theta$ ¦ **b.** $|\v{u}\times\v{v}|=|\v{u}|\cdot|\v{v}|\sin\theta$ || **គ.** បើ $\v{u}\times\v{v}=\v{0}$ នោះ $\v{u}$ និង $\v{v}$ ជាវ៉ិចទ័រកូលីនេអ៊ែនឹងគ្នា។ ¦ **c.** If $\v{u}\times\v{v}=\v{0}$, then $\v{u}$ and $\v{v}$ are collinear vectors. || **ឃ.** $|\v{u}\times\v{v}|=$ ផ្ទៃក្រឡារបស់ប្រលេឡូក្រាមដែលសង់លើវ៉ិចទ័រ $\v{u}$ និង $\v{v}$។ ¦ **d.** $|\v{u}\times\v{v}|=$ the area of the parallelogram built on the vectors $\v{u}$ and $\v{v}$. || **ង.** $\frac{1}{2}|\v{u}\times\v{v}|=$ ផ្ទៃក្រឡារបស់ត្រីកោណដែលសង់លើវ៉ិចទ័រ $\v{u}$ និង $\v{v}$។ ¦ **e.** $\frac{1}{2}|\v{u}\times\v{v}|=$ the area of the triangle built on the vectors $\v{u}$ and $\v{v}$.
 @f2
 lab ans សម្រាយបញ្ជាក់ ¦ Proof || ដោយគណនា $(\v{u}\times\v{v})\cdot\v{u}$ និង $(\v{u}\times\v{v})\cdot\v{v}$ ¦ We calculate $(\v{u}\times\v{v})\cdot\v{u}$ and $(\v{u}\times\v{v})\cdot\v{v}$
 // book: v = v1 i + v2 j + v2 k
@@ -3276,7 +3298,7 @@ L |\v{u}|\cdot|\v{v}|\sin\theta=|\v{u}||\v{v}|\sqrt{1-\cos^2\theta} ; =|\v{u}|\c
 l (ព្រោះ $\cos\theta=\frac{(\v{u}\cdot\v{v})}{(|\v{u}|\cdot|\v{v}|)}$) ¦ (because $\cos\theta=\frac{(\v{u}\cdot\v{v})}{(|\v{u}|\cdot|\v{v}|)}$)
 L =\sqrt{|\v{u}|^2|\v{v}|^2-(\v{u}\cdot\v{v})^2} ; \small=\sqrt{\begin{aligned}&(u_1^2+u_2^2+u_3^2)(v_1^2+v_2^2+v_3^2)\\&-(u_1v_1+u_2v_2+u_3v_3)^2\end{aligned}} ; \small=\sqrt{\begin{aligned}&(u_2v_3-u_3v_2)^2+(u_1v_3-u_3v_1)^2\\&+(u_1v_2-u_2v_1)^2\end{aligned}} ; =|\v{u}\times\v{v}|
 k3 ដោយប្រលេឡូក្រាមសង់លើវ៉ិចទ័រ $\v{u}$ និង $\v{v}$ ហើយ $\theta$ ជាមុំរវាង $\v{u}$ និង $\v{v}$ នោះគេបាន៖ ¦ The parallelogram is built on the vectors $\v{u}$ and $\v{v}$, and $\theta$ is the angle between $\v{u}$ and $\v{v}$, so:
-list កំពស់នៃប្រលេឡូក្រាម ស្មើ $|\v{v}|\cdot\sin\theta$ ¦ the height of the parallelogram is $|\v{v}|\cdot\sin\theta$ || ផ្ទៃក្រឡានៃប្រលេឡូក្រាម $S=|\v{u}||\v{v}|\sin\theta=|\v{u}\times\v{v}|$។ ¦ the area of the parallelogram is $S=|\v{u}||\v{v}|\sin\theta=|\v{u}\times\v{v}|$.
+list កម្ពស់នៃប្រលេឡូក្រាម ស្មើ $|\v{v}|\cdot\sin\theta$ ¦ the height of the parallelogram is $|\v{v}|\cdot\sin\theta$ || ផ្ទៃក្រឡានៃប្រលេឡូក្រាម $S=|\v{u}||\v{v}|\sin\theta=|\v{u}\times\v{v}|$។ ¦ the area of the parallelogram is $S=|\v{u}||\v{v}|\sin\theta=|\v{u}\times\v{v}|$.
 boxt វិបាក ¦ Consequences || **ក.** បើ $\v{n}$ ជាវ៉ិចទ័រឯកតា ហើយអរតូកូណាល់ទៅនឹង $\v{u}$ ផង និង $\v{v}$ ផង នោះ $\v{u}\times\v{v}=\pm|\v{u}\times\v{v}|\cdot\v{n}$។ ¦ **a.** If $\v{n}$ is a unit vector orthogonal to both $\v{u}$ and $\v{v}$, then $\v{u}\times\v{v}=\pm|\v{u}\times\v{v}|\cdot\v{n}$. || **ខ.** គេឃើញថា $\v{u}\times\v{v}$ និង $\v{v}\times\v{u}$ ជាវ៉ិចទ័រដែលកែងទៅនឹងប្លង់ដែលកំណត់ដោយ $\v{u}$ និង $\v{v}$។ ¦ **b.** We see that $\v{u}\times\v{v}$ and $\v{v}\times\v{u}$ are vectors perpendicular to the plane defined by $\v{u}$ and $\v{v}$.
 @f3
 model 1 ចំពោះវ៉ិចទ័រឯកតា $\v{i}$ , $\v{j}$ និង $\v{k}$ គេបាន៖ ¦ For the unit vectors $\v{i}$ , $\v{j}$ and $\v{k}$ we have:
@@ -3321,7 +3343,7 @@ p បើវ៉ិចទ័រ $\v{u}$ , $\v{v}$ និង $\v{w}$ មិនន�
 h2 5.3. ទ្រឹស្តីបទ $2$ (បំណកស្រាយផលគុណចម្រុះនៃបីវ៉ិចទ័រ) ¦ Theorem $2$ (meaning of the mixed product of three vectors)
 box មាឌ $V$ របស់ប្រលេពីប៉ែតដែលសង់លើវ៉ិចទ័រ $\v{u}$ , $\v{v}$ និង $\v{w}$ គឺ៖ $V=|\v{u}\cdot(\v{v}\times\v{w})|$ និងមាឌ $W$ របស់តេត្រាអែតគឺ៖ $W=\frac{|\v{u}\cdot(\v{v}\times\v{w})|}{6}$ បានន័យថា យកមាឌរបស់ប្រលេពីប៉ែតចែកនឹង $6$។ ¦ The volume $V$ of the parallelepiped built on the vectors $\v{u}$ , $\v{v}$ and $\v{w}$ is $V=|\v{u}\cdot(\v{v}\times\v{w})|$, and the volume $W$ of the tetrahedron is $W=\frac{|\v{u}\cdot(\v{v}\times\v{w})|}{6}$. It means: divide the volume of the parallelepiped by $6$.
 // book: the projection of the vector v × w on the vector u
-lab ans សម្រាយបញ្ជាក់ ¦ Proof || ដោយផ្ទៃក្រឡាបាត $=|\v{v}\times\v{w}|$ និងកំពស់របស់ប្រលេពីប៉ែតដែលបានមកពីចំណោលកែងរបស់វ៉ិចទ័រ $\v{u}$ មកលើវ៉ិចទ័រ $\v{v}\times\v{w}$ ដែលតាងដោយ $\v{u}'$ នោះមាឌរបស់ប្រលេពីប៉ែតគឺ $V=$ (កំពស់) $\times$ (ផ្ទៃក្រឡាបាត) ¦ The area of the base is $|\v{v}\times\v{w}|$, and the height of the parallelepiped comes from the orthogonal projection of the vector $\v{u}$ on the vector $\v{v}\times\v{w}$, written $\v{u}'$. So the volume of the parallelepiped is $V=$ (height) $\times$ (area of the base)
+lab ans សម្រាយបញ្ជាក់ ¦ Proof || ដោយផ្ទៃក្រឡាបាត $=|\v{v}\times\v{w}|$ និងកម្ពស់របស់ប្រលេពីប៉ែតដែលបានមកពីចំណោលកែងរបស់វ៉ិចទ័រ $\v{u}$ មកលើវ៉ិចទ័រ $\v{v}\times\v{w}$ ដែលតាងដោយ $\v{u}'$ នោះមាឌរបស់ប្រលេពីប៉ែតគឺ $V=$ (កម្ពស់) $\times$ (ផ្ទៃក្រឡាបាត) ¦ The area of the base is $|\v{v}\times\v{w}|$, and the height of the parallelepiped comes from the orthogonal projection of the vector $\v{u}$ on the vector $\v{v}\times\v{w}$, written $\v{u}'$. So the volume of the parallelepiped is $V=$ (height) $\times$ (area of the base)
 @f6
 L V=|\v{u}'||\v{v}\times\v{w}| ; V=|\v{u}'\cdot(\v{v}\times\v{w})|
 model - រកមាឌរបស់ប្រលេពីប៉ែតដែលមាន $\v{u}=3\v{i}-5\v{j}+\v{k}$ , $\v{v}=2\v{j}-2\v{k}$ និង $\v{w}=3\v{i}+\v{j}+\v{k}$ ជាជ្រុងជាប់។ ¦ Find the volume of the parallelepiped with $\v{u}=3\v{i}-5\v{j}+\v{k}$ , $\v{v}=2\v{j}-2\v{k}$ and $\v{w}=3\v{i}+\v{j}+\v{k}$ as adjacent edges.
@@ -3332,7 +3354,7 @@ note បើ $\v{u}\cdot(\v{v}\times\v{w})=\begin{vmatrix}u_1&u_2&u_3\\v_1&v_2&v_
 do - រកមាឌប្រលេពីប៉ែតដែលមានជ្រុងជាប់ $\v{u}$ , $\v{v}$ និង $\v{w}$ ដូចខាងក្រោម៖ ¦ Find the volume of the parallelepiped with the following adjacent edges $\v{u}$ , $\v{v}$ and $\v{w}$:
 - $\v{u}=\v{i}+\v{j}$ , $\v{v}=\v{j}+\v{k}$ , $\v{w}=\v{i}+\v{k}$
 - $\v{u}=(1,\ 3,\ 1)$ , $\v{v}=(0,\ 5,\ 5)$ , $\v{w}=(4,\ 0,\ 4)$
-sum បើ $\v{u}=u_1\v{i}+u_2\v{j}+u_3\v{k}$ និង $\v{v}=v_1\v{i}+v_2\v{j}+v_3\v{k}$ ជាវ៉ិចទ័រក្នុងលំហ។ ផលគុណនៃវ៉ិចទ័រ $\v{u}$ និង $\v{v}$ គឺជាវ៉ិចទ័រកំណត់ដោយ $\v{u}\times\v{v}=(u_2v_3-u_3v_2)\v{i}-(u_1v_3-u_3v_1)\v{j}+(u_1v_2-u_2v_1)\v{k}$។ ¦ Let $\v{u}=u_1\v{i}+u_2\v{j}+u_3\v{k}$ and $\v{v}=v_1\v{i}+v_2\v{j}+v_3\v{k}$ be vectors in space. The product of the vectors $\v{u}$ and $\v{v}$ is the vector given by $\v{u}\times\v{v}=(u_2v_3-u_3v_2)\v{i}-(u_1v_3-u_3v_1)\v{j}+(u_1v_2-u_2v_1)\v{k}$. || បើ $\v{u}$ , $\v{v}$ និង $\v{w}$ ជាវ៉ិចទ័រនៅក្នុងលំហ និង $c$ ជាចំនួនពិត នោះគេបាន៖ ¦ If $\v{u}$ , $\v{v}$ and $\v{w}$ are vectors in space and $c$ is a real number, then: || **ក.** $\v{u}\times\v{v}=-(\v{v}\times\v{u})$ ¦ **a.** $\v{u}\times\v{v}=-(\v{v}\times\v{u})$ || **ខ.** $\v{u}\times(\v{v}+\v{w})=(\v{u}\times\v{v})+(\v{u}\times\v{w})$ ¦ **b.** $\v{u}\times(\v{v}+\v{w})=(\v{u}\times\v{v})+(\v{u}\times\v{w})$ || **គ.** $c(\v{u}\times\v{v})=(c\v{u})\times\v{v}=\v{u}\times(c\v{v})$ ¦ **c.** $c(\v{u}\times\v{v})=(c\v{u})\times\v{v}=\v{u}\times(c\v{v})$ || **ឃ.** $\v{u}\times\v{0}=\v{0}\times\v{u}=\v{0}$ ¦ **d.** $\v{u}\times\v{0}=\v{0}\times\v{u}=\v{0}$ || **ង.** $\v{u}\times\v{u}=\v{0}$ ¦ **e.** $\v{u}\times\v{u}=\v{0}$ || **ច.** $\v{u}\cdot(\v{v}\times\v{w})=(\v{u}\times\v{v})\cdot\v{w}$។ ¦ **f.** $\v{u}\cdot(\v{v}\times\v{w})=(\v{u}\times\v{v})\cdot\v{w}$. || បើ $\v{u}$ និង $\v{v}$ ជាវ៉ិចទ័រមិនសូន្យនៅក្នុងលំហ និងតាង $\theta$ ជាមុំរវាង $\v{u}$ និង $\v{v}$ នោះគេបាន៖ ¦ If $\v{u}$ and $\v{v}$ are non-zero vectors in space and $\theta$ is the angle between $\v{u}$ and $\v{v}$, then: || **ក.** $\v{u}\times\v{v}$ អរតូកូណាល់ទៅនឹង $\v{u}$ ផង និង $\v{v}$ ផង។ ¦ **a.** $\v{u}\times\v{v}$ is orthogonal to $\v{u}$ and also to $\v{v}$. || **ខ.** $|\v{u}\times\v{v}|=|\v{u}|\cdot|\v{v}|\sin\theta$ ¦ **b.** $|\v{u}\times\v{v}|=|\v{u}|\cdot|\v{v}|\sin\theta$ || **គ.** បើ $\v{u}\times\v{v}=\v{0}$ នោះ $\v{u}$ និង $\v{v}$ ជាវ៉ិចទ័រកូលីនេអ៊ែនឹងគ្នា។ ¦ **c.** If $\v{u}\times\v{v}=\v{0}$, then $\v{u}$ and $\v{v}$ are collinear vectors. || **ឃ.** $|\v{u}\times\v{v}|=$ ផ្ទៃក្រឡារបស់ប្រលេឡូក្រាមដែលសង់លើវ៉ិចទ័រ $\v{u}$ និង $\v{v}$។ ¦ **d.** $|\v{u}\times\v{v}|=$ the area of the parallelogram built on the vectors $\v{u}$ and $\v{v}$. || **ង.** $\frac{1}{2}|\v{u}\times\v{v}|=$ ផ្ទៃក្រឡារបស់ត្រីកោណដែលសង់លើវ៉ិចទ័រ $\v{u}$ និង $\v{v}$។ ¦ **e.** $\frac{1}{2}|\v{u}\times\v{v}|=$ the area of the triangle built on the vectors $\v{u}$ and $\v{v}$. || គេមានវ៉ិចទ័រ $\v{u}$ , $\v{v}$ និង $\v{w}$ នៅក្នុងលំហ។ ផលគុណចម្រុះនៃ $\v{u}$ , $\v{v}$ និង $\v{w}$ តាមលំដាប់គឺជាចំនួនពិតដែលកំណត់ដោយ $\v{u}\cdot(\v{v}\times\v{w})$។ ¦ Let $\v{u}$ , $\v{v}$ and $\v{w}$ be vectors in space. The mixed product of $\v{u}$ , $\v{v}$ and $\v{w}$, in this order, is the real number given by $\v{u}\cdot(\v{v}\times\v{w})$. || បើគេមានវ៉ិចទ័រ $\v{u}=u_1\v{i}+u_2\v{j}+u_3\v{k}$ , $\v{v}=v_1\v{i}+v_2\v{j}+v_3\v{k}$ និង $\v{w}=w_1\v{i}+w_2\v{j}+w_3\v{k}$ នោះ $\v{u}\cdot(\v{v}\times\v{w})=\begin{vmatrix}u_1&u_2&u_3\\v_1&v_2&v_3\\w_1&w_2&w_3\end{vmatrix}$។ ¦ If $\v{u}=u_1\v{i}+u_2\v{j}+u_3\v{k}$ , $\v{v}=v_1\v{i}+v_2\v{j}+v_3\v{k}$ and $\v{w}=w_1\v{i}+w_2\v{j}+w_3\v{k}$, then $\v{u}\cdot(\v{v}\times\v{w})=\begin{vmatrix}u_1&u_2&u_3\\v_1&v_2&v_3\\w_1&w_2&w_3\end{vmatrix}$. || មាឌ $V$ របស់ប្រលេពីប៉ែតដែលសង់លើវ៉ិចទ័រ $\v{u}$ , $\v{v}$ និង $\v{w}$ គឺ $V=|\v{u}\cdot(\v{v}\times\v{w})|$ និងមាឌ $W$ របស់តេត្រាអែតគឺ៖ $W=\frac{|\v{u}\cdot(\v{v}\times\v{w})|}{6}$ បានន័យថា យកមាឌរបស់ប្រលេពីប៉ែតចែកនឹង $6$។ ¦ The volume $V$ of the parallelepiped built on the vectors $\v{u}$ , $\v{v}$ and $\v{w}$ is $V=|\v{u}\cdot(\v{v}\times\v{w})|$, and the volume $W$ of the tetrahedron is $W=\frac{|\v{u}\cdot(\v{v}\times\v{w})|}{6}$. It means: divide the volume of the parallelepiped by $6$.
+sum បើ $\v{u}=u_1\v{i}+u_2\v{j}+u_3\v{k}$ និង $\v{v}=v_1\v{i}+v_2\v{j}+v_3\v{k}$ ជាវ៉ិចទ័រក្នុងលំហ។ ផលគុណនៃវ៉ិចទ័រ $\v{u}$ និង $\v{v}$ គឺជាវ៉ិចទ័រកំណត់ដោយ $\v{u}\times\v{v}=(u_2v_3-u_3v_2)\v{i}-(u_1v_3-u_3v_1)\v{j}+(u_1v_2-u_2v_1)\v{k}$។ ¦ Let $\v{u}=u_1\v{i}+u_2\v{j}+u_3\v{k}$ and $\v{v}=v_1\v{i}+v_2\v{j}+v_3\v{k}$ be vectors in space. The product of the vectors $\v{u}$ and $\v{v}$ is the vector given by $\v{u}\times\v{v}=(u_2v_3-u_3v_2)\v{i}-(u_1v_3-u_3v_1)\v{j}+(u_1v_2-u_2v_1)\v{k}$. || បើ $\v{u}$ , $\v{v}$ និង $\v{w}$ ជាវ៉ិចទ័រនៅក្នុងលំហ និង $c$ ជាចំនួនពិត នោះគេបាន៖ ¦ If $\v{u}$ , $\v{v}$ and $\v{w}$ are vectors in space and $c$ is a real number, then: || **ក.** $\v{u}\times\v{v}=-(\v{v}\times\v{u})$ ¦ **a.** $\v{u}\times\v{v}=-(\v{v}\times\v{u})$ || **ខ.** $\v{u}\times(\v{v}+\v{w})=(\v{u}\times\v{v})+(\v{u}\times\v{w})$ ¦ **b.** $\v{u}\times(\v{v}+\v{w})=(\v{u}\times\v{v})+(\v{u}\times\v{w})$ || **គ.** $c(\v{u}\times\v{v})=(c\v{u})\times\v{v}=\v{u}\times(c\v{v})$ ¦ **c.** $c(\v{u}\times\v{v})=(c\v{u})\times\v{v}=\v{u}\times(c\v{v})$ || **ឃ.** $\v{u}\times\v{0}=\v{0}\times\v{u}=\v{0}$ ¦ **d.** $\v{u}\times\v{0}=\v{0}\times\v{u}=\v{0}$ || **ង.** $\v{u}\times\v{u}=\v{0}$ ¦ **e.** $\v{u}\times\v{u}=\v{0}$ || **ច.** $\v{u}\cdot(\v{v}\times\v{w})=(\v{u}\times\v{v})\cdot\v{w}$។ ¦ **f.** $\v{u}\cdot(\v{v}\times\v{w})=(\v{u}\times\v{v})\cdot\v{w}$. || បើ $\v{u}$ និង $\v{v}$ ខុសពីវ៉ិចទ័រសូន្យនៅក្នុងលំហ និងតាង $\theta$ ជាមុំរវាង $\v{u}$ និង $\v{v}$ នោះគេបាន៖ ¦ If $\v{u}$ and $\v{v}$ are different from the zero vector in space and $\theta$ is the angle between $\v{u}$ and $\v{v}$, then: || **ក.** $\v{u}\times\v{v}$ អរតូកូណាល់ទៅនឹង $\v{u}$ ផង និង $\v{v}$ ផង។ ¦ **a.** $\v{u}\times\v{v}$ is orthogonal to $\v{u}$ and also to $\v{v}$. || **ខ.** $|\v{u}\times\v{v}|=|\v{u}|\cdot|\v{v}|\sin\theta$ ¦ **b.** $|\v{u}\times\v{v}|=|\v{u}|\cdot|\v{v}|\sin\theta$ || **គ.** បើ $\v{u}\times\v{v}=\v{0}$ នោះ $\v{u}$ និង $\v{v}$ ជាវ៉ិចទ័រកូលីនេអ៊ែនឹងគ្នា។ ¦ **c.** If $\v{u}\times\v{v}=\v{0}$, then $\v{u}$ and $\v{v}$ are collinear vectors. || **ឃ.** $|\v{u}\times\v{v}|=$ ផ្ទៃក្រឡារបស់ប្រលេឡូក្រាមដែលសង់លើវ៉ិចទ័រ $\v{u}$ និង $\v{v}$។ ¦ **d.** $|\v{u}\times\v{v}|=$ the area of the parallelogram built on the vectors $\v{u}$ and $\v{v}$. || **ង.** $\frac{1}{2}|\v{u}\times\v{v}|=$ ផ្ទៃក្រឡារបស់ត្រីកោណដែលសង់លើវ៉ិចទ័រ $\v{u}$ និង $\v{v}$។ ¦ **e.** $\frac{1}{2}|\v{u}\times\v{v}|=$ the area of the triangle built on the vectors $\v{u}$ and $\v{v}$. || គេមានវ៉ិចទ័រ $\v{u}$ , $\v{v}$ និង $\v{w}$ នៅក្នុងលំហ។ ផលគុណចម្រុះនៃ $\v{u}$ , $\v{v}$ និង $\v{w}$ តាមលំដាប់គឺជាចំនួនពិតដែលកំណត់ដោយ $\v{u}\cdot(\v{v}\times\v{w})$។ ¦ Let $\v{u}$ , $\v{v}$ and $\v{w}$ be vectors in space. The mixed product of $\v{u}$ , $\v{v}$ and $\v{w}$, in this order, is the real number given by $\v{u}\cdot(\v{v}\times\v{w})$. || បើគេមានវ៉ិចទ័រ $\v{u}=u_1\v{i}+u_2\v{j}+u_3\v{k}$ , $\v{v}=v_1\v{i}+v_2\v{j}+v_3\v{k}$ និង $\v{w}=w_1\v{i}+w_2\v{j}+w_3\v{k}$ នោះ $\v{u}\cdot(\v{v}\times\v{w})=\begin{vmatrix}u_1&u_2&u_3\\v_1&v_2&v_3\\w_1&w_2&w_3\end{vmatrix}$។ ¦ If $\v{u}=u_1\v{i}+u_2\v{j}+u_3\v{k}$ , $\v{v}=v_1\v{i}+v_2\v{j}+v_3\v{k}$ and $\v{w}=w_1\v{i}+w_2\v{j}+w_3\v{k}$, then $\v{u}\cdot(\v{v}\times\v{w})=\begin{vmatrix}u_1&u_2&u_3\\v_1&v_2&v_3\\w_1&w_2&w_3\end{vmatrix}$. || មាឌ $V$ របស់ប្រលេពីប៉ែតដែលសង់លើវ៉ិចទ័រ $\v{u}$ , $\v{v}$ និង $\v{w}$ គឺ $V=|\v{u}\cdot(\v{v}\times\v{w})|$ និងមាឌ $W$ របស់តេត្រាអែតគឺ៖ $W=\frac{|\v{u}\cdot(\v{v}\times\v{w})|}{6}$ បានន័យថា យកមាឌរបស់ប្រលេពីប៉ែតចែកនឹង $6$។ ¦ The volume $V$ of the parallelepiped built on the vectors $\v{u}$ , $\v{v}$ and $\v{w}$ is $V=|\v{u}\cdot(\v{v}\times\v{w})|$, and the volume $W$ of the tetrahedron is $W=\frac{|\v{u}\cdot(\v{v}\times\v{w})|}{6}$. It means: divide the volume of the parallelepiped by $6$.
 q
 * រកផលគុណនៃវ៉ិចទ័រឯកតា រួចគូសរូបតាង ¦ Find the products of the unit vectors, then draw a figure for each
 - $\v{j}\times\v{i}$
@@ -3534,33 +3556,33 @@ p នាំឱ្យគេបាន $x=x_0+at$ , $y=y_0+bt$ , $z=z_0+ct$ ឬ ¦ 
 L \begin{cases}x=x_0+at\\y=y_0+bt\\z=z_0+ct\end{cases}\quad(t\in\mathbb{R})
 p បើ $a$ , $b$ និង $c$ ខុសពីសូន្យ ហើយយើងបំបាត់ $t$ ពីសមីការ គេបានសមីការឆ្លុះនៃបន្ទាត់ $L$ គឺ៖ ¦ If $a$ , $b$ and $c$ are not zero and we eliminate $t$ from the equations, we get the symmetric equations of the line $L$:
 L \frac{x-x_0}{a}=\frac{y-y_0}{b}=\frac{z-z_0}{c}
-p តាមនេះ គេបានសមីការប៉ារ៉ាម៉ែតនៃបន្ទាត់ក្នុងលំហដូចខាងក្រោម៖ ¦ This gives the parametric equations of a line in space:
-boxt ទ្រឹស្តីបទ ¦ Theorem || គេមានបន្ទាត់ $L$ មួយស្របទៅនឹងវ៉ិចទ័រ $\v{v}=(a,\ b,\ c)$ ហើយកាត់តាមចំណុច $P(x_0,\ y_0,\ z_0)$ នោះ**សមីការប៉ារ៉ាម៉ែតនៃបន្ទាត់** $(L)$ គឺ $x=x_0+at$ , $y=y_0+bt$ , $z=z_0+ct$ ឬ $\begin{cases}x=x_0+at\\y=y_0+bt\\z=z_0+ct\end{cases}\ t\in\mathbb{R}$ ¦ A line $L$ is parallel to the vector $\v{v}=(a,\ b,\ c)$ and passes through the point $P(x_0,\ y_0,\ z_0)$. The **parametric equations of the line** $(L)$ are $x=x_0+at$ , $y=y_0+bt$ , $z=z_0+ct$ or $\begin{cases}x=x_0+at\\y=y_0+bt\\z=z_0+ct\end{cases}\ t\in\mathbb{R}$ || បើ $a$ , $b$ និង $c$ ខុសពីសូន្យ នោះ**សមីការឆ្លុះ**នៃបន្ទាត់ $L$ គឺ៖ $\frac{x-x_0}{a}=\frac{y-y_0}{b}=\frac{z-z_0}{c}$។ ¦ If $a$ , $b$ and $c$ are not zero, the **symmetric equations** of the line $L$ are: $\frac{x-x_0}{a}=\frac{y-y_0}{b}=\frac{z-z_0}{c}$.
-model 1 រកសមីការប៉ារ៉ាម៉ែត និងសមីការឆ្លុះនៃបន្ទាត់ $L$ ដែលកាត់តាមចំណុច $(1,\ -2,\ 4)$ ហើយស្របទៅនឹងវ៉ិចទ័រ $\v{v}=(2,\ 4,\ -4)$។ ¦ Find the parametric equations and the symmetric equations of the line $L$ that passes through the point $(1,\ -2,\ 4)$ and is parallel to the vector $\v{v}=(2,\ 4,\ -4)$.
-ans ដើម្បីរកសមីការប៉ារ៉ាម៉ែតនៃបន្ទាត់ $L$ យើងប្រើកូអរដោនេ $x_0=1$ , $y_0=-2$ និង $z_0=4$ និង $a=2$ , $b=4$ និង $c=-4$ នោះយើងបានសមីការប៉ារ៉ាម៉ែត៖ ¦ To find the parametric equations of the line $L$ we use the coordinates $x_0=1$ , $y_0=-2$ and $z_0=4$, and $a=2$ , $b=4$ and $c=-4$. The parametric equations are:
-l $x=1+2t$ , $y=-2+4t$ , $z=4-4t\quad(1)$
+p តាមនេះ គេបានសមីការប៉ារ៉ាម៉ែត្រនៃបន្ទាត់ក្នុងលំហដូចខាងក្រោម៖ ¦ This gives the parametric equations of a line in space:
+boxt ទ្រឹស្តីបទ ¦ Theorem || បើបន្ទាត់ $L$ មួយមានវ៉ិចទ័រប្រាប់ទិស $\v{v}=(a,\ b,\ c)$ ហើយកាត់តាមចំណុច $P(x_0,\ y_0,\ z_0)$ នោះ**សមីការប៉ារ៉ាម៉ែត្រនៃបន្ទាត់** $L$ គឺ $x=x_0+at$ , $y=y_0+bt$ , $z=z_0+ct$ ឬ $\begin{cases}x=x_0+at\\y=y_0+bt\\z=z_0+ct\end{cases}\ t\in\mathbb{R}$ ¦ If a line $L$ has the direction vector $\v{v}=(a,\ b,\ c)$ and passes through the point $P(x_0,\ y_0,\ z_0)$, then the **parametric equations of the line** $L$ are $x=x_0+at$ , $y=y_0+bt$ , $z=z_0+ct$ or $\begin{cases}x=x_0+at\\y=y_0+bt\\z=z_0+ct\end{cases}\ t\in\mathbb{R}$ || បើ $a$ , $b$ និង $c$ ខុសពីសូន្យ នោះ**សមីការឆ្លុះ**នៃបន្ទាត់ $L$ គឺ៖ $\frac{x-x_0}{a}=\frac{y-y_0}{b}=\frac{z-z_0}{c}$។ ¦ If $a$ , $b$ and $c$ are not zero, the **symmetric equations** of the line $L$ are: $\frac{x-x_0}{a}=\frac{y-y_0}{b}=\frac{z-z_0}{c}$.
+model 1 រកសមីការប៉ារ៉ាម៉ែត្រ និងសមីការឆ្លុះនៃបន្ទាត់ $L$ ដែលកាត់តាមចំណុច $(1,\ -2,\ 4)$ ហើយមានវ៉ិចទ័រប្រាប់ទិស $\v{v}=(2,\ 4,\ -4)$។ ¦ Find the parametric equations and the symmetric equations of the line $L$ that passes through the point $(1,\ -2,\ 4)$ and has the direction vector $\v{v}=(2,\ 4,\ -4)$.
+ans ដើម្បីរកសមីការប៉ារ៉ាម៉ែត្រនៃបន្ទាត់ $L$ យើងប្រើកូអរដោនេ $x_0=1$ , $y_0=-2$ និង $z_0=4$ និង $a=2$ , $b=4$ និង $c=-4$ នោះយើងបានសមីការប៉ារ៉ាម៉ែត្រ៖ ¦ To find the parametric equations of the line $L$ we use the coordinates $x_0=1$ , $y_0=-2$ and $z_0=4$, and $a=2$ , $b=4$ and $c=-4$. The parametric equations are:
+l $x=1+2t$ , $y=-2+4t$ , $z=4-4t\quad(1)$ ; $t\in\mathbb{R}$
 p ដោយបំបាត់ $t$ ពី $(1)$ គេបានសមីការឆ្លុះ៖ ¦ Eliminate $t$ from $(1)$ to get the symmetric equations:
 L \frac{x-1}{2}=\frac{y+2}{4}=\frac{z-4}{-4}
-model 2 រកសមីការប៉ារ៉ាម៉ែតនៃបន្ទាត់ដែលកាត់តាមចំណុច $A(-2,\ 1,\ 0)$ និង $B(1,\ 3,\ 5)$។ ¦ Find the parametric equations of the line through the points $A(-2,\ 1,\ 0)$ and $B(1,\ 3,\ 5)$.
+model 2 រកសមីការប៉ារ៉ាម៉ែត្រនៃបន្ទាត់ដែលកាត់តាមចំណុច $A(-2,\ 1,\ 0)$ និង $B(1,\ 3,\ 5)$។ ¦ Find the parametric equations of the line through the points $A(-2,\ 1,\ 0)$ and $B(1,\ 3,\ 5)$.
 ans ដោយបន្ទាត់កាត់តាម $A(-2,\ 1,\ 0)$ និង $B(1,\ 3,\ 5)$ នោះវ៉ិចទ័រប្រាប់ទិសនៃបន្ទាត់ដែលកាត់តាម $A$ និង $B$ គឺ ¦ The line passes through $A(-2,\ 1,\ 0)$ and $B(1,\ 3,\ 5)$, so a direction vector of the line through $A$ and $B$ is
 L \v{v}=\ov{AB}=(1-(-2),\ 3-1,\ 5-0) ; =(3,\ 2,\ 5)
-l ហើយសមីការប៉ារ៉ាម៉ែតគឺ $x=-2+3t$ , $y=1+2t$ , $z=5t$។ ¦ and the parametric equations are $x=-2+3t$ , $y=1+2t$ , $z=5t$.
-do - រកសមីការប៉ារ៉ាម៉ែតនៃបន្ទាត់ដែលកាត់តាមចំណុចមួយ ហើយស្របនឹងវ៉ិចទ័រមួយ ឬបន្ទាត់មួយដូចខាងក្រោម៖ ¦ Find the parametric equations of the line that passes through the point and is parallel to the vector or the line given:
+l ហើយសមីការប៉ារ៉ាម៉ែត្រគឺ $x=-2+3t$ , $y=1+2t$ , $z=5t$ ; $t\in\mathbb{R}$។ ¦ and the parametric equations are $x=-2+3t$ , $y=1+2t$ , $z=5t$ ; $t\in\mathbb{R}$.
+do - រកសមីការប៉ារ៉ាម៉ែត្រនៃបន្ទាត់ដែលកាត់តាមចំណុចមួយ ហើយស្របនឹងវ៉ិចទ័រមួយ ឬបន្ទាត់មួយដូចខាងក្រោម៖ ¦ Find the parametric equations of the line that passes through the point and is parallel to the vector or the line given:
 - $A(0,\ 0,\ 0)$ និង $\v{u}=(1,\ 2,\ 3)$ ¦ $A(0,\ 0,\ 0)$ and $\v{u}=(1,\ 2,\ 3)$
 - $B(-2,\ 0,\ 3)$ និង $\v{u}=2\v{i}+4\v{j}-2\v{k}$ ¦ $B(-2,\ 0,\ 3)$ and $\v{u}=2\v{i}+4\v{j}-2\v{k}$
-- $C(1,\ 0,\ 1)$ និងបន្ទាត់ដែលមានសមីការ $x=3t+3$ , $y=-2t+5$ , $z=t-7$។ ¦ $C(1,\ 0,\ 1)$ and the line with the equations $x=3t+3$ , $y=-2t+5$ , $z=t-7$.
+- $C(1,\ 0,\ 1)$ និងបន្ទាត់ដែលមានសមីការ $x=3t+3$ , $y=-2t+5$ , $z=t-7$ ; $t\in\mathbb{R}$។ ¦ $C(1,\ 0,\ 1)$ and the line with the equations $x=3t+3$ , $y=-2t+5$ , $z=t-7$ ; $t\in\mathbb{R}$.
 h2 1.2. ប្លង់ក្នុងលំហ ¦ Planes in space
-p គេឱ្យប្លង់ $(\alpha)$ មួយ និងចំណុច $P(x_0,\ y_0,\ z_0)$ នៃប្លង់នេះ ហើយ $(\alpha)$ កែងនឹងវ៉ិចទ័រ $\v{n}=(a,\ b,\ c)$ ដែលខុសពីវ៉ិចទ័រសូន្យ។ វ៉ិចទ័រ $\v{n}$ នេះ ហៅថាវ៉ិចទ័រណរម៉ាល់នៃប្លង់ $(\alpha)$។ ¦ Let $(\alpha)$ be a plane and $P(x_0,\ y_0,\ z_0)$ a point of this plane, with $(\alpha)$ perpendicular to the non-zero vector $\v{n}=(a,\ b,\ c)$. This vector $\v{n}$ is called a normal vector of the plane $(\alpha)$.
-p គ្រប់ចំណុច $Q(x,\ y,\ z)$ នៃប្លង់ $(\alpha)$ គេបាន $\ov{PQ}$ អរតូកូណាល់នឹង $\v{n}$។ ¦ For every point $Q(x,\ y,\ z)$ of the plane $(\alpha)$, $\ov{PQ}$ is orthogonal to $\v{n}$.
+p គេឱ្យប្លង់ $\alpha$ មួយ និងចំណុច $P(x_0,\ y_0,\ z_0)$ ឋិតនៅក្នុងប្លង់នេះ ហើយប្លង់ $\alpha$ កែងនឹងវ៉ិចទ័រ $\v{n}=(a,\ b,\ c)$ ដែលខុសពីវ៉ិចទ័រសូន្យ។ វ៉ិចទ័រ $\v{n}$ នេះ ហៅថាវ៉ិចទ័រណរម៉ាល់នៃប្លង់ $\alpha$។ ¦ Let $\alpha$ be a plane and $P(x_0,\ y_0,\ z_0)$ a point in this plane, with the plane $\alpha$ perpendicular to the non-zero vector $\v{n}=(a,\ b,\ c)$. This vector $\v{n}$ is called a normal vector of the plane $\alpha$.
+p គ្រប់ចំណុច $Q(x,\ y,\ z)$ នៃប្លង់ $\alpha$ គេបាន $\ov{PQ}$ អរតូកូណាល់នឹង $\v{n}$។ ¦ For every point $Q(x,\ y,\ z)$ of the plane $\alpha$, $\ov{PQ}$ is orthogonal to $\v{n}$.
 p គេបានផលគុណស្កាលែរវាង $\ov{PQ}$ និង $\v{n}$ គឺ៖ $\v{n}\cdot\ov{PQ}=0$ នាំឱ្យគេបាន ¦ The scalar product of $\ov{PQ}$ and $\v{n}$ is: $\v{n}\cdot\ov{PQ}=0$, so we get
-l $a(x-x_0)+b(y-y_0)+c(z-z_0)=0$ ហៅថា**សមីការស្តង់ដា**នៃប្លង់ $(\alpha)$។ ¦ $a(x-x_0)+b(y-y_0)+c(z-z_0)=0$, called the **standard equation** of the plane $(\alpha)$.
+l $a(x-x_0)+b(y-y_0)+c(z-z_0)=0$ ហៅថា**សមីការស្តង់ដា**នៃប្លង់ $\alpha$។ ¦ $a(x-x_0)+b(y-y_0)+c(z-z_0)=0$, called the **standard equation** of the plane $\alpha$.
 boxt ទ្រឹស្តីបទ ¦ Theorem || បើប្លង់មួយកាត់តាមចំណុច $P(x_0,\ y_0,\ z_0)$ និងមានវ៉ិចទ័រណរម៉ាល់ $\v{n}=(a,\ b,\ c)$ នោះប្លង់នោះមានសមីការស្តង់ដា $a(x-x_0)+b(y-y_0)+c(z-z_0)=0\ \ (1)$។ ដោយពន្លាត $(1)$ គេបាន $ax+by+cz+d=0$ ជាសមីការទូទៅនៃប្លង់នោះ (ដែល $d=-(ax_0+by_0+cz_0)$)។ ¦ If a plane passes through the point $P(x_0,\ y_0,\ z_0)$ and has the normal vector $\v{n}=(a,\ b,\ c)$, its standard equation is $a(x-x_0)+b(y-y_0)+c(z-z_0)=0\ \ (1)$. Expand $(1)$ to get $ax+by+cz+d=0$, the general equation of the plane (with $d=-(ax_0+by_0+cz_0)$).
 model - រកសមីការទូទៅនៃប្លង់ដែលកំណត់ដោយចំណុច $A(2,\ 1,\ 1)$ , $B(0,\ 4,\ 1)$ និង $C(-2,\ 1,\ 4)$។ ¦ Find the general equation of the plane given by the points $A(2,\ 1,\ 1)$ , $B(0,\ 4,\ 1)$ and $C(-2,\ 1,\ 4)$.
 ans ដើម្បីរកសមីការប្លង់ គេត្រូវរកវ៉ិចទ័រណរម៉ាល់ $\v{n}=(a,\ b,\ c)$។ វ៉ិចទ័រណរម៉ាល់ $\v{n}=(a,\ b,\ c)$ ជាផលគុណនៃវ៉ិចទ័រ $\ov{AB}$ និង $\ov{AC}$ ដែល ¦ To find the equation of the plane we need a normal vector $\v{n}=(a,\ b,\ c)$. The normal vector $\v{n}=(a,\ b,\ c)$ is the product of the vectors $\ov{AB}$ and $\ov{AC}$, where
 L \ov{AB}=(0-2,\ 4-1,\ 1-1) ; =(-2,\ 3,\ 0) ; \ov{AC}=(-2-2,\ 1-1,\ 4-1) ; =(-4,\ 0,\ 3)
 p គេបាន ¦ We get
 L \ov{AB}\times\ov{AC}=\begin{vmatrix}\v{i}&\v{j}&\v{k}\\-2&3&0\\-4&0&3\end{vmatrix} ; =9\v{i}+6\v{j}+12\v{k}
-p ដោយ $\ov{AB}\times\ov{AC}\ne\v{0}$ នោះមានប្លង់តែមួយគត់កាត់តាមចំណុច $A$ , $B$ , $C$ ដែលមានវ៉ិចទ័រណរម៉ាល់ $\v{n}=(9,\ 6,\ 12)$។ ដូចនេះ សមីការប្លង់ដែលកាត់តាមចំណុច $A(2,\ 1,\ 1)$ គឺ ¦ Since $\ov{AB}\times\ov{AC}\ne\v{0}$, there is exactly one plane through the points $A$ , $B$ , $C$, with the normal vector $\v{n}=(9,\ 6,\ 12)$. So the equation of the plane through the point $A(2,\ 1,\ 1)$ is
+p ដោយ $\ov{AB}\times\ov{AC}\ne\v{0}$ នោះមានប្លង់តែមួយគត់កាត់តាមចំណុច $A$ , $B$ និង $C$ ដែលមានវ៉ិចទ័រណរម៉ាល់ $\v{n}=(9,\ 6,\ 12)$។ ដូចនេះ សមីការប្លង់ដែលកាត់តាមចំណុច $A(2,\ 1,\ 1)$ គឺ ¦ Since $\ov{AB}\times\ov{AC}\ne\v{0}$, there is exactly one plane through the points $A$ , $B$ and $C$, with the normal vector $\v{n}=(9,\ 6,\ 12)$. So the equation of the plane through the point $A(2,\ 1,\ 1)$ is
 L a(x-x_0)+b(y-y_0)+c(z-z_0)=0 ; 9(x-2)+6(y-1)+12(z-1)=0
 l $9x+6y+12z-36=0$ ឬ $3x+2y+4z-12=0$។ ¦ $9x+6y+12z-36=0$ or $3x+2y+4z-12=0$.
 do - រកសមីការប្លង់ដែលកំណត់ដោយចំណុច $A(3,\ 2,\ -1)$ , $B(1,\ -1,\ 3)$ និង $C(3,\ -2,\ 4)$។ ¦ Find the equation of the plane given by the points $A(3,\ 2,\ -1)$ , $B(1,\ -1,\ 3)$ and $C(3,\ -2,\ 4)$.
@@ -3570,21 +3592,20 @@ L \cos\theta=\frac{|\ov{n_1}\cdot\ov{n_2}|}{|\ov{n_1}||\ov{n_2}|}
 @f2
 boxt វិបាក ¦ Consequences || បើប្លង់ពីរមានវ៉ិចទ័រណរម៉ាល់ $\ov{n_1}$ និង $\ov{n_2}$ រៀងគ្នា នោះគេបាន៖ ¦ If two planes have the normal vectors $\ov{n_1}$ and $\ov{n_2}$, then: || **ក.** ប្លង់ទាំងពីរកែងគ្នា បើ $\ov{n_1}\cdot\ov{n_2}=0$។ ¦ **a.** The two planes are perpendicular if $\ov{n_1}\cdot\ov{n_2}=0$. || **ខ.** ប្លង់ទាំងពីរស្របគ្នា បើ $\ov{n_1}=k\ov{n_2}$ ដែល $k$ ជាចំនួនពិតខុសពីសូន្យ។ ¦ **b.** The two planes are parallel if $\ov{n_1}=k\ov{n_2}$, where $k$ is a non-zero real number.
 model -
-// book: the second plane is also called α1; cos53·55°
 - រកមុំរវាងប្លង់ $\alpha_1:\ x-2y+z=0$ និងប្លង់ $\alpha_2:\ 2x+3y-2z=0$ (គេយក $\cos53.55^\circ=0.5941$) ¦ Find the angle between the plane $\alpha_1:\ x-2y+z=0$ and the plane $\alpha_2:\ 2x+3y-2z=0$ (take $\cos53.55^\circ=0.5941$)
-- រកសមីការប៉ារ៉ាម៉ែតនៃបន្ទាត់ $L$ ដែលជាប្រសព្វរវាងប្លង់ $\alpha_1$ និង $\alpha_2$។ ¦ Find the parametric equations of the line $L$ where the planes $\alpha_1$ and $\alpha_2$ meet.
+- រកសមីការប៉ារ៉ាម៉ែត្រនៃបន្ទាត់ $L$ ដែលជាប្រសព្វរវាងប្លង់ $\alpha_1$ និង $\alpha_2$។ ¦ Find the parametric equations of the line $L$ where the planes $\alpha_1$ and $\alpha_2$ meet.
 ans
 k1 ដោយវ៉ិចទ័រណរម៉ាល់នៃប្លង់ $\alpha_1:\ x-2y+z=0$ គឺ $\ov{n_1}=(1,\ -2,\ 1)$ និង $\alpha_2:\ 2x+3y-2z=0$ គឺ $\ov{n_2}=(2,\ 3,\ -2)$ នោះគេបានមុំរវាងប្លង់ទាំងពីរគឺ ¦ The normal vector of the plane $\alpha_1:\ x-2y+z=0$ is $\ov{n_1}=(1,\ -2,\ 1)$ and that of $\alpha_2:\ 2x+3y-2z=0$ is $\ov{n_2}=(2,\ 3,\ -2)$. So the angle between the two planes is given by
 L \cos\theta=\frac{|\ov{n_1}\cdot\ov{n_2}|}{|\ov{n_1}||\ov{n_2}|}=\frac{|{-}6|}{\sqrt6\sqrt{17}} ; =\frac{6}{\sqrt{102}}\approx0.59409
 l ដូចនេះ $\theta\approx53.55^\circ$។ ¦ So $\theta\approx53.55^\circ$.
-k2 រកសមីការប៉ារ៉ាម៉ែតនៃបន្ទាត់ $L$ ¦ Find the parametric equations of the line $L$
+k2 រកសមីការប៉ារ៉ាម៉ែត្រនៃបន្ទាត់ $L$ ¦ Find the parametric equations of the line $L$
 p ដោយ $\alpha_1:\ x-2y+z=0$ និង $\alpha_2:\ 2x+3y-2z=0$ គេបាន ¦ With $\alpha_1:\ x-2y+z=0$ and $\alpha_2:\ 2x+3y-2z=0$ we get
-l $\alpha_1:\ -2x+4y-2z=0\quad(1)$ (គុណអង្គនឹង $(-2)$) ¦ $\alpha_1:\ -2x+4y-2z=0\quad(1)$ (multiply both sides by $(-2)$)
+l $\alpha_1:\ -2x+4y-2z=0\quad(1)$ (គុណអង្គទាំងពីរនឹង $(-2)$) ¦ $\alpha_1:\ -2x+4y-2z=0\quad(1)$ (multiply both sides by $(-2)$)
 l $\alpha_2:\ 2x+3y-2z=0\quad(2)$
 p បូក $(1)$ និង $(2)$ គេបាន៖ $7y-4z=0$ នាំឱ្យ $y=\frac{4z}{7}$ ជំនួសក្នុងសមីការនៃ $\alpha_1$ ¦ Add $(1)$ and $(2)$: $7y-4z=0$, so $y=\frac{4z}{7}$. Put this into the equation of $\alpha_1$:
 l គេបាន $\alpha_1:\ x-\frac{8z}{7}+z=0$ ឬ $x=\frac{z}{7}$ ¦ we get $\alpha_1:\ x-\frac{8z}{7}+z=0$ or $x=\frac{z}{7}$
-l តាង $t=\frac{z}{7}$ នោះគេបានសមីការប៉ារ៉ាម៉ែតគឺ៖ $x=t$ , $y=4t$ និង $z=7t$ ¦ Let $t=\frac{z}{7}$. The parametric equations are: $x=t$ , $y=4t$ and $z=7t$
-p តាមសមីការប៉ារ៉ាម៉ែតនេះ គេទាញបាន $\v{u}=(1,\ 4,\ 7)$ ជាវ៉ិចទ័រប្រាប់ទិសនៃបន្ទាត់ $L$។ ¦ From these parametric equations, $\v{u}=(1,\ 4,\ 7)$ is a direction vector of the line $L$.
+l តាង $t=\frac{z}{7}$ ; $t\in\mathbb{R}$ នោះគេបានសមីការប៉ារ៉ាម៉ែត្រគឺ៖ $x=t$ , $y=4t$ និង $z=7t$ ; $t\in\mathbb{R}$ ¦ Let $t=\frac{z}{7}$ ; $t\in\mathbb{R}$. The parametric equations are: $x=t$ , $y=4t$ and $z=7t$ ; $t\in\mathbb{R}$
+p តាមសមីការប៉ារ៉ាម៉ែត្រនេះ គេទាញបាន $\v{u}=(1,\ 4,\ 7)$ ជាវ៉ិចទ័រប្រាប់ទិសនៃបន្ទាត់ $L$។ ¦ From these parametric equations, $\v{u}=(1,\ 4,\ 7)$ is a direction vector of the line $L$.
 p តាមឧទាហរណ៍នេះ គេអាចរកវ៉ិចទ័រប្រាប់ទិសនៃបន្ទាត់ $L$ ដូចខាងក្រោម៖ ¦ In this example the direction vector of the line $L$ can also be found as follows:
 p ដោយវ៉ិចទ័រណរម៉ាល់នៃប្លង់ ¦ The normal vectors of the planes are
 l $\alpha_1:\ x-2y+z=0$ គឺ $\ov{n_1}=(1,\ -2,\ 1)$ ¦ $\alpha_1:\ x-2y+z=0$: $\ov{n_1}=(1,\ -2,\ 1)$
@@ -3593,7 +3614,7 @@ p និងតាងវ៉ិចទ័រ $\v{u}$ ជាវ៉ិចទ័រប
 L \v{u}=\ov{n_1}\times\ov{n_2}=\begin{vmatrix}\v{i}&\v{j}&\v{k}\\1&-2&1\\2&3&-2\end{vmatrix} ; =\v{i}+4\v{j}+7\v{k}
 do -
 - រកសមីការប្លង់ដែលកំណត់ដោយចំណុច $A(3,\ 2,\ 4)$ , $B(-3,\ -7,\ -8)$ និង $C(0,\ 1,\ 3)$។ ¦ Find the equation of the plane given by the points $A(3,\ 2,\ 4)$ , $B(-3,\ -7,\ -8)$ and $C(0,\ 1,\ 3)$.
-- រកសមីការប៉ារ៉ាម៉ែត និងសមីការឆ្លុះនៃបន្ទាត់ $L$ ដែលជាប្រសព្វរវាងប្លង់ $\alpha_1$ និង $\alpha_2$៖ $\alpha_1:\ 3x-y+2z=0$ និង $\alpha_2:\ 6x-2y+4z+4=0$។ ¦ Find the parametric equations and the symmetric equations of the line $L$ where the planes $\alpha_1$ and $\alpha_2$ meet: $\alpha_1:\ 3x-y+2z=0$ and $\alpha_2:\ 6x-2y+4z+4=0$.
+- រកសមីការប៉ារ៉ាម៉ែត្រ និងសមីការឆ្លុះនៃបន្ទាត់ $L$ ដែលជាប្រសព្វរវាងប្លង់ $\alpha_1$ និង $\alpha_2$៖ $\alpha_1:\ 3x-y+2z=0$ និង $\alpha_2:\ 6x-2y+4z+4=0$។ ¦ Find the parametric equations and the symmetric equations of the line $L$ where the planes $\alpha_1$ and $\alpha_2$ meet: $\alpha_1:\ 3x-y+2z=0$ and $\alpha_2:\ 6x-2y+4z+4=0$.
 h1 2 សមីការស្វ៊ែ ¦ Equation of a sphere
 h2 2.1. ចម្ងាយរវាងពីរចំណុចក្នុងលំហ ¦ Distance between two points in space
 p គេឱ្យចំណុចពីរ $P(x_1,\ y_1,\ z_1)$ និង $Q(x_2,\ y_2,\ z_2)$ (ដូចរូប)។ ¦ Two points $P(x_1,\ y_1,\ z_1)$ and $Q(x_2,\ y_2,\ z_2)$ are given (see the figure).
@@ -3621,7 +3642,8 @@ model - រកសមីការស្តង់ដានៃស្វ៊ែដែ
 ans ដោយចំណុច $A(2,\ 2,\ 0)$ និង $B(0,\ 0,\ 2)$ ជាចំណុចចុងសងខាងនៃអង្កត់ផ្ចិតស្វ៊ែ នោះគេបានកូអរដោនេផ្ចិតស្វ៊ែគឺ ¦ The points $A(2,\ 2,\ 0)$ and $B(0,\ 0,\ 2)$ are the ends of a diameter of the sphere, so the coordinates of the centre are
 L \left(\frac{2+0}{2},\ \frac{2+0}{2},\ \frac{0+2}{2}\right)=(1,\ 1,\ 1)
 p កាំស្វ៊ែ ¦ The radius is
-L r=\sqrt{(2-1)^2+(2-1)^2+(0-1)^2} ; =\sqrt3
+L r=\sqrt{(2-1)^2+(2-1)^2+(0-1)^2}
+l $=\sqrt3$ ឯកតាប្រវែង ¦ $=\sqrt3$ units of length
 p ដូចនេះសមីការស្វ៊ែកំណត់ដោយ ¦ So the equation of the sphere is
 L \small S:\ (x-1)^2+(y-1)^2+(z-1)^2=3
 model - រកកូអរដោនេផ្ចិត $C$ និងកាំ $r$ នៃស្វ៊ែ $S$ ដែលមានសមីការ $S:\ x^2+y^2+z^2-4x+4y-4z+4=0$។ ¦ Find the coordinates of the centre $C$ and the radius $r$ of the sphere $S$ with the equation $S:\ x^2+y^2+z^2-4x+4y-4z+4=0$.
@@ -3630,7 +3652,7 @@ p សមមូល ¦ equivalent to
 L (x^2-4x+4)+(y^2+4y+4) ; \quad+(z^2-4z+4)-8=0
 p សមមូល ¦ equivalent to
 L (x-2)^2+(y+2)^2+(z-2)^2=8
-l ដូចនេះ កូអរដោនេផ្ចិត $C(2,\ -2,\ 2)$ និងកាំ $r=2\sqrt2$។ ¦ So the centre is $C(2,\ -2,\ 2)$ and the radius is $r=2\sqrt2$.
+l ដូចនេះ កូអរដោនេផ្ចិត $C(2,\ -2,\ 2)$ និងកាំ $r=2\sqrt2$ ឯកតាប្រវែង។ ¦ So the centre is $C(2,\ -2,\ 2)$ and the radius is $r=2\sqrt2$ units of length.
 do -
 - រកកូអរដោនេផ្ចិត $C$ និងកាំ $r$ នៃស្វ៊ែដែលមានសមីការ $x^2+y^2+z^2-2x+6y+8z+1=0$។ ¦ Find the coordinates of the centre $C$ and the radius $r$ of the sphere with the equation $x^2+y^2+z^2-2x+6y+8z+1=0$.
 - គេឱ្យស្វ៊ែ $S$ មួយនៅក្នុងតម្រុយអរតូណរម៉ាល់។ កូអរដោនេទាំងអស់នៃផ្ចិតរបស់វាជាចំនួនវិជ្ជមាន ហើយស្វ៊ែ $S$ នេះប៉ះទៅនឹងប្លង់ $xoy$ , $yoz$ និង $zox$ ព្រមទាំងប្លង់ $\alpha:\ x+2y-2z-3=0$។ ចូររកសមីការស្វ៊ែ $S$ នេះ។ ¦ A sphere $S$ is given in an orthonormal system. All the coordinates of its centre are positive, and this sphere $S$ touches the planes $xoy$ , $yoz$ and $zox$ and also the plane $\alpha:\ x+2y-2z-3=0$. Find the equation of this sphere $S$.
@@ -3650,7 +3672,8 @@ ans ដោយសមីការប្លង់ $\alpha:\ 3x-y+2z=6$ នោះយ
 p ដូចនេះ គេបានចំណុច $P(2,\ 0,\ 0)$ នៅក្នុងប្លង់ $\alpha$ គេបាន៖ ¦ So the point $P(2,\ 0,\ 0)$ is in the plane $\alpha$. We get:
 L \ov{PQ}=(1-2,\ 5-0,\ -4-0) ; =(-1,\ 5,\ -4)
 p តាមទ្រឹស្តីបទ យើងបានចម្ងាយពីចំណុច $Q$ ទៅប្លង់ $\alpha$ គឺ ¦ By the theorem the distance from the point $Q$ to the plane $\alpha$ is
-L D=\frac{|\ov{PQ}\cdot\v{n}|}{|\v{n}|} ; =\frac{|(-1,\ 5,\ -4)\cdot(3,\ -1,\ 2)|}{\sqrt{9+1+4}} ; =\frac{|{-}3-5-8|}{\sqrt{14}}=\frac{16}{\sqrt{14}}
+L D=\frac{|\ov{PQ}\cdot\v{n}|}{|\v{n}|} ; =\frac{|(-1,\ 5,\ -4)\cdot(3,\ -1,\ 2)|}{\sqrt{9+1+4}} ; =\frac{|{-}3-5-8|}{\sqrt{14}}
+l $=\frac{16}{\sqrt{14}}$ ឯកតាប្រវែង។ ¦ $=\frac{16}{\sqrt{14}}$ units of length.
 p តាមទ្រឹស្តីបទចម្ងាយពីចំណុចទៅប្លង់ យើងអាចកំណត់ចម្ងាយពីចំណុច $Q(x_0,\ y_0,\ z_0)$ ទៅប្លង់ $\alpha:\ ax+by+cz+d=0$ ដោយ ¦ With the theorem on the distance from a point to a plane, the distance from the point $Q(x_0,\ y_0,\ z_0)$ to the plane $\alpha:\ ax+by+cz+d=0$ is given by
 L \small D=\frac{|a(x-x_0)+b(y-y_0)+c(z-z_0)|}{\sqrt{a^2+b^2+c^2}}
 p នាំឱ្យ ¦ so
@@ -3659,7 +3682,8 @@ model - រកចម្ងាយរវាងប្លង់ពីរស្រប
 ans ដើម្បីរកចម្ងាយរវាងប្លង់ពីរ មុនដំបូងគេត្រូវជ្រើសរើសចំណុច $(x_0,\ y_0,\ z_0)$ នៅក្នុងប្លង់ទីមួយ ដោយឱ្យ $y=0$ និង $z=0$ នោះយើងបាន $(x_0,\ y_0,\ z_0)=(2,\ 0,\ 0)$ ហើយបន្ទាប់មកយើងត្រូវកំណត់មេគុណ $a=6$ , $b=-2$ , $c=4$ និង $d=4$ នៅប្លង់ទីពីរ (ដូចរូប) នោះគេបាន៖ ¦ To find the distance between two planes we first choose a point $(x_0,\ y_0,\ z_0)$ in the first plane: put $y=0$ and $z=0$ to get $(x_0,\ y_0,\ z_0)=(2,\ 0,\ 0)$. Then we take the coefficients $a=6$ , $b=-2$ , $c=4$ and $d=4$ of the second plane (see the figure). We get:
 @f6
 // book: |9(2) + …|
-L D=\frac{|ax_0+by_0+cz_0+d|}{\sqrt{a^2+b^2+c^2}} ; D=\frac{|6(2)+(-2)(0)+(4)(0)+4|}{\sqrt{6^2+(-2)^2+4^2}} ; =\frac{16}{\sqrt{56}}=\frac{8}{\sqrt{14}}\approx2.14
+L D=\frac{|ax_0+by_0+cz_0+d|}{\sqrt{a^2+b^2+c^2}} ; D=\frac{|6(2)+(-2)(0)+(4)(0)+4|}{\sqrt{6^2+(-2)^2+4^2}} ; =\frac{16}{\sqrt{56}}
+l $=\frac{8}{\sqrt{14}}\approx2.14$ ឯកតាប្រវែង។ ¦ $=\frac{8}{\sqrt{14}}\approx2.14$ units of length.
 do -
 - រកចម្ងាយពីចំណុច $A(0,\ 0,\ 0)$ ទៅប្លង់ $\alpha:\ 2x+3y+z=12$។ ¦ Find the distance from the point $A(0,\ 0,\ 0)$ to the plane $\alpha:\ 2x+3y+z=12$.
 - រកចម្ងាយពីចំណុច $Q(1,\ 2,\ 3)$ ទៅប្លង់ $\alpha:\ 2x-y+z=4$។ ¦ Find the distance from the point $Q(1,\ 2,\ 3)$ to the plane $\alpha:\ 2x-y+z=4$.
@@ -3672,8 +3696,8 @@ p នោះ $D=|\ov{PQ}|\sin\theta$ ដែល $\theta$ ជាមុំរវា�
 p យើងបាន ¦ We have
 L |\v{u}||\ov{PQ}|\sin\theta=|\v{u}\times\ov{PQ}|=|\ov{PQ}\times\v{u}|
 l យើងទាញបាន $D=|\ov{PQ}|\sin\theta=\frac{|\ov{PQ}\times\v{u}|}{|\v{u}|}$។ ¦ so $D=|\ov{PQ}|\sin\theta=\frac{|\ov{PQ}\times\v{u}|}{|\v{u}|}$.
-model - រកចម្ងាយពីចំណុច $Q(3,\ -1,\ 4)$ ទៅបន្ទាត់ $L$ ដែលមានសមីការ $x=-2+3t$ , $y=-2t$ និង $z=1+4t$។ ¦ Find the distance from the point $Q(3,\ -1,\ 4)$ to the line $L$ with the equations $x=-2+3t$ , $y=-2t$ and $z=1+4t$.
-ans ដោយ $(L)$ មានសមីការ $x=-2+3t$ , $y=-2t$ និង $z=1+4t$ នោះ $L$ មានវ៉ិចទ័រប្រាប់ទិស $\v{u}=(3,\ -2,\ 4)$។ ដើម្បីរកចំណុចនៅលើបន្ទាត់ $L$ យើងត្រូវយក $t=0$ នោះយើងទាញបានចំណុច $P(-2,\ 0,\ 1)$។ ¦ The equations of $(L)$ are $x=-2+3t$ , $y=-2t$ and $z=1+4t$, so a direction vector of $L$ is $\v{u}=(3,\ -2,\ 4)$. To find a point on the line $L$ we take $t=0$; this gives the point $P(-2,\ 0,\ 1)$.
+model - រកចម្ងាយពីចំណុច $Q(3,\ -1,\ 4)$ ទៅបន្ទាត់ $L$ ដែលមានសមីការ $x=-2+3t$ , $y=-2t$ និង $z=1+4t$ ; $t\in\mathbb{R}$។ ¦ Find the distance from the point $Q(3,\ -1,\ 4)$ to the line $L$ with the equations $x=-2+3t$ , $y=-2t$ and $z=1+4t$ ; $t\in\mathbb{R}$.
+ans ដោយ $L$ មានសមីការ $x=-2+3t$ , $y=-2t$ និង $z=1+4t$ ; $t\in\mathbb{R}$ នោះ $L$ មានវ៉ិចទ័រប្រាប់ទិស $\v{u}=(3,\ -2,\ 4)$។ ដើម្បីរកចំណុចនៅលើបន្ទាត់ $L$ យើងត្រូវយក $t=0$ នោះយើងទាញបានចំណុច $P(-2,\ 0,\ 1)$។ ¦ The equations of $L$ are $x=-2+3t$ , $y=-2t$ and $z=1+4t$ ; $t\in\mathbb{R}$, so a direction vector of $L$ is $\v{u}=(3,\ -2,\ 4)$. To find a point on the line $L$ we take $t=0$; this gives the point $P(-2,\ 0,\ 1)$.
 p ដូចនេះ ¦ So
 // book: (3 − (−2), −1 − 4, 4 − 0)
 L \ov{PQ}=(3-(-2),\ -1-0,\ 4-1) ; =(5,\ -1,\ 3)
@@ -3681,33 +3705,34 @@ p នោះយើងបានផលគុណ ¦ and the product is
 L \ov{PQ}\times\v{u}=\begin{vmatrix}\v{i}&\v{j}&\v{k}\\5&-1&3\\3&-2&4\end{vmatrix} ; =2\v{i}-11\v{j}-7\v{k}=(2,\ -11,\ -7)
 p តាមទ្រឹស្តីបទ យើងបានចម្ងាយ ¦ By the theorem the distance is
 // book: ≈ 2.25
-L D=\frac{|\ov{PQ}\times\v{u}|}{|\v{u}|}=\frac{\sqrt{174}}{\sqrt{29}} ; =\sqrt6\approx2.45
+L D=\frac{|\ov{PQ}\times\v{u}|}{|\v{u}|}=\frac{\sqrt{174}}{\sqrt{29}}
+l $=\sqrt6\approx2.45$ ឯកតាប្រវែង។ ¦ $=\sqrt6\approx2.45$ units of length.
 do -
-- រកចម្ងាយពីចំណុចទៅបន្ទាត់ដូចខាងក្រោម៖ $A(10,\ 3,\ -2)$ និងបន្ទាត់ $L:\ x=4t-2$ , $y=3$ , $z=-t+1$។ ¦ Find the distance from the point to the line: $A(10,\ 3,\ -2)$ and the line $L:\ x=4t-2$ , $y=3$ , $z=-t+1$.
+- រកចម្ងាយពីចំណុចទៅបន្ទាត់ដូចខាងក្រោម៖ $A(10,\ 3,\ -2)$ និងបន្ទាត់ $L:\ x=4t-2$ , $y=3$ , $z=-t+1$ ; $t\in\mathbb{R}$។ ¦ Find the distance from the point to the line: $A(10,\ 3,\ -2)$ and the line $L:\ x=4t-2$ , $y=3$ , $z=-t+1$ ; $t\in\mathbb{R}$.
 - រកចម្ងាយរវាងបន្ទាត់ $L_1:\ x=\frac{y}{2}=\frac{z}{3}$ និងបន្ទាត់ $L_2:\ \frac{x-1}{-1}=y-4=z+1$។ ¦ Find the distance between the line $L_1:\ x=\frac{y}{2}=\frac{z}{3}$ and the line $L_2:\ \frac{x-1}{-1}=y-4=z+1$.
-- រកចម្ងាយរវាងបន្ទាត់ $L_1:\ x=3t$ , $y=-t+2$ , $z=t-1$ និងបន្ទាត់ $L_2:\ x=4s+1$ , $y=s-2$ , $z=-3s-3$។ ¦ Find the distance between the line $L_1:\ x=3t$ , $y=-t+2$ , $z=t-1$ and the line $L_2:\ x=4s+1$ , $y=s-2$ , $z=-3s-3$.
-sum សមីការប៉ារ៉ាម៉ែតនៃបន្ទាត់ $L$ កាត់តាមចំណុច $P(x_0,\ y_0,\ z_0)$ ហើយស្របនឹងវ៉ិចទ័រ $\v{v}=(a,\ b,\ c)$ គឺ $x=x_0+at$ , $y=y_0+bt$ , $z=z_0+ct$ ឬ $\begin{cases}x=x_0+at\\y=y_0+bt\\z=z_0+ct\end{cases}\ (t\in\mathbb{R})$ ¦ The parametric equations of the line $L$ through the point $P(x_0,\ y_0,\ z_0)$ parallel to the vector $\v{v}=(a,\ b,\ c)$ are $x=x_0+at$ , $y=y_0+bt$ , $z=z_0+ct$ or $\begin{cases}x=x_0+at\\y=y_0+bt\\z=z_0+ct\end{cases}\ (t\in\mathbb{R})$ || សមីការឆ្លុះនៃបន្ទាត់ $L$ គឺ៖ $\frac{x-x_0}{a}=\frac{y-y_0}{b}=\frac{z-z_0}{c}$។ ¦ The symmetric equations of the line $L$ are: $\frac{x-x_0}{a}=\frac{y-y_0}{b}=\frac{z-z_0}{c}$. || សមីការស្តង់ដានៃប្លង់ដែលកាត់តាមចំណុច $P(x_0,\ y_0,\ z_0)$ និងមានវ៉ិចទ័រណរម៉ាល់ $\v{n}=(a,\ b,\ c)$ គឺ $a(x-x_0)+b(y-y_0)+c(z-z_0)=0$។ ¦ The standard equation of the plane through the point $P(x_0,\ y_0,\ z_0)$ with the normal vector $\v{n}=(a,\ b,\ c)$ is $a(x-x_0)+b(y-y_0)+c(z-z_0)=0$. || សមីការទូទៅនៃប្លង់គឺ៖ $ax+by+cz+d=0$ (ដែល $d=-(ax_0+by_0+cz_0)$)។ ¦ The general equation of the plane is: $ax+by+cz+d=0$ (with $d=-(ax_0+by_0+cz_0)$). || មុំរវាងប្លង់ពីរគឺ៖ $\cos\theta=\frac{|\v{n}_1\cdot\v{n}_2|}{|\v{n}_1||\v{n}_2|}$ ដែល $\v{n}_1$ និង $\v{n}_2$ ជាវ៉ិចទ័រណរម៉ាល់នៃប្លង់។ ¦ The angle between two planes: $\cos\theta=\frac{|\v{n}_1\cdot\v{n}_2|}{|\v{n}_1||\v{n}_2|}$, where $\v{n}_1$ and $\v{n}_2$ are the normal vectors of the planes. || ចម្ងាយរវាងចំណុច $P(x_1,\ y_1,\ z_1)$ និង $Q(x_2,\ y_2,\ z_2)$ នៅក្នុងលំហគឺ $\footnotesize d=\sqrt{(x_2-x_1)^2+(y_2-y_1)^2+(z_2-z_1)^2}$។ ¦ The distance between the points $P(x_1,\ y_1,\ z_1)$ and $Q(x_2,\ y_2,\ z_2)$ in space is $\footnotesize d=\sqrt{(x_2-x_1)^2+(y_2-y_1)^2+(z_2-z_1)^2}$. || សមីការស្តង់ដានៃស្វ៊ែផ្ចិត $C(x_0,\ y_0,\ z_0)$ កាំ $r$ គឺ៖ $\small(x-x_0)^2+(y-y_0)^2+(z-z_0)^2=r^2$។ ¦ The standard equation of the sphere with the centre $C(x_0,\ y_0,\ z_0)$ and the radius $r$ is: $\small(x-x_0)^2+(y-y_0)^2+(z-z_0)^2=r^2$. || សមីការទូទៅនៃស្វ៊ែ៖ $x^2+y^2+z^2-2x_0x-2y_0y-2z_0z+k=0$ , $k=x_0^2+y_0^2+z_0^2-r^2$។ ¦ The general equation of the sphere: $x^2+y^2+z^2-2x_0x-2y_0y-2z_0z+k=0$ , $k=x_0^2+y_0^2+z_0^2-r^2$. || ចម្ងាយពីចំណុច $Q$ ទៅប្លង់ $\alpha$ ដែលចំណុច $Q$ មិននៅក្នុងប្លង់ $\alpha$ កំណត់ដោយ $D=\frac{|\ov{PQ}\cdot\v{n}|}{|\v{n}|}$ ឬ $D=\frac{|ax_0+by_0+cz_0+d|}{\sqrt{a^2+b^2+c^2}}$ ដែល $P$ ជាចំណុចនៅក្នុងប្លង់ និង $\v{n}$ ជាវ៉ិចទ័រណរម៉ាល់នៃប្លង់។ ¦ The distance from the point $Q$ to the plane $\alpha$, where the point $Q$ is not in the plane $\alpha$, is given by $D=\frac{|\ov{PQ}\cdot\v{n}|}{|\v{n}|}$ or $D=\frac{|ax_0+by_0+cz_0+d|}{\sqrt{a^2+b^2+c^2}}$, where $P$ is a point in the plane and $\v{n}$ is a normal vector of the plane. || ចម្ងាយពីចំណុច $Q$ ទៅបន្ទាត់ $L$ ក្នុងលំហកំណត់ដោយ $D=\frac{|\ov{PQ}\times\v{u}|}{|\v{u}|}$ ដែល $\v{u}$ ជាវ៉ិចទ័រប្រាប់ទិសនៃបន្ទាត់ $L$ និង $P$ ជាចំណុចនៅលើបន្ទាត់ $L$។ ¦ The distance from the point $Q$ to the line $L$ in space is given by $D=\frac{|\ov{PQ}\times\v{u}|}{|\v{u}|}$, where $\v{u}$ is a direction vector of the line $L$ and $P$ is a point on the line $L$.
+- រកចម្ងាយរវាងបន្ទាត់ $L_1:\ x=3t$ , $y=-t+2$ , $z=t-1$ ; $t\in\mathbb{R}$ និងបន្ទាត់ $L_2:\ x=4s+1$ , $y=s-2$ , $z=-3s-3$ ; $s\in\mathbb{R}$។ ¦ Find the distance between the line $L_1:\ x=3t$ , $y=-t+2$ , $z=t-1$ ; $t\in\mathbb{R}$ and the line $L_2:\ x=4s+1$ , $y=s-2$ , $z=-3s-3$ ; $s\in\mathbb{R}$.
+sum សមីការប៉ារ៉ាម៉ែត្រនៃបន្ទាត់ $L$ កាត់តាមចំណុចមួយ $P(x_0,\ y_0,\ z_0)$ ហើយស្របនឹងវ៉ិចទ័រ $\v{v}=(a,\ b,\ c)$ គឺ $x=x_0+at$ , $y=y_0+bt$ , $z=z_0+ct$ ឬ $\begin{cases}x=x_0+at\\y=y_0+bt\\z=z_0+ct\end{cases}\ (t\in\mathbb{R})$ ¦ The parametric equations of the line $L$ through the point $P(x_0,\ y_0,\ z_0)$ parallel to the vector $\v{v}=(a,\ b,\ c)$ are $x=x_0+at$ , $y=y_0+bt$ , $z=z_0+ct$ or $\begin{cases}x=x_0+at\\y=y_0+bt\\z=z_0+ct\end{cases}\ (t\in\mathbb{R})$ || សមីការឆ្លុះនៃបន្ទាត់ $L$ គឺ៖ $\frac{x-x_0}{a}=\frac{y-y_0}{b}=\frac{z-z_0}{c}$។ ¦ The symmetric equations of the line $L$ are: $\frac{x-x_0}{a}=\frac{y-y_0}{b}=\frac{z-z_0}{c}$. || សមីការស្តង់ដានៃប្លង់ដែលកាត់តាមចំណុច $P(x_0,\ y_0,\ z_0)$ និងមានវ៉ិចទ័រណរម៉ាល់ $\v{n}=(a,\ b,\ c)$ គឺ $a(x-x_0)+b(y-y_0)+c(z-z_0)=0$។ ¦ The standard equation of the plane through the point $P(x_0,\ y_0,\ z_0)$ with the normal vector $\v{n}=(a,\ b,\ c)$ is $a(x-x_0)+b(y-y_0)+c(z-z_0)=0$. || សមីការទូទៅនៃប្លង់គឺ៖ $ax+by+cz+d=0$ (ដែល $d=-(ax_0+by_0+cz_0)$)។ ¦ The general equation of the plane is: $ax+by+cz+d=0$ (with $d=-(ax_0+by_0+cz_0)$). || មុំរវាងប្លង់ពីរគឺ៖ $\cos\theta=\frac{|\v{n}_1\cdot\v{n}_2|}{|\v{n}_1||\v{n}_2|}$ ដែល $\v{n}_1$ និង $\v{n}_2$ ជាវ៉ិចទ័រណរម៉ាល់នៃប្លង់។ ¦ The angle between two planes: $\cos\theta=\frac{|\v{n}_1\cdot\v{n}_2|}{|\v{n}_1||\v{n}_2|}$, where $\v{n}_1$ and $\v{n}_2$ are the normal vectors of the planes. || ចម្ងាយរវាងចំណុច $P(x_1,\ y_1,\ z_1)$ និង $Q(x_2,\ y_2,\ z_2)$ នៅក្នុងលំហគឺ $\footnotesize d=\sqrt{(x_2-x_1)^2+(y_2-y_1)^2+(z_2-z_1)^2}$។ ¦ The distance between the points $P(x_1,\ y_1,\ z_1)$ and $Q(x_2,\ y_2,\ z_2)$ in space is $\footnotesize d=\sqrt{(x_2-x_1)^2+(y_2-y_1)^2+(z_2-z_1)^2}$. || សមីការស្តង់ដានៃស្វ៊ែផ្ចិត $C(x_0,\ y_0,\ z_0)$ កាំ $r$ គឺ៖ $\small(x-x_0)^2+(y-y_0)^2+(z-z_0)^2=r^2$។ ¦ The standard equation of the sphere with the centre $C(x_0,\ y_0,\ z_0)$ and the radius $r$ is: $\small(x-x_0)^2+(y-y_0)^2+(z-z_0)^2=r^2$. || សមីការទូទៅនៃស្វ៊ែ៖ $x^2+y^2+z^2-2x_0x-2y_0y-2z_0z+k=0$ , $k=x_0^2+y_0^2+z_0^2-r^2$។ ¦ The general equation of the sphere: $x^2+y^2+z^2-2x_0x-2y_0y-2z_0z+k=0$ , $k=x_0^2+y_0^2+z_0^2-r^2$. || ចម្ងាយពីចំណុច $Q$ ទៅប្លង់ $\alpha$ ដែលចំណុច $Q$ មិននៅក្នុងប្លង់ $\alpha$ កំណត់ដោយ $D=\frac{|\ov{PQ}\cdot\v{n}|}{|\v{n}|}$ ឬ $D=\frac{|ax_0+by_0+cz_0+d|}{\sqrt{a^2+b^2+c^2}}$ ដែល $P$ ជាចំណុចនៅក្នុងប្លង់ និង $\v{n}$ ជាវ៉ិចទ័រណរម៉ាល់នៃប្លង់។ ¦ The distance from the point $Q$ to the plane $\alpha$, where the point $Q$ is not in the plane $\alpha$, is given by $D=\frac{|\ov{PQ}\cdot\v{n}|}{|\v{n}|}$ or $D=\frac{|ax_0+by_0+cz_0+d|}{\sqrt{a^2+b^2+c^2}}$, where $P$ is a point in the plane and $\v{n}$ is a normal vector of the plane. || ចម្ងាយពីចំណុច $Q$ ទៅបន្ទាត់ $L$ ក្នុងលំហកំណត់ដោយ $D=\frac{|\ov{PQ}\times\v{u}|}{|\v{u}|}$ ដែល $\v{u}$ ជាវ៉ិចទ័រប្រាប់ទិសនៃបន្ទាត់ $L$ និង $P$ ជាចំណុចនៅលើបន្ទាត់ $L$។ ¦ The distance from the point $Q$ to the line $L$ in space is given by $D=\frac{|\ov{PQ}\times\v{u}|}{|\v{u}|}$, where $\v{u}$ is a direction vector of the line $L$ and $P$ is a point on the line $L$.
 q
-* រកសមីការប៉ារ៉ាម៉ែត និងសមីការឆ្លុះនៃបន្ទាត់ដែលកាត់តាមចំណុច ហើយស្របនឹងវ៉ិចទ័រប្រាប់ទិសដូចខាងក្រោម៖ ¦ Find the parametric equations and the symmetric equations of the line through the point and parallel to the direction vector:
+* រកសមីការប៉ារ៉ាម៉ែត្រ និងសមីការឆ្លុះនៃបន្ទាត់ដែលកាត់តាមចំណុចមួយ ហើយមានវ៉ិចទ័រប្រាប់ទិសដូចខាងក្រោម៖ ¦ Find the parametric equations and the symmetric equations of the line through a point with the direction vector given:
 - $A(0,\ 0,\ 0)$ , $\v{u}=(1,\ 2,\ 3)$
 - $B(0,\ 0,\ 0)$ , $\v{u}=\left(-2,\ \frac{5}{2},\ 1\right)$
 - $C(-2,\ 0,\ 3)$ , $\v{u}=(2\v{i}+4\v{j}-2\v{k})$
 - $D(-2,\ 0,\ 3)$ , $\v{u}=6\v{i}+3\v{j}$
 - $P(1,\ 0,\ 1)$ , $x=3+3t$ , $y=5-2t$ , $z=-7+t$
 - $Q(-3,\ 5,\ 4)$ , $\frac{x-1}{3}=\frac{y+1}{-2}=z-3$
-* រកសមីការប៉ារ៉ាម៉ែត និងសមីការឆ្លុះដែលកាត់តាមពីរចំណុចខាងក្រោម៖ ¦ Find the parametric equations and the symmetric equations of the line through the following two points:
+* រកសមីការប៉ារ៉ាម៉ែត្រ និងសមីការឆ្លុះដែលកាត់តាមពីរចំណុចខាងក្រោម៖ ¦ Find the parametric equations and the symmetric equations of the line through the following two points:
 - $A(5,\ -3,\ 2)$ , $B\left(-\frac{2}{3},\ \frac{2}{2},\ 1\right)$
 - $P(1,\ 0,\ 1)$ , $Q(1,\ 3,\ -2)$
-* រកសមីការប៉ារ៉ាម៉ែតនៃបន្ទាត់ ¦ Find the parametric equations of the line
+* រកសមីការប៉ារ៉ាម៉ែត្រនៃបន្ទាត់ ¦ Find the parametric equations of the line
 - កាត់តាមចំណុច $A(2,\ 3,\ 4)$ ហើយស្របទៅនឹងប្លង់ $xoz$ និងប្លង់ $yoz$។ ¦ through the point $A(2,\ 3,\ 4)$ and parallel to the plane $xoz$ and to the plane $yoz$.
 - កាត់តាមចំណុច $P(2,\ 3,\ 4)$ ហើយកែងទៅនឹងប្លង់ $3x+2y-z=6$។ ¦ through the point $P(2,\ 3,\ 4)$ and perpendicular to the plane $3x+2y-z=6$.
-* រកសមីការប៉ារ៉ាម៉ែតនៃបន្ទាត់ $L$ ដូចខាងក្រោម៖ ¦ Find the parametric equations of the line $L$:
+* រកសមីការប៉ារ៉ាម៉ែត្រនៃបន្ទាត់ $L$ ដូចខាងក្រោម៖ ¦ Find the parametric equations of the line $L$:
 - បន្ទាត់ $L$ កាត់តាមចំណុច ហើយស្របទៅនឹងវ៉ិចទ័រ $\v{v}=4\v{i}-\v{k}$៖ $(i)$ $(2,\ 3,\ 0)$; $(ii)$ $(-6,\ 3,\ 2)$; $(iii)$ $(2,\ 1,\ 0)$; $(iv)$ $(6,\ 3,\ -2)$។ ¦ The line $L$ passes through the point and is parallel to the vector $\v{v}=4\v{i}-\v{k}$: $(i)$ $(2,\ 3,\ 0)$; $(ii)$ $(-6,\ 3,\ 2)$; $(iii)$ $(2,\ 1,\ 0)$; $(iv)$ $(6,\ 3,\ -2)$.
-- បន្ទាត់ $L$ កាត់តាមចំណុច ហើយស្របទៅនឹងវ៉ិចទ័រ $\v{u}=(2,\ 2,\ 1)$៖ $(i)$ $(4,\ 1,\ -2)$; $(ii)$ $\left(\frac{5}{2},\ \frac{1}{2},\ -\frac{11}{4}\right)$; $(iii)$ $(2,\ 3,\ 4)$។ ¦ The line $L$ passes through the point and is parallel to the vector $\v{u}=(2,\ 2,\ 1)$: $(i)$ $(4,\ 1,\ -2)$; $(ii)$ $\left(\frac{5}{2},\ \frac{1}{2},\ -\frac{11}{4}\right)$; $(iii)$ $(2,\ 3,\ 4)$.
+- បន្ទាត់ $L$ កាត់តាមចំណុចមួយ ហើយស្របទៅនឹងវ៉ិចទ័រ $\v{u}=(2,\ 2,\ 1)$៖ $(i)$ $(4,\ 1,\ -2)$; $(ii)$ $\left(\frac{5}{2},\ \frac{1}{2},\ -\frac{11}{4}\right)$; $(iii)$ $(2,\ 3,\ 4)$។ ¦ The line $L$ passes through a point and is parallel to the vector $\v{u}=(2,\ 2,\ 1)$: $(i)$ $(4,\ 1,\ -2)$; $(ii)$ $\left(\frac{5}{2},\ \frac{1}{2},\ -\frac{11}{4}\right)$; $(iii)$ $(2,\ 3,\ 4)$.
 - បន្ទាត់ $L$ ជាប្រសព្វរវាងប្លង់ពីរដូចខាងក្រោម៖ ¦ The line $L$ is where the following two planes meet:
 l $\alpha_1:\ x-3y+4z=10$ និង $\alpha_2:\ 2x-y+z+1=0$។ ¦ $\alpha_1:\ x-3y+4z=10$ and $\alpha_2:\ 2x-y+z+1=0$.
 l $\alpha_1:\ 3x+2y-z=7$ និង $\alpha_2:\ 5x+y-z=4$។ ¦ $\alpha_1:\ 3x+2y-z=7$ and $\alpha_2:\ 5x+y-z=4$.
-* រកសមីការប្លង់ដែលកាត់តាមចំណុច និងមានវ៉ិចទ័រណរម៉ាល់ដូចខាងក្រោម៖ ¦ Find the equation of the plane through the point with the given normal vector:
+* រកសមីការប្លង់ដែលកាត់តាមចំណុចមួយ និងមានវ៉ិចទ័រណរម៉ាល់ដូចខាងក្រោម៖ ¦ Find the equation of the plane through a point with the given normal vector:
 l $A(2,\ 1,\ 2)$ : $\v{n}=\v{i}$
 l $B(1,\ 0,\ -3)$ : $\v{n}=\v{k}$
 l $C(3,\ 2,\ 2)$ : $\v{n}=2\v{i}+3\v{j}-\v{k}$
@@ -3726,50 +3751,50 @@ l $F(3,\ 2,\ 2)$ : $\frac{x-1}{4}=y+2=\frac{z+3}{-3}$
 - $5x-3y+z=4$ , $x+4y+7z=1$
 - $3x+y-4z=3$ , $-9x-3y+12z=4$
 - $x-3y+6z=4$ , $5x+y-z=4$
-* រកសមីការប៉ារ៉ាម៉ែតនៃបន្ទាត់ប្រសព្វរវាងប្លង់ដូចខាងក្រោម៖ ¦ Find the parametric equations of the line where the following planes meet:
+* រកសមីការប៉ារ៉ាម៉ែត្រនៃបន្ទាត់ប្រសព្វរវាងប្លង់ដូចខាងក្រោម៖ ¦ Find the parametric equations of the line where the following planes meet:
 - $3x+2y-z=7$ , $x-4y+2z=0$
 - $x-3y+6z=4$ , $5x+y-z=4$
-* រកចម្ងាយរវាងចំណុច និងបន្ទាត់ដូចខាងក្រោម៖ ¦ Find the distance between the point and the line:
-- $(10,\ 3,\ -2)$ , $x=4t-2$ , $y=3$ , $z=-t+1$
-- $(4,\ 1,\ -2)$ , $x=2t+2$ , $y=2t$ , $z=t-3$
-* ក្នុងចតុមុខនិយ័ត $OABC$ តាង $E$ ជាចំណុចកណ្តាលនៃជ្រុង $[AB]$ , $F$ និង $P$ ចែកក្នុង $[OC]$ និង $[OA]$ តាមផលធៀប $\frac{FO}{FC}=\frac{2}{1}$ និង $\frac{PO}{OA}=\frac{1}{2}$។ ចំពោះចំណុច $Q$ នៅលើជ្រុង $[BC]$ យក $\ov{BQ}=t\ov{BC}$។ បើ $[PQ]$ ប្រសព្វ $[EF]$ កំណត់តម្លៃ $t$។ ¦ In a regular tetrahedron $OABC$, let $E$ be the midpoint of the edge $[AB]$, and let $F$ and $P$ divide $[OC]$ and $[OA]$ internally in the ratios $\frac{FO}{FC}=\frac{2}{1}$ and $\frac{PO}{OA}=\frac{1}{2}$. For a point $Q$ on the edge $[BC]$ put $\ov{BQ}=t\ov{BC}$. If $[PQ]$ meets $[EF]$, find the value of $t$.
-* ឧបមាថា $4$ ចំណុចផ្សេងគ្នា $O$ , $A$ , $B$ និង $C$ មិននៅក្នុងប្លង់តែមួយ ហើយចំនួនពិត $s$ និង $t$ បំពេញលក្ខខណ្ឌ $0\lt s\lt1$ និង $0\lt t\lt1$។ តាង $M$ និង $N$ ជាចំណុចកណ្តាលនៃអង្កត់ $[OA]$ និង $[BC]$ រៀងគ្នា តាង $P$ និង $Q$ ជាចំណុចដែលចែកអង្កត់ $[AB]$ និង $[OC]$ ខាងក្នុងតាមផលធៀប $s$ លើ $1-s$ និង $t$ លើ $1-t$ រៀងគ្នា។ ¦ Suppose that $4$ different points $O$ , $A$ , $B$ and $C$ are not in one plane, and the real numbers $s$ and $t$ satisfy $0\lt s\lt1$ and $0\lt t\lt1$. Let $M$ and $N$ be the midpoints of the segments $[OA]$ and $[BC]$, and let $P$ and $Q$ be the points that divide the segments $[AB]$ and $[OC]$ internally in the ratios $s$ to $1-s$ and $t$ to $1-t$.
+* រកចម្ងាយពីចំណុចមួយទៅបន្ទាត់មួយដូចខាងក្រោម៖ ¦ Find the distance from a point to a line:
+- $(10,\ 3,\ -2)$ , $x=4t-2$ , $y=3$ , $z=-t+1$ ; $t\in\mathbb{R}$
+- $(4,\ 1,\ -2)$ , $x=2t+2$ , $y=2t$ , $z=t-3$ ; $t\in\mathbb{R}$
+* ក្នុងចតុមុខនិយ័ត $OABC$ តាង $E$ ជាចំណុចកណ្តាលនៃជ្រុង $AB$ , $F$ និង $P$ ចែកក្នុង $OC$ និង $OA$ តាមផលធៀប $\frac{FO}{FC}=\frac{2}{1}$ និង $\frac{PO}{OA}=\frac{1}{2}$។ ចំពោះចំណុច $Q$ នៅលើជ្រុង $BC$ យក $\ov{BQ}=t\ov{BC}$។ បើជ្រុង $PQ$ ប្រសព្វនឹងជ្រុង $EF$ ចូរកំណត់តម្លៃ $t$។ ¦ In a regular tetrahedron $OABC$, let $E$ be the midpoint of the edge $AB$, and let $F$ and $P$ divide $OC$ and $OA$ internally in the ratios $\frac{FO}{FC}=\frac{2}{1}$ and $\frac{PO}{OA}=\frac{1}{2}$. For a point $Q$ on the edge $BC$ put $\ov{BQ}=t\ov{BC}$. If the side $PQ$ meets the side $EF$, find the value of $t$.
+* ឧបមាថា $4$ ចំណុចផ្សេងគ្នា $O$ , $A$ , $B$ និង $C$ មិនឋិតនៅក្នុងប្លង់តែមួយ ហើយចំនួនពិត $s$ និង $t$ បំពេញលក្ខខណ្ឌ $0\lt s\lt1$ និង $0\lt t\lt1$។ តាង $M$ និង $N$ ជាចំណុចកណ្តាលនៃអង្កត់ $OA$ និង $BC$ រៀងគ្នា តាង $P$ និង $Q$ ជាចំណុចដែលចែកអង្កត់ $AB$ និង $OC$ ខាងក្នុងតាមផលធៀប $s$ លើ $1-s$ និង $t$ លើ $1-t$ រៀងគ្នា។ ¦ Suppose that $4$ different points $O$ , $A$ , $B$ and $C$ are not in one plane, and the real numbers $s$ and $t$ satisfy $0\lt s\lt1$ and $0\lt t\lt1$. Let $M$ and $N$ be the midpoints of the segments $OA$ and $BC$, and let $P$ and $Q$ be the points that divide the segments $AB$ and $OC$ internally in the ratios $s$ to $1-s$ and $t$ to $1-t$.
 - យក $\ov{OR}=\alpha\ov{OA}+\beta\ov{OB}+\gamma\ov{OC}$។ បង្ហាញថាបើ $\alpha+\beta=\frac{1}{2}$ និង $\beta=\gamma$ នោះចំណុច $R$ នៅលើបន្ទាត់ $MN$។ ¦ Let $\ov{OR}=\alpha\ov{OA}+\beta\ov{OB}+\gamma\ov{OC}$. Show that if $\alpha+\beta=\frac{1}{2}$ and $\beta=\gamma$, then the point $R$ is on the line $MN$.
-- រកលក្ខខណ្ឌចាំបាច់និងគ្រប់គ្រាន់ដើម្បីឱ្យ $MN$ ប្រសព្វនឹង $PQ$ ? ¦ Find the necessary and sufficient condition for $MN$ to meet $PQ$.
-* ក្នុងចតុមុខនិយ័ត $ABCD$ ដែលមានជ្រុងស្មើ $1$ តាង $E$ ជាចំណុចចែកជ្រុង $[CD]$ ខាងក្នុងតាមផលធៀប $1$ លើ $2$។ យកចំណុច $F$ នៅលើជ្រុង $[AD]$ ហើយតាង $G$ ជាចំណុចប្រសព្វរវាង $[AE]$ និង $[CF]$។ ហើយយក $AF\div AD=1\div m$ ដែល $m\ne0$។ ¦ In a regular tetrahedron $ABCD$ with edge $1$, let $E$ divide the edge $[CD]$ internally in the ratio $1$ to $2$. Take a point $F$ on the edge $[AD]$ and let $G$ be the point where $[AE]$ and $[CF]$ meet. Put $AF\div AD=1\div m$ with $m\ne0$.
+- រកលក្ខខណ្ឌចាំបាច់និងគ្រប់គ្រាន់ដើម្បីឱ្យ $MN$ ប្រសព្វនឹង $PQ$។ ¦ Find the necessary and sufficient condition for $MN$ to meet $PQ$.
+* ក្នុងចតុមុខនិយ័ត $ABCD$ ដែលមានជ្រុងស្មើ $1$ តាង $E$ ជាចំណុចចែកជ្រុង $CD$ ខាងក្នុងតាមផលធៀប $1$ លើ $2$។ យកចំណុច $F$ នៅលើជ្រុង $AD$ ហើយតាង $G$ ជាចំណុចប្រសព្វរវាងជ្រុង $AE$ និង $CF$។ ហើយយក $AF\div AD=1\div m$ ដែល $m\ne0$។ ¦ In a regular tetrahedron $ABCD$ with edge $1$, let $E$ divide the edge $CD$ internally in the ratio $1$ to $2$. Take a point $F$ on the edge $AD$ and let $G$ be the point where the sides $AE$ and $CF$ meet. Put $AF\div AD=1\div m$ with $m\ne0$.
 - បង្ហាញថា $\ov{AG}=\alpha\ov{AC}+\beta\ov{AD}$ ដែល $\alpha$ និង $\beta$ ជាអនុគមន៍នៃ $m$។ ¦ Show that $\ov{AG}=\alpha\ov{AC}+\beta\ov{AD}$, where $\alpha$ and $\beta$ are functions of $m$.
-- រកតម្លៃនៃ $m$ ដែលធ្វើឱ្យចម្ងាយ $BG$ មានតម្លៃអប្បបរមា។ ¦ Find the value of $m$ that makes the distance $BG$ smallest.
+- រកតម្លៃនៃ $m$ ដើម្បីឱ្យចម្ងាយ $BG$ មានតម្លៃអប្បបរមា។ ¦ Find the value of $m$ so that the distance $BG$ is smallest.
 qc
-* ក្នុងចតុមុខនិយ័ត $OABC$ ដែលមានជ្រុងស្មើនឹង $1$ តាង $M$ និង $N$ ជាចំណុចកណ្តាលនៃជ្រុង $[AB]$ និង $[OC]$ ហើយយក $\ov{OA}=\v{a}$ , $\ov{OB}=\v{b}$ និង $\ov{OC}=\v{c}$។ ¦ In a regular tetrahedron $OABC$ with edge $1$, let $M$ and $N$ be the midpoints of the edges $[AB]$ and $[OC]$, and put $\ov{OA}=\v{a}$ , $\ov{OB}=\v{b}$ and $\ov{OC}=\v{c}$.
+* ក្នុងចតុមុខនិយ័ត $OABC$ ដែលមានជ្រុងស្មើនឹង $1$ តាង $M$ និង $N$ ជាចំណុចកណ្តាលនៃជ្រុង $AB$ និង $OC$ ហើយយក $\ov{OA}=\v{a}$ , $\ov{OB}=\v{b}$ និង $\ov{OC}=\v{c}$។ ¦ In a regular tetrahedron $OABC$ with edge $1$, let $M$ and $N$ be the midpoints of the edges $AB$ and $OC$, and put $\ov{OA}=\v{a}$ , $\ov{OB}=\v{b}$ and $\ov{OC}=\v{c}$.
 - កំណត់តម្លៃផលគុណស្កាលែ $\ov{NM}\cdot\ov{NB}$ ¦ Find the value of the scalar product $\ov{NM}\cdot\ov{NB}$
-- យក $\widehat{BNM}=\theta$។ រកតម្លៃ $\cos\theta$។ ¦ Let $\widehat{BNM}=\theta$. Find the value of $\cos\theta$.
-* ក្នុងចតុមុខនិយ័ត $OABC$ ដែលមានជ្រុងស្មើនឹង $1$ តាង $P$ , $Q$ និង $R$ ជាចំណុចចែកជ្រុង $[OA]$ , $[OB]$ និង $[OC]$ ខាងក្នុងតាមផលធៀប $1\div2$ , $2\div1$ និង $3\div1$ រៀងគ្នា។ ហើយយក $\ov{OA}=\v{a}$ , $\ov{OB}=\v{b}$ និង $\ov{OC}=\v{c}$។ ¦ In a regular tetrahedron $OABC$ with edge $1$, let $P$ , $Q$ and $R$ divide the edges $[OA]$ , $[OB]$ and $[OC]$ internally in the ratios $1\div2$ , $2\div1$ and $3\div1$. Put $\ov{OA}=\v{a}$ , $\ov{OB}=\v{b}$ and $\ov{OC}=\v{c}$.
+- យក $\angle BNM=\theta$។ រកតម្លៃ $\cos\theta$។ ¦ Let $\angle BNM=\theta$. Find the value of $\cos\theta$.
+* ក្នុងចតុមុខនិយ័ត $OABC$ ដែលមានជ្រុងស្មើនឹង $1$ តាង $P$ , $Q$ និង $R$ ជាចំណុចចែកជ្រុង $OA$ , $OB$ និង $OC$ ខាងក្នុងតាមផលធៀប $1:2$ , $2:1$ និង $3:1$ រៀងគ្នា។ ហើយយក $\ov{OA}=\v{a}$ , $\ov{OB}=\v{b}$ និង $\ov{OC}=\v{c}$។ ¦ In a regular tetrahedron $OABC$ with edge $1$, let $P$ , $Q$ and $R$ divide the edges $OA$ , $OB$ and $OC$ internally in the ratios $1:2$ , $2:1$ and $3:1$. Put $\ov{OA}=\v{a}$ , $\ov{OB}=\v{b}$ and $\ov{OC}=\v{c}$.
 - បង្ហាញថាវ៉ិចទ័រ $\ov{PQ}$ និង $\ov{PR}$ អាចសរសេរជាអនុគមន៍នៃវ៉ិចទ័រ $\v{a}$ , $\v{b}$ និង $\v{c}$។ ¦ Show that the vectors $\ov{PQ}$ and $\ov{PR}$ can be written in terms of the vectors $\v{a}$ , $\v{b}$ and $\v{c}$.
-- កំណត់តម្លៃ $\cos\widehat{RPQ}$។ ¦ Find the value of $\cos\widehat{RPQ}$.
+- កំណត់តម្លៃកូស៊ីនុសនៃមុំ $\angle RPQ$។ ¦ Find the value of the cosine of the angle $\angle RPQ$.
 * គេឱ្យបីចំណុច $A(1,\ -1,\ 0)$ , $B(-2,\ -2,\ 2)$ និង $C(0,\ 1,\ 1)$ យក $\ov{AB}=\v{a}$ និង $\ov{AC}=\v{b}$។ ¦ Three points $A(1,\ -1,\ 0)$ , $B(-2,\ -2,\ 2)$ and $C(0,\ 1,\ 1)$ are given. Put $\ov{AB}=\v{a}$ and $\ov{AC}=\v{b}$.
-- កំណត់តម្លៃនៃ $t$ ដើម្បីឱ្យមុំរវាងវ៉ិចទ័រ $\v{a}+t\v{b}$ និង $\v{b}$ មានរង្វាស់ $60^\circ$។ ¦ Find the value of $t$ so that the angle between the vectors $\v{a}+t\v{b}$ and $\v{b}$ measures $60^\circ$.
+- កំណត់តម្លៃនៃ $t$ ដើម្បីឱ្យមុំផ្គុំរវាងវ៉ិចទ័រ $\v{a}+t\v{b}$ និង $\v{b}$ មានរង្វាស់ $60^\circ$។ ¦ Find the value of $t$ so that the angle between the vectors $\v{a}+t\v{b}$ and $\v{b}$ measures $60^\circ$.
 - រកផ្ទៃក្រឡានៃត្រីកោណ $ABC$។ ¦ Find the area of the triangle $ABC$.
-* តាង $\ell$ ជាបន្ទាត់មួយដែលកំណត់ដោយ $x=t$ , $y=-3+3t$ , $z=-2+2t$ និង $\alpha$ ជាប្លង់ដែលកាត់តាមបន្ទាត់ $\ell$ និងកាត់តាមចំណុច $P(1,\ 2,\ 1)$។ រកកូអរដោនេនៃចំណុចប្រសព្វរវាងប្លង់ $\alpha$ និងអ័ក្ស $z$។ ¦ Let $\ell$ be the line given by $x=t$ , $y=-3+3t$ , $z=-2+2t$, and let $\alpha$ be the plane through the line $\ell$ and the point $P(1,\ 2,\ 1)$. Find the coordinates of the point where the plane $\alpha$ meets the $z$ axis.
-* តាង $\ell$ ជាបន្ទាត់កាត់តាមចំណុច $(4,\ 0,\ 3)$ ហើយស្របនឹងវ៉ិចទ័រ $\v{u}(1,\ 1,\ 1)$ និង $(m)$ ជាបន្ទាត់ដែលកាត់ចំណុច $(3,\ 2,\ -4)$ ហើយស្របនឹងវ៉ិចទ័រ $\v{v}(-2,\ 1,\ 4)$។ តាង $\alpha$ ជាប្លង់ដែលស្របទៅនឹង $\ell$ និង $m$ ហើយចម្ងាយពីបន្ទាត់ទាំងពីរទៅប្លង់មានចម្ងាយស្មើគ្នា។ រកកូអរដោនេនៃចំណុចប្រសព្វរវាង $\alpha$ និងអ័ក្ស $z$។ ¦ Let $\ell$ be the line through the point $(4,\ 0,\ 3)$ parallel to the vector $\v{u}(1,\ 1,\ 1)$, and $(m)$ the line through the point $(3,\ 2,\ -4)$ parallel to the vector $\v{v}(-2,\ 1,\ 4)$. Let $\alpha$ be the plane that is parallel to $\ell$ and $m$ and at the same distance from both lines. Find the coordinates of the point where $\alpha$ meets the $z$ axis.
+* តាង $\ell$ ជាបន្ទាត់មួយដែលកំណត់ដោយ $x=t$ , $y=-3+3t$ , $z=-2+2t$ ; $t\in\mathbb{R}$ និង $\alpha$ ជាប្លង់ដែលកាត់តាមបន្ទាត់ $\ell$ និងកាត់តាមចំណុច $P(1,\ 2,\ 1)$។ រកកូអរដោនេនៃចំណុចប្រសព្វរវាងប្លង់ $\alpha$ និងអ័ក្ស $z$។ ¦ Let $\ell$ be the line given by $x=t$ , $y=-3+3t$ , $z=-2+2t$ ; $t\in\mathbb{R}$, and let $\alpha$ be the plane through the line $\ell$ and the point $P(1,\ 2,\ 1)$. Find the coordinates of the point where the plane $\alpha$ meets the $z$ axis.
+* តាង $\ell$ ជាបន្ទាត់កាត់តាមចំណុច $(4,\ 0,\ 3)$ ហើយស្របនឹងវ៉ិចទ័រ $\v{u}(1,\ 1,\ 1)$ និង $m$ ជាបន្ទាត់ដែលកាត់ចំណុច $(3,\ 2,\ -4)$ ហើយស្របនឹងវ៉ិចទ័រ $\v{v}(-2,\ 1,\ 4)$។ តាង $\alpha$ ជាប្លង់ដែលស្របទៅនឹង $\ell$ និង $m$ ហើយចម្ងាយពីបន្ទាត់ទាំងពីរទៅប្លង់មានចម្ងាយស្មើគ្នា។ រកកូអរដោនេនៃចំណុចប្រសព្វរវាង $\alpha$ និងអ័ក្ស $z$។ ¦ Let $\ell$ be the line through the point $(4,\ 0,\ 3)$ parallel to the vector $\v{u}(1,\ 1,\ 1)$, and $m$ the line through the point $(3,\ 2,\ -4)$ parallel to the vector $\v{v}(-2,\ 1,\ 4)$. Let $\alpha$ be the plane that is parallel to $\ell$ and $m$ and at the same distance from both lines. Find the coordinates of the point where $\alpha$ meets the $z$ axis.
 * តាង $\ell$ និង $m$ ជាបន្ទាត់ដែលកំណត់ដូចខាងក្រោម៖ ¦ Let $\ell$ and $m$ be the lines given by:
 l $\ell:\ x=3+p$ , $y=1+2p$ , $z=4-2p$
-l $(m):\ x=2+3q$ , $y=-2+2q$ , $z=-3q$
-p ដែល $p$ និង $q$ ជាប៉ារ៉ាម៉ែត្រ ហើយតាង $(n)$ ជាបន្ទាត់ដែលកាត់តាមចំណុច $A(1,\ -1,\ 2)$ និងប្រសព្វបន្ទាត់ $\ell$ និង $m$ ផងដែរ។ ឧបមាថា $n$ ប្រសព្វ $\ell$ និង $m$ ត្រង់ $P$ និង $Q$ រៀងគ្នា។ ¦ where $p$ and $q$ are parameters. Let $(n)$ be the line that passes through the point $A(1,\ -1,\ 2)$ and also meets the lines $\ell$ and $m$. Suppose that $n$ meets $\ell$ and $m$ at $P$ and $Q$.
+l $m:\ x=2+3q$ , $y=-2+2q$ , $z=-3q$
+p ដែល $p$ និង $q$ ជាប៉ារ៉ាម៉ែត្រ ហើយតាង $n$ ជាបន្ទាត់ដែលកាត់តាមចំណុច $A(1,\ -1,\ 2)$ និងប្រសព្វបន្ទាត់ $\ell$ និង $m$ ផងដែរ។ ឧបមាថាបន្ទាត់ $n$ ប្រសព្វបន្ទាត់ $\ell$ និង $m$ ត្រង់ចំណុច $P$ និង $Q$ រៀងគ្នា។ ¦ where $p$ and $q$ are parameters. Let $n$ be the line that passes through the point $A(1,\ -1,\ 2)$ and also meets the lines $\ell$ and $m$. Suppose that the line $n$ meets the lines $\ell$ and $m$ at the points $P$ and $Q$.
 - រកសមីការបន្ទាត់ $n$ ¦ Find the equation of the line $n$
-- រកចម្ងាយរវាង $P$ និង $Q$។ ¦ Find the distance between $P$ and $Q$.
+- រកចម្ងាយរវាងចំណុច $P$ និង $Q$។ ¦ Find the distance between the points $P$ and $Q$.
 * តាង $\ell$ និង $m$ ជាបន្ទាត់ដែលកំណត់ដូចខាងក្រោម៖ ¦ Let $\ell$ and $m$ be the lines given by:
 L \ell:\ \begin{cases}x=1-s\\y=-2+s\\z=-1+2s\end{cases} ; m:\ \begin{cases}x=-3+2t\\y=-1+t\\z=1-t\end{cases}
 p ដែល $s$ និង $t$ ជាប៉ារ៉ាម៉ែត្រ។ ¦ where $s$ and $t$ are parameters.
-p តាង $f(s)$ ជាចម្ងាយពីចំណុច $P(-s+1,\ s-2,\ 2s-1)$ នៅលើបន្ទាត់ $\ell$ ទៅបន្ទាត់ $m$។ គណនា $f(s)$ ជាអនុគមន៍នៃ $s$។ ¦ Let $f(s)$ be the distance from the point $P(-s+1,\ s-2,\ 2s-1)$ on the line $\ell$ to the line $m$. Calculate $f(s)$ as a function of $s$.
-* យក $A(1,\ -1,\ -2)$ , $B(0,\ 3,\ 0)$ , $\v{u}(3,\ -1,\ 2)$ និង $\v{n}(2,\ 1,\ -1)$។ $\ell$ ជាបន្ទាត់ដែលកាត់តាមចំណុច $A$ ហើយស្របទៅនឹង $\v{u}$ និង $\alpha$ ជាប្លង់ដែលកាត់តាមចំណុច $B$ ហើយកែងនឹងវ៉ិចទ័រ $\v{n}$។ តាង $(PQ)$ ជាបន្ទាត់កែងដែលគូសចេញពីចំណុច $P$ នៅលើបន្ទាត់ $\ell$ ទៅចំណុច $Q$ នៅលើប្លង់ $\alpha$។ ពេលដែល $P$ រត់លើបន្ទាត់ $\ell$ រកសមីការនៃសំណុំចំណុច $Q$។ ¦ Take $A(1,\ -1,\ -2)$ , $B(0,\ 3,\ 0)$ , $\v{u}(3,\ -1,\ 2)$ and $\v{n}(2,\ 1,\ -1)$. $\ell$ is the line through the point $A$ parallel to $\v{u}$, and $\alpha$ is the plane through the point $B$ perpendicular to the vector $\v{n}$. Let $(PQ)$ be the perpendicular drawn from a point $P$ on the line $\ell$ to the point $Q$ in the plane $\alpha$. When $P$ moves on the line $\ell$, find the equation of the set of the points $Q$.
-* យក $A(0,\ 0,\ 1)$ , $\v{u}(-2,\ 1,\ 1)$ និង $\v{n}(1,\ 1,\ 1)$។ តាង $\ell$ ជាបន្ទាត់ដែលកាត់តាមចំណុច $O(0,\ 0,\ 0)$ ហើយស្របនឹងវ៉ិចទ័រ $\v{u}$ និង $\alpha$ ជាប្លង់ដែលកាត់តាមចំណុច $A$ ហើយកែងនឹងវ៉ិចទ័រ $\v{n}$។ ឧបមាថា $P(-1,\ 2,\ -3)$ ជាចំណុចដែលនៅតែម្ខាងនៃបន្ទាត់ $\ell$ ធៀបទៅនឹងប្លង់ $\alpha$។ ¦ Take $A(0,\ 0,\ 1)$ , $\v{u}(-2,\ 1,\ 1)$ and $\v{n}(1,\ 1,\ 1)$. Let $\ell$ be the line through the point $O(0,\ 0,\ 0)$ parallel to the vector $\v{u}$, and $\alpha$ the plane through the point $A$ perpendicular to the vector $\v{n}$. Suppose that $P(-1,\ 2,\ -3)$ is a point on the same side of the plane $\alpha$ as the line $\ell$.
+p តាង $f(s)$ ជាចម្ងាយពីចំណុច $P(-s+1,\ s-2,\ 2s-1)$ ឋិតនៅលើបន្ទាត់ $\ell$ ទៅបន្ទាត់ $m$។ គណនា $f(s)$ ជាអនុគមន៍នៃ $s$។ ¦ Let $f(s)$ be the distance from the point $P(-s+1,\ s-2,\ 2s-1)$ on the line $\ell$ to the line $m$. Calculate $f(s)$ as a function of $s$.
+* យក $A(1,\ -1,\ -2)$ , $B(0,\ 3,\ 0)$ , $\v{u}(3,\ -1,\ 2)$ និង $\v{n}(2,\ 1,\ -1)$។ $\ell$ ជាបន្ទាត់ដែលកាត់តាមចំណុច $A$ ហើយស្របទៅនឹងវ៉ិចទ័រ $\v{u}$ និងប្លង់ $\alpha$ ជាប្លង់ដែលកាត់តាមចំណុច $B$ ហើយកែងនឹងវ៉ិចទ័រ $\v{n}$។ តាង $PQ$ ជាបន្ទាត់កែងដែលគូសចេញពីចំណុច $P$ ឋិតនៅលើបន្ទាត់ $\ell$ ទៅចំណុច $Q$ ឋិតនៅក្នុងប្លង់ $\alpha$។ ចូររកសមីការនៃសំណុំចំណុច $Q$ កាលណាចំណុច $P$ ចល័តនៅលើបន្ទាត់ $\ell$។ ¦ Take $A(1,\ -1,\ -2)$ , $B(0,\ 3,\ 0)$ , $\v{u}(3,\ -1,\ 2)$ and $\v{n}(2,\ 1,\ -1)$. $\ell$ is the line through the point $A$ parallel to the vector $\v{u}$, and $\alpha$ is the plane through the point $B$ perpendicular to the vector $\v{n}$. Let $PQ$ be the perpendicular drawn from a point $P$ on the line $\ell$ to the point $Q$ in the plane $\alpha$. Find the equation of the set of the points $Q$ when the point $P$ moves on the line $\ell$.
+* យក $A(0,\ 0,\ 1)$ , $\v{u}(-2,\ 1,\ 1)$ និង $\v{n}(1,\ 1,\ 1)$។ តាង $\ell$ ជាបន្ទាត់ដែលកាត់តាមចំណុច $O(0,\ 0,\ 0)$ ហើយស្របនឹងវ៉ិចទ័រ $\v{u}$ និងប្លង់ $\alpha$ ជាប្លង់ដែលកាត់តាមចំណុច $A$ ហើយកែងនឹងវ៉ិចទ័រ $\v{n}$។ ឧបមាថា $P(-1,\ 2,\ -3)$ ជាចំណុចដែលនៅតែម្ខាងនៃបន្ទាត់ $\ell$ ធៀបទៅនឹងប្លង់ $\alpha$។ ¦ Take $A(0,\ 0,\ 1)$ , $\v{u}(-2,\ 1,\ 1)$ and $\v{n}(1,\ 1,\ 1)$. Let $\ell$ be the line through the point $O(0,\ 0,\ 0)$ parallel to the vector $\v{u}$, and $\alpha$ the plane through the point $A$ perpendicular to the vector $\v{n}$. Suppose that $P(-1,\ 2,\ -3)$ is a point on the same side of the plane $\alpha$ as the line $\ell$.
 - តាង $P'$ ជាចំណុចឆ្លុះនៃ $P$ ធៀបនឹងប្លង់ $\alpha$។ រកកូអរដោនេនៃ $P'$ និងចម្ងាយរវាងចំណុច $P$ និង $P'$។ ¦ Let $P'$ be the reflection of $P$ in the plane $\alpha$. Find the coordinates of $P'$ and the distance between the points $P$ and $P'$.
-- យកចំណុច $R(-2t,\ t,\ t)$ នៅលើបន្ទាត់ $\ell$ និងចំណុច $Q$ លើប្លង់ $\alpha$។ ដោយប្រើ $t$ រកកូអរដោនេនៃ $Q$ ដែលធ្វើឱ្យផលបូកប្រវែង $PQ+QR$ មានតម្លៃអប្បបរមា។ ¦ Take a point $R(-2t,\ t,\ t)$ on the line $\ell$ and a point $Q$ in the plane $\alpha$. In terms of $t$, find the coordinates of $Q$ that make the sum of lengths $PQ+QR$ smallest.
-- ពេលដែល $R$ រត់នៅលើបន្ទាត់ $\ell$ រកសំណុំចំណុច $Q$។ ¦ When $R$ moves on the line $\ell$, find the set of the points $Q$.
-* នៅក្នុងគូប $ABCD-EFGH$ តាង $AB=1$ , $\ov{AB}=\v{b}$ , $\ov{AD}=\v{d}$ និង $\ov{AE}=\v{e}$។ តាង $P$ ជាចំណុចនៅលើអង្កត់ $[DF]$ ដែល $[DF]\perp[AP]$ និង $R$ ជាចំណុចប្រសព្វរវាងបន្លាយនៃ $[AP]$ និងប្លង់ $(CDHG)$។ ¦ In a cube $ABCD-EFGH$ let $AB=1$ , $\ov{AB}=\v{b}$ , $\ov{AD}=\v{d}$ and $\ov{AE}=\v{e}$. Let $P$ be the point on the segment $[DF]$ with $[DF]\perp[AP]$, and $R$ the point where $[AP]$ extended meets the plane $(CDHG)$.
+- យកចំណុច $R(-2t,\ t,\ t)$ ឋិតនៅលើបន្ទាត់ $\ell$ និងចំណុច $Q$ ឋិតនៅក្នុងប្លង់ $\alpha$។ ដោយប្រើ $t$ រកកូអរដោនេនៃ $Q$ ដើម្បីឱ្យផលបូកប្រវែង $PQ+QR$ មានតម្លៃអប្បបរមា។ ¦ Take a point $R(-2t,\ t,\ t)$ on the line $\ell$ and a point $Q$ in the plane $\alpha$. In terms of $t$, find the coordinates of $Q$ so that the sum of lengths $PQ+QR$ is smallest.
+- ចូររកសំណុំចំណុច $Q$ កាលណាចំណុច $R$ ចល័តនៅលើបន្ទាត់ $\ell$។ ¦ Find the set of the points $Q$ when the point $R$ moves on the line $\ell$.
+* នៅក្នុងគូប $ABCD-EFGH$ តាង $AB=1$ , $\ov{AB}=\v{b}$ , $\ov{AD}=\v{d}$ និង $\ov{AE}=\v{e}$។ តាង $P$ ជាចំណុចនៅលើអង្កត់ $DF$ ដែល $DF\perp AP$ និង $R$ ជាចំណុចប្រសព្វរវាងបន្លាយនៃ $AP$ និងប្លង់ $CDHG$។ ¦ In a cube $ABCD-EFGH$ let $AB=1$ , $\ov{AB}=\v{b}$ , $\ov{AD}=\v{d}$ and $\ov{AE}=\v{e}$. Let $P$ be the point on the segment $DF$ with $DF\perp AP$, and $R$ the point where $AP$ extended meets the plane $CDHG$.
 - រក $\ov{AP}$ ជាអនុគមន៍នៃ $\v{b}$ , $\v{d}$ និង $\v{e}$ ¦ Find $\ov{AP}$ in terms of $\v{b}$ , $\v{d}$ and $\v{e}$
 - រក $\ov{AR}$ ជាអនុគមន៍នៃ $\v{b}$ , $\v{d}$ និង $\v{e}$។ ¦ Find $\ov{AR}$ in terms of $\v{b}$ , $\v{d}$ and $\v{e}$.
-* នៅក្នុងចតុមុខនិយ័ត ដែលជ្រុងរបស់វាស្មើ $1$ តាង $D$ និង $E$ ជាចំណុចនៅលើជ្រុង $[OA]$ និង $[BC]$ ដែល $OD\div DA=2\div1$ និង $BE\div EC=2\div1$ រៀងគ្នា។ ¦ In a regular tetrahedron with edge $1$, let $D$ and $E$ be the points on the edges $[OA]$ and $[BC]$ with $OD\div DA=2\div1$ and $BE\div EC=2\div1$.
+* នៅក្នុងចតុមុខនិយ័ត ដែលជ្រុងរបស់វាមានប្រវែងស្មើនឹង $1$ ឯកតា។ តាង $D$ និង $E$ ជាចំណុចឋិតនៅលើជ្រុង $OA$ និង $BC$ ដែល $OD:DA=2:1$ និង $BE:EC=2:1$ រៀងគ្នា។ ¦ In a regular tetrahedron the edges have length $1$ unit. Let $D$ and $E$ be the points on the edges $OA$ and $BC$ with $OD:DA=2:1$ and $BE:EC=2:1$.
 p រកផ្ទៃក្រឡាត្រីកោណ $ODE$។ ¦ Find the area of the triangle $ODE$.
 * តាង $\ell$ ជាបន្ទាត់ដែលកាត់តាមពីរចំណុច $A(4,\ 1,\ 2)$ និង $B(6,\ 3,\ 3)$ ហើយ $\alpha$ ជាប្លង់ដែលកាត់តាមចំណុច $O(0,\ 0,\ 0)$ , $C(1,\ 1,\ 1)$ និង $D(2,\ 5,\ 3)$។ តាង $P$ ជាចំណុចប្រសព្វរវាងបន្ទាត់ $\ell$ និងប្លង់ $\alpha$។ ¦ Let $\ell$ be the line through the two points $A(4,\ 1,\ 2)$ and $B(6,\ 3,\ 3)$, and $\alpha$ the plane through the points $O(0,\ 0,\ 0)$ , $C(1,\ 1,\ 1)$ and $D(2,\ 5,\ 3)$. Let $P$ be the point where the line $\ell$ meets the plane $\alpha$.
 - រកកូអរដោនេនៃចំណុច $P$។ ¦ Find the coordinates of the point $P$.
@@ -3941,7 +3966,7 @@ L \ov{PQ}=(2,\ 1,\ 1) ; \ov{PQ}\times\v{u} ; \small=(1-2)\v{i}-(2-2)\v{j}+(4-2)\
 *
 p តាង $\ov{OA}=\v{a}$ , $\ov{OB}=\v{b}$ , $\ov{OC}=\v{c}$។ គេបាន ¦ Let $\ov{OA}=\v{a}$ , $\ov{OB}=\v{b}$ , $\ov{OC}=\v{c}$. We get
 L \ov{OE}=\frac{1}{2}\v{a}+\frac{1}{2}\v{b} ; \ov{OF}=\frac{2}{3}\v{c} ; \ov{OP}=\frac{1}{2}\v{a} ; \ov{OQ}=(1-t)\v{b}+t\v{c}
-p ចំណុចនៅលើ $[PQ]$ និងចំណុចនៅលើ $[EF]$ ($\lambda$ និង $\mu$ ពី $0$ ដល់ $1$)៖ ¦ A point of $[PQ]$ and a point of $[EF]$ ($\lambda$ and $\mu$ from $0$ to $1$):
+p ចំណុចនៅលើ $PQ$ និងចំណុចនៅលើ $EF$ ($\lambda$ និង $\mu$ ពី $0$ ដល់ $1$)៖ ¦ A point of $PQ$ and a point of $EF$ ($\lambda$ and $\mu$ from $0$ to $1$):
 L \frac{1-\lambda}{2}\v{a}+\lambda(1-t)\v{b}+\lambda t\v{c} ; \frac{1-\mu}{2}\v{a}+\frac{1-\mu}{2}\v{b}+\frac{2\mu}{3}\v{c}
 p $\v{a}$ , $\v{b}$ , $\v{c}$ មិននៅក្នុងប្លង់តែមួយ នោះមេគុណត្រូវស្មើគ្នា៖ ¦ $\v{a}$ , $\v{b}$ , $\v{c}$ are not in one plane, so the coefficients must be equal:
 l $\frac{1-\lambda}{2}=\frac{1-\mu}{2}$ នោះ $\lambda=\mu$ ¦ $\frac{1-\lambda}{2}=\frac{1-\mu}{2}$, so $\lambda=\mu$
@@ -3965,7 +3990,7 @@ l $(1-k)s=kt$ នោះ $s=t$ ¦ $(1-k)s=kt$, so $s=t$
 p ច្រាសមកវិញ បើ $s=t$ នោះចំណុចដែល $k=\frac{1}{2}$ នៅលើបន្ទាត់ទាំងពីរ។ ¦ Conversely, if $s=t$, the point with $k=\frac{1}{2}$ is on both lines.
 l ដូចនេះ លក្ខខណ្ឌចាំបាច់និងគ្រប់គ្រាន់គឺ $s=t$។ ¦ So the necessary and sufficient condition is $s=t$.
 *
-p តាង $\ov{AB}=\v{b}$ , $\ov{AC}=\v{c}$ , $\ov{AD}=\v{d}$។ $CE:ED=1:2$ និង $\ov{AF}=\frac{1}{m}\v{d}$ ($m\ge1$ ព្រោះ $F$ នៅលើ $[AD]$) ¦ Let $\ov{AB}=\v{b}$ , $\ov{AC}=\v{c}$ , $\ov{AD}=\v{d}$. $CE:ED=1:2$ and $\ov{AF}=\frac{1}{m}\v{d}$ ($m\ge1$ because $F$ is on $[AD]$)
+p តាង $\ov{AB}=\v{b}$ , $\ov{AC}=\v{c}$ , $\ov{AD}=\v{d}$។ $CE:ED=1:2$ និង $\ov{AF}=\frac{1}{m}\v{d}$ ($m\ge1$ ព្រោះ $F$ នៅលើ $AD$) ¦ Let $\ov{AB}=\v{b}$ , $\ov{AC}=\v{c}$ , $\ov{AD}=\v{d}$. $CE:ED=1:2$ and $\ov{AF}=\frac{1}{m}\v{d}$ ($m\ge1$ because $F$ is on $AD$)
 k1 
 L \ov{AE}=\frac{2\v{c}+\v{d}}{3} ; \ov{AG}=k\ov{AE}=\frac{2k}{3}\v{c}+\frac{k}{3}\v{d}
 p $G$ នៅលើ $CF$ ហើយ $\v{d}=m\ov{AF}$ នោះ $\ov{AG}=\frac{2k}{3}\ov{AC}+\frac{km}{3}\ov{AF}$ មានផលបូកមេគុណស្មើ $1$៖ ¦ $G$ is on $CF$ and $\v{d}=m\ov{AF}$, so in $\ov{AG}=\frac{2k}{3}\ov{AC}+\frac{km}{3}\ov{AF}$ the coefficients add up to $1$:
@@ -3991,7 +4016,7 @@ L \ov{PQ}=\ov{OQ}-\ov{OP}=\frac{2}{3}\v{b}-\frac{1}{3}\v{a} ; \ov{PR}=\ov{OR}-\o
 k2 $\v{a}\cdot\v{b}=\v{b}\cdot\v{c}=\v{a}\cdot\v{c}=\frac{1}{2}$
 L \ov{PQ}\cdot\ov{PR} ; \small=\frac{1}{2}\v{b}\cdot\v{c}-\frac{2}{9}\v{a}\cdot\v{b}-\frac{1}{4}\v{a}\cdot\v{c}+\frac{1}{9}|\v{a}|^2 ; =\frac{1}{4}-\frac{1}{9}-\frac{1}{8}+\frac{1}{9}=\frac{1}{8}
 L |\ov{PQ}|^2=\frac{4}{9}+\frac{1}{9}-\frac{2}{9}=\frac{1}{3} ; |\ov{PR}|^2=\frac{9}{16}+\frac{1}{9}-\frac{1}{4}=\frac{61}{144}
-L \cos\widehat{RPQ}=\frac{1}{8}\div\left(\frac{1}{\sqrt3}\times\frac{\sqrt{61}}{12}\right) ; =\frac{12\sqrt3}{8\sqrt{61}}=\frac{3\sqrt3}{2\sqrt{61}} ; =\frac{3\sqrt{183}}{122}\approx0.333
+L \cos\angle RPQ=\frac{1}{8}\div\left(\frac{1}{\sqrt3}\times\frac{\sqrt{61}}{12}\right) ; =\frac{12\sqrt3}{8\sqrt{61}}=\frac{3\sqrt3}{2\sqrt{61}} ; =\frac{3\sqrt{183}}{122}\approx0.333
 *
 p $\v{a}=(-3,\ -1,\ 2)$ , $\v{b}=(-1,\ 2,\ 1)$
 L |\v{a}|^2=14 ; |\v{b}|^2=6 ; \v{a}\cdot\v{b}=3-2+2=3
@@ -4072,11 +4097,11 @@ l $x=\frac{1}{4}-2s$ , $y=1+s$ , $z=-\frac{1}{4}+s$ ($s\in\mathbb{R}$)
 p $\v{b}$ , $\v{d}$ , $\v{e}$ កែងគ្នាពីរៗ និងមានប្រវែង $1$។ ¦ $\v{b}$ , $\v{d}$ , $\v{e}$ are perpendicular to each other and have length $1$.
 k1 
 L \ov{AF}=\v{b}+\v{e} ; \ov{DF}=\ov{AF}-\ov{AD}=\v{b}-\v{d}+\v{e}
-p $P$ នៅលើ $[DF]$៖ $\ov{DP}=k\ov{DF}$ ¦ $P$ is on $[DF]$: $\ov{DP}=k\ov{DF}$
+p $P$ នៅលើ $DF$៖ $\ov{DP}=k\ov{DF}$ ¦ $P$ is on $DF$: $\ov{DP}=k\ov{DF}$
 L \ov{AP}=\v{d}+k(\v{b}-\v{d}+\v{e}) ; =k\v{b}+(1-k)\v{d}+k\v{e}
 L \ov{AP}\cdot\ov{DF}=k-(1-k)+k=0 ; k=\frac{1}{3}
 l ដូចនេះ $\ov{AP}=\frac{1}{3}\v{b}+\frac{2}{3}\v{d}+\frac{1}{3}\v{e}$ ¦ So $\ov{AP}=\frac{1}{3}\v{b}+\frac{2}{3}\v{d}+\frac{1}{3}\v{e}$
-k2 $\ov{AR}=k'\ov{AP}$។ ចំណុចនៃប្លង់ $(CDHG)$ មានមេគុណនៃ $\v{d}$ ស្មើ $1$៖ ¦ $\ov{AR}=k'\ov{AP}$. For the points of the plane $(CDHG)$ the coefficient of $\v{d}$ is $1$:
+k2 $\ov{AR}=k'\ov{AP}$។ ចំណុចនៃប្លង់ $CDHG$ មានមេគុណនៃ $\v{d}$ ស្មើ $1$៖ ¦ $\ov{AR}=k'\ov{AP}$. For the points of the plane $CDHG$ the coefficient of $\v{d}$ is $1$:
 L \frac{2}{3}k'=1 ; k'=\frac{3}{2}
 l ដូចនេះ $\ov{AR}=\frac{1}{2}\v{b}+\v{d}+\frac{1}{2}\v{e}$។ ¦ So $\ov{AR}=\frac{1}{2}\v{b}+\v{d}+\frac{1}{2}\v{e}$.
 *
@@ -4193,7 +4218,7 @@ p ដូចនេះ សំណល់នៃវិធីចែកបែបអឺ�
 L m^2=(17q+8)^2 ; =17^2q^2+2\times17\times8q+64 ; =17(17q^2+16q)+3\times17+13 ; =17(17q^2+16q+3)+13
 p ដូចនេះ សំណល់នៃវិធីចែកបែបអឺគ្លីតនៃ $m^2$ នឹង $17$ គឺ $13$។ ¦ So the remainder of the Euclidean division of $m^2$ by $17$ is $13$.
 do
-- គេឱ្យចំនួនគត់រ៉ឺឡាទីប៖ $-27$ , $-18$ , $-12$ , $2$ , $13$ , $37$។ រកសំណល់នៃវិធីចែកអឺគ្លីតនៃចំនួនទាំងនេះនឹង $5$។ ¦ Given the integers: $-27$ , $-18$ , $-12$ , $2$ , $13$ , $37$. Find the remainders of the Euclidean divisions of these numbers by $5$.
+- គេឱ្យចំនួនគត់រ៉ឺឡាទីប៖ $-27$ , $-18$ , $-12$ , $21$ , $13$ , $37$។ រកសំណល់នៃវិធីចែកអឺគ្លីតនៃចំនួនទាំងនេះនឹង $5$។ ¦ Given the integers: $-27$ , $-18$ , $-12$ , $21$ , $13$ , $37$. Find the remainders of the Euclidean divisions of these numbers by $5$.
 - កំណត់សំណល់រៀងគ្នាក្នុងវិធីចែកបែបអឺគ្លីតនៃ $3,\ 3^2,\ 3^3,\ 3^4,\ 3^5$ នឹង $11$។ រួចទាញរកសំណល់ក្នុងវិធីចែកបែបអឺគ្លីតនៃ $3^{37}$ នឹង $11$។ ¦ Determine the remainders of the Euclidean divisions of $3,\ 3^2,\ 3^3,\ 3^4,\ 3^5$ by $11$. Then deduce the remainder of the Euclidean division of $3^{37}$ by $11$.
 - រកគ្រប់គូចំនួនគត់វិជ្ជមាន $(x,\ y)$ ដែល $7x+y=37$។ ¦ Find all pairs of positive integers $(x,\ y)$ such that $7x+y=37$.
 sum • ចំនួនគត់រ៉ឺឡាទីប $a$ ជាពហុគុណនៃចំនួនគត់រ៉ឺឡាទីប $b$ លុះត្រាតែមានចំនួនគត់រ៉ឺឡាទីប $q$ មួយដែល $a=bq$។ ក្នុងករណីនេះ $b$ ហៅថាតួចែកនៃ $a$។ ¦ • An integer $a$ is a multiple of an integer $b$ if and only if there is an integer $q$ such that $a=bq$. In this case $b$ is called a divisor of $a$. || • $a,\ b,\ c$ និង $x$ ជាចំនួនគត់រ៉ឺឡាទីប ដែល $x$ ខុសពីសូន្យ បើ $x|a$ , $x|b$ , $x|c$ នោះ $x|a+b+c$។ ¦ • $a,\ b,\ c$ and $x$ are integers, with $x$ different from zero. If $x|a$ , $x|b$ , $x|c$, then $x|a+b+c$. || • គ្រប់ចំនួនគត់រ៉ឺឡាទីប $a$ ចែកដាច់ខ្លួនឯងជានិច្ច។ ¦ • Every integer $a$ always divides itself. || • បើ $a$ ចែកដាច់ $b$ និង $b$ ចែកដាច់ $c$ នោះគេបាន $a$ ចែកដាច់ $c$។ ¦ • If $a$ divides $b$ and $b$ divides $c$, then $a$ divides $c$. || • ធ្វើវិធីចែកបែបអឺគ្លីតនៃចំនួនគត់រ៉ឺឡាទីប $a$ និងចំនួនគត់ធម្មជាតិ $b$ គឺកំណត់ចំនួនគត់រ៉ឺឡាទីប $q$ និងចំនួនគត់ធម្មជាតិ $r$ ដែល $a=bq+r$ ដោយ $0\le r\lt b$។ ¦ • To do the Euclidean division of an integer $a$ by a natural number $b$ is to determine an integer $q$ and a natural number $r$ such that $a=bq+r$ with $0\le r\lt b$. || $a$ ហៅថាតំណាំងចែក $b$ ហៅថាតួចែក $q$ ហៅថាផលចែក និង $r$ ហៅថាសំណល់។ ¦ $a$ is called the dividend, $b$ the divisor, $q$ the quotient and $r$ the remainder. || • បើ $a$ ជាចំនួនគត់រ៉ឺឡាទីប និង $b$ ជាចំនួនគត់ធម្មជាតិ នោះមានចំនួនគត់រ៉ឺឡាទីប $q$ តែមួយគត់ និងចំនួនគត់ធម្មជាតិ $r$ តែមួយគត់ ដែល $a=bq+r$ ដោយ $0\le r\lt b$។ ¦ • If $a$ is an integer and $b$ is a natural number, there is exactly one integer $q$ and exactly one natural number $r$ such that $a=bq+r$ with $0\le r\lt b$.
@@ -4258,8 +4283,8 @@ l ដូចនេះ $n=8364$ ឬ $n=8463$។ ¦ So $n=8364$ or $n=8463$.
 - $-849=13\times(-66)+9$ នោះ $q=-66$ , $r=9$ ¦ $-849=13\times(-66)+9$, so $q=-66$ , $r=9$
 *
 k1
-L -27=5\times(-6)+3 ; -18=5\times(-4)+2 ; -12=5\times(-3)+3 ; 2=5\times0+2 ; 13=5\times2+3 ; 37=5\times7+2
-l សំណល់រៀងគ្នាគឺ $3,\ 2,\ 3,\ 2,\ 3,\ 2$។ ¦ The remainders are $3,\ 2,\ 3,\ 2,\ 3,\ 2$ in this order.
+L -27=5\times(-6)+3 ; -18=5\times(-4)+2 ; -12=5\times(-3)+3 ; 21=5\times4+1 ; 13=5\times2+3 ; 37=5\times7+2
+l សំណល់រៀងគ្នាគឺ $3,\ 2,\ 3,\ 1,\ 3,\ 2$។ ¦ The remainders are $3,\ 2,\ 3,\ 1,\ 3,\ 2$ in this order.
 k2
 L 3=11\times0+3 ; 3^2=9=11\times0+9 ; 3^3=27=11\times2+5 ; 3^4=81=11\times7+4 ; 3^5=243=11\times22+1
 l សំណល់រៀងគ្នាគឺ $3,\ 9,\ 5,\ 4,\ 1$។ ¦ The remainders are $3,\ 9,\ 5,\ 4,\ 1$ in this order.
@@ -5334,7 +5359,7 @@ ax=(g,X,Y,x0,x1,y0,y1,xt,yt,o='O')=>{g.a(X(x0),Y(0),X(x1),Y(0),1.5).a(X(0),Y(y0)
 pol=r=>t=>[r(t)*Math.cos(t),r(t)*Math.sin(t)],
 f1=D('Path of the object: from (0, 0) at t = 0 up and down again to x = 72; the point at t = 1',330,150,g=>{const X=x=>42+x*3.4,Y=y=>112-y*3.4,f=t=>[24*Math.SQRT2*t,-16*t*t+24*Math.SQRT2*t];ax(g,X,Y,-3,81,-3,29,[9,18,27,36,45,54,63,72],[9,18],'');g.p(cv(f,0,1.5*Math.SQRT2,X,Y),2.2);ah(g,f,1.5,X,Y);const p=f(1);g.dot(X(0),Y(0)).dot(X(p[0]),Y(p[1])).t(X(p[0])+10,Y(p[1])-9,'(24√2, 24√2−16)',12).t(X(p[0]),Y(p[1])+18,'t = 1',13).t(20,130,'(0, 0)',12).t(26,146,'t = 0',13)}),
 f2=D('Curve x = t² − 4, y = t/2 from t = −2 to t = 3 with the points of the table',330,160,g=>{const X=x=>134+x*26,Y=y=>84-y*26,f=t=>[t*t-4,t/2];ax(g,X,Y,-4.9,7.1,-2.6,2.9,[2,4,6],[2,-2],'');g.t(X(-4)-8,Y(0)+16,'−4',12).p(cv(f,-2,3,X,Y),2.2);ah(g,f,-1.45,X,Y);ah(g,f,1.55,X,Y);ah(g,f,2.55,X,Y);for(let t=-2;t<4;t++)g.dot(X(t*t-4),Y(t/2));g.t(X(-4)-2,Y(0)-10,'t = 0',12).t(X(-3)+6,Y(.5)-10,'t = 1',12).t(X(0)+8,Y(1)-9,'t = 2',12,'start').t(X(5),Y(1.5)-9,'t = 3',12).t(X(-3)+8,Y(-.5)+19,'t = −1',12).t(X(0)+8,Y(-1)+12,'t = −2',12,'start').t(X(1.9),Y(-2)+8,'−2 ≤ t ≤ 3',12,'start')}),
-fl=D('From parametric equations to a Cartesian equation: solve one equation for t, put it into the other equation',330,262,g=>{const T=[[['សមីការប៉ារ៉ាម៉ែត','Parametric equations']],[['ដោះស្រាយរក t','Solve one equation'],['ក្នុងសមីការមួយ','for t']],[['ជំនួសទៅក្នុង','Put it into the'],['សមីការទីពីរ','second equation']],[['សមីការដេកាត','Cartesian equation']]];T.forEach((r,i)=>{const y=6+i*66;g.r(8,y,172,46,0,1.6,3);if(r.length==1)g.t(94,y+28,r[0],14);else g.t(94,y+20,r[0],14).t(94,y+38,r[1],14);if(i<3)g.a(94,y+46,94,y+65,1.8)});g.t(196,25,'x = t² − 4',14,'start').t(196,46,'y =',14,'start');fr(g,229,41,'t','2',13);g.t(196,100,'t = 2y',14,'start').t(196,166,'x = (2y)² − 4',14,'start').t(196,232,'x = 4y² − 4',14,'start')}),
+fl=D('From parametric equations to a Cartesian equation: solve one equation for t, put it into the other equation',330,262,g=>{const T=[[['សមីការប៉ារ៉ាម៉ែត្រ','Parametric equations']],[['ដោះស្រាយរក t','Solve one equation'],['ក្នុងសមីការមួយ','for t']],[['ជំនួសទៅក្នុង','Put it into the'],['សមីការទីពីរ','second equation']],[['សមីការដេកាត','Cartesian equation']]];T.forEach((r,i)=>{const y=6+i*66;g.r(8,y,172,46,0,1.6,3);if(r.length==1)g.t(94,y+28,r[0],14);else g.t(94,y+20,r[0],14).t(94,y+38,r[1],14);if(i<3)g.a(94,y+46,94,y+65,1.8)});g.t(196,25,'x = t² − 4',14,'start').t(196,46,'y =',14,'start');fr(g,229,41,'t','2',13);g.t(196,100,'t = 2y',14,'start').t(196,166,'x = (2y)² − 4',14,'start').t(196,232,'x = 4y² − 4',14,'start')}),
 par=(en,m)=>D(en,280,230,g=>{const X=x=>104+x*42,Y=y=>74-y*42,f=x=>[x,1-x*x];ax(g,X,Y,-2.3,3.1,-3.6,1.7,[-2,-1,1,2],[1,-1,-2,-3],'');const h=t=>f(1/Math.sqrt(t+1));g.p(cv(f,0.02,2.12,X,Y),2.2).c(X(0),Y(1),3.4,-1,1.6);if(m){g.dot(X(.5),Y(.75)).dot(X(1),Y(0)).dot(X(2),Y(-3)).t(X(.5)+9,Y(.75)-2,'t = 3',13,'start').t(X(1)+5,Y(0)-9,'t = 0',13,'start').t(X(2)+9,Y(-3)+4,'t = −0.75',13,'start');ah(g,h,-.36,X,Y);ah(g,h,-.68,X,Y)}}),
 f4=par('Curve x = 1/√(t+1), y = t/(t+1) with the points t = −0.75, t = 0 and t = 3',1),f5=par('Graph of y = 1 − x² for x > 0',0),
 f6=D('Ellipse x = 3 cos θ, y = 4 sin θ, drawn anticlockwise from θ = 0',300,276,g=>{const X=x=>146+x*25,Y=y=>144-y*25,f=t=>[3*Math.cos(t),4*Math.sin(t)];ax(g,X,Y,-5.2,5.4,-5,5.6,[-2,-1,1,2],[3,2,1,-1,-2,-3],'');g.c(X(0),Y(0),0,0,0).raw(`<ellipse cx="${X(0)}" cy="${Y(0)}" rx="75" ry="100" fill="none" stroke="var(--ink)" stroke-width="2.2"/>`);for(const t of[PI/4,PI*1.2])ah(g,f,t,X,Y);for(const[x,y]of[[3,0],[-3,0],[0,4],[0,-4]])g.dot(X(x),Y(y));g.t(X(3)+9,Y(0)+16,'3',12).t(X(-3)-12,Y(0)+16,'−3',12).t(X(0)-7,Y(4)-6,'4',12,'end').t(X(0)-7,Y(-4)+15,'−4',12,'end').t(X(3)+8,Y(0)-8,'θ = 0',13,'start').t(X(-3)-8,Y(0)-8,'θ = π',13,'end').t(X(0)+10,Y(4)-8,'θ =',13,'start').t(X(0)+10,Y(-4)+22,'θ =',13,'start');fr(g,X(0)+44,Y(4)-12,'π','2',12);fr(g,X(0)+46,Y(-4)+18,'3π','2',12)}),
@@ -5354,80 +5379,80 @@ f19=D('P(r, θ): r is the distance OP, θ the directed angle from the polar axis
 const tb1=['tab',[['$\\theta$','$r$',['$r$ (តម្លៃប្រហែល)','$r$ (approximate value)']],['$0$','$4$','$4$'],['$\\frac{\\pi}{6}$','$2+\\sqrt3$','$3.7$'],['$\\frac{\\pi}{4}$','$2+\\sqrt2$','$3.4$'],['$\\frac{\\pi}{3}$','$3$','$3$'],['$\\frac{\\pi}{2}$','$2$','$2$'],['$\\frac{2\\pi}{3}$','$1$','$1$'],['$\\frac{3\\pi}{4}$','$2-\\sqrt2$','$0.6$'],['$\\frac{5\\pi}{6}$','$2-\\sqrt3$','$0.3$'],['$\\pi$','$0$','$0$']],{head:1}],
 tb2=['tab',[['$\\theta$','$r$',['$r$ (តម្លៃប្រហែល)','$r$ (approximate value)']],['$0$','$6$','$6$'],['$\\frac{\\pi}{6}$','$2+2\\sqrt3$','$5.5$'],['$\\frac{\\pi}{4}$','$2+2\\sqrt2$','$4.8$'],['$\\frac{\\pi}{3}$','$4$','$4$'],['$\\frac{\\pi}{2}$','$2$','$2$'],['$\\frac{2\\pi}{3}$','$0$','$0$'],['$\\frac{3\\pi}{4}$','$2-2\\sqrt2$','$-0.8$'],['$\\frac{5\\pi}{6}$','$2-2\\sqrt3$','$-1.5$'],['$\\pi$','$-2$','$-2$']],{head:1}];
 
-chapter('g12-polar','9.1',_`សមីការប៉ារ៉ាម៉ែតនិងកូអរដោនេប៉ូលែ ¦ Parametric equations and polar coordinates`,['g12-parametric','g12-polar-curves'],MD`
-goal កំណត់និយមន័យខ្សែកោងរាបនិងសមីការប៉ារ៉ាម៉ែត ¦ Define plane curves and parametric equations || បំប្លែងសមីការប៉ូលែទៅជាសមីការដេកាតនិងច្រាសមកវិញ ¦ Change polar equations into Cartesian equations and back || សង់ក្រាបនៃសមីការប៉ូលែ។ ¦ Draw the graphs of polar equations.
-h1 1 ខ្សែកោងរាបនិងសមីការប៉ារ៉ាម៉ែត ¦ Plane curves and parametric equations
+chapter('g12-polar','9.1',_`សមីការប៉ារ៉ាម៉ែត្រនិងកូអរដោនេប៉ូលែ ¦ Parametric equations and polar coordinates`,['g12-parametric','g12-polar-curves'],MD`
+goal កំណត់និយមន័យខ្សែកោងរាបនិងសមីការប៉ារ៉ាម៉ែត្រ ¦ Define plane curves and parametric equations || បំប្លែងសមីការប៉ូលែទៅជាសមីការដេកាតនិងច្រាសមកវិញ ¦ Change polar equations into Cartesian equations and back || សង់ក្រាបនៃសមីការប៉ូលែ។ ¦ Draw the graphs of polar equations.
+h1 1 ខ្សែកោងរាបនិងសមីការប៉ារ៉ាម៉ែត្រ ¦ Plane curves and parametric equations
 p គេបានតាងក្រាបដោយសមីការមួយដែលទាក់ទងនឹងអថេរពីរ។ ក្នុងផ្នែកនេះ គេនឹងសិក្សាពីករណីដែលគេប្រើអថេរទីបីតាងខ្សែកោងនៅក្នុងប្លង់។ ¦ So far a graph was given by one equation with two variables. In this part we study the case where a third variable is used to describe a curve in the plane.
 p ពិនិត្យមើលគន្លងនៃចលនារបស់វត្ថុមួយផ្លាស់ទីនៅក្នុងលំហអាកាសត្រង់មុំ $45^\circ$។ វត្ថុនោះមានល្បឿនដើម $48\ \text{cm/s}$ ហើយមានគន្លងជាប៉ារ៉ាបូលដែលកំណត់ដោយសមីការ ¦ Look at the path of an object that moves through the air at an angle of $45^\circ$. The object has an initial speed of $48\ \text{cm/s}$ and its path is a parabola given by the equation
 l $y=-\frac{x^2}{72}+x$ (សមីការដេកាត) ¦ $y=-\frac{x^2}{72}+x$ (Cartesian equation)
 @f1
 l សមីការដេកាត៖ $y=-\frac{x^2}{72}+x$ ¦ Cartesian equation: $y=-\frac{x^2}{72}+x$
-l សមីការប៉ារ៉ាម៉ែត៖ $x=24\sqrt2\,t$ , $y=-16t^2+24\sqrt2\,t$ ¦ Parametric equations: $x=24\sqrt2\,t$ , $y=-16t^2+24\sqrt2\,t$
-p ដើម្បីកំណត់រយៈពេលចរនៃវត្ថុ គេអាចប្រើអថេរទីបី $t$ ថ្មីមួយទៀតដែលហៅថាប៉ារ៉ាម៉ែត។ កូអរដោនេនៃចំណុចមួយនៅរយៈពេល $t$ គឺ ¦ To give the time of the movement we can use a new third variable $t$, called the parameter. The coordinates of a point at the time $t$ are
+l សមីការប៉ារ៉ាម៉ែត្រ៖ $x=24\sqrt2\,t$ , $y=-16t^2+24\sqrt2\,t$ ¦ Parametric equations: $x=24\sqrt2\,t$ , $y=-16t^2+24\sqrt2\,t$
+p ដើម្បីកំណត់រយៈពេលចរនៃវត្ថុ គេអាចប្រើអថេរទីបី $t$ ថ្មីមួយទៀតដែលហៅថាប៉ារ៉ាម៉ែត្រ។ កូអរដោនេនៃចំណុចមួយនៅរយៈពេល $t$ គឺ ¦ To give the time of the movement we can use a new third variable $t$, called the parameter. The coordinates of a point at the time $t$ are
 L x=(v_0\cos\theta)t=(48\cos45^\circ)t ; =24\sqrt2\,t ; y=-\frac{x^2}{72}+x ; =-\frac{(24\sqrt2\,t)^2}{72}+24\sqrt2\,t ; =-16t^2+24\sqrt2\,t
 p ដោយ $x$ និង $y$ ជាអនុគមន៍នៃ $t$ ¦ Here $x$ and $y$ are functions of $t$:
-l $x=24\sqrt2\,t$ និង $y=-16t^2+24\sqrt2\,t$ ហៅថា**សមីការប៉ារ៉ាម៉ែត**។ ¦ $x=24\sqrt2\,t$ and $y=-16t^2+24\sqrt2\,t$ are called **parametric equations**.
+l $x=24\sqrt2\,t$ និង $y=-16t^2+24\sqrt2\,t$ ហៅថា**សមីការប៉ារ៉ាម៉ែត្រ**។ ¦ $x=24\sqrt2\,t$ and $y=-16t^2+24\sqrt2\,t$ are called **parametric equations**.
 p តាមសមីការនេះ គេអាចកំណត់បានថានៅរយៈពេល $t=0$ វត្ថុនេះនៅត្រង់ចំណុច $(0,\ 0)$។ ដូចគ្នាដែរនៅរយៈពេល $t=1$ វត្ថុនេះនៅត្រង់ចំណុច $(24\sqrt2,\ 24\sqrt2-16)$ , …។ ¦ From these equations we find that at the time $t=0$ the object is at the point $(0,\ 0)$. In the same way, at the time $t=1$ the object is at the point $(24\sqrt2,\ 24\sqrt2-16)$ , ….
 p ចំពោះចលនាពិសេសនេះ $x$ និង $y$ ជាអនុគមន៍ជាប់នៃ $t$ ហើយគន្លងដែលបានហៅថាខ្សែកោងរាប។ ¦ For this particular movement $x$ and $y$ are continuous functions of $t$, and the path is called a plane curve.
-boxt និយមន័យ ¦ Definition || បើ $f$ និង $g$ ជាអនុគមន៍ជាប់នៃអថេរ $t$ នៅលើចន្លោះ $I$ នោះសមីការ $x=f(t)$ និង $y=g(t)$ ហៅថាសមីការប៉ារ៉ាម៉ែតនៃ $t$ និង $t$ ហៅថាប៉ារ៉ាម៉ែត។ កាលណា $t$ ប្រែប្រួលនៅលើចន្លោះ $I$ សំណុំចំណុចនៃចំណុច $(x,\ y)$ ដែលបានហៅថាក្រាបនៃសមីការប៉ារ៉ាម៉ែត។ ¦ If $f$ and $g$ are continuous functions of the variable $t$ on the interval $I$, the equations $x=f(t)$ and $y=g(t)$ are called parametric equations in $t$, and $t$ is called the parameter. When $t$ varies over the interval $I$, the set of the points $(x,\ y)$ obtained is called the graph of the parametric equations. || ខ្សែកោងតាងឱ្យ $x=f(t)$ និង $y=g(t)$ , $t$ នៅលើចន្លោះ $I$ ហៅថា**ខ្សែកោងរាប**។ ¦ The curve given by $x=f(t)$ and $y=g(t)$ , $t$ in the interval $I$, is called a **plane curve**.
-ex 1 គូសខ្សែកោងដែលកំណត់ដោយសមីការប៉ារ៉ាម៉ែត $x=t^2-4$ និង $y=\frac{t}{2}$ , $-2\le t\le3$។ ¦ Draw the curve given by the parametric equations $x=t^2-4$ and $y=\frac{t}{2}$ , $-2\le t\le3$.
+boxt និយមន័យ ¦ Definition || បើ $f$ និង $g$ ជាអនុគមន៍ជាប់នៃអថេរ $t$ នៅលើចន្លោះ $I$ នោះសមីការ $x=f(t)$ និង $y=g(t)$ ហៅថាសមីការប៉ារ៉ាម៉ែត្រនៃ $t$ និង $t$ ហៅថាប៉ារ៉ាម៉ែត្រ។ កាលណា $t$ ប្រែប្រួលនៅលើចន្លោះ $I$ សំណុំចំណុចនៃចំណុច $(x,\ y)$ ដែលបានហៅថាក្រាបនៃសមីការប៉ារ៉ាម៉ែត្រ។ ¦ If $f$ and $g$ are continuous functions of the variable $t$ on the interval $I$, the equations $x=f(t)$ and $y=g(t)$ are called parametric equations in $t$, and $t$ is called the parameter. When $t$ varies over the interval $I$, the set of the points $(x,\ y)$ obtained is called the graph of the parametric equations. || ខ្សែកោងតាងឱ្យ $x=f(t)$ និង $y=g(t)$ , $t$ នៅលើចន្លោះ $I$ ហៅថា**ខ្សែកោងរាប**។ ¦ The curve given by $x=f(t)$ and $y=g(t)$ , $t$ in the interval $I$, is called a **plane curve**.
+ex 1 គូសខ្សែកោងដែលកំណត់ដោយសមីការប៉ារ៉ាម៉ែត្រ $x=t^2-4$ និង $y=\frac{t}{2}$ , $-2\le t\le3$។ ¦ Draw the curve given by the parametric equations $x=t^2-4$ and $y=\frac{t}{2}$ , $-2\le t\le3$.
 p ចំពោះតម្លៃខ្លះនៃ $t$ នៅលើចន្លោះ $[-2,\ 3]$ គេបានចំណុច $(x,\ y)$ ដូចក្នុងតារាងខាងក្រោម៖ ¦ For some values of $t$ in the interval $[-2,\ 3]$ we get the points $(x,\ y)$ in the following table:
 tab $t$ | $-2$ | $-1$ | $0$ | $1$ | $2$ | $3$ ;; $x$ | $0$ | $-3$ | $-4$ | $-3$ | $0$ | $5$ ;; $y$ | $-1$ | $-\frac{1}{2}$ | $0$ | $\frac{1}{2}$ | $1$ | $\frac{3}{2}$
 @f2
 l $x=t^2-4$ , $y=\frac{t}{2}$
 p ដោយដៅចំណុចទាំងនេះតាមលំដាប់កើននៃ $t$ ហើយប្រើភាពជាប់នៃ $f$ និង $g$ គេបានខ្សែកោង $(C)$ បង្ហាញដូចរូប។ ¦ Mark these points in the order of growing $t$ and use the continuity of $f$ and $g$ to get the curve $(C)$ shown in the figure.
 p ចំពោះសញ្ញាព្រួញនៅលើខ្សែកោងបញ្ជាក់ពីទិសដៅរបស់វា កាលណា $t$ កើនពី $-2$ ទៅ $3$។ ¦ The arrows on the curve show its direction when $t$ grows from $-2$ to $3$.
-lab note ការបំលែងសមីការប៉ារ៉ាម៉ែតទៅជាសមីការដេកាត ¦ Changing parametric equations into a Cartesian equation
+lab note ការបំប្លែងសមីការប៉ារ៉ាម៉ែត្រទៅជាសមីការដេកាត ¦ Changing parametric equations into a Cartesian equation
 @fl
 note សមីការ $x=4y^2-4$ មិនមែនជាអនុគមន៍ទេ។ ¦ The equation $x=4y^2-4$ is not a function.
-p បើគេបំបាត់ប៉ារ៉ាម៉ែត នោះគេនឹងបានទំនាក់ទំនងរវាង $x$ និង $y$ ដែលគ្មានប៉ារ៉ាម៉ែតដូចខាងក្រោម៖ ¦ If we eliminate the parameter, we get a relation between $x$ and $y$ without the parameter, as follows:
+p បើគេបំបាត់ប៉ារ៉ាម៉ែត្រ នោះគេនឹងបានទំនាក់ទំនងរវាង $x$ និង $y$ ដែលគ្មានប៉ារ៉ាម៉ែត្រដូចខាងក្រោម៖ ¦ If we eliminate the parameter, we get a relation between $x$ and $y$ without the parameter, as follows:
 p $x=4y^2-4$ ជាសមីការនៃប៉ារ៉ាបូលដែលមានអ័ក្សឆ្លុះជាអ័ក្សដេកនិងកំពូលនៅត្រង់ចំណុច $(-4,\ 0)$ ហើយមានមែកអវិជ្ជមានត្រូវនឹង $-4\le x\le0$ និងមែកវិជ្ជមានត្រូវនឹង $-4\le x\le5$។ ¦ $x=4y^2-4$ is the equation of a parabola with a horizontal axis of symmetry and the vertex at the point $(-4,\ 0)$. Its negative branch belongs to $-4\le x\le0$ and its positive branch to $-4\le x\le5$.
-ex 2 គូសខ្សែកោងតាងសមីការប៉ារ៉ាម៉ែត $x=\frac{1}{\sqrt{t+1}}$ និង $y=\frac{t}{t+1}$ , $-1\lt t$ ដោយបំលែងជាសមីការដេកាត។ ¦ Draw the curve of the parametric equations $x=\frac{1}{\sqrt{t+1}}$ and $y=\frac{t}{t+1}$ , $-1\lt t$ by changing them into a Cartesian equation.
+ex 2 គូសខ្សែកោងតាងសមីការប៉ារ៉ាម៉ែត្រ $x=\frac{1}{\sqrt{t+1}}$ និង $y=\frac{t}{t+1}$ , $-1\lt t$ ដោយបំប្លែងជាសមីការដេកាត។ ¦ Draw the curve of the parametric equations $x=\frac{1}{\sqrt{t+1}}$ and $y=\frac{t}{t+1}$ , $-1\lt t$ by changing them into a Cartesian equation.
 l ដោយ $x=\frac{1}{\sqrt{t+1}}$ នោះគេបាន $x^2=\frac{1}{t+1}$ ¦ Since $x=\frac{1}{\sqrt{t+1}}$, we get $x^2=\frac{1}{t+1}$
 l នាំឱ្យ $t+1=\frac{1}{x^2}$ ¦ so $t+1=\frac{1}{x^2}$
 L t=\frac{1-x^2}{x^2}
 p ហើយ ¦ and
 L y=\dfrac{t}{t+1}=\dfrac{\dfrac{1-x^2}{x^2}}{\dfrac{1-x^2}{x^2}+1}=1-x^2
 @f4
-l សមីការប៉ារ៉ាម៉ែត៖ $x=\frac{1}{\sqrt{t+1}}$ , $y=\frac{t}{t+1}$ ¦ Parametric equations: $x=\frac{1}{\sqrt{t+1}}$ , $y=\frac{t}{t+1}$
+l សមីការប៉ារ៉ាម៉ែត្រ៖ $x=\frac{1}{\sqrt{t+1}}$ , $y=\frac{t}{t+1}$ ¦ Parametric equations: $x=\frac{1}{\sqrt{t+1}}$ , $y=\frac{t}{t+1}$
 @f5
 l សមីការដេកាត៖ $y=1-x^2$ , $x\gt0$ ¦ Cartesian equation: $y=1-x^2$ , $x\gt0$
-p តាមសមីការប៉ារ៉ាម៉ែតចំពោះ $x$ គេឃើញថាខ្សែកោងកំណត់ចំពោះ $t\gt-1$ នោះសមីការដេកាត $y=1-x^2$ កំណត់ចំពោះ $x\gt0$។ ¦ The parametric equation for $x$ shows that the curve is defined for $t\gt-1$, so the Cartesian equation $y=1-x^2$ holds for $x\gt0$.
-ex 3 គូសខ្សែកោងតាងសមីការប៉ារ៉ាម៉ែត $x=3\cos\theta$ និង $y=4\sin\theta$ , $0\le\theta\le2\pi$ ¦ Draw the curve of the parametric equations $x=3\cos\theta$ and $y=4\sin\theta$ , $0\le\theta\le2\pi$
-p ដើម្បីងាយគូសខ្សែកោង គេបំលែងជាសមីការដេកាត ¦ To draw the curve easily, change to a Cartesian equation.
-l តាមសមីការប៉ារ៉ាម៉ែត គេទាញបាន $\cos\theta=\frac{x}{3}$ និង $\sin\theta=\frac{y}{4}$ ¦ The parametric equations give $\cos\theta=\frac{x}{3}$ and $\sin\theta=\frac{y}{4}$
+p តាមសមីការប៉ារ៉ាម៉ែត្រចំពោះ $x$ គេឃើញថាខ្សែកោងកំណត់ចំពោះ $t\gt-1$ នោះសមីការដេកាត $y=1-x^2$ កំណត់ចំពោះ $x\gt0$។ ¦ The parametric equation for $x$ shows that the curve is defined for $t\gt-1$, so the Cartesian equation $y=1-x^2$ holds for $x\gt0$.
+ex 3 គូសខ្សែកោងតាងសមីការប៉ារ៉ាម៉ែត្រ $x=3\cos\theta$ និង $y=4\sin\theta$ , $0\le\theta\le2\pi$ ¦ Draw the curve of the parametric equations $x=3\cos\theta$ and $y=4\sin\theta$ , $0\le\theta\le2\pi$
+p ដើម្បីងាយគូសខ្សែកោង គេបំប្លែងជាសមីការដេកាត ¦ To draw the curve easily, change to a Cartesian equation.
+l តាមសមីការប៉ារ៉ាម៉ែត្រ គេទាញបាន $\cos\theta=\frac{x}{3}$ និង $\sin\theta=\frac{y}{4}$ ¦ The parametric equations give $\cos\theta=\frac{x}{3}$ and $\sin\theta=\frac{y}{4}$
 l តាមរូបមន្ត $\cos^2\theta+\sin^2\theta=1$ គេបាន ¦ With the formula $\cos^2\theta+\sin^2\theta=1$ we get
 l $\left(\frac{x}{3}\right)^2+\left(\frac{y}{4}\right)^2=1$ ឬ $\frac{x^2}{9}+\frac{y^2}{16}=1$ ¦ $\left(\frac{x}{3}\right)^2+\left(\frac{y}{4}\right)^2=1$ or $\frac{x^2}{9}+\frac{y^2}{16}=1$
 @f6
-l សមីការប៉ារ៉ាម៉ែត៖ $x=3\cos\theta$ , $y=4\sin\theta$ ¦ Parametric equations: $x=3\cos\theta$ , $y=4\sin\theta$
+l សមីការប៉ារ៉ាម៉ែត្រ៖ $x=3\cos\theta$ , $y=4\sin\theta$ ¦ Parametric equations: $x=3\cos\theta$ , $y=4\sin\theta$
 l សមីការដេកាត៖ $\frac{x^2}{9}+\frac{y^2}{16}=1$ ¦ Cartesian equation: $\frac{x^2}{9}+\frac{y^2}{16}=1$
 p តាមសមីការដេកាត គេឃើញថាខ្សែកោងនេះជាអេលីបមានផ្ចិតត្រង់ $(0,\ 0)$ កំពូលត្រង់ $(0,\ 4)$ និង $(0,\ -4)$ និងកាត់អ័ក្សតូច (អ័ក្សអាប់ស៊ីស) ត្រង់ $(-3,\ 0)$ និង $(3,\ 0)$។ ¦ The Cartesian equation shows that this curve is an ellipse with the centre $(0,\ 0)$ and the vertices $(0,\ 4)$ and $(0,\ -4)$; it cuts the minor axis (the $x$ axis) at $(-3,\ 0)$ and $(3,\ 0)$.
-p គេកត់សំគាល់ឃើញថា អេលីបនេះត្រូវបានគូសផ្ទុយនឹងទិសដៅនៃដំណើរទ្រនិចនាឡិកា កាលណា $\theta$ ប្រែប្រួលពី $0$ ទៅ $2\pi$។ ¦ Note that this ellipse is drawn anticlockwise when $\theta$ varies from $0$ to $2\pi$.
-p តាមឧទាហរណ៍ $3$ ខាងលើនេះអាចឱ្យគេសន្និដ្ឋានបានថា ក្រាបនៃសមីការប៉ារ៉ាម៉ែត ¦ From example $3$ above we can conclude that the graph of the parametric equations
+p គេកត់សម្គាល់ឃើញថា អេលីបនេះត្រូវបានគូសផ្ទុយនឹងទិសដៅនៃដំណើរទ្រនិចនាឡិកា កាលណា $\theta$ ប្រែប្រួលពី $0$ ទៅ $2\pi$។ ¦ Note that this ellipse is drawn anticlockwise when $\theta$ varies from $0$ to $2\pi$.
+p តាមឧទាហរណ៍ $3$ ខាងលើនេះអាចឱ្យគេសន្និដ្ឋានបានថា ក្រាបនៃសមីការប៉ារ៉ាម៉ែត្រ ¦ From example $3$ above we can conclude that the graph of the parametric equations
 l $x=h+a\cos\theta$ និង $y=k+b\sin\theta$ , $0\le\theta\le2\pi$ ¦ $x=h+a\cos\theta$ and $y=k+b\sin\theta$ , $0\le\theta\le2\pi$
 p ជាអេលីប (គូសផ្ទុយនឹងទិសដៅនៃដំណើរទ្រនិចនាឡិកា) ឱ្យដោយ $\frac{(x-h)^2}{a^2}+\frac{(y-k)^2}{b^2}=1$។ ¦ is an ellipse (drawn anticlockwise) given by $\frac{(x-h)^2}{a^2}+\frac{(y-k)^2}{b^2}=1$.
 // book: x = h + a sin θ and y = k + b cos θ (that one is drawn clockwise)
-box ក្រាបនៃសមីការប៉ារ៉ាម៉ែត៖ $x=h+a\cos\theta$ និង $y=k+b\sin\theta$ , $0\le\theta\le2\pi$ ជាអេលីប (គូសផ្ទុយនឹងទិសដៅនៃដំណើរទ្រនិចនាឡិកា) ដែលមានសមីការ $\frac{(x-h)^2}{a^2}+\frac{(y-k)^2}{b^2}=1$។ ¦ The graph of the parametric equations $x=h+a\cos\theta$ and $y=k+b\sin\theta$ , $0\le\theta\le2\pi$ is an ellipse (drawn anticlockwise) with the equation $\frac{(x-h)^2}{a^2}+\frac{(y-k)^2}{b^2}=1$.
-p ឧទាហរណ៍ $2$ និង $3$ ខាងលើបានបង្ហាញឱ្យឃើញពីសារៈសំខាន់នៃការបំបាត់ប៉ារ៉ាម៉ែត ដែលជាជំនួយដល់ការគូសខ្សែកោង។ បើសមីការប៉ារ៉ាម៉ែតជាសមីការគន្លងនៃចលនារបស់វត្ថុមួយ នោះការមានតែក្រាបវាមិនគ្រប់គ្រាន់សម្រាប់ពណ៌នាចលនារបស់វត្ថុនោះទេ គឺគេនឹងត្រូវការសមីការប៉ារ៉ាម៉ែតដែលនឹងអាចប្រាប់គេឱ្យដឹងនូវទីតាំង ទិសដៅនិងល្បឿននៅត្រង់ពេលដែលឱ្យ។ ¦ Examples $2$ and $3$ above show how useful it is to eliminate the parameter when drawing a curve. If the parametric equations describe the path of a moving object, the graph alone is not enough to describe the movement: we need the parametric equations, which tell us the position, the direction and the speed at a given time.
-model 1 រកសមីការប៉ារ៉ាម៉ែតដើម្បីតាងក្រាបនៃ $y=1-x^2$ ដោយប្រើប៉ារ៉ាម៉ែតខាងក្រោម៖ ¦ Find parametric equations for the graph of $y=1-x^2$ with the following parameter:
+box ក្រាបនៃសមីការប៉ារ៉ាម៉ែត្រ៖ $x=h+a\cos\theta$ និង $y=k+b\sin\theta$ , $0\le\theta\le2\pi$ ជាអេលីប (គូសផ្ទុយនឹងទិសដៅនៃដំណើរទ្រនិចនាឡិកា) ដែលមានសមីការ $\frac{(x-h)^2}{a^2}+\frac{(y-k)^2}{b^2}=1$។ ¦ The graph of the parametric equations $x=h+a\cos\theta$ and $y=k+b\sin\theta$ , $0\le\theta\le2\pi$ is an ellipse (drawn anticlockwise) with the equation $\frac{(x-h)^2}{a^2}+\frac{(y-k)^2}{b^2}=1$.
+p ឧទាហរណ៍ $2$ និង $3$ ខាងលើបានបង្ហាញឱ្យឃើញពីសារៈសំខាន់នៃការបំបាត់ប៉ារ៉ាម៉ែត្រ ដែលជាជំនួយដល់ការគូសខ្សែកោង។ បើសមីការប៉ារ៉ាម៉ែត្រជាសមីការគន្លងនៃចលនារបស់វត្ថុមួយ នោះការមានតែក្រាបវាមិនគ្រប់គ្រាន់សម្រាប់ពណ៌នាចលនារបស់វត្ថុនោះទេ គឺគេនឹងត្រូវការសមីការប៉ារ៉ាម៉ែត្រដែលនឹងអាចប្រាប់គេឱ្យដឹងនូវទីតាំង ទិសដៅនិងល្បឿននៅត្រង់ពេលដែលឱ្យ។ ¦ Examples $2$ and $3$ above show how useful it is to eliminate the parameter when drawing a curve. If the parametric equations describe the path of a moving object, the graph alone is not enough to describe the movement: we need the parametric equations, which tell us the position, the direction and the speed at a given time.
+model 1 រកសមីការប៉ារ៉ាម៉ែត្រដើម្បីតាងក្រាបនៃ $y=1-x^2$ ដោយប្រើប៉ារ៉ាម៉ែត្រខាងក្រោម៖ ¦ Find parametric equations for the graph of $y=1-x^2$ with the following parameter:
 - $t=x$
 - មេគុណប្រាប់ទិស $m=\frac{dy}{dx}$ ត្រង់ចំណុច $(x,\ y)$។ ¦ the slope $m=\frac{dy}{dx}$ at the point $(x,\ y)$.
 ans
-k1 បើ $x=t$ នោះគេបានសមីការប៉ារ៉ាម៉ែត $x=t$ និង $y=1-x^2=1-t^2$ ; $t\in\mathbb{R}$ ¦ If $x=t$, we get the parametric equations $x=t$ and $y=1-x^2=1-t^2$ ; $t\in\mathbb{R}$
-k2 ដើម្បីសរសេរ $x$ និង $y$ ជាអនុគមន៍ប៉ារ៉ាម៉ែត $m$ គេអាចធ្វើដូចខាងក្រោម៖ ¦ To write $x$ and $y$ as functions of the parameter $m$ we can do the following:
+k1 បើ $x=t$ នោះគេបានសមីការប៉ារ៉ាម៉ែត្រ $x=t$ និង $y=1-x^2=1-t^2$ ; $t\in\mathbb{R}$ ¦ If $x=t$, we get the parametric equations $x=t$ and $y=1-x^2=1-t^2$ ; $t\in\mathbb{R}$
+k2 ដើម្បីសរសេរ $x$ និង $y$ ជាអនុគមន៍ប៉ារ៉ាម៉ែត្រ $m$ គេអាចធ្វើដូចខាងក្រោម៖ ¦ To write $x$ and $y$ as functions of the parameter $m$ we can do the following:
 // book: x = −m²/2
 l $m=\frac{dy}{dx}=-2x$ នោះ $x=-\frac{m}{2}$ ¦ $m=\frac{dy}{dx}=-2x$, so $x=-\frac{m}{2}$
 p ជំនួស $x=-\frac{m}{2}$ ក្នុងសមីការដើម ¦ Put $x=-\frac{m}{2}$ into the first equation:
 L y=1-x^2=1-\left(-\frac{m}{2}\right)^2 ; =1-\frac{m^2}{4}
-p ដូចនេះ សមីការប៉ារ៉ាម៉ែតគឺ៖ ¦ So the parametric equations are:
+p ដូចនេះ សមីការប៉ារ៉ាម៉ែត្រគឺ៖ ¦ So the parametric equations are:
 l $x=-\frac{m}{2}$ និង $y=1-\frac{m^2}{4}$ , $m\in\mathbb{R}$។ ¦ $x=-\frac{m}{2}$ and $y=1-\frac{m^2}{4}$ , $m\in\mathbb{R}$.
 @f7
 l $x=-\frac{m}{2}$ , $y=1-\frac{m^2}{4}$
 l ក្រាបនៃ $y=1-x^2$ ¦ Graph of $y=1-x^2$
-p តាមរូបមន្ត គេកត់សំគាល់ឃើញថាខ្សែកោងដែលសង់បានមានទិសដៅពីស្តាំទៅឆ្វេងដូចបានកំណត់តាមទិសដៅតម្លៃកើននៃមេគុណប្រាប់ទិស $m$។ ចំពោះសំណួរ (ក) ខ្សែកោងត្រូវមានទិសដៅផ្ទុយពីនេះ។ ¦ The formulas show that the curve goes from right to left, the direction given by growing values of the slope $m$. In question (a) the curve has the opposite direction.
+p តាមរូបមន្ត គេកត់សម្គាល់ឃើញថាខ្សែកោងដែលសង់បានមានទិសដៅពីស្តាំទៅឆ្វេងដូចបានកំណត់តាមទិសដៅតម្លៃកើននៃមេគុណប្រាប់ទិស $m$។ ចំពោះសំណួរ (ក) ខ្សែកោងត្រូវមានទិសដៅផ្ទុយពីនេះ។ ¦ The formulas show that the curve goes from right to left, the direction given by growing values of the slope $m$. In question (a) the curve has the opposite direction.
 note បើតាង $-\frac{m}{2}=t$ នោះសមីការ $x=-\frac{m}{2}$ និង $y=1-\frac{m^2}{4}$ ក្លាយទៅជា $x=t$ និង $y=1-t^2$ សំណួរ (ក) ហើយ $-\frac{m}{2}=t$ នាំឱ្យ $m$ និង $t$ មានសញ្ញាផ្ទុយគ្នា។ ដូចនេះខ្សែកោងទាំងពីរមានទិសដៅផ្ទុយគ្នា។ ¦ If we put $-\frac{m}{2}=t$, the equations $x=-\frac{m}{2}$ and $y=1-\frac{m^2}{4}$ become $x=t$ and $y=1-t^2$ of question (a), and $-\frac{m}{2}=t$ shows that $m$ and $t$ have opposite signs. So the two curves have opposite directions.
 model 2 កំណត់ខ្សែកោងដែលបានគូសដោយចំណុច $P$ មួយដែលស្ថិតនៅលើរង្វង់មានកាំ $a$ ហើយរមៀលដោយឥតរអិលតាមបន្ទាត់មួយនៅក្នុងប្លង់។ ខ្សែកោងនេះហៅថា **ស៊ីក្លូអ៊ីត** (Cycloid)។ ¦ Find the curve drawn by a point $P$ on a circle with the radius $a$ that rolls without slipping along a line in the plane. This curve is called a **cycloid**.
-ans តាងប៉ារ៉ាម៉ែត $\theta$ ជារង្វាស់មុំផ្ចិតដែលជាមុំរង្វិលរបស់ចំណុច $P(x,\ y)$ ផ្តើមចេញពីគល់តម្រុយកូអរដោនេ។ បើ $\theta=0$ នោះ $P$ ស្ថិតនៅត្រង់គល់តម្រុយ។ បើ $\theta=\pi$ នោះ $P$ ស្ថិតនៅត្រង់ចំណុចអតិបរមា $(\pi a,\ 2a)$។ បើ $\theta=2\pi$ នោះ $P$ នៅលើអ័ក្សអាប់ស៊ីសត្រង់ចំណុច $(2\pi a,\ 0)$។ ¦ Let the parameter $\theta$ be the measure of the central angle, the angle of rotation of the point $P(x,\ y)$, which starts at the origin of the coordinates. If $\theta=0$, $P$ is at the origin. If $\theta=\pi$, $P$ is at the highest point $(\pi a,\ 2a)$. If $\theta=2\pi$, $P$ is on the $x$ axis at the point $(2\pi a,\ 0)$.
+ans តាងប៉ារ៉ាម៉ែត្រ $\theta$ ជារង្វាស់មុំផ្ចិតដែលជាមុំរង្វិលរបស់ចំណុច $P(x,\ y)$ ផ្តើមចេញពីគល់តម្រុយកូអរដោនេ។ បើ $\theta=0$ នោះ $P$ ស្ថិតនៅត្រង់គល់តម្រុយ។ បើ $\theta=\pi$ នោះ $P$ ស្ថិតនៅត្រង់ចំណុចអតិបរមា $(\pi a,\ 2a)$។ បើ $\theta=2\pi$ នោះ $P$ នៅលើអ័ក្សអាប់ស៊ីសត្រង់ចំណុច $(2\pi a,\ 0)$។ ¦ Let the parameter $\theta$ be the measure of the central angle, the angle of rotation of the point $P(x,\ y)$, which starts at the origin of the coordinates. If $\theta=0$, $P$ is at the origin. If $\theta=\pi$, $P$ is at the highest point $(\pi a,\ 2a)$. If $\theta=2\pi$, $P$ is on the $x$ axis at the point $(2\pi a,\ 0)$.
 @f8
 l ស៊ីក្លូអ៊ីត៖ $x=a(\theta-\sin\theta)$ , $y=a(1-\cos\theta)$ ¦ Cycloid: $x=a(\theta-\sin\theta)$ , $y=a(1-\cos\theta)$
 l តាមរូបគេឃើញថា $\angle APC=180^\circ-\theta$ ¦ In the figure $\angle APC=180^\circ-\theta$
@@ -5437,8 +5462,8 @@ l នាំឱ្យ $AP=-a\cos\theta$ និង $BD=a\sin\theta$ ¦ which gives
 l ដោយរង្វង់នេះរមៀលតាមអ័ក្សអាប់ស៊ីស គេដឹងថា $OD=\overset{\frown}{PD}=a\theta$ ¦ The circle rolls along the $x$ axis, so $OD=\overset{\frown}{PD}=a\theta$
 p ម្យ៉ាងទៀតដោយ $BA=DC=a$ គេបាន៖ ¦ Also $BA=DC=a$, so we get:
 L x=OD-BD=a\theta-a\sin\theta ; y=BA+AP=a-a\cos\theta
-l ដូចនេះ សមីការប៉ារ៉ាម៉ែតគឺ $x=a(\theta-\sin\theta)$ និង $y=a(1-\cos\theta)$។ ¦ So the parametric equations are $x=a(\theta-\sin\theta)$ and $y=a(1-\cos\theta)$.
-do - គូសខ្សែកោងដែលបានតាងដោយសមីការប៉ារ៉ាម៉ែត (បញ្ជាក់ទិសដៅនៃខ្សែកោង) និងសរសេរសមីការដេកាតត្រូវគ្នាដោយបំបាត់ប៉ារ៉ាម៉ែត។ ¦ Draw the curve given by the parametric equations (show the direction of the curve) and write the Cartesian equation by eliminating the parameter.
+l ដូចនេះ សមីការប៉ារ៉ាម៉ែត្រគឺ $x=a(\theta-\sin\theta)$ និង $y=a(1-\cos\theta)$។ ¦ So the parametric equations are $x=a(\theta-\sin\theta)$ and $y=a(1-\cos\theta)$.
+do - គូសខ្សែកោងដែលបានតាងដោយសមីការប៉ារ៉ាម៉ែត្រ (បញ្ជាក់ទិសដៅនៃខ្សែកោង) និងសរសេរសមីការដេកាតត្រូវគ្នាដោយបំបាត់ប៉ារ៉ាម៉ែត្រ។ ¦ Draw the curve given by the parametric equations (show the direction of the curve) and write the Cartesian equation by eliminating the parameter.
 - $\begin{cases}x=3t-1\\y=2t+1\end{cases}\ ,\ (t\in\mathbb{R})$
 - $\begin{cases}x=4+2\cos\theta\\y=-1+4\sin\theta\end{cases}\ ,\ (\theta\in\mathbb{R})$
 h1 2 កូអរដោនេប៉ូលែ ¦ Polar coordinates
@@ -5451,7 +5476,7 @@ p គេកំណត់យកទិសដៅវិជ្ជមាន ជាទ�
 p ចំណុច $P$ នៅក្នុងប្លង់កំណត់ដោយ $(r,\ \theta)$ ហៅថាកូអរដោនេប៉ូលែ។ ¦ The point $P$ of the plane is given by $(r,\ \theta)$, called its polar coordinates.
 note
 list បើ $0\le\theta\le2\pi$ នោះចំណុចនីមួយៗនៃប្លង់កំណត់ដោយគូ $(r,\ \theta)$ តែមួយគត់ (លើកលែងគល់ $O$)។ ¦ If $0\le\theta\le2\pi$, each point of the plane is given by exactly one pair $(r,\ \theta)$ (except the origin $O$). || បើ $\theta$ យកតម្លៃក្នុង $\mathbb{R}$ នោះចំណុចមួយនៃប្លង់កំណត់ដោយគូ $(r,\ \theta)$ ច្រើនដែលតាងដោយ $(r,\ \theta+2n\pi)$ , $n$ ជាចំនួនគត់រ៉ឺឡាទីប ¦ If $\theta$ takes values in $\mathbb{R}$, a point of the plane is given by many pairs $(r,\ \theta)$, written $(r,\ \theta+2n\pi)$ , $n$ an integer
-ex - រូបខាងក្រោមនេះ បង្ហាញបីចំណុចនៅក្នុងតម្រុយកូអរដោនេប៉ូលែ។ គេកត់សំគាល់ឃើញថា នៅក្នុងតម្រុយនេះ វាមានភាពងាយស្រួលក្នុងការដៅចំណុចដែលជាប្រសព្វរវាងរង្វង់មានផ្ចិតរួមជាមួយនិងបន្ទាត់រ៉ាដ្យាល់ (radial line) ដែលកាត់តាមប៉ូល។ ¦ The figures below show three points in a polar coordinate system. Note that in this system it is easy to mark points where circles with the same centre meet radial lines, which pass through the pole.
+ex - រូបខាងក្រោមនេះ បង្ហាញបីចំណុចនៅក្នុងតម្រុយកូអរដោនេប៉ូលែ។ គេកត់សម្គាល់ឃើញថា នៅក្នុងតម្រុយនេះ វាមានភាពងាយស្រួលក្នុងការដៅចំណុចដែលជាប្រសព្វរវាងរង្វង់មានផ្ចិតរួមជាមួយនិងបន្ទាត់រ៉ាដ្យាល់ (radial line) ដែលកាត់តាមប៉ូល។ ¦ The figures below show three points in a polar coordinate system. Note that in this system it is easy to mark points where circles with the same centre meet radial lines, which pass through the pole.
 @f10
 @f11
 @f12
@@ -5475,7 +5500,7 @@ l នាំឱ្យ $x^2+y^2=r^2$ ហើយ $\tan\theta=\frac{y}{x}$។ ¦ so $
 box កូអរដោនេប៉ូលែ $(r,\ \theta)$ និងកូអរដោនេដេកាត $(x,\ y)$ នៃចំណុចមួយមានទំនាក់ទំនងគ្នាដូចខាងក្រោម៖ ¦ The polar coordinates $(r,\ \theta)$ and the Cartesian coordinates $(x,\ y)$ of a point are related as follows: || $x=r\cos\theta$ , $y=r\sin\theta$ ¦ $x=r\cos\theta$ , $y=r\sin\theta$ || $r^2=x^2+y^2$ , $\tan\theta=\frac{y}{x}$ បើ $x\ne0$។ ¦ $r^2=x^2+y^2$ , $\tan\theta=\frac{y}{x}$ if $x\ne0$.
 note
 list ដើម្បីរក $\theta$ ពី $\tan\theta=\frac{y}{x}$ គេត្រូវគិតពីកាដ្រង់ដែលចំណុចស្ថិតនៅហើយកំណត់យក $\theta$ ឱ្យត្រូវនឹងកាដ្រង់នោះ។ ¦ To find $\theta$ from $\tan\theta=\frac{y}{x}$, look at the quadrant the point is in and choose $\theta$ for that quadrant. || ក្នុងតម្រុយកូអរដោនេប៉ូលែ សមីការដែលមានរាង $r=f(\theta)$ គឺជាសមីការនៃខ្សែកោងមួយ។ ¦ In a polar coordinate system an equation of the form $r=f(\theta)$ is the equation of a curve.
-model 1 បំលែងកូអរដោនេប៉ូលែទៅជាកូអរដោនេដេកាត រួចដៅចំណុចទាំងនោះក្នុងតម្រុយកូអរដោនេដេកាត។ ¦ Change the polar coordinates into Cartesian coordinates, then mark the points in the Cartesian coordinate system.
+model 1 បំប្លែងកូអរដោនេប៉ូលែទៅជាកូអរដោនេដេកាត រួចដៅចំណុចទាំងនោះក្នុងតម្រុយកូអរដោនេដេកាត។ ¦ Change the polar coordinates into Cartesian coordinates, then mark the points in the Cartesian coordinate system.
 - ចំណុច $(r,\ \theta)=(2,\ \pi)$ ¦ the point $(r,\ \theta)=(2,\ \pi)$
 - $(r,\ \theta)=\left(\sqrt3,\ \frac{\pi}{6}\right)$
 ans
@@ -5509,7 +5534,7 @@ p បើ $\theta$ កើនពី $0$ ទៅ $\frac{\pi}{4}$ នោះ $2\theta$
 p បើគេយក $\theta$ កើនពី $\frac{\pi}{4}$ ទៅ $\frac{\pi}{2}$ នោះ $2\theta$ ប្រែប្រួលពី $\frac{\pi}{2}$ ទៅ $\pi$ ហើយ $\sin2\theta$ ចុះពី $1$ ទៅ $0$។ ដូចនេះ $r$ ចុះពី $a$ ទៅ $0$ ដែល $\theta$ នៅចន្លោះ $\left[\frac{\pi}{4},\ \frac{\pi}{2}\right]$។ ¦ If $\theta$ grows from $\frac{\pi}{4}$ to $\frac{\pi}{2}$, $2\theta$ varies from $\frac{\pi}{2}$ to $\pi$ and $\sin2\theta$ falls from $1$ to $0$. So $r$ falls from $a$ to $0$ for $\theta$ in $\left[\frac{\pi}{4},\ \frac{\pi}{2}\right]$.
 p ចំណុចត្រូវគ្នានៅលើក្រាបជាគំនូចព័ទ្ធជុំវិញក្នុងកាដ្រង់ទីមួយ។ ¦ The points on the graph form a loop in the first quadrant.
 @f17
-p គេកត់សំគាល់ឃើញថាចំណុច $(r,\ \theta)$ គូសគំនូចជុំវិញក្នុងទិសដៅផ្ទុយនឹងដំណើរទ្រនិចនាឡិកា កាលណា $\theta$ កើនពី $0$ ទៅ $\frac{\pi}{2}$។ ¦ Note that the point $(r,\ \theta)$ draws the loop anticlockwise when $\theta$ grows from $0$ to $\frac{\pi}{2}$.
+p គេកត់សម្គាល់ឃើញថាចំណុច $(r,\ \theta)$ គូសគំនូចជុំវិញក្នុងទិសដៅផ្ទុយនឹងដំណើរទ្រនិចនាឡិកា កាលណា $\theta$ កើនពី $0$ ទៅ $\frac{\pi}{2}$។ ¦ Note that the point $(r,\ \theta)$ draws the loop anticlockwise when $\theta$ grows from $0$ to $\frac{\pi}{2}$.
 p បើ $\frac{\pi}{2}\le\theta\le\pi$ នោះ $\pi\le2\theta\le2\pi$ និង $r=a\sin2\theta\le0$។ ¦ If $\frac{\pi}{2}\le\theta\le\pi$, then $\pi\le2\theta\le2\pi$ and $r=a\sin2\theta\le0$.
 p ដូចនេះ បើ $\frac{\pi}{2}\lt\theta\lt\pi$ នោះ $r\lt0$ ហើយចំណុច $(r,\ \theta)$ គឺនៅក្នុងកាដ្រង់ទីបួន។ ¦ So if $\frac{\pi}{2}\lt\theta\lt\pi$, then $r\lt0$ and the point $(r,\ \theta)$ is in the fourth quadrant.
 p បើ $\theta$ កើនពី $\frac{\pi}{2}$ ទៅ $\pi$ នោះគេអាចបង្ហាញបានថាដោយដៅចំណុច $(r,\ \theta)$ គូសគំនូចនៅក្នុងកាដ្រង់ទីបួន។ ¦ If $\theta$ grows from $\frac{\pi}{2}$ to $\pi$, we can show by marking points that $(r,\ \theta)$ draws a loop in the fourth quadrant.
@@ -5520,14 +5545,14 @@ model - គូសក្រាបនៃសមីការប៉ូលែ $r=2+4\c
 ans កូអរដោនេនៃចំណុចខ្លះៗត្រូវនឹង $0\le\theta\le\pi$ មានដូចក្នុងតារាងខាងក្រោម៖ ¦ The coordinates of some points for $0\le\theta\le\pi$ are in the following table:
 // book: 5.4 and −1.4
 @tb2
-p គេកត់សំគាល់ឃើញថា $r=0$ ត្រង់ $\theta=\frac{2\pi}{3}$។ ¦ Note that $r=0$ at $\theta=\frac{2\pi}{3}$.
+p គេកត់សម្គាល់ឃើញថា $r=0$ ត្រង់ $\theta=\frac{2\pi}{3}$។ ¦ Note that $r=0$ at $\theta=\frac{2\pi}{3}$.
 // book: the lower half of the large loop
 p តម្លៃ $r\lt0$ បើ $\frac{2\pi}{3}\lt\theta\lt\pi$ នោះគេបានពាក់កណ្តាលផ្នែកខាងក្រោមនៃគំនូចតូចនិងពាក់កណ្តាលផ្នែកខាងលើនៃគំនូចធំ។ ¦ The value $r\lt0$ if $\frac{2\pi}{3}\lt\theta\lt\pi$, so we get the lower half of the small loop and the upper half of the large loop.
 // book: the upper half of the large loop
 p យក $\theta$ នៅក្នុងចន្លោះពី $\pi$ ទៅ $2\pi$ នាំឱ្យគេបានពាក់កណ្តាលផ្នែកខាងលើនៃគំនូចតូចនិងពាក់កណ្តាលផ្នែកខាងក្រោមនៃគំនូចធំ។ ¦ Take $\theta$ from $\pi$ to $2\pi$ to get the upper half of the small loop and the lower half of the large loop.
 @f18
 do - គូសក្រាបនៃសមីការប៉ូលែ $r=2\cos3\theta$។ ¦ Draw the graph of the polar equation $r=2\cos3\theta$.
-sum **ខ្សែកោងរាបនិងសមីការប៉ារ៉ាម៉ែត។** បើ $f$ និង $g$ ជាអនុគមន៍ពីរកំណត់លើចន្លោះ $I$។ ¦ **Plane curves and parametric equations.** Let $f$ and $g$ be two functions defined on the interval $I$. || ខ្សែកោងរាបគឺជាសំណុំ $c$ នៃគូមានលំដាប់ $(f(t),\ g(t))$។ ¦ A plane curve is the set $c$ of the ordered pairs $(f(t),\ g(t))$. || សមីការ $x=f(t)$ , $y=g(t)$ ដែល $t$ នៅក្នុងចន្លោះ $I$ ជាសមីការប៉ារ៉ាម៉ែតនៃខ្សែកោងរាប $c$ ដែលមានប៉ារ៉ាម៉ែត $t$។ ¦ The equations $x=f(t)$ , $y=g(t)$ with $t$ in the interval $I$ are the parametric equations of the plane curve $c$ with the parameter $t$. || **កូអរដោនេប៉ូលែនិងក្រាបប៉ូលែ** ¦ **Polar coordinates and polar graphs** || កូអរដោនេប៉ូលែ៖ ¦ Polar coordinates:
+sum **ខ្សែកោងរាបនិងសមីការប៉ារ៉ាម៉ែត្រ។** បើ $f$ និង $g$ ជាអនុគមន៍ពីរកំណត់លើចន្លោះ $I$។ ¦ **Plane curves and parametric equations.** Let $f$ and $g$ be two functions defined on the interval $I$. || ខ្សែកោងរាបគឺជាសំណុំ $c$ នៃគូមានលំដាប់ $(f(t),\ g(t))$។ ¦ A plane curve is the set $c$ of the ordered pairs $(f(t),\ g(t))$. || សមីការ $x=f(t)$ , $y=g(t)$ ដែល $t$ នៅក្នុងចន្លោះ $I$ ជាសមីការប៉ារ៉ាម៉ែត្រនៃខ្សែកោងរាប $c$ ដែលមានប៉ារ៉ាម៉ែត្រ $t$។ ¦ The equations $x=f(t)$ , $y=g(t)$ with $t$ in the interval $I$ are the parametric equations of the plane curve $c$ with the parameter $t$. || **កូអរដោនេប៉ូលែនិងក្រាបប៉ូលែ** ¦ **Polar coordinates and polar graphs** || កូអរដោនេប៉ូលែ៖ ¦ Polar coordinates:
 @f19
 @f16
 boxt ទំនាក់ទំនងរវាងកូអរដោនេប៉ូលែនិងកូអរដោនេដេកាត ¦ Relation between polar and Cartesian coordinates || កូអរដោនេប៉ូលែ $(r,\ \theta)$ និងកូអរដោនេដេកាត $(x,\ y)$ នៃចំណុច $P$ ត្រូវមានទំនាក់ទំនង៖ $x=r\cos\theta$ , $y=r\sin\theta$ និង $r^2=x^2+y^2$ , $\tan\theta=\frac{y}{x}$ បើ $x\ne0$។ ¦ The polar coordinates $(r,\ \theta)$ and the Cartesian coordinates $(x,\ y)$ of a point $P$ satisfy: $x=r\cos\theta$ , $y=r\sin\theta$ and $r^2=x^2+y^2$ , $\tan\theta=\frac{y}{x}$ if $x\ne0$.
@@ -5707,7 +5732,7 @@ L \frac{(x-h)^2}{a^2}-\frac{(y-k)^2}{b^2}=1
 *
 p ផ្ចិត $(0,\ 0)$ , $a=4$ , $c=5$ ¦ Centre $(0,\ 0)$ , $a=4$ , $c=5$
 L b^2=c^2-a^2=25-16=9 ; b=3 ; \frac{x^2}{16}-\frac{y^2}{9}=1
-l ដូចនេះ សមីការប៉ារ៉ាម៉ែតគឺ ¦ So the parametric equations are
+l ដូចនេះ សមីការប៉ារ៉ាម៉ែត្រគឺ ¦ So the parametric equations are
 L x=\frac{4}{\cos\theta} ; y=3\tan\theta
 *
 @b9
@@ -5800,8 +5825,13 @@ p $n=3$ ជាចំនួនសេស នោះក្រាបមានគំ�
 
 ;
 // Final order: book by book (basic, then advanced), chapter by chapter. Runs after the textbook files.
-{const place=l=>{let at=9e3;BOOKS.forEach(b=>b.g==l.grade&&b.e.forEach((e,i)=>{if(!e.l.includes(l.id))return;const p=(/a$/.test(b.id)?1e3:0)+i;if(e.n==l.n)at=Math.min(at,p-1e4);else at=Math.min(at,p)}));return l.grade*1e5+(at<0?at+1e4:at)},was=new Map(LESSONS.map((l,i)=>[l,i]));
-LESSONS.sort((a,b)=>place(a)-place(b)||was.get(a)-was.get(b))}
+// Grades 11 and 12 have a basic (b) and an advanced (a) book that use the same chapter numbers: these lessons are the advanced book's.
+{const ADV='g11-sums g11-recurrence g11-induction g11-exp-log-graphs g11-log-equations g11-trig-equation-types g11-linear-map g11-derivative-equation g11-conditional g11-complex-algebra g11-complex-modulus g11-de-moivre-trig g11-complex-loci g11-space-vectors g11-space-line g12-sequence-limit g12-differential g12-special-graphs g12-mixed-trig-graph g12-integral g12-volume g12-diff-eq g12-second-order g12-random-variable g12-binomial g12-normal g12-cross-product g12-planes-intersection g12-euclid g12-primes g12-gcd-lcm g12-polar'.split(' ');
+const no=l=>String(l.n).split('.').reduce((a,x)=>a*100+ +x,0)*(/\./.test(l.n)?1:100),place=l=>l.grade*1e6+(ADV.includes(l.id)?5e5:0)+no(l),
+own=(l,b,e)=>l.grade==b.g&&(!/^1[12]/.test(b.id)||/a$/.test(b.id)==ADV.includes(l.id))&&(l.n==e.n||String(l.n).startsWith(e.n+'.'));
+LESSONS.sort((a,b)=>place(a)-place(b));
+// Each chapter in "Lessons by textbook" opens its own lesson, and each lesson the pages of its own book.
+BOOKS.forEach(b=>b.e.forEach(e=>{e.l=LESSONS.filter(l=>own(l,b,e)).map(l=>l.id);if(!e.l.length)console.error('No lesson for '+b.id+' '+e.n)}))}
 
 ;
 {

@@ -183,7 +183,7 @@ h1 2 ដេរីវេ ¦ Derivatives
 h2 2.1 អត្រាបម្រែបម្រួលមធ្យម ¦ Average rate of change
 ex - ក្នុងទន្លាក់សេរីនៃវត្ថុមួយ គេបានចម្ងាយចរ $S(t)=4.9t^2$ ម៉ែត្រ បន្ទាប់ពី $t$ វិនាទីក្រោយមក។ ល្បឿនមធ្យមនៃទន្លាក់នោះ ក្នុងចន្លោះខណៈ $t_1=1\text{s}$ និង $t_2=3\text{s}$ កំណត់ដោយផលធៀប $\frac{\Delta S}{\Delta t}$ ដូចខាងក្រោម៖ ¦ An object in free fall has gone a distance of $S(t)=4.9t^2$ metres after $t$ seconds. Its average speed between the moments $t_1=1\text{s}$ and $t_2=3\text{s}$ is given by the ratio $\frac{\Delta S}{\Delta t}$ as follows:
 L \frac{\Delta S}{\Delta t}=\frac{S(3)-S(1)}{3-1} ; =\frac{4.9\times3^2-(4.9\times1^2)}{2} ; =19.6\ \text{m/s}
-p ល្បឿនមធ្យម $\frac{\Delta S}{\Delta t}$ ហៅថាបម្រែបម្រួលមធ្យមនៃចម្ងាយចរ $S(t)$ ពីខណៈ $t_1$ ទៅខណៈ $t_2$ ¦ The average speed $\frac{\Delta S}{\Delta t}$ is called the average change of the distance $S(t)$ from the moment $t_1$ to the moment $t_2$
+p ល្បឿនមធ្យម $\frac{\Delta S}{\Delta t}$ ហៅថាអត្រាបម្រែបម្រួលមធ្យមនៃចម្ងាយចរ $S(t)$ ពីខណៈ $t_1$ ទៅខណៈ $t_2$ ¦ The average speed $\frac{\Delta S}{\Delta t}$ is called the average rate of change of the distance $S(t)$ from the moment $t_1$ to the moment $t_2$
 box បើអថេរ $x$ ប្រែប្រួលពី $a$ ទៅ $b$ ហើយអនុគមន៍ $y=f(x)$ ប្រែប្រួលពី $f(a)$ ទៅ $f(b)$ នោះផលធៀប $\frac{\Delta y}{\Delta x}=\frac{f(b)-f(a)}{b-a}$ ហៅថាអត្រាបម្រែបម្រួលមធ្យមនៃ $y=f(x)$ កាលណា $x$ ប្រែប្រួលពី $a$ ទៅ $b$។ ¦ If the variable $x$ changes from $a$ to $b$ and the function $y=f(x)$ changes from $f(a)$ to $f(b)$, the ratio $\frac{\Delta y}{\Delta x}=\frac{f(b)-f(a)}{b-a}$ is called the average rate of change of $y=f(x)$ when $x$ changes from $a$ to $b$.
 model - រកអត្រាបម្រែបម្រួលមធ្យមនៃប្រាក់ចំណូល $R(x)=x^2+5x$ គិតជាពាន់រៀលនៃការលក់ស្រូវ $x$ តោន កាលណា $x$ ប្រែប្រួលពី $10$ តោនទៅ $13$ តោន។ ¦ Find the average rate of change of the income $R(x)=x^2+5x$, in thousands of riels, from the sale of $x$ tonnes of rice, when $x$ changes from $10$ tonnes to $13$ tonnes.
 ans គេបានអត្រាបម្រែបម្រួលមធ្យមនៃប្រាក់ចំណូល ¦ The average rate of change of the income is
@@ -386,17 +386,17 @@ L \L{-1}f(x)=\ldots
 - $\L{1}\frac{x^3-3x^2+3x-1}{x^3-x}$
 - $\L{3}\left[\frac{3}{x-3}-\frac{x}{x-3}\right]$
 - $\L{-1}\frac{x^2+3x+2}{x^2-2x-3}$
-- $\lim\frac{2x^2-x}{2x^2-3x+1}$
+- $\L{\frac{1}{2}}\frac{2x^2-x}{2x^2-3x+1}$
 - $\L{-1}\frac{x^2+3x+2}{x^2-2x-3}$
 - $\L{a}\frac{x^n-a^n}{x-a}\quad(n\ge1)$
 *
 - គេឱ្យ $f(x)=x^2$។ ចូររក $\L{1}\frac{f(x)-f(1)}{x-1}$។ ¦ Take $f(x)=x^2$. Find $\L{1}\frac{f(x)-f(1)}{x-1}$.
 - $f$ ជាអនុគមន៍កំណត់ដោយ $f(x)=3x^2+x$។ រក $\L{2}\frac{f(x)-f(2)}{x-2}$ ¦ $f$ is the function given by $f(x)=3x^2+x$. Find $\L{2}\frac{f(x)-f(2)}{x-2}$
 // book: x ≠ 1 in both lines
-- $f(x)=\begin{cases}2x^2-3x\ ,\ x\ne1\\5\ ,\ x=1\end{cases}$ រក $\L{1}f(x)$ និង $f(1)$។ ¦ $f(x)=\begin{cases}2x^2-3x\ ,\ x\ne1\\5\ ,\ x=1\end{cases}$ Find $\L{1}f(x)$ and $f(1)$.
+- $f(x)=\begin{cases}2x^2+3x\ ,\ x\ne1\\5\ ,\ x=1\end{cases}$ រក $\L{1}f(x)$ និង $f(1)$។ ¦ $f(x)=\begin{cases}2x^2+3x\ ,\ x\ne1\\5\ ,\ x=1\end{cases}$ Find $\L{1}f(x)$ and $f(1)$.
 *
 - រកចំនួនពិត $a$ និង $b$ ដើម្បីឱ្យ $\L{1}\frac{x^2+ax+b}{x-1}=5$ ¦ Find the real numbers $a$ and $b$ for which $\L{1}\frac{x^2+ax+b}{x-1}=5$
-- រកចំនួនពិត $p$ និង $q$ ដើម្បីឱ្យ $\L{-2}\frac{x^2+px-6}{2x^2+3x-2}=9$ ¦ Find the real numbers $p$ and $q$ for which $\L{-2}\frac{x^2+px-6}{2x^2+3x-2}=9$
+- រកចំនួនពិត $p$ និង $q$ ដើម្បីឱ្យ $\L{-2}\frac{x^2+px-6}{2x^2+3x-2}=q$ ¦ Find the real numbers $p$ and $q$ for which $\L{-2}\frac{x^2+px-6}{2x^2+3x-2}=q$
 - រកចំនួនពិត $m$ និង $n$ ដើម្បីឱ្យ $\L{2}\frac{x^2-mx+8}{x^2-(n+2)x+2n}=\frac{1}{5}$ ¦ Find the real numbers $m$ and $n$ for which $\L{2}\frac{x^2-mx+8}{x^2-(n+2)x+2n}=\frac{1}{5}$
 *
 - អនុគមន៍ $f(x)=\begin{cases}3x-1\ ,\ x\lt1\\2x\ ,\ x\ge1\end{cases}$ រក $\L{1^-}f(x)$ , $\L{1^+}f(x)$ និង $\L{1}f(x)$ ¦ The function $f(x)=\begin{cases}3x-1\ ,\ x\lt1\\2x\ ,\ x\ge1\end{cases}$ Find $\L{1^-}f(x)$ , $\L{1^+}f(x)$ and $\L{1}f(x)$
@@ -564,7 +564,6 @@ L \L{-1}f(x)=-1
 - $\frac{3-x}{x-3}=-1$ , $\L{3}(-1)=-1$
 - $\frac{(x+1)(x+2)}{(x+1)(x-3)}=\frac{x+2}{x-3}$ , $\L{-1}\frac{x+2}{x-3}=\frac{1}{-4}=-\frac{1}{4}$
 - $\frac{x(2x-1)}{(2x-1)(x-1)}=\frac{x}{x-1}$
-l ក្នុងសៀវភៅ គេមិនបានសរសេរថា $x$ ខិតជិតចំនួនណាទេ។ រាងមិនកំណត់ $\frac{0}{0}$ កើតមានត្រង់ $x=\frac{1}{2}$៖ ¦ The book does not say which number $x$ comes near. The indeterminate form $\frac{0}{0}$ occurs at $x=\frac{1}{2}$:
 L \lim\limits_{x\to\frac{1}{2}}\dfrac{x}{x-1}=\dfrac{\dfrac{1}{2}}{-\dfrac{1}{2}}=-1
 p **ង.** ដូចសំណួរ គ៖ $-\frac{1}{4}$ ¦ **e.** The same as question c: $-\frac{1}{4}$
 p **ច.** $\frac{x^n-a^n}{x-a}$ មាន $n$ តួ ក្រោយពេលសម្រួល៖ ¦ **f.** $\frac{x^n-a^n}{x-a}$ has $n$ terms after cancelling:
@@ -575,14 +574,14 @@ L \frac{x^2-1}{x-1}=x+1 ; \L{1}(x+1)=2
 k2 $f(2)=3\cdot4+2=14$
 L \frac{3x^2+x-14}{x-2} ; =\frac{(x-2)(3x+7)}{x-2}=3x+7 ; \L{2}(3x+7)=13
 k3 
-L \L{1}f(x)=\L{1}(2x^2-3x) ; =2-3=-1 ; f(1)=5
+L \L{1}f(x)=\L{1}(2x^2+3x) ; =2+3=5 ; f(1)=5
 *
 k1 ភាគបែងខិតជិត $0$ នោះភាគយកត្រូវតែស្មើ $0$ ត្រង់ $x=1$៖ ¦ The denominator comes near $0$, so the numerator must be $0$ at $x=1$:
 L 1+a+b=0 ; b=-a-1 ; x^2+ax-a-1 ; =(x-1)(x+1+a) ; \L{1}(x+1+a)=2+a=5
 l ដូចនេះ $a=3$ , $b=-4$។ ¦ So $a=3$ , $b=-4$.
 k2 ភាគបែង៖ $2x^2+3x-2=(x+2)(2x-1)$ ស្មើ $0$ ត្រង់ $x=-2$ នោះភាគយកត្រូវតែស្មើ $0$៖ ¦ The denominator $2x^2+3x-2=(x+2)(2x-1)$ is $0$ at $x=-2$, so the numerator must be $0$:
 L 4-2p-6=0 ; p=-1 ; \frac{x^2-x-6}{2x^2+3x-2} ; =\frac{(x+2)(x-3)}{(x+2)(2x-1)}=\frac{x-3}{2x-1} ; \L{-2}\frac{x-3}{2x-1}=\frac{-5}{-5}=1
-l លីមីតស្មើ $1$ មិនមែន $9$ ទេ ហើយក្នុងរូបមន្តគ្មាន $q$។ ដូចនេះ លំហាត់ដែលបោះពុម្ពនេះគ្មានចម្លើយទេ៖ គ្មាន $p$ ណាដែលឱ្យលីមីតស្មើ $9$។ ¦ The limit is $1$, not $9$, and there is no $q$ in the formula. So the exercise as printed has no solution: no $p$ gives the limit $9$.
+l ដូចនេះ $p=-1$ , $q=1$។ ¦ So $p=-1$ , $q=1$.
 k3 ភាគបែង៖ $x^2-(n+2)x+2n=(x-2)(x-n)$។ ភាគយកត្រូវតែស្មើ $0$ ត្រង់ $x=2$៖ ¦ The denominator is $x^2-(n+2)x+2n=(x-2)(x-n)$. The numerator must be $0$ at $x=2$:
 L 4-2m+8=0 ; m=6 ; x^2-6x+8=(x-2)(x-4) ; \L{2}\frac{x-4}{x-n}=\frac{-2}{2-n}=\frac{1}{5} ; 2-n=-10
 l ដូចនេះ $m=6$ , $n=12$។ ¦ So $m=6$ , $n=12$.
@@ -684,8 +683,8 @@ t6=vT('Sign of y″ = 6x: −, 0 at 0, +',['−∞','0','+∞'],[['y″','s',['�
 t7=vT('Sign of V: +, 0 at t = 1, −, 0 at t = 3, +',['0','1','3','+∞'],[['V','s',['+','0','−','0','+']]],{x:'t'});
 chapter('g11-extrema','5.2',_`អនុវត្តន៍នៃដេរីវេ ¦ Applications of the derivative`,['g11-inflection','g11-tangent-line','g11-motion'],LM`
 p គេបានសិក្សារួចហើយ អំពីនិយមន័យនៃដេរីវេ និងរូបមន្តសម្រាប់គណនាដេរីវេនៃអនុគមន៍។ ¦ We have already studied the definition of the derivative and the formulas for calculating the derivative of a function.
-p ក្នុងមេរៀននេះ គេនឹងសិក្សាពីការអនុវត្តន៍នៃដេរីវេចំពោះការដោះស្រាយចំណោទបន្ទាត់ប៉ះនឹងក្រាបតាងអនុគមន៍នៅត្រង់ចំណុចមួយ ការសិក្សាអថិរភាពនៃអនុគមន៍ ការគណនាតម្លៃអតិបរមា តម្លៃអប្បបរមា ការរកចំណុចរបត់នៃខ្សែកោង និងការរកល្បឿននៃចលនាមួយ។ ¦ In this lesson we study how derivatives are used to solve problems about the tangent to the graph of a function at a point, to study the variation of a function, to calculate maximum and minimum values, to find the inflection points of a curve and to find the velocity of a motion.
-goal រកសមីការនៃបន្ទាត់ប៉ះនឹងក្រាបតាងអនុគមន៍នៅត្រង់ចំណុចមួយ។ ¦ Find the equation of the tangent to the graph of a function at a point. || សិក្សាអថិរភាពនៃអនុគមន៍ទៅតាមសញ្ញានៃដេរីវេ។ ¦ Study the variation of a function from the sign of its derivative. || រកតម្លៃអតិបរមានិងអប្បបរមាធៀបនៃអនុគមន៍។ ¦ Find the relative maximum and minimum values of a function. || ដោះស្រាយចំណោទតម្លៃអតិបរមានិងអប្បបរមា។ ¦ Solve problems about maximum and minimum values. || រកចំណុចរបត់នៃក្រាបតាងអនុគមន៍ពហុធាដឺក្រេទី $3$ ¦ Find the inflection point of the graph of a polynomial function of degree $3$ || រកល្បឿននៃចលនាដោយប្រើដេរីវេនៃអនុគមន៍ចម្ងាយចរ។ ¦ Find the velocity of a motion with the derivative of the distance function.
+p ក្នុងមេរៀននេះ គេនឹងសិក្សាពីការអនុវត្តន៍នៃដេរីវេចំពោះការដោះស្រាយចំណោទបន្ទាត់ប៉ះនឹងក្រាបតាងអនុគមន៍នៅត្រង់ចំណុចមួយ ការសិក្សាអថេរភាពនៃអនុគមន៍ ការគណនាតម្លៃអតិបរមា តម្លៃអប្បបរមា ការរកចំណុចរបត់នៃខ្សែកោង និងការរកល្បឿននៃចលនាមួយ។ ¦ In this lesson we study how derivatives are used to solve problems about the tangent to the graph of a function at a point, to study the variation of a function, to calculate maximum and minimum values, to find the inflection points of a curve and to find the velocity of a motion.
+goal រកសមីការនៃបន្ទាត់ប៉ះនឹងក្រាបតាងអនុគមន៍នៅត្រង់ចំណុចមួយ។ ¦ Find the equation of the tangent to the graph of a function at a point. || សិក្សាអថេរភាពនៃអនុគមន៍ទៅតាមសញ្ញានៃដេរីវេ។ ¦ Study the variation of a function from the sign of its derivative. || រកតម្លៃអតិបរមានិងអប្បបរមាធៀបនៃអនុគមន៍។ ¦ Find the relative maximum and minimum values of a function. || ដោះស្រាយចំណោទតម្លៃអតិបរមានិងអប្បបរមា។ ¦ Solve problems about maximum and minimum values. || រកចំណុចរបត់នៃក្រាបតាងអនុគមន៍ពហុធាដឺក្រេទី $3$ ¦ Find the inflection point of the graph of a polynomial function of degree $3$ || រកល្បឿននៃចលនាដោយប្រើដេរីវេនៃអនុគមន៍ចម្ងាយចរ។ ¦ Find the velocity of a motion with the derivative of the distance function.
 h1 1 បន្ទាត់ប៉ះនឹងក្រាបតាងអនុគមន៍ ¦ The tangent to the graph of a function
 @f1
 p គេមានចំណុច $M(x_0,\ f(x_0))$ និង $N(x,\ f(x))$ នៅលើក្រាបតាងអនុគមន៍ $f$។ ¦ Take the points $M(x_0,\ f(x_0))$ and $N(x,\ f(x))$ on the graph of the function $f$.
@@ -710,16 +709,16 @@ l $3a^2-2a-5=0$ មានឫស $a_1=-1$ , $a_2=\frac{5}{3}$ ¦ $3a^2-2a-5=0$ ha
 p – ចំពោះ $a=-1$ នោះ $b=(-1)^3-(-1)^2+2=0$ ¦ – For $a=-1$ we get $b=(-1)^3-(-1)^2+2=0$
 p – ចំពោះ $a=\frac{5}{3}$ នោះ $b=\left(\frac{5}{3}\right)^3-\left(\frac{5}{3}\right)^2+2=\frac{104}{27}$ ¦ – For $a=\frac{5}{3}$ we get $b=\left(\frac{5}{3}\right)^3-\left(\frac{5}{3}\right)^2+2=\frac{104}{27}$
 p ដូចនេះមានចំណុចប៉ះពីរ៖ $(-1,\ 0)$ និង $\left(\frac{5}{3},\ \frac{104}{27}\right)$។ ¦ So there are two points of contact: $(-1,\ 0)$ and $\left(\frac{5}{3},\ \frac{104}{27}\right)$.
-p – បន្ទាត់ប៉ះត្រង់ $(-1,\ 0)$ មានសមីការ៖ ¦ – The tangent at $(-1,\ 0)$ has the equation:
+p – បន្ទាត់ប៉ះត្រង់ចំណុច $(-1,\ 0)$ មានសមីការ៖ ¦ – The tangent at the point $(-1,\ 0)$ has the equation:
 l $L_1:\ y-0=5(x-(-1))$ ឬ $y=5x+5$។ ¦ $L_1:\ y-0=5(x-(-1))$ or $y=5x+5$.
-p – បន្ទាត់ប៉ះត្រង់ $\left(\frac{5}{3},\ \frac{104}{27}\right)$ មានសមីការ៖ ¦ – The tangent at $\left(\frac{5}{3},\ \frac{104}{27}\right)$ has the equation:
+p – បន្ទាត់ប៉ះត្រង់ចំណុច $\left(\frac{5}{3},\ \frac{104}{27}\right)$ មានសមីការ៖ ¦ – The tangent at the point $\left(\frac{5}{3},\ \frac{104}{27}\right)$ has the equation:
 // book: y = 5x + 121/27
 l $L_2:\ y-\frac{104}{27}=5\left(x-\frac{5}{3}\right)$ ឬ $y=5x-\frac{121}{27}$។ ¦ $L_2:\ y-\frac{104}{27}=5\left(x-\frac{5}{3}\right)$ or $y=5x-\frac{121}{27}$.
 do -
 - រកសមីការបន្ទាត់ប៉ះនឹងក្រាបតាង $y=-x^2+x+3$ ត្រង់ $x=2$។ ¦ Find the equation of the tangent to the graph of $y=-x^2+x+3$ at $x=2$.
 - រកសមីការបន្ទាត់ប៉ះនឹងក្រាបតាង $y=-x^3+3x+4$ ហើយស្របនឹងបន្ទាត់មានសមីការ $y=3x$។ ¦ Find the equation of the tangent to the graph of $y=-x^3+3x+4$ that is parallel to the line $y=3x$.
 - រកសមីការបន្ទាត់ $D$ ដែលប៉ះនឹងក្រាប $C:\ y=x^3-4x$ ត្រង់ចំណុច $A(1,\ -3)$។ ទាញរកកូអរដោនេនៃចំណុចប្រសព្វមួយទៀតរវាងបន្ទាត់ $D$ និងក្រាប $C$។ ¦ Find the equation of the line $D$ that is tangent to the graph $C:\ y=x^3-4x$ at the point $A(1,\ -3)$. Then find the coordinates of the other point where the line $D$ meets the graph $C$.
-h1 2 ទិសដៅអថិរភាពនៃអនុគមន៍ ¦ The direction of variation of a function
+h1 2 ទិសដៅអថេរភាពនៃអនុគមន៍ ¦ The direction of variation of a function
 p ក្នុងផ្នែកនេះ យើងនឹងលើកយកមកសិក្សាពីវិធីងាយៗ សម្រាប់បញ្ជាក់ថា អនុគមន៍មួយកើនឬចុះនៅក្នុងចន្លោះណាខ្លះ។ ¦ In this part we study easy ways to tell in which intervals a function increases or decreases.
 h2 2.1 អនុគមន៍កើន – អនុគមន៍ចុះ ¦ Increasing functions – decreasing functions
 p $f$ ជាអនុគមន៍កើននៅលើចន្លោះ $I$ មួយកាលណា $\forall x_1,\ x_2\in I$ , $x_1\lt x_2$ នាំឱ្យ $f(x_1)\lt f(x_2)$ ¦ $f$ is an increasing function on an interval $I$ when, for $\forall x_1,\ x_2\in I$ , $x_1\lt x_2$ gives $f(x_1)\lt f(x_2)$
@@ -738,7 +737,7 @@ p ដូចនេះ $f$ ជាអនុគមន៍ចុះ ចំពោះ $x
 do -
 - បង្ហាញថា $y=x^3$ ជាអនុគមន៍កើនជានិច្ច។ ¦ Show that $y=x^3$ is always increasing.
 - តើអនុគមន៍ $y=1-x^2$ ជាអនុគមន៍កើន ឬចុះ ចំពោះ $x\gt0$។ ¦ Is the function $y=1-x^2$ increasing or decreasing for $x\gt0$?
-h2 2.2 ដេរីវេនិងទិសដៅអថិរភាពនៃអនុគមន៍ ¦ The derivative and the direction of variation of a function
+h2 2.2 ដេរីវេនិងទិសដៅអថេរភាពនៃអនុគមន៍ ¦ The derivative and the direction of variation of a function
 @f4
 @f5
 p បើគេពិនិត្យមើលក្រាប $C_1$ តាងអនុគមន៍ $f$ ដែលកើននៅលើចន្លោះ $(a,\ b)$ នោះគេសង្កេតឃើញថា បន្ទាត់ប៉ះទាំងអស់នឹងក្រាបមានមេគុណប្រាប់ទិសវិជ្ជមាន គឺបានន័យថា $f'(x)\gt0$ ចំពោះគ្រប់ $x\in(a,\ b)$។ ¦ If we look at the graph $C_1$ of a function $f$ that increases on the interval $(a,\ b)$, we see that all the tangents to the graph have a positive slope. This means that $f'(x)\gt0$ for all $x\in(a,\ b)$.
@@ -781,8 +780,8 @@ l ដូចនេះ $f$ មានអតិបរមាធៀបត្រង់ 
 model 2 រកតម្លៃ $m$ ដើម្បីឱ្យ $y=x^3+3mx^2-mx+1$ មានអតិបរមានិងអប្បបរមាធៀប។ ¦ Find the values of $m$ for which $y=x^3+3mx^2-mx+1$ has a relative maximum and a relative minimum.
 ans **ជំហានទី 1** ៖ រកដេរីវេ $y'=3x^2+6mx-m$ ¦ **Step 1**: find the derivative $y'=3x^2+6mx-m$
 p **ជំហានទី 2** ៖ ដាក់លក្ខខណ្ឌដើម្បីឱ្យអនុគមន៍មានអតិបរមា និងអប្បបរមាធៀប ¦ **Step 2**: write the condition for the function to have a relative maximum and a relative minimum
-p អនុគមន៍មានអតិបរមានិងអប្បបរមាលុះត្រាតែសមីការ $y'=0$ មានឫសពីរផ្សេងគ្នា។ ¦ The function has a maximum and a minimum if and only if the equation $y'=0$ has two different roots.
-p សមីការ $3x^2+6mx-m=0$ មានឫសពីរផ្សេងគ្នា លុះត្រាតែ $\Delta'=3m(3m+1)\gt0$។ ¦ The equation $3x^2+6mx-m=0$ has two different roots if and only if $\Delta'=3m(3m+1)\gt0$.
+p អនុគមន៍មានអតិបរមានិងអប្បបរមាលុះត្រាតែសមីការ $y'=0$ មានឫសពីរផ្សេងគ្នាជាចំនួនពិត។ ¦ The function has a maximum and a minimum if and only if the equation $y'=0$ has two different real roots.
+p សមីការ $3x^2+6mx-m=0$ មានឫសពីរផ្សេងគ្នាជាចំនួនពិត លុះត្រាតែ $\Delta'=3m(3m+1)\gt0$។ ¦ The equation $3x^2+6mx-m=0$ has two different real roots if and only if $\Delta'=3m(3m+1)\gt0$.
 l បើ $3m(3m+1)=0$ នោះ $m=0$ , $m=-\frac{1}{3}$។ ¦ If $3m(3m+1)=0$, then $m=0$ , $m=-\frac{1}{3}$.
 @t3
 l ដូចនេះ $m\in\left(-\infty,\ -\frac{1}{3}\right)\cup(0,\ +\infty)$ ¦ So $m\in\left(-\infty,\ -\frac{1}{3}\right)\cup(0,\ +\infty)$
@@ -834,9 +833,9 @@ l បើ $f'(x)=0$ នោះ $3x(x-2)=0$ ហើយ $x=0$ , $x=2$ ¦ If $f'(x)=0$
 l ចំពោះ $x=0\Rightarrow f(0)=0$។ ចំពោះ $x=2\Rightarrow f(2)=-4$ ¦ For $x=0\Rightarrow f(0)=0$. For $x=2\Rightarrow f(2)=-4$
 @t5
 @f11
-p តាមក្រាប គេសង្កេតឃើញថាខ្សែកោងប្តូរពីប៉ោងទៅផតត្រង់ចំណុច $I(1,\ -2)$ ដែលហៅថាចំណុចរបត់នៃខ្សែកោងតាងអនុគមន៍ $f$។ ¦ On the graph we see that the curve changes from convex to concave at the point $I(1,\ -2)$, which is called the inflection point of the curve of the function $f$.
+p តាមក្រាប គេសង្កេតឃើញថាខ្សែកោងប្តូរពីប៉ោងទៅផតត្រង់ចំណុច $I(1,\ -2)$ ដែលហៅថាចំណុចរបត់នៃខ្សែកោងតាងអនុគមន៍ $f$។ ¦ On the graph we see that the curve changes from concave down to concave up at the point $I(1,\ -2)$, which is called the inflection point of the curve of the function $f$.
 @f12
-box ចំណុច $I(x_0,\ y_0)$ ជាចំណុចរបត់នៃខ្សែកោង តាងអនុគមន៍ $f$ កាលណាខ្សែកោងប៉ោង (ឬផត) នៅលើ $[a,\ x_0]$ ហើយផត (ឬប៉ោង) លើ $[x_0,\ b]$។ ¦ The point $I(x_0,\ y_0)$ is an inflection point of the curve of the function $f$ when the curve is convex (or concave) on $[a,\ x_0]$ and concave (or convex) on $[x_0,\ b]$. || **របៀបរកចំណុចរបត់នៃខ្សែកោងតាងអនុគមន៍** $f$៖ ¦ **How to find the inflection point of the curve of a function** $f$: || **ជំហានទី 1** ៖ រក $f''(x)$ ¦ **Step 1**: find $f''(x)$ || **ជំហានទី 2** ៖ ដោះស្រាយសមីការ $f''(x)=0$ ¦ **Step 2**: solve the equation $f''(x)=0$ || **ជំហានទី 3** ៖ សិក្សាសញ្ញានៃ $f''(x)$ ¦ **Step 3**: study the sign of $f''(x)$ || • បើ $f''(x)$ ដូរសញ្ញានៅសងខាង $x_0$ នោះខ្សែកោងមានចំណុចរបត់ $I(x_0,\ f(x_0))$ ¦ • If $f''(x)$ changes its sign at $x_0$, the curve has the inflection point $I(x_0,\ f(x_0))$ || • បើ $f''(x)$ មិនដូរសញ្ញា នោះខ្សែកោងគ្មានចំណុចរបត់ទេ ¦ • If $f''(x)$ does not change its sign, the curve has no inflection point
+box ចំណុច $I(x_0,\ y_0)$ ជាចំណុចរបត់នៃខ្សែកោង តាងអនុគមន៍ $f$ កាលណាខ្សែកោងប៉ោង (ឬផត) នៅលើ $[a,\ x_0]$ ហើយផត (ឬប៉ោង) លើ $[x_0,\ b]$។ ¦ The point $I(x_0,\ y_0)$ is an inflection point of the curve of the function $f$ when the curve is concave down (or up) on $[a,\ x_0]$ and concave up (or down) on $[x_0,\ b]$. || **របៀបរកចំណុចរបត់នៃខ្សែកោងតាងអនុគមន៍** $f$៖ ¦ **How to find the inflection point of the curve of a function** $f$: || **ជំហានទី 1** ៖ រក $f''(x)$ ¦ **Step 1**: find $f''(x)$ || **ជំហានទី 2** ៖ ដោះស្រាយសមីការ $f''(x)=0$ ¦ **Step 2**: solve the equation $f''(x)=0$ || **ជំហានទី 3** ៖ សិក្សាសញ្ញានៃ $f''(x)$ ¦ **Step 3**: study the sign of $f''(x)$ || • បើ $f''(x)$ ដូរសញ្ញានៅសងខាង $x_0$ នោះខ្សែកោងមានចំណុចរបត់ $I(x_0,\ f(x_0))$ ¦ • If $f''(x)$ changes its sign at $x_0$, the curve has the inflection point $I(x_0,\ f(x_0))$ || • បើ $f''(x)$ មិនដូរសញ្ញា នោះខ្សែកោងគ្មានចំណុចរបត់ទេ ¦ • If $f''(x)$ does not change its sign, the curve has no inflection point
 model - រកចំណុចរបត់នៃខ្សែកោងតាង $y=x^3-3x+1$។ ¦ Find the inflection point of the curve of $y=x^3-3x+1$.
 ans **ជំហានទី 1** ៖ $y'=3x^2-3$ , $y''=6x$ ¦ **Step 1**: $y'=3x^2-3$ , $y''=6x$
 p **ជំហានទី 2** ៖ $y''=6x=0$ នោះ $x=0$ ¦ **Step 2**: $y''=6x=0$, so $x=0$
@@ -894,7 +893,7 @@ q
 * អនុគមន៍ $f(x)=x^3-3x$ កំណត់នៅលើ $\mathbb{R}$ និងមានក្រាប $C$។ ¦ The function $f(x)=x^3-3x$ is defined on $\mathbb{R}$ and has the graph $C$.
 - រកសមីការបន្ទាត់ប៉ះនឹងក្រាប $C$ ត្រង់ចំណុច $A$ ដែលមានអាប់ស៊ីស $a$។ ¦ Find the equation of the tangent to the graph $C$ at the point $A$ with the abscissa $a$.
 - បន្ទាត់ប៉ះត្រង់ $A$ កាត់ក្រាប $C$ ម្តងទៀតត្រង់ $B$។ រកអាប់ស៊ីសនៃ $B$។ ¦ The tangent at $A$ meets the graph $C$ again at $B$. Find the abscissa of $B$.
-* សិក្សាទិសដៅអថិរភាព រកអតិបរមា និងអប្បបរមា ហើយសង់តារាងអថិរភាពនៃអនុគមន៍នីមួយៗដូចខាងក្រោម៖ ¦ Study the direction of variation, find the maximum and the minimum, and draw the table of variation of each of these functions:
+* សិក្សាទិសដៅអថេរភាព រកអតិបរមា និងអប្បបរមា ហើយសង់តារាងអថេរភាពនៃអនុគមន៍នីមួយៗដូចខាងក្រោម៖ ¦ Study the direction of variation, find the maximum and the minimum, and draw the table of variation of each of these functions:
 - $y=-x^3+3x^2+4$
 - $y=x(x-3)^2$
 - $y=-x^2(x-1)^2$
@@ -1117,7 +1116,7 @@ PK=(c,pts,used,m=11)=>{let b=c[0],B=-1;for(const p of c){let d=1e9;for(const q o
 AXO=(g,ox,oy,w,h,pts,used=[])=>{g.a(0,oy,w,oy,1.6).a(ox,h,ox,0,1.6).t(w-5,oy+17,'x',14).t(ox-11,12,'y',14);const p=PK([[ox-10,oy+11],[ox+10,oy+11],[ox-10,oy-11],[ox+10,oy-11]],pts,used);g.t(p[0],p[1]+5,'O',14)},
 // Graph on axes: gP('English',f,{x:[from,to],y:[from,to],k:[px for 1 on x′x, on y′y],tx:[[place,name,dx,dy]…],ty: the same,p:[[x,y,name,dx,dy,dotted 1|0]…],v: upright asymptote,h: level asymptote,s:[[slope,b,from,to]…] lines,nv,nh their names,a:[from,to] part of the curve,l:[[words,x px,y px]…]})
 gP=(en,f,o)=>{const[x0,x1]=o.x,[y0,y1]=o.y,[kx,ky]=o.k,ox=20-x0*kx,oy=14+y1*ky,w=(x1-x0)*kx+38,h=(y1-y0)*ky+24,X=x=>ox+x*kx,Y=y=>oy-y*ky;return HW(en,w,h,g=>{const P=[],U=[[w-8,oy+12],[ox-11,7]];{const[a,c]=o.a||[x0,x1];for(let i=0;i<=700;i++){const x=a+(c-a)*i/700,y=f(x);if(isFinite(y)&&y<=y1&&y>=y0)P.push([X(x),Y(y)])}}(o.s||[]).forEach(([m,b,a,c])=>{for(let i=0;i<=30;i++){const x=a+(c-a)*i/30;P.push([X(x),Y(m*x+b)])}});if(o.v!=null)for(let y=6;y<h;y+=5)P.push([X(o.v),y]);if(o.h!=null)for(let x=6;x<w;x+=5)P.push([x,Y(o.h)]);(o.p||[]).forEach(([x,y])=>U.push([X(x),Y(y)]));if(o.v!==0&&o.h!==0)AXO(g,ox,oy,w-3,h-2,P,U);else g.ax(ox,oy,w-3,h-2);if(o.v!=null)g.l(X(o.v),4,X(o.v),h-3,1.3);if(o.h!=null)g.l(4,Y(o.h),w-6,Y(o.h),1.3);(o.s||[]).forEach(([m,b,a,c])=>g.l(X(a),Y(m*a+b),X(c),Y(m*c+b),1.4));const[a,c]=o.a||[x0,x1];let d='',on=0;const N=900;for(let i=0;i<=N;i++){const x=a+(c-a)*i/N,y=f(x);if((o.v!=null&&Math.abs(x-o.v)<1e-4)||!isFinite(y)||y>y1||y<y0){on=0;continue}d+=(on?'L':'M')+rd(X(x))+' '+rd(Y(y));on=1}g.p(d,2.4);const lab=(px,py,s,z)=>lb(g,px,py,s,z);(o.tx||[]).forEach(([v,s,dx=0,dy=0])=>{g.l(X(v),oy-3,X(v),oy+3,1.4);if(s){const e=s.includes('/')?18:13,u=wd(s,13)/2+7,q=PK([[X(v)+dx,oy+e+dy],[X(v),oy+e],[X(v),oy-e],[X(v)-u,oy+e],[X(v)+u,oy+e],[X(v)-u,oy-e],[X(v)+u,oy-e]],P,U,s.includes('/')?13:10);lab(...q,s,13)}});(o.ty||[]).forEach(([v,s,dx=0,dy=0])=>{g.l(ox-3,Y(v),ox+3,Y(v),1.4);if(s){const u=9+wd(s,13)/2,q=PK([[ox-u+dx,Y(v)+dy],[ox-u,Y(v)],[ox+u,Y(v)],[ox-u,Y(v)-11],[ox+u,Y(v)-11],[ox-u,Y(v)+11],[ox+u,Y(v)+11]],P,U,s.includes('/')?14:11);lab(...q,s,13)}});(o.p||[]).forEach(([x,y,s,dx=0,dy=0,t=1])=>{if(t&&x)g.l(X(x),oy,X(x),Y(y),1.2,1);if(t&&x&&y)g.l(ox,Y(y),X(x),Y(y),1.2,1);g.dot(X(x),Y(y));if(s){const q=PK([[X(x)+dx,Y(y)+dy],[X(x)+13,Y(y)-9],[X(x)-13,Y(y)-9],[X(x)+13,Y(y)+10],[X(x)-13,Y(y)+10]],P,U.filter(p=>p[0]!=X(x)||p[1]!=Y(y)),10);g.t(q[0],q[1]+5,s,14)}});if(o.nv)lab(X(o.v)+(o.nv[1]||0),h-10+(o.nv[2]||0),o.nv[0],13);if(o.nh)lab(w-30+(o.nh[1]||0),Y(o.h)-10+(o.nh[2]||0),o.nh[0],13);(o.l||[]).forEach(([s,x,y])=>g.v(x,y,s,14))})},
-CV=['ប៉ោង','convex'],CC=['ផត','concave'],IP=['ចំណុចរបត់','inflection point'],GR=['ក្រាប','Graph'],
+CV=['ប៉ោង','concave down'],CC=['ផត','concave up'],IP=['ចំណុចរបត់','inflection point'],GR=['ក្រាប','Graph'],
 // Two drawings side by side with a name above each, in frames as in the book's tables
 two=(en,na,A,nb,B)=>()=>{const c=f=>{const s=f(),m=/viewBox="0 0 ([\d.]+) ([\d.]+)"/.exec(s);return[+m[1],+m[2],s.replace(/^<svg[^>]*>/,'').replace(/<\/svg>$/,'')]},a=c(A),b=c(B),w=Math.max(a[0],b[0])+10,h=Math.max(a[1],b[1])+10,t=(x,s)=>`<text x="${rd(x)}" y="19" font-size="15" text-anchor="middle" fill="var(--ink)">${s}</text>`,q=(x,d)=>`<g transform="translate(${rd(x+(w-d[0])/2)} ${rd(28+(h-d[1])/2)})">${d[2]}</g>`,W=2*w+2,H=h+30;return`<svg class="pic" style="max-width:${rd(W)}px" viewBox="0 0 ${rd(W)} ${rd(H)}" role="img" aria-label="${en}"><path d="M1 1H${rd(W-1)}V${rd(H-1)}H1ZM1 27H${rd(W-1)}M${rd(w+1)} 1V${rd(H-1)}" fill="none" stroke="var(--ink)" stroke-width="1.2"/>${t(1+w/2,na)}${t(1+w*1.5,nb)}${q(1,a)}${q(1+w,b)}</svg>`},
 T2=(en,xs,r,o={})=>vT(en,xs,r,{l:26,e:17,w:[0,96,52,42,33][xs.length-1],...o}),AP='a > 0',AN='a < 0',
@@ -1144,13 +1143,13 @@ h1=two('Graphs of y = (ax + b)/(cx + d) with the asymptotes and the centre S','a
 h2=two('Tables of variation of y = (ax + b)/(cx + d)','ad − bc > 0',T2('ad − bc > 0',['−∞','−d/c','+∞'],[['y′','s',['+','‖','+']],['y','v',[['a/c',.05],['‖',['+∞',1],['−∞',0]],['a/c',.95]]]],{w:60,v:94}),'ad − bc < 0',T2('ad − bc < 0',['−∞','−d/c','+∞'],[['y′','s',['−','‖','−']],['y','v',[['a/c',.95],['‖',['−∞',0],['+∞',1]],['a/c',.05]]]],{w:60,v:94})),
 t1=vT('Sign of f′: −, 0 at −2, +, 0 at 0, −',['−∞','−2','0','+∞'],[['f′(x)','s',['−','0','+','0','−']]]),
 t2=vT('Variation: f falls from +∞ to 0 at −2, rises to 4 at 0, falls to −∞',['−∞','−2','0','+∞'],[['f′(x)','s',['−','0','+','0','−']],['f(x)','v',[['+∞',1],['0',0],['4',1],['−∞',0]]]]),
-t3=vT('f″: + before −1 (convex), − after −1 (concave); inflection point (−1, 2)',['−∞','−1','+∞'],[['f″(x)','s',['+','0','−']],[GR,'w',[CV,[IP,'(−1, 2)'],CC]]],{sh:8}),
+t3=vT('f″: + before −1 (concave up), − after −1 (concave down); inflection point (−1, 2)',['−∞','−1','+∞'],[['f″(x)','s',['+','0','−']],[GR,'w',[CC,[IP,'(−1, 2)'],CV]]],{sh:8}),
 t4=vT('y′ is + everywhere',['−∞','+∞'],[['y′','s',['+']]]),
 t5=vT('Variation: y rises from −∞ to +∞',['−∞','+∞'],[['y′','s',['+']],['y','v',[['−∞',0],['+∞',1]]]]),
-t6=vT('y″: − before 1 (concave), + after 1 (convex); inflection point (1, 0)',['−∞','1','+∞'],[['y″','s',['−','0','+']],[GR,'w',[CC,[IP,'(1, 0)'],CV]]],{sh:8}),
+t6=vT('y″: − before 1 (concave down), + after 1 (concave up); inflection point (1, 0)',['−∞','1','+∞'],[['y″','s',['−','0','+']],[GR,'w',[CV,[IP,'(1, 0)'],CC]]],{sh:8}),
 t7=vT('Signs of −4x, of x² − 1 and of their product y′',['−∞','−1','0','1','+∞'],[['−4x','s',['+','|','+','0','−','|','−']],['x² − 1','s',['+','0','−','|','−','0','+']],['y′','s',['+','0','−','0','+','0','−']]]),
 t8=vT('Variation: y rises to −1 at −1, falls to −2 at 0, rises to −1 at 1, falls',['−∞','−1','0','1','+∞'],[['y′','s',['+','0','−','0','+','0','−']],['y','v',[['−∞',0],['−1',1],['−2',.15],['−1',1],['−∞',0]]]]),
-t9=vT('y″: −, +, − with inflection points at −√3/3 and √3/3',['−∞','−√3/3','√3/3','+∞'],[['y″','s',['−','0','+','0','−']],[GR,'w',[CC,[['ចំណុចរបត់','inflection'],'(−√3/3, −13/9)'],CV,[['ចំណុចរបត់','inflection'],'(√3/3, −13/9)'],CC]]],{l:44,e:14,w:94,zp:10.5}),
+t9=vT('y″: − (concave down), + (concave up), − (concave down) with inflection points at −√3/3 and √3/3',['−∞','−√3/3','√3/3','+∞'],[['y″','s',['−','0','+','0','−']],[GR,'w',[['ប៉ោង','down'],[['ចំណុចរបត់','inflection'],'(−√3/3, −13/9)'],['ផត','up'],[['ចំណុចរបត់','inflection'],'(√3/3, −13/9)'],['ប៉ោង','down']]]],{l:44,e:14,w:94,zp:10.5}),
 t10=vT('Variation: f rises from 2 to +∞ on the left of −1 and from −∞ to 2 on the right',['−∞','−1','+∞'],[['f′(x)','s',['+','‖','+']],['f(x)','v',[['2',0],['‖',['+∞',1],['−∞',0]],['2',1]]]]),
 // book: the shifted axes are both named x
 g1=gP('Graph of y = −x³ − 3x² + 4 with the tangent y = 3x + 5 at I(−1, 2) and the axes X, Y through I',x=>-x*x*x-3*x*x+4,{x:[-3.7,4],y:[-1.3,6],k:[32,32],tx:[[-3,'−3',-3],[-2,'−2',0,3],[-1,'−1',8],[1,'1',8]],ty:[[4,'4',22,-2],[2,'2',22,11]],p:[[-3,4],[-1,2,'I',12,10]],s:[[3,5,-2.05,-.15]],l:[['y = −x³ − 3x² + 4',208,40],['y = 3x+5',76,244]]}),
@@ -1177,10 +1176,10 @@ G7=()=>g7().replace('</svg>',()=>{const X=x=>rd(20+5.2*28+x*28),Y=y=>rd(14+7.4*2
 chapter('g11-cubic-graph','5.3',_`អថិរភាពនិងក្រាបនៃអនុគមន៍ ¦ Variation and graphs of functions`,['g11-homographic','g11-quartic-graph'],LM`
 h1 1 អនុគមន៍ពហុធាដឺក្រេទីបី ¦ Polynomial functions of the third degree
 goal សិក្សាអថិរភាព និងសង់ក្រាបនៃអនុគមន៍ពហុធាដឺក្រេទីបី ¦ Study the variation and draw the graph of polynomial functions of the third degree || សិក្សាអថិរភាពនិងសង់ក្រាបនៃអនុគមន៍ប៊ីការេ ¦ Study the variation and draw the graph of biquadratic functions || រកអាស៊ីមតូតឈរនិងអាស៊ីមតូតដេកនៃក្រាបតាងអនុគមន៍ប្រភាគសនិទាន ¦ Find the vertical and the horizontal asymptotes of the graph of a rational function || សិក្សាអថិរភាពនិងសង់ក្រាបនៃអនុគមន៍ប្រភាគសនិទានងាយៗ។ ¦ Study the variation and draw the graph of simple rational functions.
-h2 1.1 អថិរភាពនិងក្រាបនៃអនុគមន៍ពហុធាដឺក្រេទីបី ¦ Variation and graph of a polynomial function of the third degree
-ex 1 សិក្សាអថិរភាពនិងសង់ក្រាបនៃ $f(x)=-x^3-3x^2+4$។ ¦ Study the variation and draw the graph of $f(x)=-x^3-3x^2+4$.
+h2 1.1 អថេរភាពនិងក្រាបនៃអនុគមន៍ពហុធាដឺក្រេទីបី ¦ Variation and graph of a polynomial function of the third degree
+ex 1 សិក្សាអថេរភាពនិងសង់ក្រាបនៃ $f(x)=-x^3-3x^2+4$។ ¦ Study the variation and draw the graph of $f(x)=-x^3-3x^2+4$.
 p – **ដែនកំណត់**៖ អនុគមន៍ $f$ មានន័យចំពោះគ្រប់ $x\in\mathbb{R}$ គឺ $D=\mathbb{R}$។ ¦ – **Domain**: the function $f$ has a meaning for all $x\in\mathbb{R}$, that is $D=\mathbb{R}$.
-p – **ទិសដៅអថិរភាព**៖ ¦ – **Direction of variation**:
+p – **ទិសដៅអថេរភាព**៖ ¦ – **Direction of variation**:
 p • ដេរីវេ៖ ¦ • Derivative:
 L y'=f'(x)=-3x^2-6x=3x(-x-2)
 l $f'(x)=0$ សមមូល $x=0$ , $x=-2$ ¦ $f'(x)=0$ is equivalent to $x=0$ , $x=-2$
@@ -1193,7 +1192,7 @@ p – **លីមីត** ¦ – **Limits**
 L \L{-\infty}f(x) ; =\L{-\infty}\left[x^3\left(-1-\frac{3}{x}+\frac{4}{x^3}\right)\right]=+\infty ; \L{+\infty}f(x) ; =\L{+\infty}\left[x^3\left(-1-\frac{3}{x}+\frac{4}{x^3}\right)\right]=-\infty
 p – **តារាងអថិរភាព** ¦ – **Table of variation**
 @t2
-p – **ភាពប៉ោង ផត និងចំណុចរបត់**៖ ¦ – **Convex and concave parts, inflection point**:
+p – **ភាពប៉ោង ផត និងចំណុចរបត់**៖ ¦ – **Concave down and concave up parts, inflection point**:
 L f''(x)=-6x-6
 l $f''(x)=0$ សមមូល $x=-1$ ហើយ $y=f(-1)=2$ ¦ $f''(x)=0$ is equivalent to $x=-1$, and $y=f(-1)=2$
 @t3
@@ -1208,7 +1207,7 @@ p • ផ្ចិតឆ្លុះ៖ តាមបំលែងកិលនៃ 
 p សមីការបង្រួម៖ គេមាន $y=-x^3-3x^2+4$ ¦ Reduced equation: we have $y=-x^3-3x^2+4$
 L Y+2=-(X-1)^3-3(X-1)^2+4
 l $Y=-X^3+3X$ ជាអនុគមន៍សេសនៃ $X$។ ¦ $Y=-X^3+3X$ is an odd function of $X$.
-p ដូចនេះ $I(-1,\ 2)$ ជាផ្ចិតឆ្លុះនៃក្រាបតាង $f$។ ¦ So $I(-1,\ 2)$ is the centre of symmetry of the graph of $f$.
+p ដូចនេះ ចំណុច $I(-1,\ 2)$ ជាផ្ចិតឆ្លុះនៃក្រាបតាង $f$។ ¦ So the point $I(-1,\ 2)$ is the centre of symmetry of the graph of $f$.
 ex 2 សិក្សាអថិរភាពនិងសង់ក្រាបនៃ $y=x^3-3x^2+4x-2$។ ¦ Study the variation and draw the graph of $y=x^3-3x^2+4x-2$.
 p – **ដែនកំណត់**៖ $D=\mathbb{R}$ ¦ – **Domain**: $D=\mathbb{R}$
 p – **ទិសដៅអថិរភាព**៖ ¦ – **Direction of variation**:
@@ -1220,7 +1219,7 @@ p – **លីមីត**៖ ¦ – **Limits**:
 L \L{-\infty}(x^3-3x^2+4x-2) ; =\L{-\infty}\left[x^3\left(1-\frac{3}{x}+\frac{4}{x^2}-\frac{2}{x^3}\right)\right]=-\infty ; \L{+\infty}(x^3-3x^2+4x-2) ; =\L{+\infty}\left[x^3\left(1-\frac{3}{x}+\frac{4}{x^2}-\frac{2}{x^3}\right)\right]=+\infty
 p – **តារាងអថិរភាព** ¦ – **Table of variation**
 @t5
-p – **ភាពប៉ោង ផតនិងចំណុចរបត់**៖ ¦ – **Convex and concave parts, inflection point**:
+p – **ភាពប៉ោង ផតនិងចំណុចរបត់**៖ ¦ – **Concave down and concave up parts, inflection point**:
 l $y''=6x-6$ , $y''=0\Leftrightarrow x=1$ ហើយ $y=y(1)=0$ ¦ $y''=6x-6$ , $y''=0\Leftrightarrow x=1$, and $y=y(1)=0$
 @t6
 p – **ក្រាប** ¦ – **Graph**
@@ -1229,7 +1228,7 @@ l បើ $y=0$ គេបាន $x^3-3x^2+4x-2=0$ ¦ If $y=0$ we get $x^3-3x^2+4x
 l ចំពោះ $x=1$ គេបាន $1^3-3\cdot1^2+4\cdot1-2=0$ ¦ For $x=1$ we get $1^3-3\cdot1^2+4\cdot1-2=0$
 p គេអាចសរសេរ៖ ¦ We can write:
 L \small(x^3-3x^2+4x-2)-(1^3-3\cdot1^2+4\cdot1-2)=0 ; (x^3-1^3)-3(x^2-1^2)+4(x-1)=0
-l $(x-1)(x^2-2x+2)=0\Leftrightarrow x=1$ ព្រោះ $x^2-2x+2=0$ គ្មានឫស។ ¦ $(x-1)(x^2-2x+2)=0\Leftrightarrow x=1$, because $x^2-2x+2=0$ has no root.
+l $(x-1)(x^2-2x+2)=0\Leftrightarrow x=1$ ព្រោះ $x^2-2x+2=0$ គ្មានឫសជាចំនួនពិត។ ¦ $(x-1)(x^2-2x+2)=0\Leftrightarrow x=1$, because $x^2-2x+2=0$ has no real root.
 p • បន្ទាត់ប៉ះនឹងក្រាបត្រង់ចំណុចរបត់ $I(1,\ 0)$ មានមេគុណប្រាប់ទិស $y'(1)=1$។ ¦ • The tangent to the graph at the inflection point $I(1,\ 0)$ has the slope $y'(1)=1$.
 p • សមីការបន្ទាត់ប៉ះ $y=y'_0(x-x_0)+y_0=1(x-1)+0=x-1$ ¦ • Equation of the tangent $y=y'_0(x-x_0)+y_0=1(x-1)+0=x-1$
 p • ផ្ចិតឆ្លុះ៖ តាមបំលែងកិលនៃ $\ov{OI}$ គេបានរូបមន្តប្តូរតម្រុយ៖ $\begin{cases}x=X+1\\y=Y\end{cases}$ ¦ • Centre of symmetry: with the translation $\ov{OI}$ we get the formulas for the change of axes: $\begin{cases}x=X+1\\y=Y\end{cases}$
@@ -1242,25 +1241,25 @@ h2 1.2 អថិរភាពនិងក្រាបនៃអនុគមន៍ 
 p – ដែនកំណត់៖ $D=\mathbb{R}$ ¦ – Domain: $D=\mathbb{R}$
 p – ទិសដៅអថិរភាព ¦ – Direction of variation
 L y'=3ax^2+2bx+c
-l បើ $y'=0$ មានឫសពីរផ្សេងគ្នា នោះអនុគមន៍មានអតិបរមាធៀបមួយនិងអប្បបរមាធៀបមួយ។ ¦ If $y'=0$ has two different roots, the function has one relative maximum and one relative minimum.
-l បើ $y'=0$ មានឫសឌុប ឬគ្មានឫស នោះអនុគមន៍គ្មានបរមាធៀបទេ។ ¦ If $y'=0$ has a double root or no root, the function has no relative extreme value.
+l បើ $y'=0$ មានឫសពីរផ្សេងគ្នាជាចំនួនពិត នោះអនុគមន៍មានអតិបរមាធៀបមួយនិងអប្បបរមាធៀបមួយ។ ¦ If $y'=0$ has two different real roots, the function has one relative maximum and one relative minimum.
+l បើ $y'=0$ មានឫសឌុប ឬគ្មានឫសជាចំនួនពិត នោះអនុគមន៍គ្មានបរមាធៀបទេ។ ¦ If $y'=0$ has a double root or no real root, the function has no relative extreme value.
 p – លីមីត ¦ – Limits
 L \L{-\infty}(ax^3+bx^2+cx+d) ; =\L{-\infty}ax^3\left(1+\frac{b}{ax}+\frac{c}{ax^2}+\frac{d}{ax^3}\right) ; =\begin{cases}-\infty\ ,\ a\gt0\\+\infty\ ,\ a\lt0\end{cases} ; \L{+\infty}(ax^3+bx^2+cx+d) ; =\begin{cases}+\infty\ ,\ a\gt0\\-\infty\ ,\ a\lt0\end{cases}
 p – តារាងអថិរភាព ¦ – Table of variation
-l $y'=0$ មានឫសពីរផ្សេងគ្នា $x_1$ , $x_2$ ¦ $y'=0$ has two different roots $x_1$ , $x_2$
+l $y'=0$ មានឫសពីរផ្សេងគ្នាជាចំនួនពិត $x_1$ , $x_2$ ¦ $y'=0$ has two different real roots $x_1$ , $x_2$
 @c1
-l $y'=0$ មានឫសឌុប $x_0$ ¦ $y'=0$ has a double root $x_0$
+l $y'=0$ មានឫសឌុប $x_0$ ជាចំនួនពិត ¦ $y'=0$ has a real double root $x_0$
 @c2
-l $y'=0$ គ្មានឫស ¦ $y'=0$ has no root
+l $y'=0$ គ្មានឫសជាចំនួនពិត ¦ $y'=0$ has no real root
 @c3
 p – ចំណុចរបត់៖ $y''=6ax+2b$ ¦ – Inflection point: $y''=6ax+2b$
 l ក្រាបតាងអនុគមន៍មានចំណុចរបត់ $I\left(-\frac{b}{3a},\ y\left(-\frac{b}{3a}\right)\right)$ ហើយដែលជាផ្ចិតឆ្លុះនៃក្រាប។ ¦ The graph of the function has the inflection point $I\left(-\frac{b}{3a},\ y\left(-\frac{b}{3a}\right)\right)$, which is the centre of symmetry of the graph.
 p – ក្រាប ¦ – Graph
-l $y'=0$ មានឫសពីរផ្សេងគ្នា ¦ $y'=0$ has two different roots
+l $y'=0$ មានឫសពីរផ្សេងគ្នាជាចំនួនពិត ¦ $y'=0$ has two different real roots
 @k1
 l $y'=0$ មានឫសឌុប ¦ $y'=0$ has a double root
 @k2
-l $y'=0$ គ្មានឫស ¦ $y'=0$ has no root
+l $y'=0$ គ្មានឫសជាចំនួនពិត ¦ $y'=0$ has no real root
 @k3
 do - សិក្សាអថិរភាពនិងសង់ក្រាបតាងអនុគមន៍ខាងក្រោម៖ ¦ Study the variation and draw the graph of these functions:
 - $y=-x^3+x^2-x-1$
@@ -1280,7 +1279,7 @@ p – លីមីត៖ ¦ – Limits:
 L \L{\pm\infty}y ; =\L{\pm\infty}x^4\left(-1+\frac{2}{x^2}-\frac{2}{x^4}\right)=-\infty
 p – តារាងអថិរភាព ¦ – Table of variation
 @t8
-p – ភាពប៉ោង ផត និងចំណុចរបត់ ¦ – Convex and concave parts, inflection points
+p – ភាពប៉ោង ផត និងចំណុចរបត់ ¦ – Concave down and concave up parts, inflection points
 L y''=-12x^2+4
 l $y''=0$ , $x=\pm\frac{\sqrt{3}}{3}$ ហើយ $y\left(\pm\frac{\sqrt{3}}{3}\right)=-\frac{13}{9}$ ¦ $y''=0$ , $x=\pm\frac{\sqrt{3}}{3}$, and $y\left(\pm\frac{\sqrt{3}}{3}\right)=-\frac{13}{9}$
 @t9
@@ -1288,7 +1287,7 @@ p **ក្រាប**៖ ¦ **Graph**:
 p • ចំណុចប្រសព្វរវាងក្រាបនឹងអ័ក្ស៖ $x=0$ គេបាន $y=-2$ ¦ • Points where the graph meets the axes: $x=0$ gives $y=-2$
 l $y=0$ គេបាន $-x^4+2x^2-2=0$ ¦ $y=0$ gives $-x^4+2x^2-2=0$
 l តាង $t=x^2$ ($t\ge0$) គេបាន $-t^2+2t-2=0$ , $\Delta=-4$ ¦ Let $t=x^2$ ($t\ge0$); we get $-t^2+2t-2=0$ , $\Delta=-4$
-l សមីការគ្មានឫស ហើយក្រាបមិនជួបអ័ក្ស $x'Ox$ ទេ។ ¦ The equation has no root, and the graph does not meet the axis $x'Ox$.
+l សមីការគ្មានឫសជាចំនួនពិត ហើយក្រាបមិនជួបអ័ក្ស $x'Ox$ ទេ។ ¦ The equation has no real root, and the graph does not meet the axis $x'Ox$.
 p • អ័ក្សឆ្លុះ៖ $y$ ជាអនុគមន៍គូ នោះអ័ក្សអរដោនេ $y'Oy$ ជាអ័ក្សឆ្លុះនៃក្រាប។ ¦ • Axis of symmetry: $y$ is an even function, so the axis of ordinates $y'Oy$ is the axis of symmetry of the graph.
 p • តារាងតម្លៃលេខ៖ ¦ • Table of values:
 // book: ≈ −2.5
@@ -1298,23 +1297,23 @@ h2 2.2 អថិរភាពនិងក្រាបនៃ $y=ax^4+bx^2+c$ ($a\n
 p – ដែនកំណត់៖ $D=\mathbb{R}$ ¦ – Domain: $D=\mathbb{R}$
 // book: = 2x(4ax² + 2b)
 p – ទិសដៅអថិរភាព៖ $y'=4ax^3+2bx=2x(2ax^2+b)$ ¦ – Direction of variation: $y'=4ax^3+2bx=2x(2ax^2+b)$
-l $y'=0$ មានឫសតែមួយគត់ បើ $\frac{b}{a}\ge0$ ¦ $y'=0$ has only one root if $\frac{b}{a}\ge0$
-l $y'=0$ មានឫសបីផ្សេងគ្នា បើ $\frac{b}{a}\lt0$ ¦ $y'=0$ has three different roots if $\frac{b}{a}\lt0$
+l $y'=0$ មានឫសតែមួយគត់ជាចំនួនពិត បើ $\frac{b}{a}\ge0$ ¦ $y'=0$ has only one real root if $\frac{b}{a}\ge0$
+l $y'=0$ មានឫសបីផ្សេងគ្នាជាចំនួនពិត បើ $\frac{b}{a}\lt0$ ¦ $y'=0$ has three different real roots if $\frac{b}{a}\lt0$
 p – លីមីត ¦ – Limits
 L \L{\pm\infty}y=\L{\pm\infty}ax^4\left(1+\frac{b}{ax^2}+\frac{c}{ax^4}\right) ; =\begin{cases}+\infty\ ,\ a\gt0\\-\infty\ ,\ a\lt0\end{cases}
 p – ចំណុចរបត់ $y''=12ax^2+2b$ ¦ – Inflection points $y''=12ax^2+2b$
-l $y''=0$ គ្មានឫស ឬមានឫសឌុប បើ $\frac{b}{a}\ge0$ ហើយក្រាបគ្មានចំណុចរបត់។ ¦ $y''=0$ has no root or a double root if $\frac{b}{a}\ge0$, and the graph has no inflection point.
-l $y''=0$ មានឫសពីរផ្សេងគ្នា បើ $\frac{b}{a}\lt0$ ហើយក្រាបមានចំណុចរបត់ពីរ។ ¦ $y''=0$ has two different roots if $\frac{b}{a}\lt0$, and the graph has two inflection points.
+l $y''=0$ គ្មានឫស ឬមានឫសឌុបជាចំនួនពិត បើ $\frac{b}{a}\ge0$ ហើយក្រាបគ្មានចំណុចរបត់។ ¦ $y''=0$ has no root or a real double root if $\frac{b}{a}\ge0$, and the graph has no inflection point.
+l $y''=0$ មានឫសពីរផ្សេងគ្នាជាចំនួនពិត បើ $\frac{b}{a}\lt0$ ហើយក្រាបមានចំណុចរបត់ពីរ។ ¦ $y''=0$ has two different real roots if $\frac{b}{a}\lt0$, and the graph has two inflection points.
 p – តារាងអថិរភាព ¦ – Table of variation
-l $y'=0$ មានឫសតែមួយគត់ ¦ $y'=0$ has only one root
+l $y'=0$ មានឫសតែមួយគត់ជាចំនួនពិត ¦ $y'=0$ has only one real root
 @q1
-l $y'=0$ មានឫសបីផ្សេងគ្នា ¦ $y'=0$ has three different roots
+l $y'=0$ មានឫសបីផ្សេងគ្នាជាចំនួនពិត ¦ $y'=0$ has three different real roots
 @q3a
 p – ក្រាប ¦ – Graph
 p • អ័ក្សអរដោនេ ជាអ័ក្សឆ្លុះនៃក្រាប ¦ • The axis of ordinates is the axis of symmetry of the graph
-l $y'=0$ មានឫសតែមួយគត់ ($\frac{b}{a}\ge0$) ¦ $y'=0$ has only one root ($\frac{b}{a}\ge0$)
+l $y'=0$ មានឫសតែមួយគត់ជាចំនួនពិត ($\frac{b}{a}\ge0$) ¦ $y'=0$ has only one real root ($\frac{b}{a}\ge0$)
 @z1
-l $y'=0$ មានឫសបីផ្សេងគ្នា ($\frac{b}{a}\lt0$) ¦ $y'=0$ has three different roots ($\frac{b}{a}\lt0$)
+l $y'=0$ មានឫសបីផ្សេងគ្នាជាចំនួនពិត ($\frac{b}{a}\lt0$) ¦ $y'=0$ has three different real roots ($\frac{b}{a}\lt0$)
 @z3
 do - សិក្សាអថិរភាពនិងសង់ក្រាបនៃអនុគមន៍ខាងក្រោម៖ ¦ Study the variation and draw the graph of these functions:
 - $y=-x^4-x^2+2$
@@ -1422,33 +1421,33 @@ sum បើ $x\to a$ ហើយ $f(x)\to b$ នោះគេបាន $\L{a}f(x)=b$
 // book: x = 0 in the middle lines of the next two
 boxt អតិបរមាធៀបនិងអប្បបរមាធៀបនៃអនុគមន៍និងដេរីវេទី $1$ ¦ Relative maximum and minimum of a function and derivative $1$ || $f$ មានអតិបរមាធៀបត្រង់ $x_0$ កាលណា $\begin{cases}f'(x)\gt0\ ,\ x\lt x_0\\f'(x)=0\ ,\ x=x_0\\f'(x)\lt0\ ,\ x\gt x_0\end{cases}$ ¦ $f$ has a relative maximum at $x_0$ when $\begin{cases}f'(x)\gt0\ ,\ x\lt x_0\\f'(x)=0\ ,\ x=x_0\\f'(x)\lt0\ ,\ x\gt x_0\end{cases}$ || $f$ មានអប្បបរមាធៀបត្រង់ $x_0$ កាលណា $\begin{cases}f'(x)\lt0\ ,\ x\lt x_0\\f'(x)=0\ ,\ x=x_0\\f'(x)\gt0\ ,\ x\gt x_0\end{cases}$ ¦ $f$ has a relative minimum at $x_0$ when $\begin{cases}f'(x)\lt0\ ,\ x\lt x_0\\f'(x)=0\ ,\ x=x_0\\f'(x)\gt0\ ,\ x\gt x_0\end{cases}$
 // book: អតិបរមា (maximum) in the second line too
-boxt អតិបរមាធៀបនិងអប្បបរមាធៀបនៃអនុគមន៍ និងដេរីវេទី $2$ ¦ Relative maximum and minimum of a function and derivative $2$ || $f$ មានអតិបរមាធៀបត្រង់ $x_0$ កាលណា $\begin{cases}f'(x_0)=0\\f''(x_0)\lt0\end{cases}$ ¦ $f$ has a relative maximum at $x_0$ when $\begin{cases}f'(x_0)=0\\f''(x_0)\lt0\end{cases}$ || $f$ មានអប្បបរមាធៀបត្រង់ $x_0$ កាលណា $\begin{cases}f'(x_0)=0\\f''(x_0)\gt0\end{cases}$ ¦ $f$ has a relative minimum at $x_0$ when $\begin{cases}f'(x_0)=0\\f''(x_0)\gt0\end{cases}$ || ចំណុច $I(x_0,\ y_0)$ ជាចំណុចរបត់នៃខ្សែកោងតាង $f$ កាលណាខ្សែកោងប៉ោង (ឬផត) លើ $[a,\ x_0]$ ហើយផត (ឬប៉ោង) លើ $[x_0,\ b]$ ¦ The point $I(x_0,\ y_0)$ is an inflection point of the curve of $f$ when the curve is convex (or concave) on $[a,\ x_0]$ and concave (or convex) on $[x_0,\ b]$ || របៀបរកចំណុចរបត់នៃខ្សែកោងតាង $f$ ¦ How to find the inflection point of the curve of $f$ || **ជំហានទី 1** ៖ រក $f''(x)$ ¦ **Step 1**: find $f''(x)$ || **ជំហានទី 2** ៖ ដោះស្រាយសមីការ $f''(x)=0$ ¦ **Step 2**: solve the equation $f''(x)=0$ || **ជំហានទី 3** ៖ សិក្សាសញ្ញានៃ $f''(x)$ ¦ **Step 3**: study the sign of $f''(x)$ || ល្បឿននៃចលនា៖ ចំណុច $M(x=f(t))$ មានល្បឿន $V=\frac{dx}{dt}=f'(t)$ ¦ Velocity of a motion: the point $M(x=f(t))$ has the velocity $V=\frac{dx}{dt}=f'(t)$
+boxt អតិបរមាធៀបនិងអប្បបរមាធៀបនៃអនុគមន៍ និងដេរីវេទី $2$ ¦ Relative maximum and minimum of a function and derivative $2$ || $f$ មានអតិបរមាធៀបត្រង់ $x_0$ កាលណា $\begin{cases}f'(x_0)=0\\f''(x_0)\lt0\end{cases}$ ¦ $f$ has a relative maximum at $x_0$ when $\begin{cases}f'(x_0)=0\\f''(x_0)\lt0\end{cases}$ || $f$ មានអប្បបរមាធៀបត្រង់ $x_0$ កាលណា $\begin{cases}f'(x_0)=0\\f''(x_0)\gt0\end{cases}$ ¦ $f$ has a relative minimum at $x_0$ when $\begin{cases}f'(x_0)=0\\f''(x_0)\gt0\end{cases}$ || ចំណុច $I(x_0,\ y_0)$ ជាចំណុចរបត់នៃខ្សែកោងតាង $f$ កាលណាខ្សែកោងប៉ោង (ឬផត) លើ $[a,\ x_0]$ ហើយផត (ឬប៉ោង) លើ $[x_0,\ b]$ ¦ The point $I(x_0,\ y_0)$ is an inflection point of the curve of $f$ when the curve is concave down (or up) on $[a,\ x_0]$ and concave up (or down) on $[x_0,\ b]$ || របៀបរកចំណុចរបត់នៃខ្សែកោងតាង $f$ ¦ How to find the inflection point of the curve of $f$ || **ជំហានទី 1** ៖ រក $f''(x)$ ¦ **Step 1**: find $f''(x)$ || **ជំហានទី 2** ៖ ដោះស្រាយសមីការ $f''(x)=0$ ¦ **Step 2**: solve the equation $f''(x)=0$ || **ជំហានទី 3** ៖ សិក្សាសញ្ញានៃ $f''(x)$ ¦ **Step 3**: study the sign of $f''(x)$ || ល្បឿននៃចលនា៖ ចំណុច $M(x=f(t))$ មានល្បឿន $V=\frac{dx}{dt}=f'(t)$ ¦ Velocity of a motion: the point $M(x=f(t))$ has the velocity $V=\frac{dx}{dt}=f'(t)$
 p **– អថិរភាពនិងក្រាបនៃអនុគមន៍** $y=ax^3+bx^2+cx+d$ ($a\ne0$) ¦ **– Variation and graph of the function** $y=ax^3+bx^2+cx+d$ ($a\ne0$)
 p • តារាងអថិរភាព ¦ • Table of variation
-l $y'=0$ មានឫសពីរផ្សេងគ្នា ¦ $y'=0$ has two different roots
+l $y'=0$ មានឫសពីរផ្សេងគ្នាជាចំនួនពិត ¦ $y'=0$ has two different real roots
 @c1
-l $y'=0$ មានឫសឌុប ¦ $y'=0$ has a double root
+l $y'=0$ មានឫសឌុបជាចំនួនពិត ¦ $y'=0$ has a real double root
 @c2
-l $y'=0$ គ្មានឫស ¦ $y'=0$ has no root
+l $y'=0$ គ្មានឫសជាចំនួនពិត ¦ $y'=0$ has no real root
 @c3
 p • ក្រាប ¦ • Graph
-l $y'=0$ មានឫសពីរផ្សេងគ្នា ¦ $y'=0$ has two different roots
+l $y'=0$ មានឫសពីរផ្សេងគ្នាជាចំនួនពិត ¦ $y'=0$ has two different real roots
 @k1
-l $y'=0$ មានឫសឌុប ¦ $y'=0$ has a double root
+l $y'=0$ មានឫសឌុបជាចំនួនពិត ¦ $y'=0$ has a real double root
 @k2
-l $y'=0$ គ្មានឫស ¦ $y'=0$ has no root
+l $y'=0$ គ្មានឫសជាចំនួនពិត ¦ $y'=0$ has no real root
 @k3
 p • ចំណុចរបត់ជាផ្ចិតឆ្លុះនៃក្រាប។ ¦ • The inflection point is the centre of symmetry of the graph.
 p **– អថិរភាពនិងក្រាបនៃអនុគមន៍** $y=ax^4+bx^2+c$ ($a\ne0$) ¦ **– Variation and graph of the function** $y=ax^4+bx^2+c$ ($a\ne0$)
 p • តារាងអថិរភាព ¦ • Table of variation
-l $y'=0$ មានឫសបីផ្សេងគ្នា ¦ $y'=0$ has three different roots
+l $y'=0$ មានឫសបីផ្សេងគ្នាជាចំនួនពិត ¦ $y'=0$ has three different real roots
 @q3b
-l $y'=0$ មានឫសតែមួយគត់ ¦ $y'=0$ has only one root
+l $y'=0$ មានឫសតែមួយគត់ជាចំនួនពិត ¦ $y'=0$ has only one real root
 @q1
 p • ក្រាប ¦ • Graph
-l $y'=0$ មានឫសបីផ្សេងគ្នា ¦ $y'=0$ has three different roots
+l $y'=0$ មានឫសបីផ្សេងគ្នាជាចំនួនពិត ¦ $y'=0$ has three different real roots
 @z3
-l $y'=0$ មានឫសមួយគត់ ¦ $y'=0$ has only one root
+l $y'=0$ មានឫសមួយគត់ជាចំនួនពិត ¦ $y'=0$ has only one real root
 @z1
 p **– អាស៊ីមតូត៖** ¦ **– Asymptotes:**
 // book: = ± without ∞
@@ -1461,7 +1460,7 @@ p • ក្រាប ¦ • Graph
 @h1
 p • ចំណុច $S\left(-\frac{d}{c},\ \frac{a}{c}\right)$ ជាផ្ចិតឆ្លុះនៃក្រាប។ ¦ • The point $S\left(-\frac{d}{c},\ \frac{a}{c}\right)$ is the centre of symmetry of the graph.
 q
-* **– អនុគមន៍** $y=ax^3+bx^2+cx+d$ ($a\ne0$)៖ សិក្សាអថិរភាពនិងសង់ក្រាបតាងអនុគមន៍ខាងក្រោម៖ ¦ **– The function** $y=ax^3+bx^2+cx+d$ ($a\ne0$): Study the variation and draw the graph of these functions:
+* សិក្សាអថិរភាពនិងសង់ក្រាបតាងអនុគមន៍ខាងក្រោម៖ ¦ Study the variation and draw the graph of these functions:
 - $y=x^3+4x$
 - $y=-2x^3-6x-8$
 - $y=x^3-6x^2+9x-4$
@@ -1484,7 +1483,7 @@ q
 - បង្ហាញថា $A(-1,\ 0)$ ជាចំណុចប្រសព្វមួយរវាងក្រាប $C$ និងបន្ទាត់ $L$ មានសមីការ $y=a(x+1)$។ ¦ Show that $A(-1,\ 0)$ is a common point of the graph $C$ and the line $L$ with the equation $y=a(x+1)$.
 - រកសមីការបន្ទាត់ប៉ះនឹងក្រាប $C$ ត្រង់ចំណុច $A$។ ¦ Find the equation of the tangent to the graph $C$ at the point $A$.
 - រកតម្លៃ $a$ ដើម្បីឱ្យ $L$ កាត់ក្រាប $C$ ត្រង់ពីរចំណុចផ្សេងគ្នា $M_1$ និង $M_2$ ក្រៅពីចំណុច $A$។ រកសំណុំចំណុចកណ្តាល $I$ នៃអង្កត់ $[M_1M_2]$។ ¦ Find the values of $a$ for which $L$ cuts the graph $C$ at two different points $M_1$ and $M_2$ besides the point $A$. Find the set of the midpoints $I$ of the segment $[M_1M_2]$.
-* **– អនុគមន៍** $y=ax^4+bx^2+c$ ($a\ne0$)៖ សិក្សាអថិរភាពនិងសង់ក្រាបនៃអនុគមន៍ខាងក្រោម៖ ¦ **– The function** $y=ax^4+bx^2+c$ ($a\ne0$): Study the variation and draw the graph of these functions:
+* សិក្សាអថិរភាពនិងសង់ក្រាបនៃអនុគមន៍ខាងក្រោម៖ ¦ Study the variation and draw the graph of these functions:
 - $y=x^4+2x^2-3$
 - $y=-\frac{1}{2}x^4-x^2+\frac{3}{2}$
 - $y=x^4-4x^2$
@@ -2158,7 +2157,7 @@ list ព្រឹត្តិការណ៍ $B$ និងព្រឹត្ត�
 box ព្រឹត្តិការណ៍ $B$ និងព្រឹត្តិការណ៍ $D$ ជាព្រឹត្តិការណ៍មិនចុះសម្រុងគ្នា កាលណាព្រឹត្តិការណ៍ផលគុណនៃ $B$ និង $D$ ជាព្រឹត្តិការណ៍មិនអាចមាន៖ $B\cap D=\varnothing$ ¦ The events $B$ and $D$ are incompatible when the product event of $B$ and $D$ is an impossible event: $B\cap D=\varnothing$
 list គេឃើញថា $A\cap C=\varnothing$ និង $A\cup C=S$ ¦ We see that $A\cap C=\varnothing$ and $A\cup C=S$
 l គេថាព្រឹត្តិការណ៍ $C$ ជាព្រឹត្តិការណ៍ផ្ទុយនឹង $A$ ឬ $C$ ជាព្រឹត្តិការណ៍បំពេញនៃ $A$។ ¦ We say that $C$ is the opposite event of $A$, or that $C$ is the complementary event of $A$.
-l គេកំណត់សរសេរព្រឹត្តិការណ៍ផ្ទុយនៃ $A$ ឬព្រឹត្តិការណ៍បំពេញនៃ $A$ ដោយ៖ $\overline{A}$ ឬ $A^c$ ¦ We write the opposite event, or complementary event, of $A$ as: $\overline{A}$ or $A^c$
+l គេកំណត់សរសេរព្រឹត្តិការណ៍ផ្ទុយនៃ $A$ ឬព្រឹត្តិការណ៍បំពេញនៃ $A$ ដោយ៖ $\overline{A}$ ¦ We write the opposite event, or complementary event, of $A$ as: $\overline{A}$
 box ព្រឹត្តិការណ៍ $2$ ជាព្រឹត្តិការណ៍បំពេញគ្នា កាលណាផលគុណនៃព្រឹត្តិការណ៍ទាំង $2$ ជាព្រឹត្តិការណ៍មិនអាចមាន និងព្រឹត្តិការណ៍ផលបូកនៃព្រឹត្តិការណ៍ទាំង $2$ ជាព្រឹត្តិការណ៍ប្រាកដ៖ $A\cap\overline{A}=\varnothing$ , $A\cup\overline{A}=S$ គេបានព្រឹត្តិការណ៍ $2$ បំពេញគ្នាជាព្រឹត្តិការណ៍មិនចុះសម្រុង។ ¦ $2$ events are complementary when the product of the $2$ events is an impossible event and their sum is a certain event: $A\cap\overline{A}=\varnothing$ , $A\cup\overline{A}=S$. So $2$ complementary events are incompatible events.
 model - គេបោះគ្រាប់ឡុកឡាក់មួយគ្រាប់។ គេតាង $A$ ជាព្រឹត្តិការណ៍ដែលគ្រាប់ឡុកឡាក់ចេញលេខគូ $B$ ជាព្រឹត្តិការណ៍ដែលគ្រាប់ឡុកឡាក់ចេញលេខជាពហុគុណនៃ $3$ និង $C$ ជាព្រឹត្តិការណ៍ដែលគ្រាប់ឡុកឡាក់ចេញលេខតូចជាង ឬស្មើនឹង $2$។ ចូរកំណត់៖ ¦ We throw a die. Let $A$ be the event that the die shows an even number, $B$ the event that it shows a multiple of $3$, and $C$ the event that it shows a number less than or equal to $2$. Find:
 - លំហសំណាក និងព្រឹត្តិការណ៍ $A,\ B,\ C$ ¦ the sample space and the events $A,\ B,\ C$
@@ -2601,12 +2600,12 @@ p បើគេតាង $D_1$ ជាទីតាំងនៃភាគដប់ �
 boxt រូបមន្តភាគដប់ ¦ Formula for deciles || $D_1=$ តម្លៃតួទី $\frac{1}{10}(n+1)$ ¦ $D_1=$ value number $\frac{1}{10}(n+1)$ || $D_9=$ តម្លៃតួទី $\frac{9}{10}(n+1)$ ¦ $D_9=$ value number $\frac{9}{10}(n+1)$
 p ភាគរយចែកទិន្នន័យជាមួយរយចំណែកស្មើៗគ្នា។ បើគេតាង $L_1$ ជាទីតាំងភាគរយ នោះគេបាន $L_1$ , $L_2$ , $\ldots$ , $L_{99}$។ ¦ The percentiles divide the data into one hundred equal parts. If $L_1$ is the position of a percentile, we get $L_1$ , $L_2$ , $\ldots$ , $L_{99}$.
 boxt រូបមន្តភាគរយ ¦ Formula for percentiles || $L_p=$ តម្លៃតួទី $\frac{P}{100}(n+1)$ ដែល $P$ ជាភាគរយដែលគេត្រូវរក ¦ $L_p=$ value number $\frac{P}{100}(n+1)$ where $P$ is the percent we look for
-model - ប្រាក់កម្រៃជើងសារប្រចាំខែរបស់បុគ្គលិកក្នុងក្រុមហ៊ុនលក់កុំព្យូទ័រមួយ (គិតជាដុល្លារ) មាន $120\ \ 150\ \ 150\ \ 180\ \ 200\ \ $ $120\ \ 170\ \ 220\ \ 190$។ គណនា $Q_1$ និង $D_2$។ ¦ The monthly commissions of the staff of a computer shop (in dollars) are $120\ \ 150\ \ 150\ \ 180\ \ 200\ \ $ $120\ \ 170\ \ 220\ \ 190$. Calculate $Q_1$ and $D_2$.
+model - ប្រាក់កម្រៃជើងសាប្រចាំខែរបស់បុគ្គលិកក្នុងក្រុមហ៊ុនលក់កុំព្យូទ័រមួយ (គិតជាដុល្លារ) មាន $120\ \ 150\ \ 150\ \ 180\ \ 200\ \ $ $120\ \ 170\ \ 220\ \ 190$។ គណនា $Q_1$ និង $D_2$។ ¦ The monthly commissions of the staff of a computer shop (in dollars) are $120\ \ 150\ \ 150\ \ 180\ \ 200\ \ $ $120\ \ 170\ \ 220\ \ 190$. Calculate $Q_1$ and $D_2$.
 ans រៀបទិន្នន័យតាមលំដាប់ $120\ \ 120\ \ 150\ \ 150\ \ 170\ \ $ $180\ \ 190\ \ 200\ \ 220$ ¦ The data in order: $120\ \ 120\ \ 150\ \ 150\ \ 170\ \ $ $180\ \ 190\ \ 200\ \ 220$
 l $Q_1=$ តម្លៃតួទី $\frac{1}{4}(n+1)$ , $n=9$ ¦ $Q_1=$ value number $\frac{1}{4}(n+1)$ , $n=9$
 l $=$ តម្លៃតួទី $\frac{1}{4}(9+1)$ $=$ តម្លៃតួទី $2.5$ ¦ $=$ value number $\frac{1}{4}(9+1)$ $=$ value number $2.5$
-l ដូចនេះ $Q_1=\frac{120+150}{2}=135$ ដុល្លារ មានន័យថា $25\%$ នៃបុគ្គលិកទាំងអស់មានប្រាក់កម្រៃជើងសារតិចជាង $135$ ដុល្លារ។ ¦ So $Q_1=\frac{120+150}{2}=135$ dollars. This means that $25\%$ of all the staff have a commission of less than $135$ dollars.
-l $D_2=$ តម្លៃតួទី $\frac{2}{10}(n+1)$ $=$ តម្លៃតួទី $2$។ ដូចនេះ $D_2=120$ ដុល្លារ មានន័យថា $80\%$ នៃបុគ្គលិកទាំងអស់មានប្រាក់កម្រៃជើងសារច្រើនជាង $120$ ដុល្លារ។ ¦ $D_2=$ value number $\frac{2}{10}(n+1)$ $=$ value number $2$. So $D_2=120$ dollars. This means that $80\%$ of all the staff have a commission of more than $120$ dollars.
+l ដូចនេះ $Q_1=\frac{120+150}{2}=135$ ដុល្លារ មានន័យថា $25\%$ នៃបុគ្គលិកទាំងអស់មានប្រាក់កម្រៃជើងសាតិចជាង $135$ ដុល្លារ។ ¦ So $Q_1=\frac{120+150}{2}=135$ dollars. This means that $25\%$ of all the staff have a commission of less than $135$ dollars.
+l $D_2=$ តម្លៃតួទី $\frac{2}{10}(n+1)$ $=$ តម្លៃតួទី $2$។ ដូចនេះ $D_2=120$ ដុល្លារ មានន័យថា $80\%$ នៃបុគ្គលិកទាំងអស់មានប្រាក់កម្រៃជើងសាច្រើនជាង $120$ ដុល្លារ។ ¦ $D_2=$ value number $\frac{2}{10}(n+1)$ $=$ value number $2$. So $D_2=120$ dollars. This means that $80\%$ of all the staff have a commission of more than $120$ dollars.
 do - គណនា $Q_1$ , $Q_2$ , $Q_3$ និង $L_{25}$ នៃសំណុំទិន្នន័យខាងក្រោម៖ ¦ Calculate $Q_1$ , $Q_2$ , $Q_3$ and $L_{25}$ of this set of data:
 l $4\ \ 6\ \ 18\ \ 25\ \ 9\ \ 16\ \ 22\ \ 5\ \ 20\ \ 4\ \ 8$
 h1 2 រង្វាស់ទីតាំងនៃទិន្នន័យផ្តុំជាប្រេកង់ ¦ Measures of position of data grouped by frequency
@@ -2795,9 +2794,9 @@ L L_{28}=40+\frac{11.2-10}{10}\times5=40.6
 /* ---------- Grade 11, chapter 7 lesson 2, book 11b pages 228-237 ---------- */
 {
 const f1=DW('Deviations from the mean 7 on a line: −200, −100, 100, 200',340,130,g=>{const X=v=>170+(v-7)*.7;g.a(166,26,X(-193),26,1.8).a(174,26,X(207),26,1.8).a(166,68,X(-93),68,1.8).a(174,68,X(107),68,1.8).l(X(-193),94,X(207),94,1.6).t(98,18,'−200',14).t(242,18,'200',14).t(134,60,'−100',14).t(206,60,'100',14);for(const v of[-193,-93,7,107,207])g.l(X(v),90,X(v),98,1.4).t(X(v),116,v<0?'−'+-v:v,13.5)});
-chapter('g11-variance','7.2',_`រង្វាស់នៃគំលាត ¦ Measures of spread`,['g11-sample-variance','g11-grouped-variance'],MD`
+chapter('g11-variance','7.2',_`រង្វាស់នៃគម្លាត ¦ Measures of spread`,['g11-sample-variance','g11-grouped-variance'],MD`
 h1 1 រ៉ង់ ¦ Range
-goal គណនារ៉ង់ និងចន្លោះអាំងទែកាទីល ¦ Calculate the range and the interquartile range || គណនាវ៉ារ្យង់ និងគម្លាតស្តង់ដាស្ថិតិសកល និងគំរូ ¦ Calculate the variance and the standard deviation of a population and of a sample
+goal គណនារ៉ង់ និងចន្លោះអាំងទែរកាទីល ¦ Calculate the range and the interquartile range || គណនាវ៉ារ្យង់ និងគម្លាតស្តង់ដាស្ថិតិសកល និងគំរូ ¦ Calculate the variance and the standard deviation of a population and of a sample
 ex 1 ទិន្នន័យខាងក្រោម ជាពិន្ទុសិស្ស $5$ នាក់ដែលគេបានជ្រើសរើសចេញពីថ្នាក់រៀនពីរ គឺថ្នាក់ $A$ និងថ្នាក់ $B$។ ¦ These data are the scores of $5$ pupils chosen from each of two classes, class $A$ and class $B$.
 l ថ្នាក់ $A$៖ $3\ \ 4\ \ 5\ \ 6\ \ 7$ ¦ Class $A$: $3\ \ 4\ \ 5\ \ 6\ \ 7$
 l ថ្នាក់ $B$៖ $1\ \ 3\ \ 5\ \ 7\ \ 9$។ ¦ Class $B$: $1\ \ 3\ \ 5\ \ 7\ \ 9$.
@@ -2813,19 +2812,19 @@ l $6\ \ 9\ \ 11\ \ 15\ |\ 25\ \ 26\ \ 27\ \ 27\ \ $ $29\ \ 30\ \ 30\ \ 31\ |\ 31
 l $25\%$ នៃពិន្ទុទាបគឺ $6\ \ 9\ \ 11\ \ 15$ ¦ The lowest $25\%$ of the scores: $6\ \ 9\ \ 11\ \ 15$
 l $25\%$ នៃពិន្ទុខ្ពស់គឺ $31\ \ 35\ \ 85\ \ 100$ ¦ The highest $25\%$ of the scores: $31\ \ 35\ \ 85\ \ 100$
 l $50\%$ នៃពិន្ទុកណ្តាលគឺ $25\ \ 26\ \ 27\ \ 27\ \ 29\ \ $ $30\ \ 30\ \ 31$ ¦ The middle $50\%$ of the scores: $25\ \ 26\ \ 27\ \ 27\ \ 29\ \ $ $30\ \ 30\ \ 31$
-p គណនារ៉ង់នៃពិន្ទុកណ្តាលនេះ គេបាន រ៉ង់ $31-25=6$ ហៅថា**ចន្លោះអាំងទែកាទីល** តាងដោយ $I$។ ¦ The range of these middle scores is $31-25=6$. It is called the **interquartile range**, written $I$.
-l ចន្លោះអាំងទែកាទីល $I=Q_3-Q_1$ ¦ Interquartile range $I=Q_3-Q_1$
+p គណនារ៉ង់នៃពិន្ទុកណ្តាលនេះ គេបាន រ៉ង់ $31-25=6$ ហៅថា**ចន្លោះអាំងទែរកាទីល** តាងដោយ $I$។ ¦ The range of these middle scores is $31-25=6$. It is called the **interquartile range**, written $I$.
+l ចន្លោះអាំងទែរកាទីល $I=Q_3-Q_1$ ¦ Interquartile range $I=Q_3-Q_1$
 p ធ្វើរបៀបនេះ គេនឹងបានតម្លៃមួយដែលផ្តល់ផលល្អក្នុងការវិភាគទិន្នន័យ ទោះបីទិន្នន័យនោះមានពង្រាយខ្លាំង ឬពង្រាយខ្សោយក៏ដោយ។ ¦ In this way we get a value that works well for the analysis of data, whether the data are widely or weakly spread.
 model - គេបានសម្ភាសន៍សមាជិកក្រុមភ្លេងមួយក្រុម គេដឹងថា តើសមាជិកម្នាក់ៗអាចប្រើឧបករណ៍ភ្លេងបានចំនួនប៉ុន្មាន? លទ្ធផលនៃការសម្ភាសន៍ត្រូវបានគេរៀបដាក់ក្នុងតារាងបំណែងចែកប្រេកង់ខាងក្រោម៖ ¦ The members of a band were interviewed: how many instruments can each member play? The results are in this frequency table:
 tab ចំនួនឧបករណ៍ភ្លេង $x$ ¦ Instruments $x$ | 1 | 2 | 3 | 4 | 5 ;; ចំនួនសមាជិក $f$ ¦ Members $f$ | 11 | 10 | 5 | 3 | 1
-p គណនារ៉ង់ និងចន្លោះអាំងទែកាទីល។ ¦ Calculate the range and the interquartile range.
+p គណនារ៉ង់ និងចន្លោះអាំងទែរកាទីល។ ¦ Calculate the range and the interquartile range.
 ans រ៉ង់ $=5-1=4$។ ¦ Range $=5-1=4$.
 p ទិន្នន័យមានបំណែងចែកប្រេកង់ ការគណនាកាទីលត្រូវបង្កើតតារាងប្រេកង់កើន ¦ The data have a frequency distribution, so for the quartiles we make a cumulative frequency table
 th $x$ | $f$ | $f^{\uparrow}$ ;; 1 | 11 | 11 ;; 2 | 10 | 21 ;; 3 | 5 | 26 ;; 4 | 3 | 29 ;; 5 | 1 | 30
 l $Q_1=$ តម្លៃតួទី $\frac{1}{4}(n+1)$ $=$ តម្លៃតួទី $\frac{1}{4}(30+1)$ $=$ តម្លៃតួទី $7.75$ , $n=30$ $\Rightarrow Q_1=1$។ ដូចនេះ $Q_1=1$។ ¦ $Q_1=$ value number $\frac{1}{4}(n+1)$ $=$ value number $\frac{1}{4}(30+1)$ $=$ value number $7.75$ , $n=30$ $\Rightarrow Q_1=1$. So $Q_1=1$.
 l $Q_3=$ តម្លៃតួទី $\frac{3}{4}(n+1)$ $=$ តម្លៃតួទី $\frac{3}{4}(30+1)$ $=$ តម្លៃតួទី $23.25$ $\Rightarrow Q_3=3$។ ¦ $Q_3=$ value number $\frac{3}{4}(n+1)$ $=$ value number $\frac{3}{4}(30+1)$ $=$ value number $23.25$ $\Rightarrow Q_3=3$.
 l ដូចនេះ $I=3-1=2$។ ¦ So $I=3-1=2$.
-do - គណនារ៉ង់ និងចន្លោះអាំងទែកាទីលនៃសំណុំទិន្នន័យខាងក្រោម៖ ¦ Calculate the range and the interquartile range of these sets of data:
+do - គណនារ៉ង់ និងចន្លោះអាំងទែរកាទីលនៃសំណុំទិន្នន័យខាងក្រោម៖ ¦ Calculate the range and the interquartile range of these sets of data:
 k1 $4\ \ 2\ \ 8\ \ 3\ \ 9\ \ 11\ \ 12\ \ 18\ \ 7\ \ 3$
 k2 
 tab $x$ | 3 | 8 | 9 | 7 | 5 | 10 ;; $f$ | 5 | 7 | 3 | 9 | 4 | 2
@@ -2922,7 +2921,7 @@ do - គេមានបំណែងចែកប្រេកង់ខាងក្
 tab ថ្នាក់ ¦ Class | 3-10 | 10-15 | 15-20 ;; $f_i$ | 15 | 72 | 15
 tab ថ្នាក់ ¦ Class | 20-25 | 25-30 | 30-35 ;; $f_i$ | 90 | 35 | 8
 q
-* គណនារ៉ង់ និងចន្លោះអាំងទែកាទីលនៃសំណុំទិន្នន័យខាងក្រោម៖ ¦ Calculate the range and the interquartile range of these sets of data:
+* គណនារ៉ង់ និងចន្លោះអាំងទែរកាទីលនៃសំណុំទិន្នន័យខាងក្រោម៖ ¦ Calculate the range and the interquartile range of these sets of data:
 k1 $5\ \ 16\ \ 9\ \ 8\ \ 6\ \ 10\ \ 12\ \ 10\ \ 8\ \ 6$
 k2 
 tab $x$ | 3 | 4 | 5 | 6 | 7 | 8 | 9 ;; $f$ | 5 | 2 | 7 | 9 | 4 | 10 | 5
@@ -3042,9 +3041,9 @@ f10=nz('Normal curve; the area from 0 to 1.96 is 0.4750',{s:[0,1.96],up:[1.96],w
 // Area from 0 to z under the normal curve, columns 0.00-0.04 and 0.05-0.09 as in the table of the book
 const zt=R=>()=>`<table class="tab" style="font-size:12.5px">${R.map((r,i)=>`<tr>${r.map((c,j)=>{const t=i&&j?'td':'th';return `<${t} style="padding:3px 5px;white-space:nowrap">${c.replace(/\$/g,'')}</${t}>`}).join('')}</tr>`).join('')}</table>`;
 const z1=zt([['$z$','0.00','0.01','0.02','0.03','0.04'],['0.0','0.0000','0.0040','0.0080','0.0120','0.0160'],['0.1','0.0398','0.0438','0.0478','0.0517','0.0557'],['0.2','0.0793','0.0832','0.0871','0.0910','0.0948'],['0.3','0.1179','0.1217','0.1255','0.1293','0.1331'],['0.4','0.1554','0.1591','0.1628','0.1664','0.1700'],['0.5','0.1915','0.1950','0.1985','0.2019','0.2054'],['0.6','0.2257','0.2291','0.2324','0.2357','0.2389'],['0.7','0.2580','0.2611','0.2642','0.2673','0.2704'],['0.8','0.2881','0.2910','0.2939','0.2967','0.2995'],['0.9','0.3159','0.3186','0.3212','0.3238','0.3264'],['1.0','0.3413','0.3438','0.3461','0.3485','0.3508'],['1.1','0.3643','0.3665','0.3686','0.3708','0.3729'],['1.2','0.3849','0.3869','0.3888','0.3907','0.3925'],['1.3','0.4032','0.4049','0.4066','0.4082','0.4099'],['1.4','0.4192','0.4207','0.4222','0.4236','0.4251'],['1.5','0.4332','0.4345','0.4357','0.4370','0.4382'],['1.6','0.4452','0.4463','0.4474','0.4484','0.4495'],['1.7','0.4554','0.4564','0.4573','0.4582','0.4591'],['1.8','0.4641','0.4649','0.4656','0.4664','0.4671'],['1.9','0.4713','0.4719','0.4726','0.4732','0.4738'],['2.0','0.4772','0.4778','0.4783','0.4788','0.4793'],['2.1','0.4821','0.4826','0.4830','0.4834','0.4838'],['2.2','0.4861','0.4864','0.4868','0.4871','0.4875'],['2.3','0.4893','0.4896','0.4898','0.4901','0.4904'],['2.4','0.4918','0.4920','0.4922','0.4925','0.4927'],['2.5','0.4938','0.4940','0.4941','0.4943','0.4945'],['2.6','0.4953','0.4955','0.4956','0.4957','0.4959'],['2.7','0.4965','0.4966','0.4967','0.4968','0.4969'],['2.8','0.4974','0.4975','0.4976','0.4977','0.4977'],['2.9','0.4981','0.4982','0.4982','0.4983','0.4984'],['3.0','0.4987','0.4987','0.4987','0.4988','0.4988']]),z2=zt([['$z$','0.05','0.06','0.07','0.08','0.09'],['0.0','0.0199','0.0239','0.0279','0.0319','0.0359'],['0.1','0.0596','0.0636','0.0675','0.0714','0.0753'],['0.2','0.0987','0.1026','0.1064','0.1103','0.1141'],['0.3','0.1368','0.1406','0.1443','0.1480','0.1517'],['0.4','0.1736','0.1772','0.1808','0.1844','0.1879'],['0.5','0.2088','0.2123','0.2157','0.2190','0.2224'],['0.6','0.2422','0.2454','0.2486','0.2517','0.2549'],['0.7','0.2734','0.2764','0.2794','0.2823','0.2852'],['0.8','0.3023','0.3051','0.3078','0.3106','0.3133'],['0.9','0.3289','0.3315','0.3340','0.3365','0.3389'],['1.0','0.3531','0.3554','0.3577','0.3599','0.3621'],['1.1','0.3749','0.3770','0.3790','0.3810','0.3830'],['1.2','0.3944','0.3962','0.3980','0.3997','0.4015'],['1.3','0.4115','0.4131','0.4147','0.4162','0.4177'],['1.4','0.4265','0.4279','0.4292','0.4306','0.4319'],['1.5','0.4394','0.4406','0.4418','0.4429','0.4441'],['1.6','0.4505','0.4515','0.4525','0.4535','0.4545'],['1.7','0.4599','0.4608','0.4616','0.4625','0.4633'],['1.8','0.4678','0.4686','0.4693','0.4699','0.4706'],['1.9','0.4744','0.4750','0.4756','0.4761','0.4767'],['2.0','0.4798','0.4803','0.4808','0.4812','0.4817'],['2.1','0.4842','0.4846','0.4850','0.4854','0.4857'],['2.2','0.4878','0.4881','0.4884','0.4887','0.4890'],['2.3','0.4906','0.4909','0.4911','0.4913','0.4916'],['2.4','0.4929','0.4931','0.4932','0.4934','0.4936'],['2.5','0.4946','0.4948','0.4949','0.4951','0.4952'],['2.6','0.4960','0.4961','0.4962','0.4963','0.4964'],['2.7','0.4970','0.4971','0.4972','0.4973','0.4974'],['2.8','0.4978','0.4979','0.4979','0.4980','0.4981'],['2.9','0.4984','0.4985','0.4985','0.4986','0.4986'],['3.0','0.4989','0.4989','0.4989','0.4990','0.4990']]);
-chapter('g11-distribution-shape','7.3',_`បំណែងចែកន័រម៉ាល់ ¦ Normal distribution`,['g11-normal-area'],[...MD`
-h1 1 រាងនៃបំណែងចែកន័រម៉ាល់ និងទីតាំង ¦ Shape and position of a normal distribution
-goal ស្គាល់រាងនៃបំណែងចែកន័រម៉ាល់ ¦ Know the shape of a normal distribution || គណនាក្រឡាផ្ទៃ ឬភាគរយនៃបំណែងចែកក្រោមខ្សែកោងន័រម៉ាល់ ¦ Calculate the area, or the percentage of the distribution, under the normal curve
+chapter('g11-distribution-shape','7.3',_`បំណែងចែកណរម៉ាល់ ¦ Normal distribution`,['g11-normal-area'],[...MD`
+h1 1 រាងនៃបំណែងចែកណរម៉ាល់ និងទីតាំង ¦ Shape and position of a normal distribution
+goal ស្គាល់រាងនៃបំណែងចែកណរម៉ាល់ ¦ Know the shape of a normal distribution || គណនាផ្ទៃក្រឡា ឬភាគរយនៃបំណែងចែកក្រោមខ្សែកោងណរម៉ាល់ ¦ Calculate the area, or the percentage of the distribution, under the normal curve
 p បំណែងចែកប្រេកង់នៃទិន្នន័យមួយ គេអាចតាងដោយក្រាបបន្ទាត់ឈរ ឬអ៊ីស្តូក្រាម (ទិន្នន័យផ្តុំជាថ្នាក់) ដើម្បីបង្ហាញរាងនៃបំណែងចែកនោះតាមរយៈខ្សែកោងប្រេកង់។ ¦ The frequency distribution of data can be drawn as a graph of upright lines, or as a histogram (for data grouped in classes), to show the shape of the distribution by a frequency curve.
 ex - បំណែងចែកប្រេកង់ខាងក្រោម ជាបំណែងចែកពិន្ទុសិស្សដែលបានធ្វើតេស្តគណិតវិទ្យាចំនួន $34$ នាក់។ ¦ This is the distribution of the scores of $34$ pupils in a maths test.
 tab ពិន្ទុ $x$ ¦ Score $x$ | 3 | 4 | 5 | 6 | 7 | 8 | 9 ;; $f$ | 2 | 3 | 7 | 10 | 7 | 3 | 2
@@ -3059,8 +3058,8 @@ l ម៉ូតជាតម្លៃនៃទិន្នន័យដែលត្
 l តាមរូបមន្ត មេដ្យាន $=$ តម្លៃតួទី $\frac{1}{2}(n+1)$ ដោយ $n=\Sigma f=34$ ¦ By the formula, median $=$ value number $\frac{1}{2}(n+1)$ with $n=\Sigma f=34$
 l $=$ តម្លៃតួទី $\frac{1}{2}(34+1)$ $=$ តម្លៃតួទី $17.5$ ¦ $=$ value number $\frac{1}{2}(34+1)$ $=$ value number $17.5$
 l ដូចនេះ មេដ្យាន $=6$។ ¦ So the median $=6$.
-p យើងសង្កេតឃើញថា តម្លៃមធ្យម ម៉ូត និងមេដ្យាននៃបំណែងចែកនេះស្មើគ្នា គេថាបំណែងចែកជាបំណែងចែក **ន័រម៉ាល់**។ ¦ The mean, the mode and the median of this distribution are equal. We say that the distribution is a **normal** distribution.
-lab note សន្និដ្ឋាន ¦ Conclusion || បើបំណែងចែកមួយ ជាបំណែងចែកន័រម៉ាល់នោះត្រូវមាន ¦ If a distribution is a normal distribution, then
+p យើងសង្កេតឃើញថា តម្លៃមធ្យម ម៉ូត និងមេដ្យាននៃបំណែងចែកនេះស្មើគ្នា គេថាបំណែងចែកជាបំណែងចែក **ណរម៉ាល់**។ ¦ The mean, the mode and the median of this distribution are equal. We say that the distribution is a **normal** distribution.
+lab note សន្និដ្ឋាន ¦ Conclusion || បើបំណែងចែកមួយ ជាបំណែងចែកណរម៉ាល់នោះត្រូវមាន ¦ If a distribution is a normal distribution, then
 list រាងជាជួង និងមានលក្ខណៈឆ្លុះធៀបនឹងម៉ូត ¦ it has the shape of a bell and is symmetric about the mode || តម្លៃមធ្យម ម៉ូត និងមេដ្យានស្មើគ្នា មានទីតាំងត្រួតស៊ីគ្នា។ ¦ the mean, the mode and the median are equal and have the same position.
 model - តារាងខាងក្រោមបង្ហាញពីបំណែងចែកប្រេកង់នៃម៉ាសសិស្សចំនួន $35$ នាក់ក្នុងថ្នាក់រៀនមួយ។ ¦ The table shows the distribution of the masses of $35$ pupils of a class.
 tab ម៉ាស (kg) ¦ Mass (kg) | 40-45 | 45-50 | 50-55 ;; ចំនួនសិស្ស $f$ ¦ Pupils $f$ | 3 | 8 | 13
@@ -3081,27 +3080,27 @@ l គេបាន $L=50$ , $cf=11$ , $f=13$ , $i=55-50=5$។ ¦ So $L=50$ , $cf=
 l ដូចនេះ មេដ្យាន $=50+\frac{17.5-11}{13}\times(5)=52.5$។ ¦ So the median $=50+\frac{17.5-11}{13}\times(5)=52.5$.
 p ចំពោះទិន្នន័យដែលផ្តុំជាថ្នាក់ ម៉ូតស្មើនឹងចំណុចកណ្តាលនៃថ្នាក់ដែលត្រូវនឹងប្រេកង់ខ្ពស់ជាងគេ។ ¦ For data grouped in classes, the mode is the midpoint of the class with the highest frequency.
 l ដូចនេះ ម៉ូត $=\frac{50+55}{2}=52.5$។ ¦ So the mode $=\frac{50+55}{2}=52.5$.
-lab note សន្និដ្ឋាន ¦ Conclusion || ដោយមធ្យម ម៉ូត និងមេដ្យានស្មើនឹង $52.5$ kg ដូចនេះបំណែងចែកប្រេកង់នេះជាបំណែងចែកន័រម៉ាល់។ ¦ The mean, the mode and the median are all $52.5$ kg, so this distribution is a normal distribution.
+lab note សន្និដ្ឋាន ¦ Conclusion || ដោយមធ្យម ម៉ូត និងមេដ្យានស្មើនឹង $52.5$ kg ដូចនេះបំណែងចែកប្រេកង់នេះជាបំណែងចែកណរម៉ាល់។ ¦ The mean, the mode and the median are all $52.5$ kg, so this distribution is a normal distribution.
 do - គេមានបំណែងចែកប្រេកង់ ¦ Here is a frequency distribution
 tab $x$ | 1 | 2 | 3 | 4 | 5 | 6 | 7 ;; $f$ | 1 | 3 | 5 | 7 | 5 | 3 | 1
 - ចូរបង្ហាញរាងនៃបំណែងចែក ¦ Show the shape of the distribution
 - គណនាមធ្យម ម៉ូត និងមេដ្យាន រួចធ្វើការសន្និដ្ឋានចំពោះបំណែងចែក។ ¦ Calculate the mean, the mode and the median, then draw a conclusion about the distribution.
-h1 2 ផ្ទៃក្រឡានៅក្រោមខ្សែកោងន័រម៉ាល់ ¦ Area under the normal curve
+h1 2 ផ្ទៃក្រឡានៅក្រោមខ្សែកោងណរម៉ាល់ ¦ Area under the normal curve
 p បើយើងយកមួយឯកតាស្មើនឹងមួយស្តង់ដាគម្លាត $\sigma$ ពីមធ្យមនោះ គេបាន ¦ If we take one unit equal to one standard deviation $\sigma$ from the mean, then
-list ផ្ទៃក្រឡាដែលស្ថិតនៅក្រោមខ្សែកោងន័រម៉ាល់ផ្នែកឆូតគឺ $X\gt\mu$ ស្មើនឹង $50\%$ នៃផ្ទៃក្រឡាទាំងអស់។ ¦ the area under the normal curve in the shaded part, $X\gt\mu$, is $50\%$ of the whole area. || ផ្ទៃក្រឡាដែលស្ថិតនៅក្រោមខ្សែកោងន័រម៉ាល់ផ្នែកមិនឆូតគឺ $X\lt\mu$ ស្មើនឹង $50\%$ នៃផ្ទៃក្រឡាទាំងអស់។ ¦ the area under the normal curve in the part not shaded, $X\lt\mu$, is $50\%$ of the whole area.
+list ផ្ទៃក្រឡាដែលស្ថិតនៅក្រោមខ្សែកោងណរម៉ាល់ផ្នែកឆូតគឺ $X\gt\mu$ ស្មើនឹង $50\%$ នៃផ្ទៃក្រឡាទាំងអស់។ ¦ the area under the normal curve in the shaded part, $X\gt\mu$, is $50\%$ of the whole area. || ផ្ទៃក្រឡាដែលស្ថិតនៅក្រោមខ្សែកោងណរម៉ាល់ផ្នែកមិនឆូតគឺ $X\lt\mu$ ស្មើនឹង $50\%$ នៃផ្ទៃក្រឡាទាំងអស់។ ¦ the area under the normal curve in the part not shaded, $X\lt\mu$, is $50\%$ of the whole area.
 @f3
-p ដើម្បីងាយស្រួលក្នុងការគណនាផ្ទៃក្រឡាដែលស្ថិតនៅក្រោមខ្សែកោងន័រម៉ាល់ គេបង្កើតអ័ក្សថ្មីមួយទៀត ដោយកំណត់យក $O$ នៅចំតម្លៃ $\mu$ ហើយមួយឯកតាស្មើនឹង មួយគម្លាតស្តង់ដា $\sigma$ គេបាន $z=0$ , $z=1$ , $z=2$ និង $z=3$ យើងសិក្សាតែចន្លោះពី $-3$ ទៅ $3$ ប៉ុណ្ណោះ។ តម្លៃ $z$ ហៅថាតម្លៃន័រម៉ាល់។ ¦ To calculate the area under the normal curve easily, we make a new axis: we put $O$ at the value $\mu$ and take one unit equal to one standard deviation $\sigma$. So we get $z=0$ , $z=1$ , $z=2$ and $z=3$. We study only the interval from $-3$ to $3$. The value $z$ is called the normal value.
+p ដើម្បីងាយស្រួលក្នុងការគណនាផ្ទៃក្រឡាដែលស្ថិតនៅក្រោមខ្សែកោងណរម៉ាល់ គេបង្កើតអ័ក្សថ្មីមួយទៀត ដោយកំណត់យក $O$ នៅចំតម្លៃ $\mu$ ហើយមួយឯកតាស្មើនឹង មួយគម្លាតស្តង់ដា $\sigma$ គេបាន $z=0$ , $z=1$ , $z=2$ និង $z=3$ យើងសិក្សាតែចន្លោះពី $-3$ ទៅ $3$ ប៉ុណ្ណោះ។ តម្លៃ $z$ ហៅថាតម្លៃណរម៉ាល់។ ¦ To calculate the area under the normal curve easily, we make a new axis: we put $O$ at the value $\mu$ and take one unit equal to one standard deviation $\sigma$. So we get $z=0$ , $z=1$ , $z=2$ and $z=3$. We study only the interval from $-3$ to $3$. The value $z$ is called the normal value.
 @f4
 p គេមានទំនាក់ទំនងរវាងតម្លៃ $z$ ធៀបនឹងតម្លៃនៃទិន្នន័យ $x$ ដោយ $\sigma\to1$ ហើយ $x-\mu\to z$ នោះ ¦ The value $z$ is related to the value $x$ of the data: $\sigma\to1$ and $x-\mu\to z$, so
 boxt គេបាន ¦ We get || $Z=\frac{X-\mu}{\sigma}$
 l ដែល $x$ ជាតម្លៃទិន្នន័យ ¦ where $x$ is the value of the data
 l $\mu$ ជាមធ្យមនៃបំណែងចែក ¦ $\mu$ is the mean of the distribution
 l $\sigma$ ជាគម្លាតស្តង់ដានៃបំណែងចែក។ ¦ $\sigma$ is the standard deviation of the distribution.
-p យើងអាចគណនាផ្ទៃក្រឡា ឬប្រូបាបដែលស្ថិតនៅក្រោមខ្សែកោងន័រម៉ាល់ ដោយមើលតារាងផ្ទៃក្រឡាស្ថិតនៅក្រោមខ្សែកោងន័រម៉ាល់ (តារាងនៅទំព័រខាងក្រោយ)។ ¦ We can calculate the area, or the probability, under the normal curve with the table of areas under the normal curve (the table is on the last page).
-p ដូចជាតម្លៃ $z=1.91$ មានន័យថាផ្ទៃក្រឡាដែលស្ថិតនៅក្រោមខ្សែកោងន័រម៉ាល់ស្ថិតនៅចន្លោះពី $0$ ទៅ $1.91$ (រូបខាងក្រោម)។ ¦ For example, the value $z=1.91$ stands for the area under the normal curve between $0$ and $1.91$ (see the picture).
+p យើងអាចគណនាផ្ទៃក្រឡា ឬប្រូបាបដែលស្ថិតនៅក្រោមខ្សែកោងណរម៉ាល់ ដោយមើលតារាងផ្ទៃក្រឡាស្ថិតនៅក្រោមខ្សែកោងណរម៉ាល់ (តារាងនៅទំព័រខាងក្រោយ)។ ¦ We can calculate the area, or the probability, under the normal curve with the table of areas under the normal curve (the table is on the last page).
+p ដូចជាតម្លៃ $z=1.91$ មានន័យថាផ្ទៃក្រឡាដែលស្ថិតនៅក្រោមខ្សែកោងណរម៉ាល់ស្ថិតនៅចន្លោះពី $0$ ទៅ $1.91$ (រូបខាងក្រោម)។ ¦ For example, the value $z=1.91$ stands for the area under the normal curve between $0$ and $1.91$ (see the picture).
 @f5
-p តាមតារាងផ្ទៃក្រឡានៅក្រោមខ្សែកោងន័រម៉ាល់ ដូចនេះ ក្រឡាផ្ទៃស្ថិតនៅក្រោមខ្សែកោងន័រម៉ាល់ស្មើនឹង $47.19\%$ នៃផ្ទៃក្រឡាទាំងអស់ ឬប្រេកង់សរុប។ ¦ From the table of areas under the normal curve, this area is $47.19\%$ of the whole area, or of the total frequency.
-ex - ប្រាក់ចំណូលប្រចាំសប្តាហ៍សម្រាប់ប្រធានក្រុមតាមផ្នែកទាំងអស់នៃសហគ្រាសមួយជាបំណែងចែកន័រម៉ាល់ ដែលមានតម្លៃមធ្យមស្មើនឹង $50$ ដុល្លារ និងគម្លាតស្តង់ដាស្មើនឹង $10$ ដុល្លារ។ ¦ The weekly incomes of the group leaders of all the departments of a company have a normal distribution with the mean $50$ dollars and the standard deviation $10$ dollars.
+p តាមតារាងផ្ទៃក្រឡានៅក្រោមខ្សែកោងណរម៉ាល់ ដូចនេះ ផ្ទៃក្រឡាស្ថិតនៅក្រោមខ្សែកោងណរម៉ាល់ស្មើនឹង $47.19\%$ នៃផ្ទៃក្រឡាទាំងអស់ ឬប្រេកង់សរុប។ ¦ From the table of areas under the normal curve, this area is $47.19\%$ of the whole area, or of the total frequency.
+ex - ប្រាក់ចំណូលប្រចាំសប្តាហ៍សម្រាប់ប្រធានក្រុមតាមផ្នែកទាំងអស់នៃសហគ្រាសមួយជាបំណែងចែកណរម៉ាល់ ដែលមានតម្លៃមធ្យមស្មើនឹង $50$ ដុល្លារ និងគម្លាតស្តង់ដាស្មើនឹង $10$ ដុល្លារ។ ¦ The weekly incomes of the group leaders of all the departments of a company have a normal distribution with the mean $50$ dollars and the standard deviation $10$ dollars.
 - កំណត់តម្លៃ $z$ បើប្រាក់ចំណូល $x=60$ ដុល្លារ និង $x=40$ ដុល្លារ ក្នុងមួយសប្តាហ៍ ¦ Find the value $z$ for the incomes $x=60$ dollars and $x=40$ dollars a week
 - តើមានប្រធានក្រុមតាមផ្នែកប៉ុន្មានភាគរយ មានប្រាក់ចំណូលតិចជាង $55$ ដុល្លារ? ¦ What percentage of the group leaders have an income of less than $55$ dollars?
 lab ans ចម្លើយ ¦ Answer
@@ -3115,39 +3114,39 @@ l តាមរូបមន្ត $Z=\frac{x-\mu}{\sigma}=\frac{55-50}{10}=0.5$ �
 l ភាគរយ $(Z\lt0.5)=0.5+0.1915$ $=0.6915=69.15\%$ ¦ Percentage $(Z\lt0.5)=0.5+0.1915$ $=0.6915=69.15\%$
 @f7
 l ដូចនេះ ប្រធានក្រុមតាមផ្នែកដែលមានប្រាក់ចំណូលប្រចាំសប្តាហ៍តិចជាង $55$ ដុល្លារ មាន $69.15\%$ នៃប្រធានក្រុមតាមផ្នែកទាំងអស់។ ¦ So $69.15\%$ of all the group leaders have a weekly income of less than $55$ dollars.
-model - ម៉ាស៊ីនច្រកស្ករគ្រាប់មួយបានច្រកស្ករគ្រាប់បានជាច្រើនកញ្ចប់ដែលម៉ាសនៃកញ្ចប់ស្ករគ្រាប់តាមជាបំណែងចែកន័រម៉ាល់ មានមធ្យមស្មើនឹង $200$ g និងមានគម្លាតស្មើនឹង $2$ g។ គណនាភាគរយ ម៉ាសកញ្ចប់ស្ករគ្រាប់ដែលបានច្រកដោយម៉ាស៊ីន ¦ A machine packs many packets of sweets. The masses of the packets have a normal distribution with the mean $200$ g and the standard deviation $2$ g. Calculate the percentage of the packets from the machine with a mass
+model - ម៉ាស៊ីនច្រកស្ករគ្រាប់មួយបានច្រកស្ករគ្រាប់បានជាច្រើនកញ្ចប់ដែលម៉ាសនៃកញ្ចប់ស្ករគ្រាប់តាមជាបំណែងចែកណរម៉ាល់ មានមធ្យមស្មើនឹង $200$ g និងមានគម្លាតស្មើនឹង $2$ g។ គណនាភាគរយ ម៉ាសកញ្ចប់ស្ករគ្រាប់ដែលបានច្រកដោយម៉ាស៊ីន ¦ A machine packs many packets of sweets. The masses of the packets have a normal distribution with the mean $200$ g and the standard deviation $2$ g. Calculate the percentage of the packets from the machine with a mass
 - ច្រើនជាង $200.5$ g ¦ of more than $200.5$ g
 - នៅចន្លោះ $198.5$ g និង $199.5$ g។ ¦ between $198.5$ g and $199.5$ g.
 ans
-k1 ភាគរយដែល $(X\gt200.5)$ ¦ Percentage with $(X\gt200.5)$
+k1 រកភាគរយដែល $(X\gt200.5)$ ¦ Find the percentage with $(X\gt200.5)$
 l $=$ ភាគរយដែល $\left(\frac{X-200}{2}\gt\frac{200.5-200}{2}\right)$ ¦ $=$ percentage with $\left(\frac{X-200}{2}\gt\frac{200.5-200}{2}\right)$
 l $=$ ភាគរយដែល $(Z\gt0.25)$ ¦ $=$ percentage with $(Z\gt0.25)$
 l $=0.5-0.0987=0.4013=40.13\%$
 @f8
 l ដូចនេះ កញ្ចប់ស្ករគ្រាប់ដែលមានម៉ាសច្រើនជាង $200.5$ g មាន $40.13\%$ ¦ So $40.13\%$ of the packets have a mass of more than $200.5$ g
-k2 ភាគរយដែល $(198.5\lt X\lt199.5)$ ¦ Percentage with $(198.5\lt X\lt199.5)$
+k2 រកភាគរយដែល $(198.5\lt X\lt199.5)$ ¦ Find the percentage with $(198.5\lt X\lt199.5)$
 l $=$ ភាគរយដែល $\footnotesize\left(\frac{198.5-200}{2}\lt\frac{X-200}{2}\lt\frac{199.5-200}{2}\right)$ ¦ $=$ percentage with $\footnotesize\left(\frac{198.5-200}{2}\lt\frac{X-200}{2}\lt\frac{199.5-200}{2}\right)$
 l $=$ ភាគរយដែល $(-0.75\lt Z\lt-0.25)$ ¦ $=$ percentage with $(-0.75\lt Z\lt-0.25)$
 l $=0.2734-0.0987=0.1747=17.47\%$
 @f9
 l ដូចនេះ កញ្ចប់ស្ករគ្រាប់ដែលមានម៉ាសនៅចន្លោះ $198.5$ g និង $199.5$ g មាន $17.47\%$។ ¦ So $17.47\%$ of the packets have a mass between $198.5$ g and $199.5$ g.
-do - ប្រាក់ចំណូលប្រចាំខែរបស់ប្រធានក្រុមតាមផ្នែកក្នុងក្រុមហ៊ុនមួយ ជាបំណែងចែកន័រម៉ាល់ដែលមានមធ្យមស្មើនឹង $200$ ដុល្លារ និងមានគម្លាតស្តង់ដាស្មើនឹង $20$ ដុល្លារ។ គណនាក្រឡាផ្ទៃដែលស្ថិតនៅក្រោមខ្សែកោងន័រម៉ាល់ចន្លោះ $175$ ដុល្លារ និង $210$ ដុល្លារ។ ¦ The monthly incomes of the group leaders of a company have a normal distribution with the mean $200$ dollars and the standard deviation $20$ dollars. Calculate the area under the normal curve between $175$ dollars and $210$ dollars.
-sum ទិន្នន័យមានចំនួន $n$ តួ រៀបតាមលំដាប់នោះកាទីល៖ ¦ For $n$ data in order, the quartiles are: || $Q_1=$ តម្លៃតួទី $\frac{1}{4}(n+1)$ , $Q_2=$ តម្លៃតួទី $\frac{1}{2}(n+1)$ , $Q_3=$ តម្លៃតួទី $\frac{3}{4}(n+1)$ ¦ $Q_1=$ value number $\frac{1}{4}(n+1)$ , $Q_2=$ value number $\frac{1}{2}(n+1)$ , $Q_3=$ value number $\frac{3}{4}(n+1)$ || • ភាគដប់ចែកសំណុំទិន្នន័យជា $10$ ចំណែកស្មើៗគ្នា។ ¦ • The deciles divide the set of data into $10$ equal parts. || • ភាគរយចែកសំណុំទិន្នន័យជា $100$ ចំណែកស្មើៗគ្នា។ ¦ • The percentiles divide the set of data into $100$ equal parts. || $L_p=$ តម្លៃតួទី $\frac{P}{100}(n+1)$ , $P$ ជាភាគរយដែលយើងត្រូវរក។ ¦ $L_p=$ value number $\frac{P}{100}(n+1)$ , $P$ is the percent we look for. || ចំពោះទិន្នន័យផ្តុំជាថ្នាក់ ¦ For data grouped in classes || $Q_1=L+\dfrac{\frac{1}{4}n-f^{\uparrow}}{f}\times(i)$ || $Q_3=L+\dfrac{\frac{3}{4}n-f^{\uparrow}}{f}\times(i)$ || $L_p=L+\dfrac{\frac{P}{100}n-f^{\uparrow}}{f}\times(i)$ || • រ៉ង់ $=$ ផលដករវាងតម្លៃទិន្នន័យដែលខ្ពស់ជាងគេ និងតម្លៃទិន្នន័យដែលទាបជាងគេ។ ¦ • Range $=$ the difference between the highest value and the lowest value of the data. || សកលស្ថិតិ៖ វ៉ារ្យង់ $\sigma^2=\frac{\Sigma(X_i-\mu)^2}{N}$ គម្លាតស្តង់ដា $\sigma=\sqrt{\frac{\Sigma(X_i-\mu)^2}{N}}$ ¦ Population: variance $\sigma^2=\frac{\Sigma(X_i-\mu)^2}{N}$ standard deviation $\sigma=\sqrt{\frac{\Sigma(X_i-\mu)^2}{N}}$ || គំរូ៖ វ៉ារ្យង់ $S^2=\frac{\Sigma(X_i-\overline{X})^2}{n-1}$ គម្លាតស្តង់ដា $S=\sqrt{\frac{\Sigma(X_i-\overline{X})^2}{n-1}}$ ¦ Sample: variance $S^2=\frac{\Sigma(X_i-\overline{X})^2}{n-1}$ standard deviation $S=\sqrt{\frac{\Sigma(X_i-\overline{X})^2}{n-1}}$ || • បើបំណែងចែកមួយជាបំណែងចែកន័រម៉ាល់ នោះមធ្យម ម៉ូត មេដ្យានមានតម្លៃស្មើគ្នា។ ¦ • If a distribution is a normal distribution, the mean, the mode and the median are equal. || • ទំនាក់ទំនងរវាងតម្លៃ $z$ និងតម្លៃនៃទិន្នន័យ $x$ គឺ $Z=\frac{X-\mu}{\sigma}$ ¦ • The relation between the value $z$ and the value $x$ of the data is $Z=\frac{X-\mu}{\sigma}$
+do - ប្រាក់ចំណូលប្រចាំខែរបស់ប្រធានក្រុមតាមផ្នែកក្នុងក្រុមហ៊ុនមួយ ជាបំណែងចែកណរម៉ាល់ដែលមានមធ្យមស្មើនឹង $200$ ដុល្លារ និងមានគម្លាតស្តង់ដាស្មើនឹង $20$ ដុល្លារ។ គណនាក្រឡាផ្ទៃដែលស្ថិតនៅក្រោមខ្សែកោងណរម៉ាល់ចន្លោះ $175$ ដុល្លារ និង $210$ ដុល្លារ។ ¦ The monthly incomes of the group leaders of a company have a normal distribution with the mean $200$ dollars and the standard deviation $20$ dollars. Calculate the area under the normal curve between $175$ dollars and $210$ dollars.
+sum ទិន្នន័យមានចំនួន $n$ តួ រៀបតាមលំដាប់នោះកាទីល៖ ¦ For $n$ data in order, the quartiles are: || $Q_1=$ តម្លៃតួទី $\frac{1}{4}(n+1)$ , $Q_2=$ តម្លៃតួទី $\frac{1}{2}(n+1)$ , $Q_3=$ តម្លៃតួទី $\frac{3}{4}(n+1)$ ¦ $Q_1=$ value number $\frac{1}{4}(n+1)$ , $Q_2=$ value number $\frac{1}{2}(n+1)$ , $Q_3=$ value number $\frac{3}{4}(n+1)$ || • ភាគដប់ចែកសំណុំទិន្នន័យជា $10$ ចំណែកស្មើៗគ្នា។ ¦ • The deciles divide the set of data into $10$ equal parts. || • ភាគរយចែកសំណុំទិន្នន័យជា $100$ ចំណែកស្មើៗគ្នា។ ¦ • The percentiles divide the set of data into $100$ equal parts. || $L_p=$ តម្លៃតួទី $\frac{P}{100}(n+1)$ , $P$ ជាភាគរយដែលយើងត្រូវរក។ ¦ $L_p=$ value number $\frac{P}{100}(n+1)$ , $P$ is the percent we look for. || ចំពោះទិន្នន័យផ្តុំជាថ្នាក់ ¦ For data grouped in classes || $Q_1=L+\dfrac{\frac{1}{4}n-f^{\uparrow}}{f}\times(i)$ || $Q_3=L+\dfrac{\frac{3}{4}n-f^{\uparrow}}{f}\times(i)$ || $L_p=L+\dfrac{\frac{P}{100}n-f^{\uparrow}}{f}\times(i)$ || • រ៉ង់ $=$ ផលដករវាងតម្លៃទិន្នន័យដែលខ្ពស់ជាងគេ និងតម្លៃទិន្នន័យដែលទាបជាងគេ។ ¦ • Range $=$ the difference between the highest value and the lowest value of the data. || សកលស្ថិតិ៖ វ៉ារ្យង់ $\sigma^2=\frac{\Sigma(X_i-\mu)^2}{N}$ គម្លាតស្តង់ដា $\sigma=\sqrt{\frac{\Sigma(X_i-\mu)^2}{N}}$ ¦ Population: variance $\sigma^2=\frac{\Sigma(X_i-\mu)^2}{N}$ standard deviation $\sigma=\sqrt{\frac{\Sigma(X_i-\mu)^2}{N}}$ || គំរូ៖ វ៉ារ្យង់ $S^2=\frac{\Sigma(X_i-\overline{X})^2}{n-1}$ គម្លាតស្តង់ដា $S=\sqrt{\frac{\Sigma(X_i-\overline{X})^2}{n-1}}$ ¦ Sample: variance $S^2=\frac{\Sigma(X_i-\overline{X})^2}{n-1}$ standard deviation $S=\sqrt{\frac{\Sigma(X_i-\overline{X})^2}{n-1}}$ || • បើបំណែងចែកមួយជាបំណែងចែកណរម៉ាល់ នោះមធ្យម ម៉ូត មេដ្យានមានតម្លៃស្មើគ្នា។ ¦ • If a distribution is a normal distribution, the mean, the mode and the median are equal. || • ទំនាក់ទំនងរវាងតម្លៃ $z$ និងតម្លៃនៃទិន្នន័យ $x$ គឺ $Z=\frac{X-\mu}{\sigma}$ ¦ • The relation between the value $z$ and the value $x$ of the data is $Z=\frac{X-\mu}{\sigma}$
 // book: "value 2" for z and Z = (X - 4)/φ in the last line of the summary
 q
-* បំណែងចែកន័រម៉ាល់មួយមានមធ្យមស្មើនឹង $80$ និងមានគម្លាតស្មើនឹង $14$។ ¦ A normal distribution has the mean $80$ and the standard deviation $14$.
+* បំណែងចែកណរម៉ាល់មួយមានមធ្យមស្មើនឹង $80$ និងមានគម្លាតស្មើនឹង $14$។ ¦ A normal distribution has the mean $80$ and the standard deviation $14$.
 - គណនាជាភាគរយនៃទិន្នន័យដែលស្ថិតនៅចន្លោះ $75$ និង $90$ ¦ Calculate the percentage of the data between $75$ and $90$
 - គណនាជាភាគរយនៃទិន្នន័យដែលតិចជាង $75$ ¦ Calculate the percentage of the data less than $75$
 - គណនាជាភាគរយនៃទិន្នន័យដែលនៅចន្លោះ $55$ និង $70$។ ¦ Calculate the percentage of the data between $55$ and $70$.
-* បើ $z$ តាងបំណែងចែកន័រម៉ាល់ ដែលមានមធ្យមស្មើនឹង $0$ និងគម្លាតស្តង់ដាស្មើនឹង $1$។ គណនាតម្លៃ $a$ បើ ¦ Let $z$ have a normal distribution with the mean $0$ and the standard deviation $1$. Calculate $a$ if
+* បើ $z$ តាងបំណែងចែកណរម៉ាល់ ដែលមានមធ្យមស្មើនឹង $0$ និងគម្លាតស្តង់ដាស្មើនឹង $1$។ គណនាតម្លៃ $a$ បើ ¦ Let $z$ have a normal distribution with the mean $0$ and the standard deviation $1$. Calculate $a$ if
 - ភាគរយដែល $(z\lt a)=96.93\%$ ¦ the percentage with $(z\lt a)=96.93\%$
 - ភាគរយដែល $(z\gt a)=88.49\%$។ ¦ the percentage with $(z\gt a)=88.49\%$.
-* កម្ពស់ក្មេងប្រុសមួយក្រុមដែលមានអាយុ $15$ ឆ្នាំ ជាបំណែងចែកន័រម៉ាល់មានមធ្យមស្មើនឹង $150.3$ cm និងគម្លាតស្តង់ដាស្មើនឹង $5$ cm។ គណនាជាភាគរយដែលគេជ្រើសរើសដោយចៃដន្យបានក្មេងម្នាក់កម្ពស់៖ ¦ The heights of a group of boys aged $15$ years have a normal distribution with the mean $150.3$ cm and the standard deviation $5$ cm. Calculate the percentage chance that a boy chosen at random has a height:
+* កម្ពស់ក្មេងប្រុសមួយក្រុមដែលមានអាយុ $15$ ឆ្នាំ ជាបំណែងចែកណរម៉ាល់មានមធ្យមស្មើនឹង $150.3$ cm និងគម្លាតស្តង់ដាស្មើនឹង $5$ cm។ គណនាជាភាគរយដែលគេជ្រើសរើសដោយចៃដន្យបានក្មេងម្នាក់កម្ពស់៖ ¦ The heights of a group of boys aged $15$ years have a normal distribution with the mean $150.3$ cm and the standard deviation $5$ cm. Calculate the percentage chance that a boy chosen at random has a height:
 - តិចជាង $153$ cm ¦ less than $153$ cm
 - ច្រើនជាង $158$ cm ¦ more than $158$ cm
 - នៅចន្លោះ $147$ cm និង $149.5$ cm ¦ between $147$ cm and $149.5$ cm
 - នៅចន្លោះ $150$ cm និង $158$ cm។ ¦ between $150$ cm and $158$ cm.
-* កម្ពស់ដើមផ្កាក្នុងសួនមួយកន្លែងជាបំណែងចែកន័រម៉ាល់ ដែលមានមធ្យមស្មើនឹង $\mu$ និងមានគម្លាតស្មើនឹង $6$ cm។ គេដឹងថាមាន $4.78\%$ នៃដើមផ្កាទាំងអស់មានកម្ពស់ខ្ពស់ជាង $82$ cm។ គណនាតម្លៃនៃ $\mu$។ ¦ The heights of the flowers in a garden have a normal distribution with the mean $\mu$ and the standard deviation $6$ cm. We know that $4.78\%$ of all the flowers are taller than $82$ cm. Calculate $\mu$.
+* កម្ពស់ដើមផ្កាក្នុងសួនមួយកន្លែងជាបំណែងចែកណរម៉ាល់ ដែលមានមធ្យមស្មើនឹង $\mu$ និងមានគម្លាតស្មើនឹង $6$ cm។ គេដឹងថាមាន $4.78\%$ នៃដើមផ្កាទាំងអស់មានកម្ពស់ខ្ពស់ជាង $82$ cm។ គណនាតម្លៃនៃ $\mu$។ ¦ The heights of the flowers in a garden have a normal distribution with the mean $\mu$ and the standard deviation $6$ cm. We know that $4.78\%$ of all the flowers are taller than $82$ cm. Calculate $\mu$.
 qc
 * គេមានសំណុំទិន្នន័យខាងក្រោម។ គណនាកាទីលទាំងបី ភាគដប់ និង $L_{35}$ ¦ Here are sets of data. Calculate the three quartiles, the deciles and $L_{35}$
 k1 $4\ \ 8\ \ 3\ \ 6\ \ 7\ \ 10\ \ 11\ \ 18\ \ $ $15\ \ 19\ \ 20$
@@ -3156,7 +3155,7 @@ tab $x$ | 7 | 8 | 9 | 11 ;; $f$ | 2 | 5 | 4 | 12
 tab $x$ | 13 | 15 | 19 | 20 ;; $f$ | 11 | 9 | 7 | 3
 * អ្នកទេសចរជនជាតិជប៉ុន ដែលធ្វើដំណើរតាមយន្តហោះមកព្រះរាជាណាចក្រកម្ពុជាមានអាយុ $32\ \ 21\ \ 60\ \ 47\ \ 54\ \ $ $17\ \ 72\ \ 55\ \ 33$ និង $41$ ឆ្នាំ។ ¦ The ages of Japanese tourists who flew to the Kingdom of Cambodia are $32\ \ 21\ \ 60\ \ 47\ \ 54\ \ $ $17\ \ 72\ \ 55\ \ 33$ and $41$ years.
 - គណនារ៉ង់។ ¦ Calculate the range.
-- គណនាចន្លោះអាំងទែកាទីល។ ¦ Calculate the interquartile range.
+- គណនាចន្លោះអាំងទែរកាទីល។ ¦ Calculate the interquartile range.
 - គណនាគម្លាតស្តង់ដា។ ¦ Calculate the standard deviation.
 * ប្រាក់ចំណូលប្រចាំសប្តាហ៍របស់នាយករង $5$ នាក់ក្នុងក្រុមហ៊ុនមួយនោះមាន $30$ ដុល្លារ $35$ ដុល្លារ $50$ ដុល្លារ $42$ ដុល្លារ និង $40$ ដុល្លារ ដោយគិតថាទិន្នន័យជាសកលស្ថិតិ។ ¦ The weekly incomes of the $5$ deputy managers of a company are $30$ dollars, $35$ dollars, $50$ dollars, $42$ dollars and $40$ dollars. Take the data as a population.
 - គណនាវ៉ារ្យង់។ ¦ Calculate the variance.
@@ -3181,16 +3180,16 @@ tab $x_i$ | 26 | 27 | 29 | 30 | 31 ;; $f_i$ | 12 | 10 | 5 | 3 | 2
 - គណនាម៉ូត។ ¦ Calculate the mode.
 - គណនាគម្លាតស្តង់ដា។ ¦ Calculate the standard deviation.
 - រកមេគុណនៃភាពទេរ រួចធ្វើការសន្និដ្ឋាន។ ¦ Find the coefficient of skewness, then draw a conclusion.
-* បើ $z$ តាមបំណែងចែកន័រម៉ាល់ ដែលមានមធ្យមស្មើនឹង $0$ និងវ៉ារ្យង់ស្មើនឹង $1$។ គណនាតម្លៃ $a$ បើ ¦ Let $z$ have a normal distribution with the mean $0$ and the variance $1$. Calculate $a$ if
+* បើ $z$ តាមបំណែងចែកណរម៉ាល់ ដែលមានមធ្យមស្មើនឹង $0$ និងវ៉ារ្យង់ស្មើនឹង $1$។ គណនាតម្លៃ $a$ បើ ¦ Let $z$ have a normal distribution with the mean $0$ and the variance $1$. Calculate $a$ if
 - ភាគរយដែល $(Z\gt a)=34.09\%$ ¦ the percentage with $(Z\gt a)=34.09\%$
 - ភាគរយដែល $(Z\lt a)=7.93\%$។ ¦ the percentage with $(Z\lt a)=7.93\%$.
 // book: "95 % less than 85 km/h and less than 55 km/h": the second percentage is missing; the answers at the end of the book (68.11 km/h and 42.86 %) come out with 10 %
-* ល្បឿនរថយន្តឆ្លងកាត់ចំណុចត្រួតពិនិត្យមួយ ជាបំណែងចែកន័រម៉ាល់។ ការអង្កេតបានបង្ហាញថា រថយន្តដែលឆ្លងកាត់ការអង្កេតមាន $95\%$ មានល្បឿនតិចជាង $85$ km/h និង $10\%$ មានល្បឿនតិចជាង $55$ km/h។ ¦ The speeds of the cars passing a check point have a normal distribution. A survey showed that $95\%$ of the cars were slower than $85$ km/h and $10\%$ were slower than $55$ km/h.
+* ល្បឿនរថយន្តឆ្លងកាត់ចំណុចត្រួតពិនិត្យមួយ ជាបំណែងចែកណរម៉ាល់។ ការអង្កេតបានបង្ហាញថា រថយន្តដែលឆ្លងកាត់ការអង្កេតមាន $95\%$ មានល្បឿនតិចជាង $85$ km/h និង $10\%$ មានល្បឿនតិចជាង $55$ km/h។ ¦ The speeds of the cars passing a check point have a normal distribution. A survey showed that $95\%$ of the cars were slower than $85$ km/h and $10\%$ were slower than $55$ km/h.
 - គណនាល្បឿនមធ្យមនៃរថយន្តដែលឆ្លងកាត់ចំណុចត្រួតពិនិត្យ ¦ Calculate the mean speed of the cars passing the check point
 - រកភាគរយល្បឿនរថយន្តដែលបើកបរលើសពី $70$ km/h។ ¦ Find the percentage of the cars driven faster than $70$ km/h.
-* គេដឹងថា ទិន្នន័យ $X$ ជាបំណែងចែកន័រម៉ាល់ដែលមានមធ្យមស្មើនឹង $\mu$ និងវ៉ារ្យង់ស្មើនឹង $\sigma^2$ ម៉្យាងទៀតភាគរយដែល $(x\gt51)=1.13\%$ និងភាគរយដែល $(x\gt30)=97.13\%$។ គណនា $\mu$ និង $\sigma$។ ¦ The data $X$ have a normal distribution with the mean $\mu$ and the variance $\sigma^2$. The percentage with $(x\gt51)=1.13\%$ and the percentage with $(x\gt30)=97.13\%$. Calculate $\mu$ and $\sigma$.
+* គេដឹងថា ទិន្នន័យ $X$ ជាបំណែងចែកណរម៉ាល់ដែលមានមធ្យមស្មើនឹង $\mu$ និងវ៉ារ្យង់ស្មើនឹង $\sigma^2$ ម៉្យាងទៀតភាគរយដែល $(x\gt51)=1.13\%$ និងភាគរយដែល $(x\gt30)=97.13\%$។ គណនា $\mu$ និង $\sigma$។ ¦ The data $X$ have a normal distribution with the mean $\mu$ and the variance $\sigma^2$. The percentage with $(x\gt51)=1.13\%$ and the percentage with $(x\gt30)=97.13\%$. Calculate $\mu$ and $\sigma$.
 `({f1,f2,f3,f4,f5,f6,f7,f8,f9}),...MD`
-lab note តារាង ¦ Table || ផ្ទៃក្រឡាស្ថិតនៅក្រោមខ្សែកោងន័រម៉ាល់ ¦ Areas under the normal curve
+lab note តារាង ¦ Table || ផ្ទៃក្រឡាស្ថិតនៅក្រោមខ្សែកោងណរម៉ាល់ ¦ Areas under the normal curve
 l ឧទាហរណ៍៖ បើ $z=1.96$ នោះ $P(0$ ដល់ $z)=0.4750$ ¦ Example: if $z=1.96$, then $P(0$ to $z)=0.4750$
 @f10
 @z1
@@ -3213,7 +3212,7 @@ th $x$ | $f$ | $fx$ | $f^{\uparrow}$ ;; 1 | 1 | 1 | 1 ;; 2 | 3 | 6 | 4 ;; 3 | 5 
 l មធ្យម $\overline{X}=\frac{\Sigma fx}{\Sigma f}=\frac{100}{25}=4$ ¦ Mean $\overline{X}=\frac{\Sigma fx}{\Sigma f}=\frac{100}{25}=4$
 l ម៉ូត $=4$ (ប្រេកង់ខ្ពស់ជាងគេ $7$) ¦ Mode $=4$ (the highest frequency is $7$)
 l មេដ្យាន $=$ តម្លៃតួទី $\frac{1}{2}(25+1)=13$៖ មេដ្យាន $=4$ ¦ Median $=$ value number $\frac{1}{2}(25+1)=13$: median $=4$
-l មធ្យម ម៉ូត និងមេដ្យានស្មើគ្នា ដូចនេះបំណែងចែកនេះជាបំណែងចែកន័រម៉ាល់។ ¦ The mean, the mode and the median are equal, so this is a normal distribution.
+l មធ្យម ម៉ូត និងមេដ្យានស្មើគ្នា ដូចនេះបំណែងចែកនេះជាបំណែងចែកណរម៉ាល់។ ¦ The mean, the mode and the median are equal, so this is a normal distribution.
 *
 L z_1=\frac{175-200}{20}=-1.25 ; z_2=\frac{210-200}{20}=0.5
 l តាមតារាង៖ $1.25\to0.3944$ និង $0.5\to0.1915$ ¦ From the table: $1.25\to0.3944$ and $0.5\to0.1915$
@@ -3318,7 +3317,7 @@ k2
 L \overline{X}=\frac{4278}{184}=23.25 ; s=\sqrt{\frac{100600}{184}-(23.25)^2} ; =\sqrt{6.18}=2.49
 k3 មេគុណនៃភាពទេរ (Pearson)៖ (មធ្យម $-$ ម៉ូត) ចែកនឹងគម្លាតស្តង់ដា ¦ The coefficient of skewness (Pearson): (mean $-$ mode) divided by the standard deviation
 L \frac{23.25-22}{2.49}=0.50
-l មេគុណវិជ្ជមាន (មធ្យម $\gt$ ម៉ូត) ដូចនេះបំណែងចែកទេរទៅស្តាំ មិនមែនជាបំណែងចែកន័រម៉ាល់ទេ។ ¦ The coefficient is positive (mean $\gt$ mode), so the distribution is skewed to the right. It is not a normal distribution.
+l មេគុណវិជ្ជមាន (មធ្យម $\gt$ ម៉ូត) ដូចនេះបំណែងចែកទេរទៅស្តាំ មិនមែនជាបំណែងចែកណរម៉ាល់ទេ។ ¦ The coefficient is positive (mean $\gt$ mode), so the distribution is skewed to the right. It is not a normal distribution.
 *
 k1 $34.09\%\lt50\%$ នោះ $a\gt0$ ¦ $34.09\%\lt50\%$, so $a\gt0$
 l $0.5-0.3409=0.1591$ តាមតារាង $a=0.41$ ¦ $0.5-0.3409=0.1591$; from the table $a=0.41$

@@ -7762,7 +7762,7 @@ p ត្រង់ $(-8,\ 3)$ ភាគល្អិតផ្លាស់ទីស
 /* ---------- Grade 12, lesson 1.1 with its exercises, book 12a pages 2-18 ---------- */
 {
 // big: fractions in full size also when they hold other fractions; LIM = limit for n → +∞, SUM = sum for n = 1 … ∞, both with the small text underneath
-const big=t=>{let o='',d=0;for(let i=0;i<t.length;i++){if(!d&&t.startsWith('\\frac',i)){o+='\\dfrac';i+=4;continue}if(t[i]=='{')d++;if(t[i]=='}')d--;o+=t[i]}return o},M=s=>MD({raw:[big(s.raw[0]).replace(/LIM/g,'\\lim\\limits_{n\\to+\\infty}').replace(/SUM/g,'\\sum\\limits_{n=1}^{\\infty}')]});
+const big=t=>{let o='',d=0;for(let i=0;i<t.length;i++){if(!d&&t.startsWith('\\frac',i)){o+='\\dfrac';i+=4;continue}if(t[i]=='{')d++;if(t[i]=='}')d--;o+=t[i]}return o},M=s=>MD({raw:[big(s.raw[0]).replace(/LIM/g,'\\lim\\limits_{n\\to+\\infty}').replace(/SUM/g,'\\sum\\limits_{n=1}^{+\\infty}')]});
 // axes with a scale: X, Y give the place of a number on the page
 const G=(en,w,h,ox,oy,sx,sy,f,yn='y',xn='x')=>DW(en,w,h,g=>{const X=x=>ox+x*sx,Y=y=>oy-y*sy;g.a(ox-12,oy,w-4,oy,1.6).a(ox,oy+12,ox,4,1.6).t(w-8,oy+18,xn,14).t(ox-9,oy+15,'0',13);g.v(ox+14,14,yn,14);f(g,X,Y)}),
 path=(X,Y,F,a,b,n=60)=>'M'+Array.from({length:n+1},(_,i)=>{const x=a+(b-a)*i/n;return rd(X(x))+' '+rd(Y(F(x)))}).join('L'),
@@ -7793,47 +7793,47 @@ ex 2 ស្វ៊ីតនៃចំនួនពិត $1,\ 4,\ 9,\ 16,\ \dots,\ 
 boxt និយមន័យ ¦ Definition || ស្វ៊ីត $a_1,\ a_2,\ a_3,\ \dots,\ a_n,\ \dots$ ដែលមានចំនួនតួច្រើនអនន្តហៅថាស្វ៊ីតអនន្ត។ ¦ A sequence $a_1,\ a_2,\ a_3,\ \dots,\ a_n,\ \dots$ with infinitely many terms is called an infinite sequence.
 model - រកតួទូទៅនៃស្វ៊ីតខាងក្រោម រួចបញ្ជាក់ថាស្វ៊ីតទាំងនោះជាស្វ៊ីតអនន្ត ¦ Find the general term of the sequence below, then state that it is an infinite sequence
 L \frac{3}{1},\ \frac{5}{4},\ \frac{7}{7},\ \frac{9}{10},\ \frac{11}{13},\ \dots
-ans គេសង្កេតឃើញថា ភាគយកនៃតួនីមួយៗជាចំនួនសេស និងភាគបែងនៃតួបន្ទាប់បានដោយយកភាគបែងនៃតួនៅមុខបូកនឹង $3$។ ¦ We see that the numerator of each term is an odd number, and that the denominator of the next term is the denominator of the term before it plus $3$.
+ans គេសង្កេតឃើញថា ភាគយកនៃតួនីមួយៗជាចំនួនគត់សេស និងភាគបែងនៃតួបន្ទាប់បានដោយយកភាគបែងនៃតួនៅមុខបូកនឹង $3$។ ¦ We see that the numerator of each term is an odd integer, and that the denominator of the next term is the denominator of the term before it plus $3$.
 // book: the general term is followed by three dots
 p ដូចនេះ គេបាន៖ $\frac{3}{1},\ \frac{5}{4},\ \frac{7}{7},\ \frac{9}{10},\ \frac{11}{13},\ \dots,\ \frac{2n+1}{3n-2},\ \dots$ មានចំនួនតួច្រើនអនន្តជាស្វ៊ីតអនន្ត ហើយមានតួទូទៅ $a_n=\frac{2n+1}{3n-2}$ ដែល $n\in\mathbb{N}$។ ¦ So $\frac{3}{1},\ \frac{5}{4},\ \frac{7}{7},\ \frac{9}{10},\ \frac{11}{13},\ \dots,\ \frac{2n+1}{3n-2},\ \dots$ has infinitely many terms, it is an infinite sequence, and its general term is $a_n=\frac{2n+1}{3n-2}$ with $n\in\mathbb{N}$.
 do - រកតួទូទៅនៃស្វ៊ីតខាងក្រោម៖ ¦ Find the general term of each sequence:
 - $\frac{2}{1},\ \frac{3}{2},\ \frac{4}{3},\ \frac{5}{4},\ \dots$
 - $\frac{1}{2},\ \frac{3}{4},\ \frac{5}{6},\ \dots$
 h2 1.2 ស្វ៊ីតរួម ¦ Convergent sequences
-ex - $(b_n)$៖ $\frac{2}{1},\ \frac{3}{2},\ \frac{4}{3},\ \frac{5}{4},\ \dots,\ \frac{n+1}{n},\ \dots$។ គេបាន $b_n=\frac{n+1}{n}=1+\frac{1}{n}$។ កាលណា $n$ យកតម្លៃធំឡើងៗ នោះ $\frac{1}{n}$ មានតម្លៃកាន់តែតូចទៅៗហើយខិតទៅរក $0$។ ដូចនេះ $b_n$ យកតម្លៃកាន់តែជិត $1$។ ¦ $(b_n)$: $\frac{2}{1},\ \frac{3}{2},\ \frac{4}{3},\ \frac{5}{4},\ \dots,\ \frac{n+1}{n},\ \dots$. We get $b_n=\frac{n+1}{n}=1+\frac{1}{n}$. When $n$ takes larger and larger values, $\frac{1}{n}$ becomes smaller and smaller and approaches $0$. So $b_n$ takes values closer and closer to $1$.
+ex - $(b_n)_{n\in\mathbb{N}}$៖ $\frac{2}{1},\ \frac{3}{2},\ \frac{4}{3},\ \frac{5}{4},\ \dots,\ \frac{n+1}{n},\ \dots$។ គេបាន $b_n=\frac{n+1}{n}=1+\frac{1}{n}$។ កាលណា $n$ យកតម្លៃធំឡើងៗ នោះ $\frac{1}{n}$ មានតម្លៃកាន់តែតូចទៅៗហើយខិតទៅរក $0$។ ដូចនេះ $b_n$ យកតម្លៃកាន់តែជិត $1$។ ¦ $(b_n)_{n\in\mathbb{N}}$: $\frac{2}{1},\ \frac{3}{2},\ \frac{4}{3},\ \frac{5}{4},\ \dots,\ \frac{n+1}{n},\ \dots$. We get $b_n=\frac{n+1}{n}=1+\frac{1}{n}$. When $n$ takes larger and larger values, $\frac{1}{n}$ becomes smaller and smaller and approaches $0$. So $b_n$ takes values closer and closer to $1$.
 @f1
 p គេថាស្វ៊ីត $(b_n)$ មានលីមីត $1$ កាលណា $n$ ខិតទៅ $+\infty$ ហើយគេកំណត់សរសេរ $LIM b_n=1$។ ¦ We say that the sequence $(b_n)$ has the limit $1$ when $n$ tends to $+\infty$, and we write $LIM b_n=1$.
-p ក្នុងករណីនេះ គេថាស្វ៊ីត $(b_n)$ រួមទៅរក $1$។ ¦ In this case we say that the sequence $(b_n)$ converges to $1$.
-boxt និយមន័យ ¦ Definition || ស្វ៊ីត $(a_n)$៖ $a_1,\ a_2,\ a_3,\ \dots,\ a_n,\ \dots$ ជាស្វ៊ីតរួមខិតទៅរកចំនួនពិត $\lambda$ បើ $LIM a_n=\lambda$។ ¦ The sequence $(a_n)$: $a_1,\ a_2,\ a_3,\ \dots,\ a_n,\ \dots$ is a convergent sequence that tends to the real number $\lambda$ if $LIM a_n=\lambda$.
+p ក្នុងករណីនេះ គេថាស្វ៊ីត $(b_n)_{n\in\mathbb{N}}$ រួមទៅរក $1$។ ¦ In this case we say that the sequence $(b_n)_{n\in\mathbb{N}}$ converges to $1$.
+boxt និយមន័យ ¦ Definition || ស្វ៊ីត $(a_n)_{n\in\mathbb{N}}$៖ $a_1,\ a_2,\ a_3,\ \dots,\ a_n,\ \dots$ ជាស្វ៊ីតរួមខិតទៅរកចំនួនពិត $\lambda$ បើ $LIM a_n=\lambda$។ ¦ The sequence $(a_n)_{n\in\mathbb{N}}$: $a_1,\ a_2,\ a_3,\ \dots,\ a_n,\ \dots$ is a convergent sequence that tends to the real number $\lambda$ if $LIM a_n=\lambda$.
 model - បង្ហាញថាស្វ៊ីត $1,\ -\frac{1}{2},\ \frac{1}{3},\ -\frac{1}{4},\ \frac{1}{5},\ \dots$ ជាស្វ៊ីតរួម។ ¦ Show that the sequence $1,\ -\frac{1}{2},\ \frac{1}{3},\ -\frac{1}{4},\ \frac{1}{5},\ \dots$ is convergent.
 ans ស្វ៊ីតនេះមានតួទូទៅ $(-1)^{n+1}\frac{1}{n}$។ ដោយ $LIM\frac{1}{n}=0$ នោះ គេបាន $LIM(-1)^{n+1}\frac{1}{n}=0$។ ¦ The general term of this sequence is $(-1)^{n+1}\frac{1}{n}$. As $LIM\frac{1}{n}=0$, we get $LIM(-1)^{n+1}\frac{1}{n}=0$.
-p ដូចនេះស្វ៊ីត $(a_n)$៖ $1,\ -\frac{1}{2},\ \frac{1}{3},\ -\frac{1}{4},\ \frac{1}{5},\ \dots,\ (-1)^{n+1}\frac{1}{n}$ ជាស្វ៊ីតរួមទៅរក $0$។ ¦ So the sequence $(a_n)$: $1,\ -\frac{1}{2},\ \frac{1}{3},\ -\frac{1}{4},\ \frac{1}{5},\ \dots,\ (-1)^{n+1}\frac{1}{n}$ converges to $0$.
+p ដូចនេះស្វ៊ីត $(a_n)_{n\in\mathbb{N}}$៖ $1,\ -\frac{1}{2},\ \frac{1}{3},\ -\frac{1}{4},\ \frac{1}{5},\ \dots,\ (-1)^{n+1}\frac{1}{n}$ ជាស្វ៊ីតរួមខិតទៅរក $0$។ ¦ So the sequence $(a_n)_{n\in\mathbb{N}}$: $1,\ -\frac{1}{2},\ \frac{1}{3},\ -\frac{1}{4},\ \frac{1}{5},\ \dots,\ (-1)^{n+1}\frac{1}{n}$ converges to $0$.
 do - បង្ហាញថាស្វ៊ីតខាងក្រោមនេះជាស្វ៊ីតរួម ¦ Show that the sequences below are convergent
 - $\frac{1}{2},\ \frac{1}{4},\ \frac{1}{8},\ \frac{1}{16},\ \frac{1}{32},\ \dots,\ \frac{1}{2^n},\ \dots$
 // book: 1/2, 3/4, 5/5, 7/8
 - $\frac{1}{2},\ \frac{3}{4},\ \frac{5}{6},\ \frac{7}{8},\ \dots$
 h2 1.3 ស្វ៊ីតរីក ¦ Divergent sequences
 ex 1 ស្វ៊ីត $1,\ 4,\ 9,\ 16,\ \dots,\ n^2,\ \dots$ មានតួទូទៅ $a_n=n^2$។ កាលណា $n$ កើនធំទៅៗហើយខិតទៅអនន្ត នោះ $a_n=n^2$ កើនធំទៅៗខិតទៅអនន្តដែរ។ ¦ The sequence $1,\ 4,\ 9,\ 16,\ \dots,\ n^2,\ \dots$ has the general term $a_n=n^2$. When $n$ grows larger and larger and tends to infinity, $a_n=n^2$ also grows larger and larger and tends to infinity.
-p គេថាស្វ៊ីត $(a_n)$ ជាស្វ៊ីតរីកទៅរកបូកអនន្ត។ ¦ We say that the sequence $(a_n)$ diverges to plus infinity.
+p គេថាស្វ៊ីត $(a_n)_{n\in\mathbb{N}}$ ជាស្វ៊ីតរីកខិតទៅរកបូកអនន្ត។ ¦ We say that the sequence $(a_n)_{n\in\mathbb{N}}$ diverges to plus infinity.
 p គេសរសេរ៖ $LIM a_n=+\infty$។ ¦ We write: $LIM a_n=+\infty$.
 ex 2 ស្វ៊ីត $1,\ 0,\ -1,\ -2,\ \dots,\ 2-n,\ \dots$ មានតួទូទៅ $a_n=2-n$។ ¦ The sequence $1,\ 0,\ -1,\ -2,\ \dots,\ 2-n,\ \dots$ has the general term $a_n=2-n$.
-p កាលណា $n\to+\infty$ គេបាន $(2-n)\to-\infty$ ឬ $LIM a_n=-\infty$។ គេថា ស្វ៊ីត $(a_n)$ ជាស្វ៊ីតរីកទៅរកដកអនន្ត។ ¦ When $n\to+\infty$ we get $(2-n)\to-\infty$, or $LIM a_n=-\infty$. We say that the sequence $(a_n)$ diverges to minus infinity.
-boxt និយមន័យ ¦ Definition || • ស្វ៊ីត $(a_n)$៖ $a_1,\ a_2,\ a_3,\ \dots,\ a_n,\ \dots$ ជាស្វ៊ីតរីកខិតទៅរក $+\infty$ បើ $a_n$ មានលីមីត $+\infty$។ ¦ • The sequence $(a_n)$: $a_1,\ a_2,\ a_3,\ \dots,\ a_n,\ \dots$ diverges to $+\infty$ if $a_n$ has the limit $+\infty$. || • ស្វ៊ីត $(a_n)$៖ $a_1,\ a_2,\ a_3,\ \dots,\ a_n,\ \dots$ ជាស្វ៊ីតរីកខិតទៅរក $-\infty$ បើ $a_n$ មានលីមីត $-\infty$។ ¦ • The sequence $(a_n)$: $a_1,\ a_2,\ a_3,\ \dots,\ a_n,\ \dots$ diverges to $-\infty$ if $a_n$ has the limit $-\infty$.
-model - បង្ហាញថាស្វ៊ីត $(U_n)$ ដែល $U_n=-3n^2-2$ ជាស្វ៊ីតរីក។ ¦ Show that the sequence $(U_n)$ with $U_n=-3n^2-2$ is divergent.
+p កាលណា $n\to+\infty$ គេបាន $(2-n)\to-\infty$ ឬ $LIM a_n=-\infty$។ គេថា ស្វ៊ីត $(a_n)$ ជាស្វ៊ីតរីកខិតទៅរកដកអនន្ត។ ¦ When $n\to+\infty$ we get $(2-n)\to-\infty$, or $LIM a_n=-\infty$. We say that the sequence $(a_n)$ diverges to minus infinity.
+boxt និយមន័យ ¦ Definition || • ស្វ៊ីត $(a_n)_{n\in\mathbb{N}}$៖ $a_1,\ a_2,\ a_3,\ \dots,\ a_n,\ \dots$ ជាស្វ៊ីតរីកខិតទៅរក $+\infty$ បើ $a_n$ មានលីមីត $+\infty$។ ¦ • The sequence $(a_n)_{n\in\mathbb{N}}$: $a_1,\ a_2,\ a_3,\ \dots,\ a_n,\ \dots$ diverges to $+\infty$ if $a_n$ has the limit $+\infty$. || • ស្វ៊ីត $(a_n)_{n\in\mathbb{N}}$៖ $a_1,\ a_2,\ a_3,\ \dots,\ a_n,\ \dots$ ជាស្វ៊ីតរីកខិតទៅរក $-\infty$ បើ $a_n$ មានលីមីត $-\infty$។ ¦ • The sequence $(a_n)_{n\in\mathbb{N}}$: $a_1,\ a_2,\ a_3,\ \dots,\ a_n,\ \dots$ diverges to $-\infty$ if $a_n$ has the limit $-\infty$.
+model - បង្ហាញថាស្វ៊ីត $(U_n)_{n\in\mathbb{N}}$ ដែល $U_n=-3n^2-2$ ជាស្វ៊ីតរីក។ ¦ Show that the sequence $(U_n)_{n\in\mathbb{N}}$ with $U_n=-3n^2-2$ is divergent.
 ans គេបាន ¦ We get
 L LIM(-3n^2-2) ; =LIM(-3n^2)=-\infty
 p គេថាស្វ៊ីតនេះជាស្វ៊ីតរីកខិតទៅរក $-\infty$។ ¦ We say that this sequence diverges to $-\infty$.
 do - បង្ហាញថាស្វ៊ីតខាងក្រោមនេះជាស្វ៊ីតរីក ¦ Show that the sequences below are divergent
-- ស្វ៊ីត $(a_n)$ ដែល $a_n=n^2-3n^3$ ¦ The sequence $(a_n)$ with $a_n=n^2-3n^3$
-- $(U_n)$៖ $U_n=\frac{n^2-1}{n+1}$។ ¦ $(U_n)$: $U_n=\frac{n^2-1}{n+1}$.
+- ស្វ៊ីត $(a_n)_{n\in\mathbb{N}}$ ដែល $a_n=n^2-3n^3$ ¦ The sequence $(a_n)_{n\in\mathbb{N}}$ with $a_n=n^2-3n^3$
+- $(U_n)_{n\in\mathbb{N}}$៖ $U_n=\frac{n^2-1}{n+1}$។ ¦ $(U_n)_{n\in\mathbb{N}}$: $U_n=\frac{n^2-1}{n+1}$.
 h1 2 ប្រមាណវិធីលើលីមីតនៃស្វ៊ីត ¦ Operations on limits of sequences
 h2 2.1 ទ្រឹស្តីបទគ្រឹះ ¦ Basic theorem
-boxt ទ្រឹស្តីបទគ្រឹះ ¦ Basic theorem || គេមានស្វ៊ីត $(a_n)$ និង $(b_n)$ ដែលមាន $LIM a_n=M$ និង $LIM b_n=N$ គេបាន៖ ¦ Let $(a_n)$ and $(b_n)$ be sequences with $LIM a_n=M$ and $LIM b_n=N$. Then: || • $LIM ka_n=kM$ ដែល $k$ ជាចំនួនថេរ ¦ • $LIM ka_n=kM$ where $k$ is a constant || • $LIM(a_n+b_n)=M+N$ , $LIM(a_n-b_n)=M-N$ || • $LIM(a_nb_n)=MN$ , បើ $N\ne0$ នោះ $LIM\frac{a_n}{b_n}=\frac{M}{N}$។ ¦ • $LIM(a_nb_n)=MN$ , and if $N\ne0$ then $LIM\frac{a_n}{b_n}=\frac{M}{N}$.
+boxt ទ្រឹស្តីបទគ្រឹះ ¦ Basic theorem || គេមានស្វ៊ីត $(a_n)_{n\in\mathbb{N}}$ និង $(b_n)_{n\in\mathbb{N}}$ ដែលមាន $LIM a_n=M$ និង $LIM b_n=N$ គេបាន៖ ¦ Let $(a_n)_{n\in\mathbb{N}}$ and $(b_n)_{n\in\mathbb{N}}$ be sequences with $LIM a_n=M$ and $LIM b_n=N$. Then: || • $LIM ka_n=kM$ ដែល $k$ ជាចំនួនថេរ ¦ • $LIM ka_n=kM$ where $k$ is a constant || • $LIM(a_n+b_n)=M+N$ , $LIM(a_n-b_n)=M-N$ || • $LIM(a_nb_n)=MN$ , បើ $N\ne0$ នោះ $LIM\frac{a_n}{b_n}=\frac{M}{N}$។ ¦ • $LIM(a_nb_n)=MN$ , and if $N\ne0$ then $LIM\frac{a_n}{b_n}=\frac{M}{N}$.
 model - គណនាលីមីតនៃស្វ៊ីត ¦ Find the limits of the sequences
-- $(U_n)$៖ $U_n=\frac{3n+1}{n}+\frac{5}{n^2}$ ¦ $(U_n)$: $U_n=\frac{3n+1}{n}+\frac{5}{n^2}$
-- $(U_n)$៖ $U_n=\frac{5n+1}{3n+2}$។ ¦ $(U_n)$: $U_n=\frac{5n+1}{3n+2}$.
+- $(U_n)_{n\in\mathbb{N}}$៖ $U_n=\frac{3n+1}{n}+\frac{5}{n^2}$ ¦ $(U_n)_{n\in\mathbb{N}}$: $U_n=\frac{3n+1}{n}+\frac{5}{n^2}$
+- $(U_n)_{n\in\mathbb{N}}$៖ $U_n=\frac{5n+1}{3n+2}$។ ¦ $(U_n)_{n\in\mathbb{N}}$: $U_n=\frac{5n+1}{3n+2}$.
 ans
-k1 $(U_n)$ ជាផលបូករវាង $v_n=\frac{3n+1}{n}$ និង $w_n=\frac{5}{n^2}$ ¦ $(U_n)$ is the sum of $v_n=\frac{3n+1}{n}$ and $w_n=\frac{5}{n^2}$
+k1 $(U_n)_{n\in\mathbb{N}}$ ជាផលបូករវាង $v_n=\frac{3n+1}{n}$ និង $w_n=\frac{5}{n^2}$ ¦ $(U_n)_{n\in\mathbb{N}}$ is the sum of $v_n=\frac{3n+1}{n}$ and $w_n=\frac{5}{n^2}$
 l គេបាន $v_n=\frac{3n+1}{n}=3+\frac{1}{n}$ ¦ We get $v_n=\frac{3n+1}{n}=3+\frac{1}{n}$
 l ដោយ $LIM\frac{1}{n}=0$ នោះ $LIM v_n=3$ ¦ As $LIM\frac{1}{n}=0$, we have $LIM v_n=3$
 L LIM w_n=LIM\frac{5}{n^2}=0
@@ -7847,7 +7847,7 @@ do - គណនា ¦ Calculate
 - $LIM\frac{n^2+n+1}{2n^2+1}$
 h2 2.2 លក្ខណៈគ្រឹះ ¦ Basic properties
 boxt លក្ខណៈគ្រឹះ ¦ Basic properties || ឧបមាថា $a_n\le b_n$ ចំពោះលំដាប់ទី $n$ ដែលធំបង្គួរ ¦ Suppose that $a_n\le b_n$ for every $n$ that is large enough || • បើ $LIM a_n=\alpha$ និង $LIM b_n=\beta$ នោះ $\alpha\le\beta$ ¦ • If $LIM a_n=\alpha$ and $LIM b_n=\beta$, then $\alpha\le\beta$ || • បើ $LIM a_n=+\infty$ នោះ $LIM b_n=+\infty$ ¦ • If $LIM a_n=+\infty$, then $LIM b_n=+\infty$ || • ឧបមាថា $a_n\le b_n\le c_n$ ចំពោះលំដាប់ទី $n$ ដែលធំបង្គួរ បើ $LIM a_n=LIM c_n=\alpha$ នោះ $LIM b_n=\alpha$។ ¦ • Suppose that $a_n\le b_n\le c_n$ for every $n$ that is large enough. If $LIM a_n=LIM c_n=\alpha$, then $LIM b_n=\alpha$.
-model - គណនាលីមីតនៃស្វ៊ីត $(U_n)$ ដែលកំណត់ដោយ៖ ¦ Find the limit of the sequence $(U_n)$ given by:
+model - គណនាលីមីតនៃស្វ៊ីត $(U_n)_{n\in\mathbb{N}}$ ដែលកំណត់ដោយ៖ ¦ Find the limit of the sequence $(U_n)_{n\in\mathbb{N}}$ given by:
 - $U_n=\frac{1}{n}\sin\frac{n\pi}{6}$
 - $U_n=\frac{n+(-1)^n}{2n}$
 ans
@@ -7868,8 +7868,8 @@ p ដូចនេះ $\alpha=\beta$។ ¦ So $\alpha=\beta$.
 h1 3 លីមីតនៃស្វ៊ីតធរណីមាត្រអនន្ត ¦ Limits of infinite geometric sequences
 h2 3.1 សញ្ញាណស្វ៊ីតធរណីមាត្រអនន្ត ¦ The idea of an infinite geometric sequence
 ex - គេមានស្វ៊ីត $(r^n)$ ជាស្វ៊ីតធរណីមាត្រអនន្ត ដែលមានតួទីមួយ $r$ និងផលធៀបរួម $r$។ ¦ The sequence $(r^n)$ is an infinite geometric sequence with the first term $r$ and the common ratio $r$.
-l – បើ $r=2$ នោះគេបានស្វ៊ីតធរណីមាត្រអនន្ត $2,\ 4,\ 8,\ 16,\ \dots$ ដែលជាស្វ៊ីតរីកទៅរក $+\infty$។ ¦ – If $r=2$ we get the infinite geometric sequence $2,\ 4,\ 8,\ 16,\ \dots$, which diverges to $+\infty$.
-l – បើ $r=\frac{1}{3}$ នោះគេបានស្វ៊ីតធរណីមាត្រអនន្ត $\frac{1}{3},\ \frac{1}{9},\ \frac{1}{27},\ \frac{1}{81},\ \dots$ ដែលជាស្វ៊ីតរួមទៅរក $0$។ ¦ – If $r=\frac{1}{3}$ we get the infinite geometric sequence $\frac{1}{3},\ \frac{1}{9},\ \frac{1}{27},\ \frac{1}{81},\ \dots$, which converges to $0$.
+l – បើ $r=2$ នោះគេបានស្វ៊ីតធរណីមាត្រអនន្ត $2,\ 4,\ 8,\ 16,\ \dots$ ដែលជាស្វ៊ីតរីកខិតទៅរក $+\infty$។ ¦ – If $r=2$ we get the infinite geometric sequence $2,\ 4,\ 8,\ 16,\ \dots$, which diverges to $+\infty$.
+l – បើ $r=\frac{1}{3}$ នោះគេបានស្វ៊ីតធរណីមាត្រអនន្ត $\frac{1}{3},\ \frac{1}{9},\ \frac{1}{27},\ \frac{1}{81},\ \dots$ ដែលជាស្វ៊ីតរួមខិតទៅរក $0$។ ¦ – If $r=\frac{1}{3}$ we get the infinite geometric sequence $\frac{1}{3},\ \frac{1}{9},\ \frac{1}{27},\ \frac{1}{81},\ \dots$, which converges to $0$.
 h2 3.2 លីមីតស្វ៊ីតធរណីមាត្រអនន្ត ¦ The limit of an infinite geometric sequence
 p គេសិក្សាលីមីតនៃស្វ៊ីតធរណីមាត្រអនន្ត $(r^n)$ ទៅតាមករណីដូចខាងក្រោម៖ ¦ We study the limit of the infinite geometric sequence $(r^n)$ in the following cases:
 k1 ករណី $r\gt1$ កាលណា $n\to+\infty$ គេបាន $LIM r^n=+\infty$។ ¦ Case $r\gt1$: when $n\to+\infty$ we get $LIM r^n=+\infty$.
@@ -7882,8 +7882,8 @@ p ដូចនេះ ¦ So
 L LIM|r^n|=LIM|r|^n ; =LIM\frac{1}{s^n}=0
 l $LIM r^n=0$ កាលណា $|r|\lt1$។ ¦ $LIM r^n=0$ when $|r|\lt1$.
 k4 ករណី $r\le-1$។ ¦ Case $r\le-1$.
-p កាលណា $r\le-1$ សញ្ញានៃ $r^n$ ផ្លាស់ប្តូរឆ្លាស់គ្នាតាម $n$ ជាចំនួនគូ ឬសេស និងតម្លៃដាច់ខាតវាកើនធំទៅៗ។ ដូចនេះស្វ៊ីត $(r^n)$ ជាស្វ៊ីតឆ្លាស់គ្នា។ គេបានតារាងសង្ខេបដូចខាងក្រោម៖ ¦ When $r\le-1$ the sign of $r^n$ alternates as $n$ is even or odd, and its absolute value grows larger and larger. So the sequence $(r^n)$ is an alternating sequence. We get the following summary:
-boxt លីមីតនៃស្វ៊ីត $(r^n)$ ¦ The limit of the sequence $(r^n)$ || • បើ $r\gt1$ នោះ $LIM r^n=+\infty$ ហើយ $(r^n)$ ជាស្វ៊ីតរីកទៅរក $+\infty$ ¦ • If $r\gt1$ then $LIM r^n=+\infty$ and $(r^n)$ diverges to $+\infty$ || • បើ $r=1$ នោះ $(r^n)$ ជាស្វ៊ីតថេរ ហើយ $LIM r^n=1$។ ¦ • If $r=1$ then $(r^n)$ is a constant sequence and $LIM r^n=1$. || • បើ $r=0$ នោះ $(r^n)$ ជាស្វ៊ីតថេរ ហើយ $LIM r^n=0$ ¦ • If $r=0$ then $(r^n)$ is a constant sequence and $LIM r^n=0$ || • បើ $0\lt|r|\lt1$ នោះ $LIM r^n=0$ ហើយ $(r^n)$ ជាស្វ៊ីតរួមទៅរក $0$។ ¦ • If $0\lt|r|\lt1$ then $LIM r^n=0$ and $(r^n)$ converges to $0$. || • បើ $r\le-1$ នោះស្វ៊ីត $(r^n)$ ជាស្វ៊ីតឆ្លាស់ ហើយកាលណា $n\to+\infty$ គេមិនអាចកំណត់លីមីតនៃ $(r^n)$ បានទេ។ ¦ • If $r\le-1$ then $(r^n)$ is an alternating sequence, and when $n\to+\infty$ the limit of $(r^n)$ cannot be determined.
+p កាលណា $r\le-1$ សញ្ញានៃ $r^n$ ផ្លាស់ប្តូរឆ្លាស់គ្នាតាម $n$ ជាចំនួនគត់គូ ឬគត់សេស និងតម្លៃដាច់ខាតវាកើនធំទៅៗ។ ដូចនេះស្វ៊ីត $(r^n)$ ជាស្វ៊ីតឆ្លាស់គ្នា។ គេបានតារាងសង្ខេបដូចខាងក្រោម៖ ¦ When $r\le-1$ the sign of $r^n$ alternates as $n$ is an even or an odd integer, and its absolute value grows larger and larger. So the sequence $(r^n)$ is an alternating sequence. We get the following summary:
+boxt លីមីតនៃស្វ៊ីត $(r^n)$ ¦ The limit of the sequence $(r^n)$ || • បើ $r\gt1$ នោះ $LIM r^n=+\infty$ ហើយ $(r^n)$ ជាស្វ៊ីតរីកខិតទៅរក $+\infty$ ¦ • If $r\gt1$ then $LIM r^n=+\infty$ and $(r^n)$ diverges to $+\infty$ || • បើ $r=1$ នោះ $(r^n)$ ជាស្វ៊ីតថេរ ហើយ $LIM r^n=1$។ ¦ • If $r=1$ then $(r^n)$ is a constant sequence and $LIM r^n=1$. || • បើ $r=0$ នោះ $(r^n)$ ជាស្វ៊ីតថេរ ហើយ $LIM r^n=0$ ¦ • If $r=0$ then $(r^n)$ is a constant sequence and $LIM r^n=0$ || • បើ $0\lt|r|\lt1$ នោះ $LIM r^n=0$ ហើយ $(r^n)$ ជាស្វ៊ីតរួមខិតទៅរក $0$។ ¦ • If $0\lt|r|\lt1$ then $LIM r^n=0$ and $(r^n)$ converges to $0$. || • បើ $r\le-1$ នោះស្វ៊ីត $(r^n)$ ជាស្វ៊ីតឆ្លាស់ ហើយកាលណា $n\to+\infty$ គេមិនអាចកំណត់លីមីតនៃ $(r^n)$ បានទេ។ ¦ • If $r\le-1$ then $(r^n)$ is an alternating sequence, and when $n\to+\infty$ the limit of $(r^n)$ cannot be determined.
 model - $LIM\frac{3^{n+1}-2^n}{3^n+2^{n+1}}$។ ¦ $LIM\frac{3^{n+1}-2^n}{3^n+2^{n+1}}$.
 ans ចែកភាគយក និងភាគបែងដោយ $3^n$ គេបាន ¦ Divide the numerator and the denominator by $3^n$. We get
 L LIM\frac{3^{n+1}-2^n}{3^n+2^{n+1}} ; =LIM\dfrac{3-\left(\frac{2}{3}\right)^n}{1+2\left(\frac{2}{3}\right)^n}=3
@@ -7893,7 +7893,7 @@ do - គណនា ¦ Calculate
 - $LIM\frac{3^n+2^{n+1}}{2^n-3^n}$
 note តាមលក្ខណៈលីមីតរបស់ស្វ៊ីត $(r^n)$ គេបានស្វ៊ីត $(r^n)$ រួម សមមូល $-1\lt r\le1$។ ¦ From the properties of the limit of the sequence $(r^n)$: the sequence $(r^n)$ is convergent if and only if $-1\lt r\le1$.
 ex - គេមានស្វ៊ីតធរណីមាត្រអនន្តដែលមានតួដូចខាងក្រោម៖ ¦ An infinite geometric sequence has the terms:
-p $(a_n)$៖ $3,\ \frac{3x}{2},\ \frac{3x^2}{4},\ \frac{3x^3}{8},\ \dots$ ដែលមានផលធៀបរួម $\frac{x}{2}$។ គេដឹងថាស្វ៊ីតនេះជាស្វ៊ីតរួម លុះត្រាតែ $-1\lt\frac{x}{2}\le1$ មានន័យថា $-2\lt x\le2$។ ក្នុងករណីនេះគេបានលីមីត៖ ¦ $(a_n)$: $3,\ \frac{3x}{2},\ \frac{3x^2}{4},\ \frac{3x^3}{8},\ \dots$ with the common ratio $\frac{x}{2}$. We know that this sequence is convergent if and only if $-1\lt\frac{x}{2}\le1$, that is $-2\lt x\le2$. In this case the limit is:
+p $(a_n)_{n\in\mathbb{N}}$៖ $3,\ \frac{3x}{2},\ \frac{3x^2}{4},\ \frac{3x^3}{8},\ \dots$ ដែលមានផលធៀបរួម $\frac{x}{2}$។ គេដឹងថាស្វ៊ីតនេះជាស្វ៊ីតរួម លុះត្រាតែ $-1\lt\frac{x}{2}\le1$ មានន័យថា $-2\lt x\le2$។ ក្នុងករណីនេះគេបានលីមីត៖ ¦ $(a_n)_{n\in\mathbb{N}}$: $3,\ \frac{3x}{2},\ \frac{3x^2}{4},\ \frac{3x^3}{8},\ \dots$ with the common ratio $\frac{x}{2}$. We know that this sequence is convergent if and only if $-1\lt\frac{x}{2}\le1$, that is $-2\lt x\le2$. In this case the limit is:
 l – បើ $x=2$ នោះ $LIM a_n=3$ ¦ – if $x=2$ then $LIM a_n=3$
 l – បើ $-2\lt x\lt2$ នោះ $LIM a_n=0$ ¦ – if $-2\lt x\lt2$ then $LIM a_n=0$
 p ដូចនេះ ស្វ៊ីតធរណីមាត្រអនន្ត $(a_n)$ ជាស្វ៊ីតរួម។ ¦ So the infinite geometric sequence $(a_n)$ is convergent.
@@ -7910,9 +7910,9 @@ ex - គេមានស៊េរីអនន្តមួយ ¦ Take the infinite
 L S=SUM\left(\frac{1}{2}\right)^{n-1} ; =1+\frac{1}{2}+\left(\frac{1}{2}\right)^2+\dots+\left(\frac{1}{2}\right)^{n-1}+\dots
 p មានផលបូកដោយផ្នែក ¦ Its partial sum is
 L S_n=1+\frac{1}{2}+\left(\frac{1}{2}\right)^2+\dots+\left(\frac{1}{2}\right)^{n-1} ; =2\left[1-\left(\frac{1}{2}\right)^n\right]
-p គេបាន $LIM S_n=2(1-0)=2$។ ស្វ៊ីត $(S_n)$ រួមទៅរក $2$។ ¦ We get $LIM S_n=2(1-0)=2$. The sequence $(S_n)$ converges to $2$.
+p គេបាន $LIM S_n=2(1-0)=2$។ ស្វ៊ីត $(S_n)_{n\in\mathbb{N}}$ រួមខិតទៅរក $2$។ ¦ We get $LIM S_n=2(1-0)=2$. The sequence $(S_n)_{n\in\mathbb{N}}$ converges to $2$.
 p ដូចនេះ ផលបូកនៃស៊េរីអនន្ត $S$ ស្មើនឹង $2$។ ¦ So the sum of the infinite series $S$ is equal to $2$.
-p ចំពោះស៊េរីអនន្ត $SUM a_n$ មានផលបូកដោយផ្នែកទី $n$ គឺ $S_n=a_1+a_2+\dots+a_n$។ បើស្វ៊ីតនៃផលបូកដោយផ្នែក $(S_n)$ រួមទៅរក $S$ នោះគេថាស៊េរី $SUM a_n$ ជាស៊េរីរួម។ លីមីត $S$ ហៅថាផលបូកនៃស៊េរី។ ¦ The infinite series $SUM a_n$ has the $n$th partial sum $S_n=a_1+a_2+\dots+a_n$. If the sequence of partial sums $(S_n)$ converges to $S$, we say that the series $SUM a_n$ is convergent. The limit $S$ is called the sum of the series.
+p ចំពោះស៊េរីអនន្ត $SUM a_n$ មានផលបូកដោយផ្នែកទី $n$ គឺ $S_n=a_1+a_2+\dots+a_n$។ បើស្វ៊ីតនៃផលបូកដោយផ្នែក $(S_n)_{n\in\mathbb{N}}$ រួមខិតទៅរក $S$ នោះគេថាស៊េរី $SUM a_n$ ជាស៊េរីរួម។ លីមីត $S$ ហៅថាផលបូកនៃស៊េរី។ ¦ The infinite series $SUM a_n$ has the $n$th partial sum $S_n=a_1+a_2+\dots+a_n$. If the sequence of partial sums $(S_n)_{n\in\mathbb{N}}$ converges to $S$, we say that the series $SUM a_n$ is convergent. The limit $S$ is called the sum of the series.
 h3 ខ ស៊េរីរីក ¦ Divergent series
 ex - ក្នុងស៊េរីមិនកំណត់ ¦ In the infinite series
 L \frac{1}{\sqrt{2}+1}+\frac{1}{\sqrt{3}+\sqrt{2}}+\dots ; \ +\frac{1}{\sqrt{n+1}+\sqrt{n}}+\dots
@@ -7920,21 +7920,20 @@ p តួទី $n$ អាចសរសេរ៖ $\frac{1}{\sqrt{n+1}+\sqrt{n}}=\s
 p ដូចនេះ ផលបូកដោយផ្នែក $S_n$ នៃ $n$ តួដំបូងគឺ ¦ So the partial sum $S_n$ of the first $n$ terms is
 L S_n=(\sqrt{2}-1)+(\sqrt{3}-\sqrt{2})+\dots ; \ +(\sqrt{n+1}-\sqrt{n}) ; =\sqrt{n+1}-1
 p គេបាន $LIM S_n=LIM(\sqrt{n+1}-1)=+\infty$។ ដូចនេះ ស៊េរីអនន្តនេះជាស៊េរីរីក។ ¦ We get $LIM S_n=LIM(\sqrt{n+1}-1)=+\infty$. So this infinite series is divergent.
-p បើ $(S_n)$ ជាស្វ៊ីតរីក គេថាស៊េរី $SUM a_n$ ជាស៊េរីរីក។ កាលណា $LIM S_n=+\infty$ គេថាស៊េរីអនន្ត $SUM a_n$ រីកទៅរកបូកអនន្ត។ ¦ If $(S_n)$ is a divergent sequence we say that the series $SUM a_n$ is divergent. When $LIM S_n=+\infty$ we say that the infinite series $SUM a_n$ diverges to plus infinity.
-boxt ទ្រឹស្តីបទ ¦ Theorem || ចំពោះស៊េរីអនន្ត $SUM a_n$ ¦ For the infinite series $SUM a_n$ || • បើស៊េរី $SUM a_n$ ជាស៊េរីរួមនោះ $LIM a_n=0$ ¦ • If the series $SUM a_n$ is convergent, then $LIM a_n=0$ || • បើស្វ៊ីត $(a_n)$ មិនរួមរក $0$ នោះ $SUM a_n$ ជាស៊េរីរីក។ ¦ • If the sequence $(a_n)$ does not converge to $0$, then $SUM a_n$ is divergent.
+p បើ $(S_n)_{n\in\mathbb{N}}$ ជាស្វ៊ីតរីក គេថាស៊េរី $SUM a_n$ ជាស៊េរីរីក។ កាលណា $LIM S_n=+\infty$ គេថាស៊េរីអនន្ត $SUM a_n$ រីកខិតទៅរកបូកអនន្ត។ ¦ If $(S_n)_{n\in\mathbb{N}}$ is a divergent sequence we say that the series $SUM a_n$ is divergent. When $LIM S_n=+\infty$ we say that the infinite series $SUM a_n$ diverges to plus infinity.
+boxt ទ្រឹស្តីបទ ¦ Theorem || ចំពោះស៊េរីអនន្ត $SUM a_n$ ¦ For the infinite series $SUM a_n$ || • បើស៊េរី $SUM a_n$ ជាស៊េរីរួមនោះ $LIM a_n=0$ ¦ • If the series $SUM a_n$ is convergent, then $LIM a_n=0$ || • បើស្វ៊ីត $(a_n)_{n\in\mathbb{N}}$ មិនរួមខិតទៅរក $0$ នោះ $SUM a_n$ ជាស៊េរីរីក។ ¦ • If the sequence $(a_n)_{n\in\mathbb{N}}$ does not converge to $0$, then $SUM a_n$ is divergent.
 lab ans សម្រាយបញ្ជាក់ ¦ Proof || • ឧបមាថាស៊េរីអនន្ត $SUM a_n$ រួម។ តាង $S=SUM a_n$ និង $S_n$ ជាផលបូក $n$ តួនៃស៊េរីនេះ។ ¦ • Suppose that the infinite series $SUM a_n$ is convergent. Let $S=SUM a_n$ and let $S_n$ be the sum of $n$ terms of this series.
 p គេបាន ¦ We get
-// book: S = the sum from n = 1 to infinity = a1 + ... + an
+// book: Sn = the sum from n = 1 to n of an (old printing: S = the sum to infinity)
 L S_n=a_1+a_2+a_3+\dots+a_{n-1}+a_n ; =S_{n-1}+a_n
 p ដូចនេះ $a_n=S_n-S_{n-1}$។ គេបាន ¦ So $a_n=S_n-S_{n-1}$. We get
 L LIM a_n=LIM(S_n-S_{n-1}) ; =S-S=0
 p ដូចនេះ បើស៊េរីអនន្ត $SUM a_n$ រួមនោះ $LIM a_n=0$។ ¦ So if the infinite series $SUM a_n$ is convergent, then $LIM a_n=0$.
 p • សំណើផ្ទុយពីសំណើក្នុងសំណួរទីមួយគឺ បើ $LIM a_n\ne0$ នោះស៊េរីអនន្ត $SUM a_n$ រីក។ ¦ • The contrapositive of the first statement is: if $LIM a_n\ne0$, then the infinite series $SUM a_n$ is divergent.
 p ដោយសំណើក្នុងសំណួរទី $1$ ពិតនាំឱ្យសំណើផ្ទុយរបស់វាក៏ពិតដែរ។ ¦ As statement $1$ is true, its contrapositive is true too.
-p ដូចនេះ គេអាចសន្និដ្ឋានបានថាបើ $a_n$ មិនរួមទៅរក $0$ នោះស៊េរី $SUM a_n$ រីក។ ¦ So we can conclude that if $a_n$ does not converge to $0$, the series $SUM a_n$ is divergent.
+p ដូចនេះ គេអាចសន្និដ្ឋានបានថាបើ $a_n$ មិនរួមខិតទៅរក $0$ នោះស៊េរី $SUM a_n$ រីក។ ¦ So we can conclude that if $a_n$ does not converge to $0$, the series $SUM a_n$ is divergent.
 model - គេមានស៊េរីអនន្ត $1+\frac{2}{3}+\frac{3}{5}+\frac{4}{7}+\dots+\frac{n}{2n-1}$។ តើស៊េរីនេះជាស៊េរីរួម ឬស៊េរីរីក? ¦ Take the infinite series $1+\frac{2}{3}+\frac{3}{5}+\frac{4}{7}+\dots+\frac{n}{2n-1}$. Is this series convergent or divergent?
 ans ក្នុងស៊េរី $1+\frac{2}{3}+\frac{3}{5}+\frac{4}{7}+\dots+\frac{n}{2n-1}$។ ¦ In the series $1+\frac{2}{3}+\frac{3}{5}+\frac{4}{7}+\dots+\frac{n}{2n-1}$
-// book: the denominator is printed 2 - 2/n
 p គេបាន $LIM\frac{n}{2n-1}=LIM\frac{1}{2-\frac{1}{n}}=\frac{1}{2}\ne0$។ ¦ we get $LIM\frac{n}{2n-1}=LIM\frac{1}{2-\frac{1}{n}}=\frac{1}{2}\ne0$.
 p ដូចនេះ ស៊េរីនេះជាស៊េរីរីក។ ¦ So this series is divergent.
 do - តើស៊េរីខាងក្រោមនេះជាស៊េរីរួម ឬស៊េរីរីក? ¦ Are the series below convergent or divergent?
@@ -7955,12 +7954,12 @@ p ករណី $r\ne1$ គេបាន ¦ Case $r\ne1$: we get
 L S_n=a+ar+ar^2+\dots+ar^{n-1} ; =\frac{a(1-r^n)}{1-r}
 l – បើ $|r|\lt1$ នោះគេបាន $LIM r^n=0$ ហើយ ¦ – If $|r|\lt1$ we get $LIM r^n=0$ and
 L LIM S_n=LIM\frac{a(1-r^n)}{1-r} ; =\frac{a}{1-r}
-l – បើ $|r|\gt1$ នោះគេបាន ស្វ៊ីត $(ar^{n-1})$ រីក ហើយស្វ៊ីត $(S_n)$ ក៏រីកដែរ ¦ – If $|r|\gt1$, the sequence $(ar^{n-1})$ is divergent and the sequence $(S_n)$ is divergent too
+l – បើ $|r|\gt1$ នោះគេបាន ស្វ៊ីត $(ar^{n-1})$ រីក ហើយស្វ៊ីត $(S_n)_{n\in\mathbb{N}}$ ក៏រីកដែរ ¦ – If $|r|\gt1$, the sequence $(ar^{n-1})$ is divergent and the sequence $(S_n)_{n\in\mathbb{N}}$ is divergent too
 l – បើ $r=1$ នោះគេបាន $S_n=a+a+\dots+a=na$ ¦ – If $r=1$ we get $S_n=a+a+\dots+a=na$
-l $S_n=na$ និង $a\ne0$ ហើយស្វ៊ីត $(S_n)$ រីក។ ¦ $S_n=na$ and $a\ne0$, so the sequence $(S_n)$ is divergent.
+l $S_n=na$ និង $a\ne0$ ហើយស្វ៊ីត $(S_n)_{n\in\mathbb{N}}$ រីក។ ¦ $S_n=na$ and $a\ne0$, so the sequence $(S_n)_{n\in\mathbb{N}}$ is divergent.
 l – បើ $r=-1$ នោះ $S_n=a$ ឬ $S_n=0$។ ¦ – If $r=-1$ then $S_n=a$ or $S_n=0$.
 p គេបានតារាងសង្ខេប៖ ¦ We get the summary:
-boxt ភាពរួមនិងរីក ¦ Convergence and divergence || គ្រប់ស៊េរីធរណីមាត្រអនន្ត $a+ar+ar^2+ar^3+\dots+ar^{n-1}+\dots$ ដែល $(a\ne0)$ ជាស៊េរីរួម ឬរីកទៅតាមករណីដូចខាងក្រោម៖ ¦ Every infinite geometric series $a+ar+ar^2+ar^3+\dots+ar^{n-1}+\dots$ with $(a\ne0)$ is convergent or divergent in these cases: || – បើ $|r|\lt1$ នោះស៊េរីរួមទៅរក $\frac{a}{1-r}$ ¦ – If $|r|\lt1$ the series converges to $\frac{a}{1-r}$ || – បើ $|r|\ge1$ នោះស៊េរីរីក។ ¦ – If $|r|\ge1$ the series is divergent.
+boxt ភាពរួមនិងរីក ¦ Convergence and divergence || គ្រប់ស៊េរីធរណីមាត្រអនន្ត $a+ar+ar^2+ar^3+\dots+ar^{n-1}+\dots$ ដែល $(a\ne0)$ ជាស៊េរីរួម ឬរីកទៅតាមករណីដូចខាងក្រោម៖ ¦ Every infinite geometric series $a+ar+ar^2+ar^3+\dots+ar^{n-1}+\dots$ with $(a\ne0)$ is convergent or divergent in these cases: || – បើ $|r|\lt1$ នោះស៊េរីរួមខិតទៅរក $\frac{a}{1-r}$ ¦ – If $|r|\lt1$ the series converges to $\frac{a}{1-r}$ || – បើ $|r|\ge1$ នោះស៊េរីរីក។ ¦ – If $|r|\ge1$ the series is divergent.
 model 1 តើស៊េរីធរណីមាត្រអនន្ត $1-\frac{1}{3}+\frac{1}{9}-\frac{1}{27}+\dots$ ជាស៊េរីរួម ឬរីក? ¦ Is the infinite geometric series $1-\frac{1}{3}+\frac{1}{9}-\frac{1}{27}+\dots$ convergent or divergent?
 ans ដោយតួទីមួយគឺ $1$ និងផលធៀបរួម $r=-\frac{1}{3}$ $(|r|\lt1)$ នោះស៊េរីធរណីមាត្រអនន្តជាស៊េរីរួម។ គេបានផលបូក $S=\frac{1}{1-\left(-\frac{1}{3}\right)}=\frac{3}{4}$។ ¦ The first term is $1$ and the common ratio is $r=-\frac{1}{3}$ $(|r|\lt1)$, so the infinite geometric series is convergent. Its sum is $S=\frac{1}{1-\left(-\frac{1}{3}\right)}=\frac{3}{4}$.
 model 2 គេមានត្រីកោណសម័ង្ស $P_1Q_1R_1$ ចារឹកក្នុងរង្វង់ $C_1$ និងក្នុងត្រីកោណនេះមានរង្វង់ $C_2$ ចារឹកក្នុងហើយមាន $\Delta P_2Q_2R_2$ ចារឹកក្នុងរង្វង់ $C_2$ និងមានជាបន្តបន្ទាប់ទៀតដូចរូប។ គេឱ្យជ្រុងនៃត្រីកោណសម័ង្ស $P_1Q_1R_1$ មានប្រវែងស្មើនឹង $2$ ឯកតា។ គេបាន $\Delta P_1Q_1R_1$ , $\Delta P_2Q_2R_2$ , $\Delta P_3Q_3R_3,\ \dots,\ \Delta P_nQ_nR_n$។ រកផលបូកផ្ទៃក្រឡានៃត្រីកោណទាំងអស់។ ¦ The equilateral triangle $P_1Q_1R_1$ is inscribed in the circle $C_1$. The circle $C_2$ is inscribed in this triangle, $\Delta P_2Q_2R_2$ is inscribed in the circle $C_2$, and so on, as in the picture. The side of the equilateral triangle $P_1Q_1R_1$ is $2$ units long. We get $\Delta P_1Q_1R_1$ , $\Delta P_2Q_2R_2$ , $\Delta P_3Q_3R_3,\ \dots,\ \Delta P_nQ_nR_n$. Find the sum of the areas of all the triangles.
@@ -7970,7 +7969,7 @@ ans គេបានផ្ទៃក្រឡា $\Delta P_1Q_1R_1=\frac{1}{2}\tim
 p ម៉្យាងទៀតបើយើងបង្វិល $\Delta P_{n+1}Q_{n+1}R_{n+1}$ ជុំវិញផ្ចិតរង្វង់ដោយឱ្យកំពូលនៃត្រីកោណនៅចំកណ្តាលនៃជ្រុង $\Delta P_nQ_nR_n$។ គេបាន $\Delta P_nQ_nR_n$ និង $\Delta P_{n+1}Q_{n+1}R_{n+1}$ ជាត្រីកោណដូចគ្នាមានផលធៀប $\frac{S_{n+1}}{S_n}=\frac{1}{4}$។ ដូចនេះផលបូកផ្ទៃក្រឡានៃត្រីកោណទាំងអស់ជាផលបូកស៊េរីធរណីមាត្រអនន្តដែលមានតួទី $1$ ស្មើនឹង $\sqrt{3}$ និងផលធៀបរួម $r=\frac{1}{4}$។ ដោយ $|r|\lt1$ នោះស៊េរីរួមមានផលបូកគឺ ¦ Now turn $\Delta P_{n+1}Q_{n+1}R_{n+1}$ about the centre of the circle until its corners are at the midpoints of the sides of $\Delta P_nQ_nR_n$. Then $\Delta P_nQ_nR_n$ and $\Delta P_{n+1}Q_{n+1}R_{n+1}$ are similar triangles with the ratio $\frac{S_{n+1}}{S_n}=\frac{1}{4}$. So the sum of the areas of all the triangles is the sum of an infinite geometric series with term $1$ equal to $\sqrt{3}$ and the common ratio $r=\frac{1}{4}$. As $|r|\lt1$ the series is convergent and its sum is
 L S=\frac{\sqrt{3}}{1-\frac{1}{4}}=\frac{4\sqrt{3}}{3}
 do - តើស៊េរីធរណីមាត្រខាងក្រោមជាស៊េរីរួម ឬស៊េរីរីក ¦ Are the geometric series below convergent or divergent?
-// book: 2 + 6 + 18 + 15 + ...
+// book: 2 + 6 + 18 + 15 + 54 + ... (old printing: 2 + 6 + 18 + 15 + ...)
 - $2+6+18+54+\dots$
 - $(\sqrt{2}+1)+(\sqrt{2}-1)+(5\sqrt{2}-7)+\dots$
 h2 4.4 លក្ខណៈនៃស៊េរីអនន្ត ¦ Properties of infinite series
@@ -7988,7 +7987,6 @@ h2 5.1 ចំនួនទសភាគខួប ¦ Repeating decimals
 p គ្រប់ចំនួនសនិទាន គឺជាចំនួនទសភាគកំណត់ (ដូចជា $\frac{1}{4}=0.25$) ឬជាចំនួនទសភាគខួប (ដូចជា $\frac{5}{6}=0.8333\dots$)។ គ្រប់ចំនួនទសភាគខួបតាងដោយចំនួនសនិទាន ដែលអាចអនុវត្តតាមស៊េរីធរណីមាត្រអនន្ត។ ¦ Every rational number is a terminating decimal (such as $\frac{1}{4}=0.25$) or a repeating decimal (such as $\frac{5}{6}=0.8333\dots$). Every repeating decimal stands for a rational number, which can be found with an infinite geometric series.
 ex -
 L 0.\overline{39}=0.39393939\dots ; =0.39+0.0039+0.000039+\dots
-// book: the ratio is printed 0, 01
 p អង្គទីពីរនៃស៊េរីធរណីមាត្រអនន្តមានតួទីមួយ $0.39$ និងផលធៀបរួម $0.01$។ គេបាន $0.\overline{39}=\frac{0.39}{1-0.01}=\frac{39}{99}=\frac{13}{33}$។ ¦ The right-hand side is an infinite geometric series with the first term $0.39$ and the common ratio $0.01$. We get $0.\overline{39}=\frac{0.39}{1-0.01}=\frac{39}{99}=\frac{13}{33}$.
 do - ប្រើស៊េរីធរណីមាត្រសរសេរចំនួនទសភាគខួបជាចំនួនសនិទាន៖ ¦ Use a geometric series to write each repeating decimal as a rational number:
 - $0.\overline{93}$
@@ -7999,11 +7997,11 @@ h2 5.2 ផ្ទៃក្រឡា ¦ Areas
 ex - គណនាផ្ទៃក្រឡានៃតំបន់ដែលខណ្ឌដោយក្រាបនៃ $f(x)=x^2$ និងអ័ក្សអាប់ស៊ីសចន្លោះ $x=0$ និង $x=1$។ ¦ Find the area of the region bounded by the graph of $f(x)=x^2$ and the x-axis between $x=0$ and $x=1$.
 p គេចែកចន្លោះ $[0,\ 1]$ ជា $n$ ចន្លោះស្មើៗគ្នាដែលមានប្រវែង $\Delta x=\frac{b-a}{n}=\frac{1-0}{n}=\frac{1}{n}$។ ¦ Divide the interval $[0,\ 1]$ into $n$ equal intervals of length $\Delta x=\frac{b-a}{n}=\frac{1-0}{n}=\frac{1}{n}$.
 // book: figure 2 and "right" end point; figure 1 and the left end points belong to this sum
-p តាម (រូបទី $1$) បង្ហាញថា ដោយអនុគមន៍ $f$ មិនអវិជ្ជមានកើនលើចន្លោះ $[0,\ 1]$ ចំណុចចុងខាងឆ្វេងនៃចន្លោះជាកំពស់ចតុកោណកែង។ គេបាន $0+(i-1)\left(\frac{1}{n}\right)=\frac{i-1}{n}$។ ¦ (Figure $1$) shows: as the function $f$ is not negative and increases on the interval $[0,\ 1]$, the left end point of each interval gives the height of the rectangle. We get $0+(i-1)\left(\frac{1}{n}\right)=\frac{i-1}{n}$.
+p តាម (រូបទី $1$) បង្ហាញថា ដោយអនុគមន៍ $f$ មិនអវិជ្ជមានកើនលើចន្លោះ $[0,\ 1]$ ចំណុចចុងខាងឆ្វេងនៃចន្លោះជាកម្ពស់ចតុកោណកែង។ គេបាន $0+(i-1)\left(\frac{1}{n}\right)=\frac{i-1}{n}$។ ¦ (Figure $1$) shows: as the function $f$ is not negative and increases on the interval $[0,\ 1]$, the left end point of each interval gives the height of the rectangle. We get $0+(i-1)\left(\frac{1}{n}\right)=\frac{i-1}{n}$.
 @f5
 l (រូបទី $1$) ¦ (Figure $1$)
 p គេបានផលបូកផ្ទៃក្រឡាចតុកោណកែងទាំងអស់៖ ¦ The sum of the areas of all the rectangles is:
-// book: S(n) here, Sn in the next line; and 2n^3 - 2n^2 + n instead of 2n^3 - 3n^2 + n
+// book: 2n^3 - 2n^2 + n instead of 2n^3 - 3n^2 + n
 L S_n=\sum\limits_{i=1}^{n}f\left(\frac{i-1}{n}\right)\left(\frac{1}{n}\right) ; =\sum\limits_{i=1}^{n}\left[\frac{i-1}{n}\right]^2\left(\frac{1}{n}\right) ; =\sum\limits_{i=1}^{n}\frac{1}{n^3}(i^2-2i+1) ; =\frac{1}{n^3}\left(\sum\limits_{i=1}^{n}i^2-2\sum\limits_{i=1}^{n}i+\sum\limits_{i=1}^{n}1\right) ; \small=\frac{1}{n^3}\left\{\frac{n(n+1)(2n+1)}{6}-2\left[\frac{n(n+1)}{2}\right]+n\right\} ; =\frac{1}{6n^3}(2n^3-3n^2+n) ; =\frac{1}{3}-\frac{1}{2n}+\frac{1}{6n^2}
 p ចតុកោណស្ថិតនៅក្នុងតំបន់ដែលខណ្ឌដោយក្រាប និងអ័ក្សអាប់ស៊ីស។ ¦ The rectangles lie inside the region bounded by the graph and the x-axis.
 p ដូចនេះគេសន្និដ្ឋានថាផ្ទៃក្រឡានៃតំបន់ធំជាងផ្ទៃក្រឡាចតុកោណកែងទាំងអស់គឺ $S\gt S_n=\frac{1}{3}-\frac{1}{2n}+\frac{1}{6n^2}$។ ¦ So the area of the region is larger than the area of all the rectangles: $S\gt S_n=\frac{1}{3}-\frac{1}{2n}+\frac{1}{6n^2}$.
@@ -8021,10 +8019,10 @@ L LIM S_n=LIM\left(\frac{1}{3}-\frac{1}{2n}+\frac{1}{6n^2}\right)=\frac{1}{3}
 p និង ¦ and
 L LIM S'_n=LIM\left(\frac{1}{3}+\frac{1}{2n}+\frac{1}{6n^2}\right)=\frac{1}{3}
 p ដោយ $S_n\le S\le S'_n$ នាំឱ្យ $S=\frac{1}{3}$។ ដូចនេះផ្ទៃក្រឡានៃតំបន់គឺ $S=\frac{1}{3}$។ ¦ As $S_n\le S\le S'_n$, we get $S=\frac{1}{3}$. So the area of the region is $S=\frac{1}{3}$.
-do - គណនាផ្ទៃក្រឡានៃតំបន់ដែលខណ្ឌដោយក្រាបនៃ $f(x)=x^3$ និងអ័ក្សអាប់ស៊ីសចន្លោះ $x=0$ និង $x=2$ (រូបទី $3$)។ ¦ Find the area of the region bounded by the graph of $f(x)=x^3$ and the x-axis between $x=0$ and $x=2$ (figure $3$).
-sum **• ប្រមាណវិធីលើលីមីតស្វ៊ីត** ¦ **• Operations on limits of sequences** || គេមានស្វ៊ីត $(a_n)$ និង $(b_n)$ ដែលមាន $LIM a_n=M$ និង $LIM b_n=N$។ គេបាន៖ ¦ Let $(a_n)$ and $(b_n)$ be sequences with $LIM a_n=M$ and $LIM b_n=N$. Then: || ក. $LIM ka_n=kM$ ដែល $k$ ជាចំនួនថេរ ¦ a. $LIM ka_n=kM$ where $k$ is a constant || ខ. $LIM(a_n+b_n)=M+N$ , $LIM(a_n-b_n)=M-N$ ¦ b. $LIM(a_n+b_n)=M+N$ , $LIM(a_n-b_n)=M-N$ || គ. $LIM(a_nb_n)=MN$ , បើ $N\ne0$ នោះ $LIM\frac{a_n}{b_n}=\frac{M}{N}$។ ¦ c. $LIM(a_nb_n)=MN$ , and if $N\ne0$ then $LIM\frac{a_n}{b_n}=\frac{M}{N}$. || **• លីមីតស្វ៊ីតធរណីមាត្រអនន្ត** ¦ **• The limit of an infinite geometric sequence** || ក. បើ $r\gt1$ នោះ $LIM r^n=+\infty$ ហើយ $r^n$ ជាស្វ៊ីតរីកទៅរក $+\infty$ ¦ a. If $r\gt1$ then $LIM r^n=+\infty$ and $r^n$ diverges to $+\infty$ || ខ. បើ $r=1$ នោះ $(r^n)$ ជាស្វ៊ីតថេរហើយ $LIM r^n=1$ ¦ b. If $r=1$ then $(r^n)$ is a constant sequence and $LIM r^n=1$ || គ. បើ $r=0$ នោះ $(r^n)$ ជាស្វ៊ីតថេរហើយ $LIM r^n=0$ ¦ c. If $r=0$ then $(r^n)$ is a constant sequence and $LIM r^n=0$ || បើ $0\lt|r|\lt1$ នោះ $LIM r^n=0$ ហើយ $(r^n)$ ជាស្វ៊ីតរួមទៅរក $0$ ¦ If $0\lt|r|\lt1$ then $LIM r^n=0$ and $(r^n)$ converges to $0$ || ឃ. បើ $r\le-1$ នោះស្វ៊ីត $(r^n)$ ជាស្វ៊ីតឆ្លាស់ ហើយកាលណា $n\to+\infty$ គេមិនអាចកំណត់លីមីតនៃ $(r^n)$ បានទេ។ ¦ d. If $r\le-1$ then $(r^n)$ is an alternating sequence, and when $n\to+\infty$ the limit of $(r^n)$ cannot be determined. || ស្វ៊ីតធរណីមាត្រអនន្តដែលរួម៖ ស្វ៊ីត $(r^n)$ រួម សមមូល $-1\lt r\le1$។ ¦ Convergent infinite geometric sequences: the sequence $(r^n)$ is convergent if and only if $-1\lt r\le1$. || **• ស៊េរីរួមនិងស៊េរីរីក** ¦ **• Convergent series and divergent series** || ក. បើស៊េរី $SUM a_n$ ជាស៊េរីរួមនោះ $LIM a_n=0$ ¦ a. If the series $SUM a_n$ is convergent, then $LIM a_n=0$ || ខ. បើស្វ៊ីត $(a_n)$ មិនរួមរក $0$ ទេ នោះ $SUM a_n$ ជាស៊េរីរីក។ ¦ b. If the sequence $(a_n)$ does not converge to $0$, then $SUM a_n$ is divergent. || **• ភាពរួមនិងរីក នៃស៊េរីធរណីមាត្រអនន្ត** ¦ **• Convergence and divergence of an infinite geometric series** || គ្រប់ស៊េរីធរណីមាត្រអនន្ត $a+ar+ar^2+ar^3+\dots+ar^{n-1}+\dots$ (ដែល $a\ne0$) ជាស៊េរីរួម ឬរីកទៅតាមករណីដូចខាងក្រោម៖ ¦ Every infinite geometric series $a+ar+ar^2+ar^3+\dots+ar^{n-1}+\dots$ (with $a\ne0$) is convergent or divergent in these cases: || ក. បើ $|r|\lt1$ នោះស៊េរីរួមទៅរក $\frac{a}{1-r}$ ¦ a. If $|r|\lt1$ the series converges to $\frac{a}{1-r}$ || ខ. បើ $|r|\ge1$ នោះស៊េរីរីក។ ¦ b. If $|r|\ge1$ the series is divergent.
+do - គណនាផ្ទៃក្រឡានៃតំបន់ដែលខណ្ឌដោយក្រាបនៃ $f(x)=x^3$ និងអ័ក្សអាប់ស៊ីសចន្លោះ $x=0$ និង $x=1$ (រូបទី $3$)។ ¦ Find the area of the region bounded by the graph of $f(x)=x^3$ and the x-axis between $x=0$ and $x=1$ (figure $3$).
+sum **• ប្រមាណវិធីលើលីមីតស្វ៊ីត** ¦ **• Operations on limits of sequences** || គេមានស្វ៊ីត $(a_n)_{n\in\mathbb{N}}$ និង $(b_n)_{n\in\mathbb{N}}$ ដែលមាន $LIM a_n=M$ និង $LIM b_n=N$។ គេបាន៖ ¦ Let $(a_n)_{n\in\mathbb{N}}$ and $(b_n)_{n\in\mathbb{N}}$ be sequences with $LIM a_n=M$ and $LIM b_n=N$. Then: || ក. $LIM ka_n=kM$ ដែល $k$ ជាចំនួនថេរ ¦ a. $LIM ka_n=kM$ where $k$ is a constant || ខ. $LIM(a_n+b_n)=M+N$ , $LIM(a_n-b_n)=M-N$ ¦ b. $LIM(a_n+b_n)=M+N$ , $LIM(a_n-b_n)=M-N$ || គ. $LIM(a_nb_n)=MN$ , បើ $N\ne0$ នោះ $LIM\frac{a_n}{b_n}=\frac{M}{N}$។ ¦ c. $LIM(a_nb_n)=MN$ , and if $N\ne0$ then $LIM\frac{a_n}{b_n}=\frac{M}{N}$. || **• លីមីតស្វ៊ីតធរណីមាត្រអនន្ត** ¦ **• The limit of an infinite geometric sequence** || ក. បើ $r\gt1$ នោះ $LIM r^n=+\infty$ ហើយ $r^n$ ជាស្វ៊ីតរីកខិតទៅរក $+\infty$ ¦ a. If $r\gt1$ then $LIM r^n=+\infty$ and $r^n$ diverges to $+\infty$ || ខ. បើ $r=1$ នោះ $(r^n)_{n\in\mathbb{N}}$ ជាស្វ៊ីតថេរហើយ $LIM r^n=1$ ¦ b. If $r=1$ then $(r^n)_{n\in\mathbb{N}}$ is a constant sequence and $LIM r^n=1$ || គ. បើ $r=0$ នោះ $(r^n)_{n\in\mathbb{N}}$ ជាស្វ៊ីតថេរហើយ $LIM r^n=0$ ¦ c. If $r=0$ then $(r^n)_{n\in\mathbb{N}}$ is a constant sequence and $LIM r^n=0$ || បើ $0\lt|r|\lt1$ នោះ $LIM r^n=0$ ហើយ $(r^n)$ ជាស្វ៊ីតរួមខិតទៅរក $0$ ¦ If $0\lt|r|\lt1$ then $LIM r^n=0$ and $(r^n)$ converges to $0$ || ឃ. បើ $r\le-1$ នោះស្វ៊ីត $(r^n)_{n\in\mathbb{N}}$ ជាស្វ៊ីតឆ្លាស់ ហើយកាលណា $n\to+\infty$ គេមិនអាចកំណត់លីមីតនៃ $(r^n)_{n\in\mathbb{N}}$ បានទេ។ ¦ d. If $r\le-1$ then $(r^n)_{n\in\mathbb{N}}$ is an alternating sequence, and when $n\to+\infty$ the limit of $(r^n)_{n\in\mathbb{N}}$ cannot be determined. || ស្វ៊ីតធរណីមាត្រអនន្តដែលរួម៖ ស្វ៊ីត $(r^n)$ រួម សមមូល $-1\lt r\le1$។ ¦ Convergent infinite geometric sequences: the sequence $(r^n)$ is convergent if and only if $-1\lt r\le1$. || **• ស៊េរីរួមនិងស៊េរីរីក** ¦ **• Convergent series and divergent series** || ក. បើស៊េរី $SUM a_n$ ជាស៊េរីរួមនោះ $LIM a_n=0$ ¦ a. If the series $SUM a_n$ is convergent, then $LIM a_n=0$ || ខ. បើស្វ៊ីត $(a_n)$ មិនរួមរក $0$ ទេ នោះ $SUM a_n$ ជាស៊េរីរីក។ ¦ b. If the sequence $(a_n)$ does not converge to $0$, then $SUM a_n$ is divergent. || **• ភាពរួមនិងរីក នៃស៊េរីធរណីមាត្រអនន្ត** ¦ **• Convergence and divergence of an infinite geometric series** || គ្រប់ស៊េរីធរណីមាត្រអនន្ត $a+ar+ar^2+ar^3+\dots+ar^{n-1}+\dots$ (ដែល $a\ne0$) ជាស៊េរីរួម ឬរីកទៅតាមករណីដូចខាងក្រោម៖ ¦ Every infinite geometric series $a+ar+ar^2+ar^3+\dots+ar^{n-1}+\dots$ (with $a\ne0$) is convergent or divergent in these cases: || ក. បើ $|r|\lt1$ នោះស៊េរីរួមខិតទៅរក $\frac{a}{1-r}$ ¦ a. If $|r|\lt1$ the series converges to $\frac{a}{1-r}$ || ខ. បើ $|r|\ge1$ នោះស៊េរីរីក។ ¦ b. If $|r|\ge1$ the series is divergent.
 q
-* តើស្វ៊ីត $(U_n)$ ដែលមានតួទូទៅដូចខាងក្រោមជាស្វ៊ីតរួម ឬរីក? ¦ Is the sequence $(U_n)$ with the following general term convergent or divergent?
+* តើស្វ៊ីត $(U_n)_{n\in\mathbb{N}}$ ដែលមានតួទូទៅដូចខាងក្រោមជាស្វ៊ីតរួម ឬរីក? ¦ Is the sequence $(U_n)_{n\in\mathbb{N}}$ with the following general term convergent or divergent?
 - $U_n=3n^2+5n+1$
 - $U_n=\frac{n^2+n}{2n^2+5}$
 - $U_n=\frac{\sin2n}{5^n}$
@@ -8047,13 +8045,13 @@ q
 l $U_n=\frac{n^3}{2^n}$ , $V_n=\frac{2^n}{n!}$ ដែល $n!=n(n-1)\times\dots\times1$ ¦ $U_n=\frac{n^3}{2^n}$ , $V_n=\frac{2^n}{n!}$ where $n!=n(n-1)\times\dots\times1$
 - គណនា $LIM\frac{U_{n+1}}{U_n}$ និង $LIM\frac{V_{n+1}}{V_n}$ ¦ Find $LIM\frac{U_{n+1}}{U_n}$ and $LIM\frac{V_{n+1}}{V_n}$
 - គណនា $LIM\frac{2^n+n^3}{n!+n^3}$។ ¦ Find $LIM\frac{2^n+n^3}{n!+n^3}$.
-* គណនាលីមីតនៃស្វ៊ីត $(a_n)$ ដែលស្គាល់តួដូចខាងក្រោម៖ ¦ Find the limit of the sequence $(a_n)$ given by:
+* គណនាលីមីតនៃស្វ៊ីត $(a_n)_{n\in\mathbb{N}}$ ដែលស្គាល់តួដូចខាងក្រោម៖ ¦ Find the limit of the sequence $(a_n)_{n\in\mathbb{N}}$ given by:
 - $a_1=2$ , $a_{n+1}=\frac{1}{2}a_n+3$
 - $a_1=3$ , $a_{n+1}=2a_n-5$
 - $a_1=1$ , $a_{n+1}=\frac{1}{3}a_n+\frac{4}{3}$
 * ពិនិត្យស៊េរីខាងក្រោមនេះ តើជាស៊េរីរួម ឬរីក? ¦ Look at the series below. Are they convergent or divergent?
-- $\sum\limits_{n=0}^{\infty}3\cdot\left(\frac{3}{2}\right)^n$
-- $\sum\limits_{n=0}^{\infty}1000(1.055)^n$
+- $\sum\limits_{n=0}^{+\infty}3\cdot\left(\frac{3}{2}\right)^n$
+- $\sum\limits_{n=0}^{+\infty}1000(1.055)^n$
 - $SUM\frac{n+\sqrt{n}}{2n^3-1}$
 - $SUM\frac{2^n+1}{2^{n+1}}$
 - $2+\frac{3}{2}+\frac{9}{8}+\frac{27}{32}+\frac{81}{128}+\dots$
@@ -8062,7 +8060,7 @@ l $U_n=\frac{n^3}{2^n}$ , $V_n=\frac{2^n}{n!}$ ដែល $n!=n(n-1)\times\dots\t
 - $1+0.1+0.01+0.001+\dots$
 - $SUM\frac{2}{4n^2-1}$
 - $SUM\frac{1}{(2n-1)(2n+1)}$
-- $\sum\limits_{n=0}^{\infty}2\left(\cos\frac{\pi}{3}\right)^n$
+- $\sum\limits_{n=0}^{+\infty}2\left(\cos\frac{\pi}{3}\right)^n$
 - $SUM\frac{5(-1)^n}{4^n}$
 - $\frac{2}{3}+\left(\frac{2}{3}\right)^2+\left(\frac{2}{3}\right)^3+\dots$
 * គណនាផ្ទៃក្រឡានៃតំបន់ដែលខណ្ឌដោយចតុកោណទាំងប្រាំ (ដូចរូបទី $1$ និងរូបទី $2$) ខាងក្រោមរួចប៉ាន់ស្មានផ្ទៃក្រឡានៃផ្នែកប្លង់ដែលខណ្ឌដោយក្រាបតាង $f(x)=-x^2+5$ អ័ក្សអាប់ស៊ីសហើយត្រូវគ្នានឹងចន្លោះ $[0,\ 2]$។ ¦ Find the area of the region made by the five rectangles below (as in figure $1$ and figure $2$), then estimate the area of the part of the plane bounded by the graph of $f(x)=-x^2+5$ and the x-axis for the interval $[0,\ 2]$.
@@ -8080,8 +8078,8 @@ l (រូបទី $2$) ¦ (Figure $2$)
 * គណនា ¦ Calculate
 L LIM[(q-1)+q^2(q^2-q)+q^4(q^3-q^2) ; \ +\dots+q^{2(n-1)}(q^n-q^{n-1})]
 l ដែល $q=2^{\frac{1}{2}}$។ ¦ where $q=2^{\frac{1}{2}}$.
-* គេឱ្យស្វ៊ីត $(a_n)$ កំណត់ដោយ $a_n=\frac{1}{2+q^n}$ ដែល $q\ne-1$។ សិក្សាលីមីតនៃស្វ៊ីត $(a_n)$ កាលណា $n\to+\infty$។ ¦ The sequence $(a_n)$ is given by $a_n=\frac{1}{2+q^n}$ with $q\ne-1$. Study the limit of the sequence $(a_n)$ when $n\to+\infty$.
-* ចំពោះគ្រប់ $n\in\mathbb{N}$ គេមាន ¦ For every $n\in\mathbb{N}$ we have
+* គេឱ្យស្វ៊ីត $(a_n)_{n\in\mathbb{N}}$ កំណត់ដោយ $a_n=\frac{1}{2+q^n}$ ដែល $q\ne-1$។ សិក្សាលីមីតនៃស្វ៊ីត $(a_n)_{n\in\mathbb{N}}$ កាលណា $n\to+\infty$។ ¦ The sequence $(a_n)_{n\in\mathbb{N}}$ is given by $a_n=\frac{1}{2+q^n}$ with $q\ne-1$. Study the limit of the sequence $(a_n)_{n\in\mathbb{N}}$ when $n\to+\infty$.
+* ចំពោះគ្រប់ចំនួនគត់វិជ្ជមាន $n$ គេមាន ¦ For every positive integer $n$ we have
 L S_n=\frac{2}{1\times3}+\frac{2}{3\times5}+\dots+\frac{2}{(2n+1)\cdot(2n+3)} ; =\sum\limits_{p=0}^{n}\frac{2}{(2p+1)(2p+3)}
 - គណនា $S_n$ ជាអនុគមន៍នៃ $n$ ដោយប្រើ $\frac{2}{(2p+1)(2p+3)}$ ជាទម្រង់ $\frac{a}{(2p+1)}+\frac{b}{(2p+3)}$។ ¦ Find $S_n$ as a function of $n$ by writing $\frac{2}{(2p+1)(2p+3)}$ in the form $\frac{a}{(2p+1)}+\frac{b}{(2p+3)}$.
 - គណនា $LIM S_n$។ ¦ Find $LIM S_n$.
@@ -8102,7 +8100,7 @@ p បង្ហាញថាស៊េរីអនន្តនេះរួមចំ
 ;
 /* ---------- Answers to grade 12, lesson 1.1, book 12a pages 2-18 ---------- */
 {
-const big=t=>{let o='',d=0;for(let i=0;i<t.length;i++){if(!d&&t.startsWith('\\frac',i)){o+='\\dfrac';i+=4;continue}if(t[i]=='{')d++;if(t[i]=='}')d--;o+=t[i]}return o},M=s=>MA({raw:[big(s.raw[0]).replace(/LIM/g,'\\lim\\limits_{n\\to+\\infty}').replace(/SUM/g,'\\sum\\limits_{n=1}^{\\infty}')]});
+const big=t=>{let o='',d=0;for(let i=0;i<t.length;i++){if(!d&&t.startsWith('\\frac',i)){o+='\\dfrac';i+=4;continue}if(t[i]=='{')d++;if(t[i]=='}')d--;o+=t[i]}return o},M=s=>MA({raw:[big(s.raw[0]).replace(/LIM/g,'\\lim\\limits_{n\\to+\\infty}').replace(/SUM/g,'\\sum\\limits_{n=1}^{+\\infty}')]});
 answers('g12-sequence-limit',M`
 do
 *
@@ -8113,19 +8111,19 @@ L a_n=\frac{2n-1}{2n}
 *
 k1 តួទូទៅ $a_n=\frac{1}{2^n}$ ¦ The general term is $a_n=\frac{1}{2^n}$
 l កាលណា $n\to+\infty$ គេបាន $2^n\to+\infty$ នោះ $LIM\frac{1}{2^n}=0$ ¦ When $n\to+\infty$ we have $2^n\to+\infty$, so $LIM\frac{1}{2^n}=0$
-l ដូចនេះ ស្វ៊ីតនេះរួមទៅរក $0$។ ¦ So this sequence converges to $0$.
+l ដូចនេះ ស្វ៊ីតនេះរួមខិតទៅរក $0$។ ¦ So this sequence converges to $0$.
 k2 តួទូទៅ $a_n=\frac{2n-1}{2n}=1-\frac{1}{2n}$ ¦ The general term is $a_n=\frac{2n-1}{2n}=1-\frac{1}{2n}$
 L LIM\left(1-\frac{1}{2n}\right)=1-0=1
-l ដូចនេះ ស្វ៊ីតនេះរួមទៅរក $1$។ ¦ So this sequence converges to $1$.
+l ដូចនេះ ស្វ៊ីតនេះរួមខិតទៅរក $1$។ ¦ So this sequence converges to $1$.
 p ក្នុងសៀវភៅ តួទី $3$ បោះពុម្ពជា $\frac{5}{5}$។ ¦ In the book term $3$ is printed $\frac{5}{5}$.
 *
 k1 
 L a_n=n^2-3n^3=n^3\left(\frac{1}{n}-3\right)
 l ដោយ $n^3\to+\infty$ និង $\frac{1}{n}-3\to-3$ នោះ $LIM a_n=-\infty$ ¦ As $n^3\to+\infty$ and $\frac{1}{n}-3\to-3$, we have $LIM a_n=-\infty$
-l ដូចនេះ $(a_n)$ ជាស្វ៊ីតរីកទៅរក $-\infty$។ ¦ So $(a_n)$ diverges to $-\infty$.
+l ដូចនេះ $(a_n)_{n\in\mathbb{N}}$ ជាស្វ៊ីតរីកខិតទៅរក $-\infty$។ ¦ So $(a_n)_{n\in\mathbb{N}}$ diverges to $-\infty$.
 k2 
 L U_n=\frac{(n-1)(n+1)}{n+1}=n-1 ; LIM U_n=LIM(n-1)=+\infty
-l ដូចនេះ $(U_n)$ ជាស្វ៊ីតរីកទៅរក $+\infty$។ ¦ So $(U_n)$ diverges to $+\infty$.
+l ដូចនេះ $(U_n)_{n\in\mathbb{N}}$ ជាស្វ៊ីតរីកខិតទៅរក $+\infty$។ ¦ So $(U_n)_{n\in\mathbb{N}}$ diverges to $+\infty$.
 *
 k1 
 L LIM\frac{2n}{n^2+1}=LIM\frac{\frac{2}{n}}{1+\frac{1}{n^2}} ; =\frac{0}{1}=0
@@ -8155,7 +8153,7 @@ l នេះជាស៊េរីដូចក្នុង **ក** ដូចនេ
 *
 k1 $a=2$ , $r=\frac{6}{2}=\frac{18}{6}=\frac{54}{18}=3$ ¦ $a=2$ , $r=\frac{6}{2}=\frac{18}{6}=\frac{54}{18}=3$
 l ដោយ $|r|=3\gt1$ នោះស៊េរីនេះជាស៊េរីរីក។ ¦ As $|r|=3\gt1$, this series is divergent.
-l ក្នុងសៀវភៅ តួទី $4$ បោះពុម្ពជា $15$។ ¦ In the book term $4$ is printed $15$.
+l ក្នុងសៀវភៅ មានបោះពុម្ពលើស $15$ នៅចន្លោះ $18$ និង $54$។ ¦ In the book an extra $15$ is printed between $18$ and $54$.
 k2 
 L a=\sqrt{2}+1 ; r=\frac{\sqrt{2}-1}{\sqrt{2}+1}=(\sqrt{2}-1)^2=3-2\sqrt{2}
 l ផ្ទៀងផ្ទាត់៖ $(\sqrt{2}-1)(3-2\sqrt{2})=5\sqrt{2}-7$ ¦ Check: $(\sqrt{2}-1)(3-2\sqrt{2})=5\sqrt{2}-7$
@@ -8178,33 +8176,33 @@ L 0.\overline{42}=\frac{0.42}{1-0.01}=\frac{42}{99} ; 0.\overline{23}=\frac{0.23
 k4 
 L 0.\overline{4}=\frac{0.4}{1-0.1}=\frac{4}{9}=\frac{44}{99} ; 0.\overline{4}+0.\overline{23}=\frac{44+23}{99}=\frac{67}{99}
 *
-p ចែកចន្លោះ $[0,\ 2]$ ជា $n$ ចន្លោះស្មើៗគ្នា៖ $\Delta x=\frac{2-0}{n}=\frac{2}{n}$។ $f(x)=x^3$ កើនលើចន្លោះនេះ។ ¦ Divide $[0,\ 2]$ into $n$ equal intervals: $\Delta x=\frac{2-0}{n}=\frac{2}{n}$. The function $f(x)=x^3$ increases on this interval.
-p យកចំណុចចុងខាងឆ្វេង $\frac{2(i-1)}{n}$៖ ¦ With the left end points $\frac{2(i-1)}{n}$:
-L S_n=\sum\limits_{i=1}^{n}\left[\frac{2(i-1)}{n}\right]^3\left(\frac{2}{n}\right)=\frac{16}{n^4}\sum\limits_{i=1}^{n}(i-1)^3 ; =\frac{16}{n^4}\cdot\frac{n^2(n-1)^2}{4}=4\left(1-\frac{1}{n}\right)^2
-p យកចំណុចចុងខាងស្តាំ $\frac{2i}{n}$៖ ¦ With the right end points $\frac{2i}{n}$:
-L S'_n=\sum\limits_{i=1}^{n}\left(\frac{2i}{n}\right)^3\left(\frac{2}{n}\right)=\frac{16}{n^4}\sum\limits_{i=1}^{n}i^3 ; =\frac{16}{n^4}\cdot\frac{n^2(n+1)^2}{4}=4\left(1+\frac{1}{n}\right)^2
-l $S_n\le S\le S'_n$ និង $LIM S_n=LIM S'_n=4$ ¦ $S_n\le S\le S'_n$ and $LIM S_n=LIM S'_n=4$
-p ដូចនេះ ផ្ទៃក្រឡាគឺ $S=4$។ ¦ So the area is $S=4$.
+p ចែកចន្លោះ $[0,\ 1]$ ជា $n$ ចន្លោះស្មើៗគ្នា៖ $\Delta x=\frac{1-0}{n}=\frac{1}{n}$។ $f(x)=x^3$ កើនលើចន្លោះនេះ។ ¦ Divide $[0,\ 1]$ into $n$ equal intervals: $\Delta x=\frac{1-0}{n}=\frac{1}{n}$. The function $f(x)=x^3$ increases on this interval.
+p យកចំណុចចុងខាងឆ្វេង $\frac{i-1}{n}$៖ ¦ With the left end points $\frac{i-1}{n}$:
+L S_n=\sum\limits_{i=1}^{n}\left(\frac{i-1}{n}\right)^3\left(\frac{1}{n}\right)=\frac{1}{n^4}\sum\limits_{i=1}^{n}(i-1)^3 ; =\frac{1}{n^4}\cdot\frac{n^2(n-1)^2}{4}=\frac{1}{4}\left(1-\frac{1}{n}\right)^2
+p យកចំណុចចុងខាងស្តាំ $\frac{i}{n}$៖ ¦ With the right end points $\frac{i}{n}$:
+L S'_n=\sum\limits_{i=1}^{n}\left(\frac{i}{n}\right)^3\left(\frac{1}{n}\right)=\frac{1}{n^4}\sum\limits_{i=1}^{n}i^3 ; =\frac{1}{n^4}\cdot\frac{n^2(n+1)^2}{4}=\frac{1}{4}\left(1+\frac{1}{n}\right)^2
+l $S_n\le S\le S'_n$ និង $LIM S_n=LIM S'_n=\frac{1}{4}$ ¦ $S_n\le S\le S'_n$ and $LIM S_n=LIM S'_n=\frac{1}{4}$
+p ដូចនេះ ផ្ទៃក្រឡាគឺ $S=\frac{1}{4}$។ ¦ So the area is $S=\frac{1}{4}$.
 q
 *
 k1 
 L U_n=n^2\left(3+\frac{5}{n}+\frac{1}{n^2}\right)
-l $LIM U_n=+\infty$ ដូចនេះ $(U_n)$ រីក។ ¦ $LIM U_n=+\infty$, so $(U_n)$ is divergent.
+l $LIM U_n=+\infty$ ដូចនេះ $(U_n)_{n\in\mathbb{N}}$ រីក។ ¦ $LIM U_n=+\infty$, so $(U_n)_{n\in\mathbb{N}}$ is divergent.
 k2 
 L LIM\frac{n^2+n}{2n^2+5}=LIM\frac{1+\frac{1}{n}}{2+\frac{5}{n^2}}=\frac{1}{2}
-l ដូចនេះ $(U_n)$ រួមទៅរក $\frac{1}{2}$។ ¦ So $(U_n)$ converges to $\frac{1}{2}$.
+l ដូចនេះ $(U_n)_{n\in\mathbb{N}}$ រួមខិតទៅរក $\frac{1}{2}$។ ¦ So $(U_n)_{n\in\mathbb{N}}$ converges to $\frac{1}{2}$.
 k3 
 L -\frac{1}{5^n}\le\frac{\sin2n}{5^n}\le\frac{1}{5^n}
-l ដោយ $LIM\frac{1}{5^n}=0$ ដូចនេះ $(U_n)$ រួមទៅរក $0$។ ¦ As $LIM\frac{1}{5^n}=0$, $(U_n)$ converges to $0$.
+l ដោយ $LIM\frac{1}{5^n}=0$ ដូចនេះ $(U_n)_{n\in\mathbb{N}}$ រួមខិតទៅរក $0$។ ¦ As $LIM\frac{1}{5^n}=0$, $(U_n)_{n\in\mathbb{N}}$ converges to $0$.
 k4 
 L LIM\frac{2n}{n+3}=LIM\frac{2}{1+\frac{3}{n}}=2 ; LIM\frac{3n^3}{n^2+5}=LIM\frac{3n}{1+\frac{5}{n^2}}=+\infty
-l $LIM U_n=+\infty$ ដូចនេះ $(U_n)$ រីក។ ¦ $LIM U_n=+\infty$, so $(U_n)$ is divergent.
+l $LIM U_n=+\infty$ ដូចនេះ $(U_n)_{n\in\mathbb{N}}$ រីក។ ¦ $LIM U_n=+\infty$, so $(U_n)_{n\in\mathbb{N}}$ is divergent.
 k5 
 L -\frac{n}{n^2+1}\le\frac{n\sin n}{n^2+1}\le\frac{n}{n^2+1} ; LIM\frac{n}{n^2+1}=LIM\frac{\frac{1}{n}}{1+\frac{1}{n^2}}=0
-l ដូចនេះ $(U_n)$ រួមទៅរក $0$។ ¦ So $(U_n)$ converges to $0$.
+l ដូចនេះ $(U_n)_{n\in\mathbb{N}}$ រួមខិតទៅរក $0$។ ¦ So $(U_n)_{n\in\mathbb{N}}$ converges to $0$.
 k6 
 L LIM\left(2-\frac{3}{n}+\frac{4}{\sqrt{n}}\right)=2-0+0=2
-l ដូចនេះ $(U_n)$ រួមទៅរក $2$។ ¦ So $(U_n)$ converges to $2$.
+l ដូចនេះ $(U_n)_{n\in\mathbb{N}}$ រួមខិតទៅរក $2$។ ¦ So $(U_n)_{n\in\mathbb{N}}$ converges to $2$.
 *
 k1 
 L LIM\frac{1+\frac{3}{n}-\frac{1}{n^2}}{8-\frac{1}{n}+\frac{1}{n^2}}=\frac{1}{8}
@@ -8251,7 +8249,7 @@ k3 ចំពោះ $n\ge2$៖ $n+\sqrt{n}\le2n$ និង $2n^3-1\ge n^3$ ¦ For
 L \frac{n+\sqrt{n}}{2n^3-1}\le\frac{2n}{n^3}=\frac{2}{n^2} ; \le\frac{2}{n(n-1)}=2\left(\frac{1}{n-1}-\frac{1}{n}\right)
 l តួទី $1$ ស្មើនឹង $2$ នោះ ¦ Term $1$ is equal to $2$, so
 L S_n\le2+2\left(1-\frac{1}{n}\right)\lt4
-l គ្រប់តួវិជ្ជមាន នោះ $(S_n)$ កើន ហើយមិនលើសពី $4$ ដូចនេះ ស៊េរីរួម។ ¦ All terms are positive, so $(S_n)$ increases and stays under $4$: the series is convergent.
+l គ្រប់តួវិជ្ជមាន នោះ $(S_n)_{n\in\mathbb{N}}$ កើន ហើយមិនលើសពី $4$ ដូចនេះ ស៊េរីរួម។ ¦ All terms are positive, so $(S_n)_{n\in\mathbb{N}}$ increases and stays under $4$: the series is convergent.
 k4 
 L LIM\frac{2^n+1}{2^{n+1}}=LIM\left(\frac{1}{2}+\frac{1}{2^{n+1}}\right) ; =\frac{1}{2}\ne0
 l ដូចនេះ ស៊េរីរីក។ ¦ So the series is divergent.
@@ -8317,7 +8315,7 @@ L S_n=\left(1-\frac{1}{3}\right)+\left(\frac{1}{3}-\frac{1}{5}\right)+\dots ; \ 
 k2 
 L LIM S_n=LIM\left(1-\frac{1}{2n+3}\right)=1
 *
-l – បើ $r=0$ គ្រប់តួស្មើនឹង $0$ នោះស៊េរីរួមទៅរក $0$។ ¦ – If $r=0$ every term is $0$, so the series converges to $0$.
+l – បើ $r=0$ គ្រប់តួស្មើនឹង $0$ នោះស៊េរីរួមខិតទៅរក $0$។ ¦ – If $r=0$ every term is $0$, so the series converges to $0$.
 l – បើ $r\ne0$ នេះជាស៊េរីធរណីមាត្រ ដែលមានតួទីមួយ $r^2$ និងផលធៀបរួម $\frac{1}{r^2+1}$។ ¦ – If $r\ne0$ it is a geometric series with the first term $r^2$ and the common ratio $\frac{1}{r^2+1}$.
 l ដោយ $r^2+1\gt1$ នោះ $0\lt\frac{1}{r^2+1}\lt1$ ដូចនេះ ស៊េរីរួម។ ផលបូកគឺ ¦ As $r^2+1\gt1$, we have $0\lt\frac{1}{r^2+1}\lt1$, so the series is convergent. Its sum is
 L S=\dfrac{r^2}{1-\frac{1}{r^2+1}}=\dfrac{r^2(r^2+1)}{r^2}=r^2+1
@@ -8404,7 +8402,7 @@ l គេមាន $f(x)=\sqrt{1+x}$ គេបាន $f'(x)=\frac{1}{2\sqrt{1+x}}
 l ដោយ $f'(0)=\frac{1}{2}$ , $f'\left(\frac{1}{2}\right)=\frac{1}{\sqrt{6}}$ ¦ with $f'(0)=\frac{1}{2}$ , $f'\left(\frac{1}{2}\right)=\frac{1}{\sqrt{6}}$
 p ដូចនេះ ចំពោះគ្រប់ $x\in\left[0,\ \frac{1}{2}\right]$ គេបាន $\frac{1}{\sqrt{6}}\le f'(x)\le\frac{1}{2}$។ ¦ So for every $x\in\left[0,\ \frac{1}{2}\right]$ we have $\frac{1}{\sqrt{6}}\le f'(x)\le\frac{1}{2}$.
 k2 គេមាន $x\in\left[0,\ \frac{1}{2}\right]$ , $\frac{1}{\sqrt{6}}\le f'(x)\le\frac{1}{2}$ ¦ We have $x\in\left[0,\ \frac{1}{2}\right]$ , $\frac{1}{\sqrt{6}}\le f'(x)\le\frac{1}{2}$
-p អនុវត្តន៍វិសមភាពកំណើនមានកំណត់ គេបាន ¦ By the inequality of bounded increments
+p អនុវត្តវិសមភាពកំណើនមានកំណត់ គេបាន ¦ By the inequality of bounded increments
 L \frac{1}{\sqrt{6}}(x-0)\le f(x)-f(0)\le\frac{1}{2}(x-0)
 p ដោយ $f(0)=1$ ដូចនេះ $1+\frac{1}{\sqrt{6}}x\le f(x)\le1+\frac{1}{2}x$។ ¦ As $f(0)=1$, we get $1+\frac{1}{\sqrt{6}}x\le f(x)\le1+\frac{1}{2}x$.
 do - គេឱ្យអនុគមន៍ $f$ កំណត់លើ $\mathbb{R}$ ដែល $f(x)=\sin x$។ ¦ The function $f$ is defined on $\mathbb{R}$ by $f(x)=\sin x$.
@@ -8476,7 +8474,7 @@ p ផ្នែកនេះគេនឹងសិក្សាតម្លៃប្
 l $C(x)$ ហៅថាអនុគមន៍នៃប្រាក់ចំណាយសរុបក្នុងការផលិតសម្ភារៈ $x$ គ្រឿង ¦ $C(x)$ is called the total cost function for making $x$ items
 l $R(x)$ ហៅថាអនុគមន៍នៃប្រាក់ចំណូលសរុបដែលបានពីការលក់សម្ភារៈ $x$ គ្រឿង ¦ $R(x)$ is called the total revenue function from selling $x$ items
 l $P(x)=R(x)-C(x)$ ហៅថាអនុគមន៍នៃប្រាក់ចំណេញដែលបានពីការលក់សម្ភារៈ $x$ គ្រឿង។ ¦ $P(x)=R(x)-C(x)$ is called the profit function from selling $x$ items.
-p តម្លៃនៃអនុគមន៍ទាំងបីខាងលើអាស្រ័យនឹងតម្លៃ $x$ និងតម្លៃបម្រែបម្រួល $\Delta x$ នៃ $x$។ បន្ទាប់មកគេនឹងតាមដានពីការគណនាតម្លៃប្រហែលដោយប្រើការវិភាគលើគំលាតតម្លៃនិងដេរីវេនៃអនុគមន៍ទាំងបីខាងលើ៖ ¦ The values of these three functions depend on the value of $x$ and on the change $\Delta x$ of $x$. Next we look at how to find approximate values by comparing the differences of the values with the derivatives of the three functions:
+p តម្លៃនៃអនុគមន៍ទាំងបីខាងលើអាស្រ័យនឹងតម្លៃ $x$ និងតម្លៃបម្រែបម្រួល $\Delta x$ នៃ $x$។ បន្ទាប់មកគេនឹងតាមដានពីការគណនាតម្លៃប្រហែលដោយប្រើការវិភាគលើគម្លាតតម្លៃនិងដេរីវេនៃអនុគមន៍ទាំងបីខាងលើ៖ ¦ The values of these three functions depend on the value of $x$ and on the change $\Delta x$ of $x$. Next we look at how to find approximate values by comparing the differences of the values with the derivatives of the three functions:
 l $C'(x)$ ហៅថាអនុគមន៍នៃប្រាក់ចំណាយបន្ថែម ¦ $C'(x)$ is called the marginal cost function
 l $R'(x)$ ហៅថាអនុគមន៍នៃប្រាក់ចំណូលបន្ថែម ¦ $R'(x)$ is called the marginal revenue function
 l $P'(x)$ ហៅថាអនុគមន៍នៃប្រាក់ចំណេញបន្ថែម។ ¦ $P'(x)$ is called the marginal profit function.
@@ -8491,7 +8489,6 @@ l គេមាន $C(x)=350+8x-0.2x^2$ គិតជាពាន់រៀល ¦ W
 l គេបាន $C'(x)=8-0.4x$ ¦ We get $C'(x)=8-0.4x$
 l $C'(10)=8-0.4\times10=4$ ពាន់រៀល ¦ $C'(10)=8-0.4\times10=4$ thousand riels
 p គេសង្កេតឃើញថា $C'(10)=4$ មានតម្លៃប្រហែលនឹងប្រាក់ចំណាយក្នុងការផលិតសម្ភារៈគ្រឿងទី $11$ គឺ $C(11)-C(10)=3.8$។ ¦ We see that $C'(10)=4$ is approximately the cost of making item number $11$, which is $C(11)-C(10)=3.8$.
-// book: = instead of ≈
 p គេសរសេរ $C'(10)\approx(C(11)-C(10))$។ ¦ We write $C'(10)\approx(C(11)-C(10))$.
 p គេថា $C'(10)$ ជាប្រាក់ចំណាយបន្ថែមសម្រាប់ការផលិតសម្ភារៈគ្រឿងទី $11$ ¦ We say that $C'(10)$ is the marginal cost of making item number $11$
 box $C'(x)$ ជាប្រាក់ចំណាយបន្ថែមដែលមានតម្លៃប្រហែលនឹងប្រាក់ចំណាយក្នុងការផលិតសម្ភារៈឯកតាទី $x+1$។ មានន័យថាប្រាក់ចំណាយបន្ថែមជាអត្រាបម្រែបម្រួលប្រាក់ចំណាយសរុបកាលណាកត្តាផលិតកម្មប្រែប្រួលមួយឯកតា។ ¦ $C'(x)$ is the marginal cost, which is approximately the cost of making unit number $x+1$. This means that the marginal cost is the rate of change of the total cost when the production changes by one unit. || គេសរសេរ $C'(x)\approx C(x+1)-C(x)$។ ¦ We write $C'(x)\approx C(x+1)-C(x)$.
@@ -8599,7 +8596,7 @@ k3
 l គេបាន $P(300)=-0.003\times300^2+2.28\times300-260=154$ ពាន់រៀល ¦ We get $P(300)=-0.003\times300^2+2.28\times300-260=154$ thousand riels
 l $P(375)=-0.003\times375^2+2.28\times375-260=173.125$ ពាន់រៀល។ ¦ $P(375)=-0.003\times375^2+2.28\times375-260=173.125$ thousand riels.
 h3 ខ ប្រាក់ចំណេញបន្ថែម ¦ Marginal profit
-ex - ក្រុមហ៊ុនលក់សម្ភារៈអេឡិចត្រូនិចមួយ បានទទួលប្រាក់ចំណេញពីការលក់សម្ភារៈ $x$ គ្រឿងដែលឱ្យតាមអនុគមន៍ $P(x)=-0.2x^2+24x-180$ ពាន់រៀល ¦ A company that sells electronic goods gets from selling $x$ items the profit $P(x)=-0.2x^2+24x-180$ thousand riels
+ex - ក្រុមហ៊ុនលក់សម្ភារៈអេឡិចត្រូនិចមួយ បានទទួលប្រាក់ចំណេញពីការលក់សម្ភារៈ $x$ គ្រឿងដែលតាងឱ្យតាមអនុគមន៍ $P(x)=-0.2x^2+24x-180$ ពាន់រៀល ¦ A company that sells electronic goods gets from selling $x$ items the profit $P(x)=-0.2x^2+24x-180$ thousand riels
 l គេបាន $P(40)=-0.2\times40^2+24\times40-180=460$ ពាន់រៀលជាប្រាក់ចំណេញដែលបានពីការលក់សម្ភារៈ $40$ គ្រឿង ¦ We get $P(40)=-0.2\times40^2+24\times40-180=460$ thousand riels, the profit from selling $40$ items
 l $P(41)=-0.2\times41^2+24\times41-180=467.8$ ពាន់រៀល ជាប្រាក់ចំណេញដែលបានពីការលក់សម្ភារៈ $41$ គ្រឿង ¦ $P(41)=-0.2\times41^2+24\times41-180=467.8$ thousand riels, the profit from selling $41$ items
 l $P(41)-P(40)=467.8-460=7.8$ ពាន់រៀល ជាប្រាក់ចំណេញដែលបានពីការលក់សម្ភារៈ $1$ គ្រឿងគឺ គ្រឿងទី $41$។ ¦ $P(41)-P(40)=467.8-460=7.8$ thousand riels, the profit from selling $1$ item, item number $41$.
@@ -8716,7 +8713,7 @@ q
 - កំណត់អនុគមន៍ប្រាក់ចំណាយមធ្យម $\overline{C}(x)$ ¦ Find the average cost function $\overline{C}(x)$
 - គណនាប្រាក់ចំណាយមធ្យមបន្ថែម កាលណា $x=30$ , $x=50$ និង $x=70$។ ¦ Find the marginal average cost when $x=30$ , $x=50$ and $x=70$.
 * សហគ្រាសផលិតសម្ភារៈអេឡិចត្រូនិចមួយ បានចំណាយសរុបក្នុងការផលិតសម្ភារៈ $x$ គ្រឿង ដែលឱ្យតាមអនុគមន៍ $C(x)=1080+42x+0.3x^2$ ពាន់រៀល។ កំណត់បរិមាណសម្ភារៈដែលសហគ្រាសត្រូវផលិតដើម្បីឱ្យប្រាក់ចំណាយមធ្យមមានកំរិតអប្បបរមាបើ $0\le x\le90$។ ¦ A business makes electronic goods. The total cost of making $x$ items is $C(x)=1080+42x+0.3x^2$ thousand riels. Find how many items the business must make so that the average cost is as small as possible, if $0\le x\le90$.
-* ក្រុមហ៊ុនផលិតសម្ភារៈប្រើប្រាស់មួយបានចំណាយសរុបក្នុងការផលិតសម្ភារៈ $x$ គ្រឿងឱ្យតាមអនុគមន៍ $C(x)=x^2+20x+1050$ ពាន់រៀល ហើយក្រុមហ៊ុនលក់ចេញវិញទទួលបានប្រាក់ចំណូលសរុបឱ្យតាមអនុគមន៍ $R(x)=140x-0.5x^2$ ពាន់រៀល។ កំណត់កំរិតបរិមាណសម្ភារៈដែលក្រុមហ៊ុនត្រូវផលិតនិងលក់ដើម្បីឱ្យក្រុមហ៊ុនទទួលបានប្រាក់ចំណេញជាអតិបរមា បើ $0\le x\le70$។ ¦ A company makes household goods. The total cost of making $x$ items is $C(x)=x^2+20x+1050$ thousand riels, and the company sells them and gets the total revenue $R(x)=140x-0.5x^2$ thousand riels. Find how many items the company must make and sell so that its profit is as large as possible, if $0\le x\le70$.
+* ក្រុមហ៊ុនផលិតសម្ភារៈប្រើប្រាស់មួយបានចំណាយសរុបក្នុងការផលិតសម្ភារៈ $x$ គ្រឿងឱ្យតាមអនុគមន៍ $C(x)=x^2+20x+1050$ ពាន់រៀល ហើយក្រុមហ៊ុនលក់ចេញវិញទទួលបានប្រាក់ចំណូលសរុបឱ្យតាមអនុគមន៍ $R(x)=140x-0.5x^2$ ពាន់រៀល។ កំណត់កម្រិតបរិមាណសម្ភារៈដែលក្រុមហ៊ុនត្រូវផលិតនិងលក់ដើម្បីឱ្យក្រុមហ៊ុនទទួលបានប្រាក់ចំណេញជាអតិបរមា បើ $0\le x\le70$។ ¦ A company makes household goods. The total cost of making $x$ items is $C(x)=x^2+20x+1050$ thousand riels, and the company sells them and gets the total revenue $R(x)=140x-0.5x^2$ thousand riels. Find how many items the company must make and sell so that its profit is as large as possible, if $0\le x\le70$.
 `({f1,f2,f3,f4,f5,f6}));
 }
 
@@ -9152,8 +9149,7 @@ q
 * គេឱ្យអនុគមន៍ $y=x+\sqrt{2x^2+1}$ មានក្រាប $C$។ ¦ The function $y=x+\sqrt{2x^2+1}$ has the graph $C$.
 - រកអាស៊ីមតូតរបស់ក្រាប $C$។ ¦ Find the asymptotes of the graph $C$.
 - តាមក្រាប រកតម្លៃ $m$ ដើម្បីឱ្យសមីការ $x+\sqrt{2x^2+1}=m$ មានឫស។ ¦ From the graph, find the values of $m$ for which the equation $x+\sqrt{2x^2+1}=m$ has a root.
-// book: the word "tangent" (ប៉ះ) is missing
-- សរសេរសមីការបន្ទាត់ប៉ះនឹងក្រាប $C$ ត្រង់ចំណុចនៃក្រាបដែលមានអាប់ស៊ីស $x=2$។ ¦ Write the equation of the tangent to the graph $C$ at the point of the graph with the abscissa $x=2$.
+- សរសេរសមីការបន្ទាត់ប៉ះនឹងក្រាប $(C)$ ត្រង់ចំណុចនៃក្រាបដែលមានអាប់ស៊ីស $x=2$។ ¦ Write the equation of the tangent to the graph $(C)$ at the point of the graph with the abscissa $x=2$.
 * គូបមួយ $ABCDEFGH$ មានរង្វាស់ជ្រុង $a$។ $I$ ជាចំណុចកណ្តាលនៃ $[AB]$ ហើយ $J$ ជាចំណុចកណ្តាលនៃ $[EH]$។ ចំណុច $M$ មួយរត់នៅលើជ្រុងនៃគូប។ រកចម្ងាយខ្លីបំផុតដែល $M$ រត់ពី $I$ ទៅ $J$។ ¦ The edges of the cube $ABCDEFGH$ are $a$ long. $I$ is the midpoint of $[AB]$ and $J$ is the midpoint of $[EH]$. A point $M$ moves on the sides of the cube. Find the shortest distance that $M$ travels from $I$ to $J$.
 @e11
 `({t1,f1,t2a,t2b,g2a,g2b,t3,f3,s1,s2a,t4,f4,s5,t5,f5,g6a,g6b,g6c,s7,t7,f7,f8,t8,f9,t9:max9,f10,e11}));
@@ -9447,7 +9443,7 @@ l គេបានសញ្ញានៃដេរីវេ ¦ We get the sign of t
 @s2
 p អនុគមន៍ $f$ មានអតិបរមា ¦ The function $f$ has the maximum
 L f\left(\frac{\pi}{3}\right)=2\cos\frac{\pi}{3}-\cos2\frac{\pi}{3} ; =2\cdot\frac{1}{2}-\left(-\frac{1}{2}\right)=\frac{3}{2}
-p មានអប្បបរមា ¦ and the minimums
+p $f$ មានអប្បបរមា ¦ $f$ has the minimums
 L f(0)=2\cos0-\cos2(0)=1 ; f(\pi)=2\cos\pi-\cos2\pi=-3
 l – តារាងអថេរភាព ¦ – Table of variation
 @t2
@@ -9458,7 +9454,6 @@ do - សិក្សាអថេរភាពនិងសង់ក្រាបន
 - $y=\sin x+\sin2x$
 - $y=4\cos x\cos\left(x+\frac{\pi}{3}\right)$
 model 3 សិក្សាអថេរភាព និងសង់ក្រាបនៃអនុគមន៍ $y=\frac{\sin x+\cos x}{\sin2x}$ ¦ Study the variation of the function $y=\frac{\sin x+\cos x}{\sin2x}$ and draw its graph
-// book: a stray "s" after "domain"
 ans • ដែនកំណត់៖ $y$ មានន័យបើ $\sin2x\ne0$ ឬ $2x\ne k\pi$ ឬ $x\ne\frac{k\pi}{2}$ , $k\in\mathbb{Z}$ ដូចនេះ ¦ • Domain: $y$ is defined if $\sin2x\ne0$, or $2x\ne k\pi$, or $x\ne\frac{k\pi}{2}$ , $k\in\mathbb{Z}$. So
 L D=\mathbb{R}-\left\{\frac{k\pi}{2},\ k\in\mathbb{Z}\right\}
 // book: sn2x in the denominator
@@ -9503,7 +9498,7 @@ l $y=\frac{\sin x+\cos x}{\sin2x}$
 do - សិក្សាអថេរភាពនិងសង់ក្រាបនៃអនុគមន៍៖ ¦ Study the variation of the functions and draw their graphs:
 - $y=\sin x+\sin2x$
 - $y=4\cos x\cos\left(x+\frac{\pi}{3}\right)$
-sum ចំនុចសំខាន់ៗសំរាប់សិក្សាអនុគមន៍ត្រីកោណមាត្រ៖ ¦ Important points for studying a trigonometric function: || • ដែនកំណត់ ¦ • Domain || • ខួបនៃអនុគមន៍ ¦ • Period of the function || • ភាពគូ សេសនៃអនុគមន៍ ¦ • Whether the function is even or odd || • ទិសដៅអថេរភាពនៃអនុគមន៍ ¦ • Direction of variation of the function
+sum ចំនុចសំខាន់ៗសំរាប់សិក្សាអនុគមន៍ត្រីកោណមាត្រ៖ ¦ Important points for studying a trigonometric function: || • ដែនកំណត់ ¦ • Domain || • ខួបនៃអនុគមន៍ ¦ • Period of the function || • ភាពគូ ភាពសេសនៃអនុគមន៍ ¦ • Whether the function is even or odd || • ទិសដៅអថេរភាពនៃអនុគមន៍ ¦ • Direction of variation of the function
 q
 * សិក្សាអថេរភាពនិងសង់ក្រាបនៃអនុគមន៍ $y=\cos^2x\cdot\sin2x$។ ¦ Study the variation of the function $y=\cos^2x\cdot\sin2x$ and draw its graph.
 * សិក្សាអថេរភាពនិងសង់ក្រាបនៃអនុគមន៍ខាងក្រោម៖ ¦ Study the variation of the functions below and draw their graphs:

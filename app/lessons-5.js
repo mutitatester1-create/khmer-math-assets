@@ -4,28 +4,28 @@ const p=s=>['p',_(s)],l=s=>['l',_(s)],EX=(n,s)=>['ex',n,_(s)],A=s=>['ans','',_(s
 const L=s=>l(s.raw[0].split(' ; ').map(x=>`$${x.trim()}$`).join(' , ')),KEY=(...s)=>BT('ពាក្យគន្លឹះ ¦ Key words',...s),W=s=>s.split(' ¦ '),FR=W('ប្រេកង់ $f_i$ ¦ Frequency $f_i$'),CL=W('ចន្លោះថ្នាក់ ¦ Class'),FI=W('ប្រេកង់កើន $F_i$ ¦ Increasing $F_i$'),cl=(a,w,n)=>Array.from({length:n},(_,i)=>`${a+w*i}-${a+w*(i+1)}`),row=(...c)=>c[0].map((_,i)=>c.map(x=>typeof x[i]=='number'?String(x[i]):x[i])),DL=s=>['p',dataLine(s)];
 const MT=[1,2,1,7,6,7,13,8],HT=[10,12,14,12,10,23,5,4],ME='c_{i-1}+\\dfrac{\\dfrac{N}{2}-F_{i-1}}{f_i}(c_i-c_{i-1})';
 chapter('g10-quartiles','7.2',_`រង្វាស់ទីតាំង ¦ Measures of position`,['g10-grouped-median'],[
-['h1','2.1',_`មធ្យម ¦ Mean`],['goal',_`រកមធ្យមនៃទិន្នន័យដែលមិនផ្តុំជាថ្នាក់ ¦ Find the mean of ungrouped data`,_`រកមធ្យមនៃទិន្នន័យដែលផ្តុំជាថ្នាក់ ¦ Find the mean of grouped data`],KEY('មធ្យម ¦ mean'),EX('','គេមានតារាងពិន្ទុតេស្តគណិតវិទ្យារបស់សិស្ស $45$ នាក់៖ ¦ This table shows the scores of $45$ pupils in a mathematics test:'),...['15 29 32 43 46 47 48 52','52 53 54 60 60 61 63 64','64 66 66 69 72 72 72 73','75 75 76 79 79 80 80 81','81 81 81 83 83 87 87 89','90 91 91 93 94'].map(DL),p`តាមតារាងនេះ គេចង់ដឹងថា៖ ¦ From this table we want to know:`,AB('តើសិស្សច្រើនជាងគេទទួលបានពិន្ទុមួយណា? ពិន្ទុនេះហៅថា ម៉ូតនៃពិន្ទុតាងដោយ $M_o$។ ¦ Which score do the most pupils have? This score is called the mode, written $M_o$.','តើពិន្ទុណាសម្រាប់តំណាងសមត្ថភាពរួមរបស់សិស្ស? ពិន្ទុនេះហៅថាមធ្យមតាងដោយ $\\bar{x}$។ ¦ Which score represents the ability of all the pupils together? This score is called the mean, written $\\bar{x}$.','តើគេកំណត់យកត្រង់ពិន្ទុណាដើម្បីចែកសិស្សជាពីរក្រុមដែលមាន $50\\%$ ជាសិស្សបានពិន្ទុខ្ពស់ និង $50\\%$ ទៀតជាសិស្សបានពិន្ទុទាប? ពិន្ទុនេះហៅថា មេដ្យានតាងដោយ $M_e$។ ¦ At which score can the pupils be divided into two groups, $50\\%$ with high scores and the other $50\\%$ with low scores? This score is called the median, written $M_e$.'),l`– ម៉ូត មធ្យម និងមេដ្យានហៅថា រង្វាស់ទីតាំង។ ¦ – The mode, the mean and the median are called measures of position.`,
-H3('ក','a','មធ្យមនៃទិន្នន័យដែលមិនផ្តុំជាថ្នាក់ ¦ Mean of ungrouped data'),p`តាមតារាងពិន្ទុតេស្តគណិតវិទ្យារបស់សិស្ស $45$ នាក់ គេអាចគណនាមធ្យមនៃពិន្ទុ៖ ¦ From the scores of the $45$ pupils we can calculate the mean score:`,L`\bar{x}=\frac{15+29+32+\dots+91+93+94}{45} ; \bar{x}=\frac{3089}{45}\approx68.64`,BO('បើទិន្នន័យមានអថេរ $x_i$ និងប្រេកង់សរុប $N$ នោះមធ្យម $\\bar{x}$ គឺ៖ ¦ If the data are $x_i$ and the total frequency is $N$, the mean $\\bar{x}$ is:','$\\bar{x}=\\frac{x_1+x_2+\\dots+x_N}{N}$'),
-H3('ខ','b','មធ្យមនៃទិន្នន័យដែលផ្តុំជាថ្នាក់ ¦ Mean of grouped data'),EX('1','ដោយពិន្ទុតេស្តគណិតវិទ្យាខាងលើនេះមានច្រើនពេកនោះដើម្បីងាយស្រួល គេផ្តុំតម្លៃទិន្នន័យជាថ្នាក់ដាក់ក្នុងតារាងបំណែងចែកប្រេកង់ រួចគណនាមធ្យម $\\bar{x}$។ ¦ There are many scores above. To make it easier, we group the data into classes in a frequency table, then calculate the mean $\\bar{x}$.'),p`បើគេផ្តុំតម្លៃពិន្ទុជា $8$ ថ្នាក់ ដែលមានប្រវែងចន្លោះថ្នាក់ $10$ គេបានតារាងបំណែងចែកប្រេកង់ ¦ With $8$ classes of length $10$ we get the frequency table`,tH([W('ពិន្ទុគណិតវិទ្យា ¦ Score'),W('ចំនួនសិស្ស ¦ Pupils')],...row(cl(15,10,8),MT)),p`ដើម្បីគណនាមធ្យម គេត្រូវរកផ្ចិតនៃថ្នាក់ (ឬចំណុចកណ្តាលនៃថ្នាក់)៖ ¦ For the mean we need the centre (the middle) of each class:`,['l',_([0,1,2,3,4,5,6,7].map(i=>`$x_${i+1}=\\frac{${15+10*i}+${25+10*i}}{2}=${20+10*i}$`).join(' , '))],p`គេបាន ¦ So`,l`$\bar{x}=\frac{20\times1+30\times2+40\times1}{45}$ $+\frac{50\times7+60\times6+70\times7}{45}$ $+\frac{80\times13+90\times8}{45}$`,l`$(45=1+2+1+7+6+7+13+8)$`,L`\bar{x}=\frac{3080}{45}\approx68.44`,BO('បើទិន្នន័យផ្តុំជាថ្នាក់មានប្រេកង់ $f_i$ មាន $x_i$ ជាផ្ចិតនៃថ្នាក់ ហើយ $n$ ជាចំនួនថ្នាក់នោះមធ្យម $\\bar{x}$ គឺ៖ ¦ For grouped data with the frequencies $f_i$, the centres $x_i$ and $n$ classes, the mean $\\bar{x}$ is:','$\\bar{x}=\\frac{x_1f_1+x_2f_2+\\dots+x_nf_n}{f_1+f_2+\\dots+f_n}$'),['lab','note',_`សង្កេត ¦ Remark`,_`គេឃើញថា មធ្យមរបស់ទិន្នន័យមិនប្រមូលផ្តុំ មានភាពជាក់លាក់ជាងមធ្យមរបស់ទិន្នន័យប្រមូលផ្តុំជាថ្នាក់ ប៉ុន្តែវាមានភាពលំបាកក្នុងការគណនា។ ¦ The mean of ungrouped data is more exact than the mean of grouped data, but it is harder to calculate.`],EX('2','តារាងបំណែងចែកប្រេកង់នៃប្រាក់ខែរបស់បុគ្គលិកក្រុមហ៊ុនមួយ (គិតជាម៉ឺនរៀល)។ ចូររកមធ្យមនៃប្រាក់ខែរបស់បុគ្គលិកក្រុមហ៊ុន។ ¦ This is the frequency table of the monthly salaries of the staff of a company (in ten thousands of riel). Find the mean salary.'),tH([W('ប្រាក់ខែ ¦ Salary'),W('ចំនួនបុគ្គលិក ¦ Staff')],...row(cl(20,10,6),[8,15,20,10,7,5])),AN,tH([CL,'$f_i$',W('ផ្ចិត $x_i$ ¦ Centre $x_i$'),'$x_if_i$'],...row(cl(20,10,6),[8,15,20,10,7,5],[25,35,45,55,65,75],[200,525,900,550,455,375]),[W('សរុប ¦ Total'),'$65$','','$3005$']),L`N=65 ; x_1f_1+\dots+x_6f_6=3005`,L`\bar{x}=\frac{x_1f_1+x_2f_2+\dots+x_6f_6}{f_1+f_2+\dots+f_6}=\frac{3005}{65} ; \bar{x}\approx46.23`,['note','',_`បើទិន្នន័យមានអថេរជាអថេរគុណភាព នោះគេមិនអាចរកមធ្យមបានទេ ព្រោះអថេរគ្មានតម្លៃជាលេខសម្រាប់គណនា។ ¦ Data of a qualitative variable have no mean, because its values are not numbers.`],DO('1','តារាងទិន្នន័យនេះជាល្បឿនរថយន្តចំនួន $40$ គ្រឿងដែលបានឆ្លងកាត់តំបន់ប៉ូលីសត្រួតពិនិត្យ (ល្បឿនគិតជា km/h) ¦ These data are the speeds of $40$ cars that passed a police check (in km/h)'),...['105 63 85 93 95 92 100 101 98 109 90 80 82 86 70 76 72 63 67 90','91 95 97 89 85 70 102 90 91 89 84 77 65 118 117 105 95 90 91 89'].map(DL),AB('គណនាមធ្យមនៃទិន្នន័យនេះ ¦ Calculate the mean of these data','ចូរផ្តុំទិន្នន័យនេះជា $8$ ថ្នាក់ ដោយយកតម្លៃគោលក្រោម $62.5$ រួចគណនាមធ្យម ¦ Group the data into $8$ classes beginning at $62.5$, then calculate the mean',
+['h1','2.1',_`មធ្យម ¦ Mean`],['goal',_`រកមធ្យមនៃទិន្នន័យដែលមិនផ្តុំជាថ្នាក់ ¦ Find the mean of ungrouped data`,_`រកមធ្យមនៃទិន្នន័យដែលផ្តុំជាថ្នាក់ ¦ Find the mean of grouped data`],KEY('មធ្យម ¦ mean'),EX('','គេមានតារាងពិន្ទុតែសគណិតវិទ្យារបស់សិស្ស $45$ នាក់ ដូចខាងក្រោម៖ ¦ This table shows the scores of $45$ pupils in a mathematics test:'),...['15 29 32 43 46 47 48 52','52 53 54 60 60 61 63 64','64 66 66 69 72 72 72 73','75 75 76 79 79 80 80 81','81 81 81 83 83 87 87 89','90 91 91 93 94'].map(DL),p`តាមតារាងនេះ គេចង់ដឹងថា៖ ¦ From this table we want to know:`,AB('តើសិស្សច្រើនជាងគេទទួលបានពិន្ទុមួយណា? ពិន្ទុនេះហៅថា ម៉ូតនៃពិន្ទុតាងដោយ $M_o$។ ¦ Which score do the most pupils have? This score is called the mode, written $M_o$.','តើពិន្ទុណាសម្រាប់តំណាងសមត្ថភាពរួមរបស់សិស្ស? ពិន្ទុនេះហៅថាមធ្យមតាងដោយ $\\bar{x}$។ ¦ Which score represents the ability of all the pupils together? This score is called the mean, written $\\bar{x}$.','តើគេកំណត់យកត្រង់ពិន្ទុណាដើម្បីចែកសិស្សជាពីរក្រុមដែលមាន $50\\%$ ជាសិស្សបានពិន្ទុខ្ពស់ និង $50\\%$ ទៀតជាសិស្សបានពិន្ទុទាប? ពិន្ទុនេះហៅថា មេដ្យានតាងដោយ $M_e$។ ¦ At which score can the pupils be divided into two groups, $50\\%$ with high scores and the other $50\\%$ with low scores? This score is called the median, written $M_e$.'),l`– ម៉ូត មធ្យម និងមេដ្យានហៅថា រង្វាស់ទីតាំង។ ¦ – The mode, the mean and the median are called measures of position.`,
+H3('ក','a','មធ្យមនៃទិន្នន័យដែលមិនផ្តុំជាថ្នាក់ ¦ Mean of ungrouped data'),p`តាមតារាងពិន្ទុតែសគណិតវិទ្យារបស់សិស្ស $45$ នាក់ គេអាចគណនាមធ្យមនៃពិន្ទុ៖ ¦ From the scores of the $45$ pupils we can calculate the mean score:`,L`\bar{x}=\frac{15+29+32+\dots+91+93+94}{45} ; \bar{x}=\frac{3089}{45}\approx68.64`,BO('បើទិន្នន័យមានអថេរ $x_i$ និងប្រេកង់សរុប $N$ នោះមធ្យម $\\bar{x}$ គឺ៖ ¦ If the data are $x_i$ and the total frequency is $N$, the mean $\\bar{x}$ is:','$\\bar{x}=\\frac{x_1+x_2+\\dots+x_N}{N}$'),
+H3('ខ','b','មធ្យមនៃទិន្នន័យដែលផ្តុំជាថ្នាក់ ¦ Mean of grouped data'),EX('1','ដោយពិន្ទុតែសគណិតវិទ្យាខាងលើនេះមានច្រើនពេកនោះដើម្បីងាយស្រួល គេផ្តុំតម្លៃទិន្នន័យជាថ្នាក់ដាក់ក្នុងតារាងបំណែងចែកប្រេកង់ រួចគណនាមធ្យម $\\bar{x}$។ ¦ There are many scores above. To make it easier, we group the data into classes in a frequency table, then calculate the mean $\\bar{x}$.'),p`បើគេផ្តុំតម្លៃពិន្ទុជា $8$ ថ្នាក់ ដែលមានប្រវែងចន្លោះថ្នាក់ $10$ គេបានតារាងបំណែងចែកប្រេកង់ ¦ With $8$ classes of length $10$ we get the frequency table`,tH([W('ពិន្ទុគណិតវិទ្យា ¦ Score'),W('ចំនួនសិស្ស ¦ Pupils')],...row(cl(15,10,8),MT)),p`ដើម្បីគណនាមធ្យម គេត្រូវរកផ្ចិតនៃថ្នាក់ (ឬចំណុចកណ្តាលនៃថ្នាក់)៖ ¦ For the mean we need the centre (the middle) of each class:`,['l',_([0,1,2,3,4,5,6,7].map(i=>`$x_${i+1}=\\frac{${15+10*i}+${25+10*i}}{2}=${20+10*i}$`).join(' , '))],p`គេបាន ¦ So`,l`$\bar{x}=\frac{20\times1+30\times2+40\times1}{45}$ $+\frac{50\times7+60\times6+70\times7}{45}$ $+\frac{80\times13+90\times8}{45}$`,l`$(45=1+2+1+7+6+7+13+8)$`,L`\bar{x}=\frac{3080}{45}\approx68.44`,BO('បើទិន្នន័យផ្តុំជាថ្នាក់មានប្រេកង់ $f_i$ មាន $x_i$ ជាផ្ចិតនៃថ្នាក់ ហើយ $n$ ជាចំនួនថ្នាក់នោះមធ្យម $\\bar{x}$ គឺ៖ ¦ For grouped data with the frequencies $f_i$, the centres $x_i$ and $n$ classes, the mean $\\bar{x}$ is:','$\\bar{x}=\\frac{x_1f_1+x_2f_2+\\dots+x_nf_n}{f_1+f_2+\\dots+f_n}$'),['lab','note',_`សង្កេត ¦ Remark`,_`គេឃើញថា មធ្យមរបស់ទិន្នន័យមិនប្រមូលផ្តុំ មានភាពជាក់លាក់ជាងមធ្យមរបស់ទិន្នន័យប្រមូលផ្តុំជាថ្នាក់ ប៉ុន្តែវាមានភាពលំបាកក្នុងការគណនា។ ¦ The mean of ungrouped data is more exact than the mean of grouped data, but it is harder to calculate.`],EX('2','តារាងបំណែងចែកប្រេកង់នៃប្រាក់ខែរបស់បុគ្គលិកក្រុមហ៊ុនមួយ (គិតជាម៉ឺនរៀល)។ ចូររកមធ្យមនៃប្រាក់ខែរបស់បុគ្គលិកក្រុមហ៊ុន។ ¦ This is the frequency table of the monthly salaries of the staff of a company (in ten thousands of riel). Find the mean salary.'),tH([W('ប្រាក់ខែ ¦ Salary'),W('ចំនួនបុគ្គលិក ¦ Staff')],...row(cl(20,10,6),[8,15,20,10,7,5])),AN,tH([CL,'$f_i$',W('ផ្ចិត $x_i$ ¦ Centre $x_i$'),'$x_if_i$'],...row(cl(20,10,6),[8,15,20,10,7,5],[25,35,45,55,65,75],[200,525,900,550,455,375]),[W('សរុប ¦ Total'),'$65$','','$3005$']),L`N=65 ; x_1f_1+\dots+x_6f_6=3005`,L`\bar{x}=\frac{x_1f_1+x_2f_2+\dots+x_6f_6}{f_1+f_2+\dots+f_6}=\frac{3005}{65} ; \bar{x}\approx46.23`,['note','',_`បើទិន្នន័យមានអថេរជាអថេរគុណភាព នោះគេមិនអាចរកមធ្យមបានទេ ព្រោះអថេរគ្មានតម្លៃជាលេខសម្រាប់គណនា។ ¦ Data of a qualitative variable have no mean, because its values are not numbers.`],DO('1','តារាងទិន្នន័យនេះជាល្បឿនរថយន្តចំនួន $40$ គ្រឿងដែលបានឆ្លងកាត់តំបន់ប៉ូលីសត្រួតពិនិត្យ (ល្បឿនគិតជា km/h) ¦ These data are the speeds of $40$ cars that passed a police check (in km/h)'),...['105 63 85 93 95 92 100 101 98 109 90 80 82 86 70 76 72 63 67 90','91 95 97 89 85 70 102 90 91 89 84 77 65 118 117 105 95 90 91 89'].map(DL),AB('គណនាមធ្យមនៃទិន្នន័យនេះ ¦ Calculate the mean of these data','ចូរផ្តុំទិន្នន័យនេះជា $8$ ថ្នាក់ ដោយយកតម្លៃគោលក្រោម $62.5$ រួចគណនាមធ្យម ¦ Group the data into $8$ classes beginning at $62.5$, then calculate the mean',
 // book: "question 2"
 'ចូរបង្ហាញថា $(x_1-\\bar{x})f_1+\\dots+(x_n-\\bar{x})f_n=0$ ដោយប្រើមធ្យម និងទិន្នន័យក្នុងសំណួរ ខ។ ¦ Show that $(x_1-\\bar{x})f_1+\\dots+(x_n-\\bar{x})f_n=0$ with the mean and the data of question b.'),DO('2','តារាងបំណែងចែកប្រេកង់នេះជាអាយុរបស់អ្នករស់នៅក្នុងសហគមន៍មួយ។ ចូររកមធ្យម។ ¦ This frequency table shows the ages of the people of a community. Find the mean.'),tH([W('អាយុគិតជាឆ្នាំ ¦ Age (years)'),W('ប្រេកង់ ¦ Frequency')],...row(cl(10,10,6),[12,23,17,6,1,1])),
-['h1','2.2',_`មេដ្យាន ¦ Median`],['goal',_`រកមេដ្យាននៃទិន្នន័យមិនផ្តុំជាថ្នាក់ ¦ Find the median of ungrouped data`,_`រកមេដ្យាននៃទិន្នន័យផ្តុំជាថ្នាក់ ¦ Find the median of grouped data`],KEY('មេដ្យាន ¦ median'),H3('ក','a','មេដ្យាននៃទិន្នន័យមិនផ្តុំជាថ្នាក់ ¦ Median of ungrouped data'),EX('1','តាមតារាងពិន្ទុនៃតេស្តគណិតវិទ្យារបស់សិស្ស $45$ នាក់ ¦ From the table of the scores of the $45$ pupils'),
+['h1','2.2',_`មេដ្យាន ¦ Median`],['goal',_`រកមេដ្យាននៃទិន្នន័យមិនផ្តុំជាថ្នាក់ ¦ Find the median of ungrouped data`,_`រកមេដ្យាននៃទិន្នន័យផ្តុំជាថ្នាក់ ¦ Find the median of grouped data`],KEY('មេដ្យាន ¦ median'),H3('ក','a','មេដ្យាននៃទិន្នន័យមិនផ្តុំជាថ្នាក់ ¦ Median of ungrouped data'),EX('1','តាមតារាងពិន្ទុនៃតែសគណិតវិទ្យារបស់សិស្ស $45$ នាក់ ¦ From the table of the scores of the $45$ pupils'),
 // book: 66 63 69 72 72 72 75 75 76 in the third line (page 50: 66 69 72 72 72 73 75 75 76)
 ...['15 29 32 43 46 47 48 52 52','53 54 60 60 61 63 64 64 66','66 69 72 72 72 73 75 75 76','79 79 80 80 81 81 81 81 83','83 87 87 89 90 91 91 93 94'].map(DL),p`គេឃើញថា ទិន្នន័យនេះរៀបរយតាមលំដាប់ពីតូចទៅធំរួចហើយ និងមានប្រេកង់សរុប $45$ ដែលជាចំនួនសេស។ តម្លៃដែលនៅកណ្តាលគេគឺ $72$ មានន័យថាមានសិស្ស $50\%$ បានពិន្ទុតិចជាង $72$ និងសិស្ស $50\%$ ទៀតបានពិន្ទុខ្ពស់ជាង $72$។ ¦ The data are already in order from small to large, and the total frequency $45$ is an odd number. The value in the middle is $72$: about $50\%$ of the pupils have less than $72$ and the other $50\%$ more than $72$.`,p`$72$ ហៅថា**មេដ្យាននៃពិន្ទុ**។ គេកំណត់សរសេរ $M_e=72$។ ¦ $72$ is called the **median of the scores**, written $M_e=72$.`,EX('2','រកមេដ្យានក្នុងទិន្នន័យខាងក្រោម៖ ¦ Find the median of these data:'),...['18 20 21 22 22 23 23 27 33 34 35 38 38 39','40 40 40 41 41 43 44 44 45 49 51 51 51 52','52 53 54 55 56 58 58 59 59 59 59 60'].map(DL),
 // book: the two middle values are 41 and 43, Me = 42
-p`ទិន្នន័យនេះរៀបរយតាមលំដាប់រួចហើយ និងមានប្រេកង់សរុប $40$ ដែលជាចំនួនគូ។ គេឃើញថាតម្លៃដែលនៅកណ្តាលគេមានពីរគឺ $43$ និង $44$។ ដូចនេះមេដ្យានគឺ $M_e=\frac{43+44}{2}=43.5$។ ¦ The data are already in order, and the total frequency $40$ is an even number. There are two values in the middle, $43$ and $44$. So the median is $M_e=\frac{43+44}{2}=43.5$.`,BO('មេដ្យាននៃទិន្នន័យមួយដែលមានប្រេកង់សរុប $N$ គឺជាតម្លៃរបស់អថេរដែលត្រូវនឹងពាក់កណ្តាលប្រេកង់សរុប មានន័យថាមេដ្យានគឺជាតួទី $\\frac{N+1}{2}$។ អថេរ $x_i$ រៀបតាមលំដាប់ពីតូចទៅធំ តាងដោយ $x_1$ , $x_2$ , ... , $x_N$។ ¦ The median of data with the total frequency $N$ is the value at half of the total frequency: the term number $\\frac{N+1}{2}$. The values $x_i$ are in order from small to large: $x_1$ , $x_2$ , ... , $x_N$.','– បើ $N$ ជាចំនួនសេស នោះមេដ្យាន $M_e=x_{\\frac{N+1}{2}}$ ¦ – If $N$ is odd, the median is $M_e=x_{\\frac{N+1}{2}}$','– បើ $N$ ជាចំនួនគូ នោះមេដ្យាន $M_e=\\frac{1}{2}\\left(x_{\\frac{N}{2}}+x_{\\frac{N}{2}+1}\\right)$ ¦ – If $N$ is even, the median is $M_e=\\frac{1}{2}\\left(x_{\\frac{N}{2}}+x_{\\frac{N}{2}+1}\\right)$'),
-H3('ខ','b','មេដ្យាននៃទិន្នន័យផ្តុំជាថ្នាក់ ¦ Median of grouped data'),p`ដើម្បីរកមេដ្យាននៃទិន្នន័យផ្តុំជាថ្នាក់ គេត្រូវប្រើប្រេកង់កើន។ ¦ For the median of grouped data we use the increasing cumulative frequencies.`,EX('1','រកមេដ្យាននៃទិន្នន័យក្នុងតារាងបំណែងចែកប្រេកង់នៃពិន្ទុតេស្តគណិតវិទ្យា ¦ Find the median of the data in the frequency table of the mathematics scores'),tH([CL,'$f_i$','$F_i$'],...row(cl(15,10,8),MT,cum(MT))),l`– ពាក់កណ្តាលប្រេកង់សរុប ឬ $50\%$ នៃទិន្នន័យគឺ $\frac{45}{2}=22.5$។ ¦ – Half of the total frequency, or $50\%$ of the data, is $\frac{45}{2}=22.5$.`,l`– ក្នុងជួរប្រេកង់កើន $22.5$ ឋិតក្នុងថ្នាក់ $65$-$75$។ ¦ – In the row of cumulative frequencies, $22.5$ is in the class $65$-$75$.`,l`– ថ្នាក់ $65$-$75$ ហៅថាថ្នាក់មេដ្យាន។ ¦ – The class $65$-$75$ is called the median class.`,p`**• គណនាមេដ្យានតាមពីជគណិត** ¦ **• The median by algebra**`,p`គេឃើញថាប្រេកង់កើន $22.5$ នៅក្នុងចន្លោះ $17$ និង $24$ និងមេដ្យាននៅចន្លោះ $65$ និង $75$។ ¦ The cumulative frequency $22.5$ is between $17$ and $24$, and the median is between $65$ and $75$.`,p`ក្នុងតម្រុយកូអរដោនេ គេយកចំណុច $A(65,\ 17)$ , $B(75,\ 24)$ និង $C(M_e,\ 22.5)$ ដែល $C\in AB$ ¦ On the axes take the points $A(65,\ 17)$ , $B(75,\ 24)$ and $C(M_e,\ 22.5)$ with $C\in AB$`,['fig',axX('Segment AB from (65, 17) to (75, 24) with C at the height 22.5',250,180,46,150,(P,g,q)=>{const a=q(80,34),b=q(150,111),t=5.5/7,c=q(80+70*t,34+77*t);g.se(P,a,b,0,2.4);for(const[m,x,y,u,v]of[[a,80,34,'65','17'],[b,150,111,'75','24'],[c,80+70*t,34+77*t,'Mₑ','22.5']]){P.circ(...m,3,'k',1,0);g.se(P,m,q(x,0),1,1.3);g.se(P,m,q(0,y),1,1.3);g.tx(P,q(x+(u=='75'?8:u=='Mₑ'?-3:0),-14),u,0,0,13);g.tx(P,q(-21,y+(v=='24'?4:v=='22.5'?-3:0)),v,0,0,13)}g.tx(P,q(72,46),'A',0,0,14);g.tx(P,q(158,121),'B',0,0,14);g.tx(P,q(126,104),'C',0,0,14)})],p`ដោយ $C\in AB$ នោះបន្ទាត់ $AB$ និង $AC$ មានមេគុណប្រាប់ទិសស្មើគ្នា។ ¦ As $C\in AB$, the lines $AB$ and $AC$ have the same slope.`,l`មេគុណប្រាប់ទិសនៃ $AB$ គឺ៖ $\frac{24-17}{75-65}=\frac{7}{10}$។ ¦ The slope of $AB$ is $\frac{24-17}{75-65}=\frac{7}{10}$.`,l`មេគុណប្រាប់ទិសនៃបន្ទាត់ $AC$ គឺ៖ $\frac{22.5-17}{M_e-65}$ ¦ The slope of $AC$ is $\frac{22.5-17}{M_e-65}$`,l`គេបាន៖ $\frac{22.5-17}{M_e-65}=\frac{7}{10}$ ¦ So $\frac{22.5-17}{M_e-65}=\frac{7}{10}$`,l`$M_e-65=\frac{5.5\times10}{7}$ ឬ $M_e\approx65+7.86=72.86$។ ¦ $M_e-65=\frac{5.5\times10}{7}$ or $M_e\approx65+7.86=72.86$.`,p`**• តាមក្រាប** ¦ **• With a graph**`,p`គេសង់ពហុកោណប្រេកង់កើន គេបានមេដ្យានគឺជាអាប់ស៊ីសនៃចំណុចមួយនៅលើពហុកោណប្រេកង់កើនដែលមានអរដោនេស្មើ នឹង $22.5$។ ¦ Draw the polygon of the increasing cumulative frequencies. The median is the abscissa of the point of the polygon with the ordinate $22.5$.`,['fig',pL('Polygon of increasing cumulative frequencies of the scores; the point at the height 22.5 gives the median 72.86',[15,25,35,45,55,65,75,85,95],pcum(MT),{st:5,y:'F',me:[5+5.5/7,22.5]})],BO('ចំពោះទិន្នន័យផ្តុំជាថ្នាក់ ដែលមានប្រេកង់សរុប $N$ ¦ For grouped data with the total frequency $N$'),
+p`ទិន្នន័យនេះរៀបរយតាមលំដាប់រួចហើយ និងមានប្រេកង់សរុប $40$ ដែលជាចំនួនគូ។ គេឃើញថាតម្លៃដែលនៅកណ្តាលគេមានពីរគឺ $43$ និង $44$។ ដូចនេះមេដ្យានគឺ $M_e=\frac{43+44}{2}=43.5$។ ¦ The data are already in order, and the total frequency $40$ is an even number. There are two values in the middle, $43$ and $44$. So the median is $M_e=\frac{43+44}{2}=43.5$.`,BO('មេដ្យាននៃទិន្នន័យមួយដែលមានប្រេកង់សរុប $N$ គឺជាតម្លៃរបស់អថេរដែលត្រូវនឹងពាក់កណ្តាលប្រេកង់សរុប មានន័យថាមេដ្យានគឺជាតួទី $\\frac{N+1}{2}$។ អថេរ $x_i$ រៀបតាមលំដាប់ពីតូចទៅធំ តាងដោយ $x_1$ , $x_2$ , ... , $x_N$។ ¦ The median of data with the total frequency $N$ is the value at half of the total frequency: the term number $\\frac{N+1}{2}$. The values $x_i$ are in order from small to large: $x_1$ , $x_2$ , ... , $x_N$.','– បើ $N$ ជាចំនួនគត់សេស នោះមេដ្យាន $M_e=x_{\\frac{N+1}{2}}$ ¦ – If $N$ is an odd whole number, the median is $M_e=x_{\\frac{N+1}{2}}$','– បើ $N$ ជាចំនួនគត់គូ នោះមេដ្យាន $M_e=\\frac{1}{2}\\left(x_{\\frac{N}{2}}+x_{\\frac{N}{2}+1}\\right)$ ¦ – If $N$ is an even whole number, the median is $M_e=\\frac{1}{2}\\left(x_{\\frac{N}{2}}+x_{\\frac{N}{2}+1}\\right)$'),
+H3('ខ','b','មេដ្យាននៃទិន្នន័យផ្តុំជាថ្នាក់ ¦ Median of grouped data'),p`ដើម្បីរកមេដ្យាននៃទិន្នន័យផ្តុំជាថ្នាក់ គេត្រូវប្រើប្រេកង់កើន។ ¦ For the median of grouped data we use the increasing cumulative frequencies.`,EX('1','រកមេដ្យាននៃទិន្នន័យក្នុងតារាងបំណែងចែកប្រេកង់នៃពិន្ទុតែសគណិតវិទ្យា ¦ Find the median of the data in the frequency table of the mathematics scores'),tH([CL,'$f_i$','$F_i$'],...row(cl(15,10,8),MT,cum(MT))),l`– ពាក់កណ្តាលប្រេកង់សរុប ឬ $50\%$ នៃទិន្នន័យគឺ $\frac{45}{2}=22.5$។ ¦ – Half of the total frequency, or $50\%$ of the data, is $\frac{45}{2}=22.5$.`,l`– ក្នុងជួរប្រេកង់កើន $22.5$ ថិតក្នុងថ្នាក់ $65$-$75$។ ¦ – In the row of cumulative frequencies, $22.5$ is in the class $65$-$75$.`,l`– ថ្នាក់ $65$-$75$ ហៅថាថ្នាក់មេដ្យាន។ ¦ – The class $65$-$75$ is called the median class.`,p`**• គណនាមេដ្យានតាមពីជគណិត** ¦ **• The median by algebra**`,p`គេឃើញថាប្រេកង់កើន $22.5$ នៅក្នុងចន្លោះ $17$ និង $24$ និងមេដ្យាននៅចន្លោះ $65$ និង $75$។ ¦ The cumulative frequency $22.5$ is between $17$ and $24$, and the median is between $65$ and $75$.`,p`ក្នុងតម្រុយកូអរដោនេ គេយកចំណុច $A(65,\ 17)$ , $B(75,\ 24)$ និង $C(M_e,\ 22.5)$ ដែល $C\in AB$ ¦ On the axes take the points $A(65,\ 17)$ , $B(75,\ 24)$ and $C(M_e,\ 22.5)$ with $C\in AB$`,['fig',axX('Segment AB from (65, 17) to (75, 24) with C at the height 22.5',250,180,46,150,(P,g,q)=>{const a=q(80,34),b=q(150,111),t=5.5/7,c=q(80+70*t,34+77*t);g.se(P,a,b,0,2.4);for(const[m,x,y,u,v]of[[a,80,34,'65','17'],[b,150,111,'75','24'],[c,80+70*t,34+77*t,'Mₑ','22.5']]){P.circ(...m,3,'k',1,0);g.se(P,m,q(x,0),1,1.3);g.se(P,m,q(0,y),1,1.3);g.tx(P,q(x+(u=='75'?8:u=='Mₑ'?-3:0),-14),u,0,0,13);g.tx(P,q(-21,y+(v=='24'?4:v=='22.5'?-3:0)),v,0,0,13)}g.tx(P,q(72,46),'A',0,0,14);g.tx(P,q(158,121),'B',0,0,14);g.tx(P,q(126,104),'C',0,0,14)})],p`ដោយ $C\in AB$ នោះបន្ទាត់ $AB$ និង $AC$ មានមេគុណប្រាប់ទិសស្មើគ្នា។ ¦ As $C\in AB$, the lines $AB$ and $AC$ have the same slope.`,l`មេគុណប្រាប់ទិសនៃ $AB$ គឺ៖ $\frac{24-17}{75-65}=\frac{7}{10}$។ ¦ The slope of $AB$ is $\frac{24-17}{75-65}=\frac{7}{10}$.`,l`មេគុណប្រាប់ទិសនៃបន្ទាត់ $AC$ គឺ៖ $\frac{22.5-17}{M_e-65}$ ¦ The slope of $AC$ is $\frac{22.5-17}{M_e-65}$`,l`គេបាន៖ $\frac{22.5-17}{M_e-65}=\frac{7}{10}$ ¦ So $\frac{22.5-17}{M_e-65}=\frac{7}{10}$`,l`នាំឱ្យ $M_e-65=\frac{5.5\times10}{7}$ ឬ $M_e\approx65+7.86=72.86$។ ¦ so $M_e-65=\frac{5.5\times10}{7}$ or $M_e\approx65+7.86=72.86$.`,p`**• តាមក្រាប** ¦ **• With a graph**`,p`គេសង់ពហុកោណប្រេកង់កើន គេបានមេដ្យានគឺជាអាប់ស៊ីសនៃចំណុចមួយនៅលើពហុកោណប្រេកង់កើនដែលមានអរដោនេស្មើ នឹង $22.5$។ ¦ Draw the polygon of the increasing cumulative frequencies. The median is the abscissa of the point of the polygon with the ordinate $22.5$.`,['fig',pL('Polygon of increasing cumulative frequencies of the scores; the point at the height 22.5 gives the median 72.86',[15,25,35,45,55,65,75,85,95],pcum(MT),{st:5,y:'F',me:[5+5.5/7,22.5]})],BO('ចំពោះទិន្នន័យផ្តុំជាថ្នាក់ ដែលមានប្រេកង់សរុប $N$ ¦ For grouped data with the total frequency $N$'),
 // book: F_(i−1) = f_i + f_2 + … , F_k = f_i + …
 tH([CL,'$f_i$',FI],['$c_0-c_1$','$f_1$','$F_1=f_1$'],['$c_1-c_2$','$f_2$','$F_2=f_1+f_2$'],['$\\vdots$','$\\vdots$','$\\vdots$'],['$c_{i-2}-c_{i-1}$','$f_{i-1}$','$F_{i-1}\\le\\frac{N}{2}$'],['$c_{i-1}-c_i$','$f_i$','$F_i>\\frac{N}{2}$'],['$\\vdots$','$\\vdots$','$\\vdots$'],['$c_{k-1}-c_k$','$f_k$','$F_k=N$']),l`$F_{i-1}=f_1+f_2+\dots+f_{i-1}$ , $F_i=f_1+f_2+\dots+f_{i-1}+f_i$ , $F_k=f_1+f_2+\dots+f_k$`,l`បើ $F_{i-1}\le\frac{N}{2}<F_i$ នោះ $c_{i-1}\le M_e<c_i$ ($c_{i-1}-c_i$ ហៅថា ថ្នាក់មេដ្យាន) ¦ If $F_{i-1}\le\frac{N}{2}<F_i$, then $c_{i-1}\le M_e<c_i$ ($c_{i-1}-c_i$ is called the median class)`,p`គេបាន ¦ We get`,['l',_('$\\dfrac{F_i-F_{i-1}}{c_i-c_{i-1}}=\\dfrac{\\dfrac{N}{2}-F_{i-1}}{M_e-c_{i-1}}$')],['box',_('ឬ $M_e='+ME+'$។ ¦ or $M_e='+ME+'$.')],EX('2','តារាងទិន្នន័យខាងក្រោមនេះបង្ហាញពីលទ្ធផលនៃការលោតកម្ពស់របស់សិស្ស $90$ នាក់ក្នុងសាលារៀនមួយ។ ចូររកមេដ្យាននៃទិន្នន័យតាមពិជគណិត និងតាមក្រាប ¦ These data are the high jump results of $90$ pupils of a school. Find the median by algebra and with a graph'),
 // book: frequency 20 for 140-146 in this table, 23 in the next
 tH([W('កម្ពស់គិតជា (cm) ¦ Height (cm)'),W('ប្រេកង់ ¦ Frequency')],...row(cl(110,6,8),HT)),A`តាមទិន្នន័យនេះ គេបានតារាងប្រេកង់កើន ¦ From these data we get the table of increasing cumulative frequencies`,tH([W('កម្ពស់ (cm) ¦ Height (cm)'),'$f_i$','$F_i$'],...row(cl(110,6,8),HT,cum(HT))),l`– តាមពីជគណិត៖ ពាក់កណ្តាលប្រេកង់សរុប ឬ $50\%$ នៃទិន្នន័យគឺ $\frac{90}{2}=45$ ¦ – By algebra: half of the total frequency, or $50\%$ of the data, is $\frac{90}{2}=45$`,p`តាមរូបមន្តមេដ្យាន គេបាន៖ ¦ By the formula of the median:`,L`M_e=128+\frac{45-36}{12}(134-128)`,l`ឬ $M_e=128+4.5=132.5$ cm។ ¦ or $M_e=128+4.5=132.5$ cm.`,l`– តាមក្រាប៖ សង់ពហុកោណប្រេកង់កើន ¦ – With a graph: draw the polygon of the increasing cumulative frequencies`,['fig',pL('Polygon of increasing cumulative frequencies of the jumps; the point C at the height 45 gives the median 132.5',[110,116,122,128,134,140,146,152,158],pcum(HT),{st:10,x:'cm',y:'F',me:[3.75,45]})],l`មេដ្យានជាអាប់ស៊ីសនៃចំណុច $C$៖ $M_e=132.5$ cm ¦ The median is the abscissa of the point $C$: $M_e=132.5$ cm`,DO('1','តាមប្រតិបត្តិ $1$ ក្នុង $2.1$. ចូររកមេដ្យាននៃទិន្នន័យមិនប្រមូលផ្តុំ និងទិន្នន័យប្រមូលជាថ្នាក់នៃល្បឿនរថយន្ត។ ¦ From practice $1$ of $2.1$ find the median of the ungrouped data and of the grouped data of the speeds of the cars.'),DO('2','តាមប្រតិបត្តិ $2$ ក្នុង $2.1$. ចូររកមេដ្យាននៃអាយុអ្នករស់នៅក្នុងសហគមន៍។ ¦ From practice $2$ of $2.1$ find the median of the ages of the people of the community.'),['note','',_`ចំពោះអថេរគុណភាព គេមិនអាចគណនាមេដ្យាន និងមធ្យមបានទេ។ ¦ A qualitative variable has no median and no mean.`],
-['h1','2.3',_`ម៉ូត ¦ Mode`],['goal',_`រកម៉ូតនៃទិន្នន័យរបស់អថេរបរិមាណមិនផ្តុំជាថ្នាក់ និងអថេរគុណភាព ¦ Find the mode of ungrouped data of a quantitative variable, and of a qualitative variable`,_`រកម៉ូតនៃទិន្នន័យផ្តុំជាថ្នាក់ ¦ Find the mode of grouped data`],KEY('ម៉ូត ¦ mode'),p`នៅក្នុងតារាងពិន្ទុតេស្តគណិតវិទ្យារបស់សិស្ស $45$ នាក់ គេឃើញថាពិន្ទុ ដែលមានញឹកញាប់ជាងគេគឺ $81$ បានន័យថាពិន្ទុ $81$ មានប្រេកង់ធំជាងគេ។ ពិន្ទុ $81$ នេះហៅថា **ម៉ូត**។ ¦ In the table of the scores of the $45$ pupils the score that occurs most often is $81$: it has the largest frequency. The score $81$ is called the **mode**.`,l`គេកំណត់សរសេរ $M_o=81$។ ¦ We write $M_o=81$.`,BO('ក្នុងទិន្នន័យ ម៉ូតគឺជាតម្លៃរបស់អថេរដែលមានប្រេកង់ធំជាងគេ។ ¦ In data, the mode is the value of the variable with the largest frequency.'),EX('1','តារាងនេះបង្ហាញពីប្រាក់ខែរបស់កម្មករក្នុងហាងធ្វើនំ ¦ This table shows the monthly salaries of the workers of a bakery'),tH([W('ប្រាក់ខែ (គិតជាម៉ឺនរៀល) ¦ Salary (ten thousands of riel)'),W('ចំនួនកម្មករ ¦ Workers')],...row(cl(15,3,5),[1,6,4,6,3])),p`គេឃើញថាថ្នាក់ $18$-$21$ និងថ្នាក់ $24$-$27$ មានប្រេកង់ស្មើនឹង $6$ ដូចគ្នាដែលជាប្រេកង់ធំជាងគេ បើធៀបទៅនឹងថ្នាក់ផ្សេងៗទៀត។ ដូចនេះ ម៉ូតនៃប្រាក់ខែកម្មករគឺ៖ ¦ The classes $18$-$21$ and $24$-$27$ both have the frequency $6$, the largest of all. So the modes of the salaries are:`,l`$M_o=\frac{18+21}{2}=19.5$ ម៉ឺនរៀល និង $M_o=\frac{24+27}{2}=25.5$ ម៉ឺនរៀល។ ¦ $M_o=\frac{18+21}{2}=19.5$ and $M_o=\frac{24+27}{2}=25.5$ (ten thousands of riel).`,EX('2','ក្នុងបញ្ជីរបស់ស្តង់លក់អង្ករមួយ បានកត់ត្រាទម្ងន់អង្ករដែលបានលក់ចេញតាមប្រភេទនីមួយៗនៅខែមុននេះ។ ¦ A rice stall wrote down the weight of each kind of rice sold last month.'),tH([W('ប្រភេទអង្ករ ¦ Kind of rice'),W('ទម្ងន់អង្ករ (គិតជាតោន) ¦ Weight (tonnes)')],...[['នាងម៉ិញ ¦ Neang Minh',3],['នាងខុន ¦ Neang Khon',4],['ផ្កាខ្ញី ¦ Phka Khnhei',7],['ផ្កាម្លិះ ¦ Phka Mlis',3],['ដកម្លិះ ¦ Dok Mlis',2],['ក្ងោកពង្ស ¦ Kngaok Pong',5]].map(([t,n])=>[W(t),String(n)])),p`គេឃើញថា អង្ករប្រភេទផ្កាខ្ញី លក់បានច្រើនជាងគេ។ ដូចនេះ ម៉ូតគឺ $M_o=$ ផ្កាខ្ញី។ ¦ The kind Phka Khnhei was sold most. So the mode is $M_o=$ Phka Khnhei.`,DO('1','គេបោះឡុកឡាក់មួយគ្រាប់ចំនួន $30$ ដង។ គេកត់ត្រាបានលទ្ធផលដូចខាងក្រោម៖ ¦ A die was thrown $30$ times, with these results:'),...['3 1 4 3 1 3 4 3 1 5 4 5 2 2 6','5 4 2 1 4 2 3 6 5 4 2 3 1 6 3'].map(DL),p`ចូររកម៉ូតនៃទិន្នន័យនេះ។ ¦ Find the mode of these data.`,DO('2','ទិន្នន័យនេះជាចំនួនអាវយឺតដែលលក់បាននៅក្នុងហាងមួយក្នុងរយៈពេល $7$ ថ្ងៃ។ រកម៉ូតនៃថ្ងៃដែលលក់អាវយឺត។ ¦ These data are the numbers of T-shirts sold by a shop in $7$ days. Find the mode of the days.'),['tab',[[W('ថ្ងៃ ¦ Day'),...[1,2,3,4,5,6,7].map(String)],[W('ចំនួន ¦ Sold'),...[5,7,10,8,11,18,15].map(String)]]],
-['lab','note',_`មេរៀនសង្ខេប ¦ Summary of the lesson`],BO('**$1$. ចំពោះទិន្នន័យមិនផ្តុំជាថ្នាក់** ¦ **$1$. Ungrouped data**','• ម៉ូត $M_o$ ជាតម្លៃអថេរណាដែលមានប្រេកង់ច្រើនជាងគេ។ ¦ • The mode $M_o$ is the value with the largest frequency.','• មធ្យម ចំពោះទិន្នន័យមិនប្រមូលផ្តុំ $x_1$ , $x_2$ ,..., $x_N$៖ $\\bar{x}=\\frac{x_1+x_2+\\dots+x_N}{N}$ , $N$ ជាប្រេកង់សរុប ¦ • Mean of the data $x_1$ , $x_2$ ,..., $x_N$: $\\bar{x}=\\frac{x_1+x_2+\\dots+x_N}{N}$ , where $N$ is the total frequency','បើទិន្នន័យរៀបក្នុងតារាងបំណែងចែកប្រេកង់៖ $\\bar{x}=\\frac{x_1f_1+x_2f_2+\\dots+x_nf_n}{f_1+f_2+\\dots+f_n}$ ¦ If the data are in a frequency table: $\\bar{x}=\\frac{x_1f_1+x_2f_2+\\dots+x_nf_n}{f_1+f_2+\\dots+f_n}$','• មេដ្យាន ($x_1\\le x_2\\le\\dots\\le x_N$) ¦ • Median ($x_1\\le x_2\\le\\dots\\le x_N$)','បើ $N$ គូ៖ $M_e=\\frac{1}{2}\\left(x_{\\frac{N}{2}}+x_{\\frac{N}{2}+1}\\right)$។ ¦ If $N$ is even: $M_e=\\frac{1}{2}\\left(x_{\\frac{N}{2}}+x_{\\frac{N}{2}+1}\\right)$.','បើ $N$ សេស៖ $M_e=x_{\\frac{N+1}{2}}$។ ¦ If $N$ is odd: $M_e=x_{\\frac{N+1}{2}}$.','**$2$. ចំពោះទិន្នន័យផ្តុំជាថ្នាក់** ¦ **$2$. Grouped data**','• បើថ្នាក់ $c_{i-1}-c_i$ មានប្រេកង់ធំជាងគេនោះ ម៉ូតគឺ $M_o=\\frac{c_{i-1}+c_i}{2}$។ ¦ • If the class $c_{i-1}-c_i$ has the largest frequency, the mode is $M_o=\\frac{c_{i-1}+c_i}{2}$.','• មធ្យម៖ $\\bar{x}=\\frac{x_1f_1+\\dots+x_nf_n}{f_1+\\dots+f_n}$ ដែល $x_i$ ជាផ្ចិតនៃថ្នាក់។ ¦ • Mean: $\\bar{x}=\\frac{x_1f_1+\\dots+x_nf_n}{f_1+\\dots+f_n}$ where $x_i$ is the centre of a class.','• មេដ្យាន៖ $M_e='+ME+'$ ដែល $F_i>\\frac{N}{2}\\ge F_{i-1}$។ ¦ • Median: $M_e='+ME+'$ where $F_i>\\frac{N}{2}\\ge F_{i-1}$.'),
+['h1','2.3',_`ម៉ូត ¦ Mode`],['goal',_`រកម៉ូតនៃទិន្នន័យរបស់អថេរបរិមាណមិនផ្តុំជាថ្នាក់ និងអថេរគុណភាព ¦ Find the mode of ungrouped data of a quantitative variable, and of a qualitative variable`,_`រកម៉ូតនៃទិន្នន័យផ្តុំជាថ្នាក់ ¦ Find the mode of grouped data`],KEY('ម៉ូត ¦ mode'),p`នៅក្នុងតារាងពិន្ទុតែសគណិតវិទ្យារបស់សិស្ស $45$ នាក់ គេឃើញថាពិន្ទុ ដែលមានញឹកញាប់ជាងគេគឺ $81$ បានន័យថាពិន្ទុ $81$ មានប្រេកង់ធំជាងគេ។ ពិន្ទុ $81$ នេះហៅថា **ម៉ូត**។ ¦ In the table of the scores of the $45$ pupils the score that occurs most often is $81$: it has the largest frequency. The score $81$ is called the **mode**.`,l`គេកំណត់សរសេរ $M_o=81$។ ¦ We write $M_o=81$.`,BO('ក្នុងទិន្នន័យ ម៉ូតគឺជាតម្លៃរបស់អថេរដែលមានប្រេកង់ធំជាងគេ។ ¦ In data, the mode is the value of the variable with the largest frequency.'),EX('1','តារាងនេះបង្ហាញពីប្រាក់ខែរបស់កម្មករក្នុងហាងធ្វើនំ ¦ This table shows the monthly salaries of the workers of a bakery'),tH([W('ប្រាក់ខែ (គិតជាម៉ឺនរៀល) ¦ Salary (ten thousands of riel)'),W('ចំនួនកម្មករ ¦ Workers')],...row(cl(15,3,5),[1,6,4,6,3])),p`គេឃើញថាថ្នាក់ $18$-$21$ និងថ្នាក់ $24$-$27$ មានប្រេកង់ស្មើនឹង $6$ ដូចគ្នាដែលជាប្រេកង់ធំជាងគេ បើធៀបទៅនឹងថ្នាក់ផ្សេងៗទៀត។ ដូចនេះ ម៉ូតនៃប្រាក់ខែកម្មករគឺ៖ ¦ The classes $18$-$21$ and $24$-$27$ both have the frequency $6$, the largest of all. So the modes of the salaries are:`,l`$M_o=\frac{18+21}{2}=19.5$ ម៉ឺនរៀល និង $M_o=\frac{24+27}{2}=25.5$ ម៉ឺនរៀល។ ¦ $M_o=\frac{18+21}{2}=19.5$ and $M_o=\frac{24+27}{2}=25.5$ (ten thousands of riel).`,EX('2','ក្នុងបញ្ជីរបស់ស្តង់លក់អង្ករមួយ បានកត់ត្រាទម្ងន់អង្ករដែលបានលក់ចេញតាមប្រភេទនីមួយៗនៅខែមុននេះ។ ¦ A rice stall wrote down the weight of each kind of rice sold last month.'),tH([W('ប្រភេទអង្ករ ¦ Kind of rice'),W('ទម្ងន់អង្ករ (គិតជាតោន) ¦ Weight (tonnes)')],...[['នាងម៉ិញ ¦ Neang Minh',3],['នាងខុន ¦ Neang Khon',4],['ផ្កាខ្ញី ¦ Phka Khnhei',7],['ផ្កាម្លិះ ¦ Phka Mlis',3],['ដកម្លិះ ¦ Dok Mlis',2],['ក្ងោកពង្ស ¦ Kngaok Pong',5]].map(([t,n])=>[W(t),String(n)])),p`គេឃើញថា អង្ករប្រភេទផ្កាខ្ញី លក់បានច្រើនជាងគេ។ ដូចនេះ ម៉ូតគឺ $M_o=$ ផ្កាខ្ញី។ ¦ The kind Phka Khnhei was sold most. So the mode is $M_o=$ Phka Khnhei.`,DO('1','គេបោះឡុកឡាក់មួយគ្រាប់ចំនួន $30$ ដង។ គេកត់ត្រាបានលទ្ធផលដូចខាងក្រោម៖ ¦ A die was thrown $30$ times, with these results:'),...['3 1 4 3 1 3 4 3 1 5 4 5 2 2 6','5 4 2 1 4 2 3 6 5 4 2 3 1 6 3'].map(DL),p`ចូររកម៉ូតនៃទិន្នន័យនេះ។ ¦ Find the mode of these data.`,DO('2','ទិន្នន័យនេះជាចំនួនអាវយឺតដែលលក់បាននៅក្នុងហាងមួយក្នុងរយៈពេល $7$ ថ្ងៃ។ រកម៉ូតនៃថ្ងៃដែលលក់អាវយឺត។ ¦ These data are the numbers of T-shirts sold by a shop in $7$ days. Find the mode of the days.'),['tab',[[W('ថ្ងៃ ¦ Day'),...[1,2,3,4,5,6,7].map(String)],[W('ចំនួន ¦ Sold'),...[5,7,10,8,11,18,15].map(String)]]],
+['lab','note',_`មេរៀនសង្ខេប ¦ Summary of the lesson`],BO('**$1$. ចំពោះទិន្នន័យមិនផ្តុំជាថ្នាក់** ¦ **$1$. Ungrouped data**','• ម៉ូត $M_o$ ជាតម្លៃអថេរណាដែលមានប្រេកង់ច្រើនជាងគេ។ ¦ • The mode $M_o$ is the value with the largest frequency.','• មធ្យម ចំពោះទិន្នន័យមិនប្រមូលផ្តុំ $x_1$ , $x_2$ ,..., $x_N$៖ $\\bar{x}=\\frac{x_1+x_2+\\dots+x_N}{N}$ , $N$ ជាប្រេកង់សរុប ¦ • Mean of the data $x_1$ , $x_2$ ,..., $x_N$: $\\bar{x}=\\frac{x_1+x_2+\\dots+x_N}{N}$ , where $N$ is the total frequency','បើទិន្នន័យរៀបក្នុងតារាងបំណែងចែកប្រេកង់៖ $\\bar{x}=\\frac{x_1f_1+x_2f_2+\\dots+x_nf_n}{f_1+f_2+\\dots+f_n}$ ¦ If the data are in a frequency table: $\\bar{x}=\\frac{x_1f_1+x_2f_2+\\dots+x_nf_n}{f_1+f_2+\\dots+f_n}$','• មេដ្យាន ($x_1\\le x_2\\le\\dots\\le x_N$) ¦ • Median ($x_1\\le x_2\\le\\dots\\le x_N$)','បើ $N$ ជាចំនួនគត់គូ៖ $M_e=\\frac{1}{2}\\left(x_{\\frac{N}{2}}+x_{\\frac{N}{2}+1}\\right)$។ ¦ If $N$ is an even whole number: $M_e=\\frac{1}{2}\\left(x_{\\frac{N}{2}}+x_{\\frac{N}{2}+1}\\right)$.','បើ $N$ ជាចំនួនគត់សេស៖ $M_e=x_{\\frac{N+1}{2}}$។ ¦ If $N$ is an odd whole number: $M_e=x_{\\frac{N+1}{2}}$.','**$2$. ចំពោះទិន្នន័យផ្តុំជាថ្នាក់** ¦ **$2$. Grouped data**','• បើថ្នាក់ $c_{i-1}-c_i$ មានប្រេកង់ធំជាងគេនោះ ម៉ូតគឺ $M_o=\\frac{c_{i-1}+c_i}{2}$។ ¦ • If the class $c_{i-1}-c_i$ has the largest frequency, the mode is $M_o=\\frac{c_{i-1}+c_i}{2}$.','• មធ្យម៖ $\\bar{x}=\\frac{x_1f_1+\\dots+x_nf_n}{f_1+\\dots+f_n}$ ដែល $x_i$ ជាផ្ចិតនៃថ្នាក់។ ¦ • Mean: $\\bar{x}=\\frac{x_1f_1+\\dots+x_nf_n}{f_1+\\dots+f_n}$ where $x_i$ is the centre of a class.','• មេដ្យាន៖ $M_e='+ME+'$ ដែល $F_i>\\frac{N}{2}\\ge F_{i-1}$។ ¦ • Median: $M_e='+ME+'$ where $F_i>\\frac{N}{2}\\ge F_{i-1}$.'),
 ['q',
-[_`ទិន្នន័យនេះជាពិន្ទុរបស់សិស្ស៖ $30$ , $40$ , $60$ , $50$ , $70$ , $80$ , $60$ , $90$ , $60$។ គណនាម៉ូតមធ្យម និងមេដ្យាននៃទិន្នន័យ។ ¦ These data are the scores of some pupils: $30$ , $40$ , $60$ , $50$ , $70$ , $80$ , $60$ , $90$ , $60$. Calculate the mode, the mean and the median.`],
+[_`ទិន្នន័យនេះជាពិន្ទុរបស់សិស្ស៖ $30$ , $40$ , $60$ , $50$ , $70$ , $80$ , $60$ , $90$ , $60$។ គណនាម៉ូត មធ្យម និងមេដ្យាននៃទិន្នន័យ។ ¦ These data are the scores of some pupils: $30$ , $40$ , $60$ , $50$ , $70$ , $80$ , $60$ , $90$ , $60$. Calculate the mode, the mean and the median.`],
 [_`ក្នុងការប្រឡង សិស្សម្នាក់ទទួលបានការវាយតម្លៃរបស់គណកម្មការតាមពិន្ទុដូចខាងក្រោម៖ ¦ In an examination a pupil has these scores, with the weights given by the committee:`,tH([W('ពិន្ទុ ¦ Score'),W('ការវាយតម្លៃ ¦ Weight')],['85','$30\\%$'],['70','$20\\%$'],['75','$20\\%$'],['80','$20\\%$'],['82','$10\\%$']),['p',_`ចូររកពិន្ទុមធ្យម។ ¦ Find the mean score.`]],
 [_`តារាងទិន្នន័យនេះ បង្ហាញពីរយៈពេលដែលសិស្សអង្គុយរៀនដោយខ្លួនឯងក្នុងមួយអាទិត្យ (រយៈពេលគិតជាម៉ោង)។ ¦ This table shows how long pupils study by themselves in a week (in hours).`,tH([W('រយៈពេល ¦ Time'),W('ចំនួនសិស្ស ¦ Pupils')],...row(cl(0,4,6),[1,2,18,35,11,3])),_`ចូររកម៉ូត និងមធ្យមនៃរយៈពេលដែលសិស្សរៀនដោយខ្លួនឯង។ ¦ Find the mode and the mean of the times.`,_`ចូររកមេដ្យាន។ ¦ Find the median.`],
-[_`តារាងបំណែងចែកប្រេកង់អំពីចំនួនផ្សារទៅតាមទំហំផ្ទៃក្រឡានៃផ្សារនីមួយៗ ¦ This frequency table shows the number of markets by their area`,tH([W('ក្រឡាផ្ទៃ (m²) ¦ Area (m²)'),W('ចំនួនផ្សារ ¦ Markets')],...row(cl(400,300,5),[26,28,33,40,20])),_`កំណត់រកមធ្យមនៃផ្ទៃក្រឡាផ្សារ។ ¦ Find the mean area of the markets.`,_`កំណត់មេដ្យាននៃផ្ទៃក្រឡាផ្សារ។ ¦ Find the median area of the markets.`]
+[_`តារាងបំណែងចែកប្រេកង់អំពីចំនួនផ្សារទៅតាមទំហំផ្ទៃក្រឡានៃផ្សារនីមួយៗ ¦ This frequency table shows the number of markets by their area`,tH([W('ផ្ទៃក្រឡា (m²) ¦ Area (m²)'),W('ចំនួនផ្សារ ¦ Markets')],...row(cl(400,300,5),[26,28,33,40,20])),_`កំណត់រកមធ្យមនៃផ្ទៃក្រឡាផ្សារ។ ¦ Find the mean area of the markets.`,_`កំណត់មេដ្យាននៃផ្ទៃក្រឡាផ្សារ។ ¦ Find the median area of the markets.`]
 ],
 ['qc',
 [_`តារាងបំណែងចែកប្រេកង់នេះបង្ហាញពីចំនួនបងប្អូនបង្កើតរបស់សិស្ស៖ ¦ This frequency table shows the numbers of brothers and sisters of some pupils:`,['tab',[[W('បងប្អូន ¦ Siblings'),'0','1','2','3','4'],[W('ប្រេកង់ ¦ Frequency'),'5','10','17','6','2']]],_`បកស្រាយទិន្នន័យជាក្រាប ¦ Show the data with a graph`,_`តើសិស្សមានបងប្អូនបង្កើត $3$ នាក់មានចំនួនប៉ុន្មាន? ត្រូវនឹងប៉ុន្មានភាគរយ? ¦ How many pupils have $3$ brothers and sisters? What percentage?`,_`តើមានសិស្សប៉ុន្មាននាក់ដែលមានបងប្អូនបង្កើតយ៉ាងតិចម្នាក់? យ៉ាងច្រើន $2$ នាក់? ត្រូវនឹងប៉ុន្មានភាគរយ? ¦ How many pupils have at least one brother or sister? At most $2$? What percentages?`,_`សង់តារាងបំណែងចែកប្រេកង់ធៀប ប្រេកង់កើន ប្រេកង់ថយ។ ¦ Make the table of relative frequencies and cumulative frequencies.`,_`គណនាមធ្យមមេដ្យាន និងម៉ូតនៃទិន្នន័យ។ ¦ Calculate the mean, the median and the mode.`],
@@ -107,7 +107,7 @@ p គេអាចរាប់បានថា ¦ We can count:
 L 3=1+2=2+1 ; 4=1+3=2+2=3+1
 @d1
 list លទ្ធផលដែលមានផលបូកស្មើនឹង $3$ គឺជាគូមានលំដាប់ $(1,\ 2)$ និង $(2,\ 1)$។ ¦ The outcomes with the sum $3$ are the ordered pairs $(1,\ 2)$ and $(2,\ 1)$. || លទ្ធផលដែលផលបូកស្មើនឹង $4$ គឺជាគូមានលំដាប់ $(1,\ 3)$ , $(2,\ 2)$ និង $(3,\ 1)$។ ¦ The outcomes with the sum $4$ are the ordered pairs $(1,\ 3)$ , $(2,\ 2)$ and $(3,\ 1)$. || គេឃើញថាក្នុងករណីទាំងពីរនេះគ្មានលទ្ធផលណាមួយដូចគ្នាទេ។ គេបានចំនួនលទ្ធផលដែលកើតឡើងទាំងអស់គឺ $2+3=5$។ ¦ The two cases have no outcome in common. The number of all the outcomes is $2+3=5$.
-p បើគេតាង $A$ ជាព្រឹត្តិការណ៍ដែលគ្រាប់ឡុកឡាក់ទាំងពីរចេញគូចំនួនដែលមានផលបូកស្មើនឹង $3$ នោះចំនួនលទ្ធផលដែលកើតក្នុងព្រឹត្តិការណ៍ $A$ មាន $2$ របៀប។ គេកំណត់សរសេរ៖ $n(A)=2$។ ¦ Let $A$ be the event that the sum of the two dice is $3$. The event $A$ has $2$ outcomes. We write: $n(A)=2$.
+p បើគេតាង $A$ ជាព្រឹត្តិការណ៍ដែលគ្រាប់ឡុកឡាក់ទាំងពីរមានផលបូកស្មើនឹង $3$ នោះចំនួនលទ្ធផលដែលកើតក្នុងព្រឹត្តិការណ៍ $A$ មាន $2$ របៀប។ គេកំណត់សរសេរ៖ $n(A)=2$។ ¦ Let $A$ be the event that the sum of the two dice is $3$. The event $A$ has $2$ outcomes. We write: $n(A)=2$.
 p បើ $B$ ជាព្រឹត្តិការណ៍ដែលគ្រាប់ឡុកឡាក់ទាំងពីរមានផលបូកស្មើនឹង $4$ នោះចំនួនលទ្ធផលដែលកើតក្នុងព្រឹត្តិការណ៍ $B$ មាន $3$ របៀប។ គេកំណត់សរសេរ៖ $n(B)=3$។ ¦ Let $B$ be the event that the sum of the two dice is $4$. The event $B$ has $3$ outcomes. We write: $n(B)=3$.
 p គេបានព្រឹត្តិការណ៍ដែលគ្រាប់ឡុកឡាក់មានផលបូកស្មើនឹង $3$ ឬ $4$ គឺជាព្រឹត្តិការណ៍ “$A$ ឬ $B$”។ គេកំណត់សរសេរ $A\cup B$។ ដោយព្រឹត្តិការណ៍ $A$ និងព្រឹត្តិការណ៍ $B$ គ្មានលទ្ធផលណាមួយដូចគ្នា នោះចំនួនលទ្ធផលដែលកើតក្នុងព្រឹត្តិការណ៍ “$A$ ឬ $B$” គឺ ¦ The event that the sum is $3$ or $4$ is the event “$A$ or $B$”, written $A\cup B$. The events $A$ and $B$ have no outcome in common, so the number of outcomes of “$A$ or $B$” is
 L n(A\cup B)=n(A)+n(B)=2+3=5
@@ -118,7 +118,7 @@ L 4=1+3=2+2=3+1 ; 4=1\times4=2\times2=4\times1
 l – លទ្ធផលដែលមានផលបូកស្មើនឹង $4$ គឺគូមានលំដាប់ $(1,\ 3)$ , $(2,\ 2)$ , $(3,\ 1)$។ ¦ – The outcomes with the sum $4$ are the ordered pairs $(1,\ 3)$ , $(2,\ 2)$ , $(3,\ 1)$.
 l – លទ្ធផលដែលមានផលគុណស្មើនឹង $4$ គឺគូមានលំដាប់ $(1,\ 4)$ , $(2,\ 2)$ , $(4,\ 1)$។ ¦ – The outcomes with the product $4$ are the ordered pairs $(1,\ 4)$ , $(2,\ 2)$ , $(4,\ 1)$.
 l – គេឃើញថា ចំនួនលទ្ធផលដែលគ្រាប់ឡុកឡាក់ទាំងពីរមានផលបូកស្មើនឹង $4$ ឬ ផលគុណស្មើនឹង $4$ មិនអាចស្មើនឹង $3+3=6$ របៀបទេ ព្រោះក្នុងករណីទាំងពីរនេះ មានលទ្ធផលរួមគ្នាមួយគឺ គូមានលំដាប់ $(2,\ 2)$។ ¦ – The number of outcomes with the sum $4$ or the product $4$ cannot be $3+3=6$, because the two cases have one outcome in common: the ordered pair $(2,\ 2)$.
-l – បើគេតាង $C$ ជាព្រឹត្តិការណ៍ដែលគ្រាប់ឡុកឡាក់ទាំងពីរមានផលគុណស្មើនឹង $4$ ហើយ $B$ ជាព្រឹត្តិការណ៍ដែលគ្រាប់ឡុកឡាក់ទាំងពីរមានផលបូកស្មើនឹង $4$។ ¦ – Let $C$ be the event that the product of the two dice is $4$, and $B$ the event that their sum is $4$.
+l – គេតាង $C$ ជាព្រឹត្តិការណ៍ដែលគ្រាប់ឡុកឡាក់ទាំងពីរមានផលគុណស្មើនឹង $4$ ហើយ $B$ ជាព្រឹត្តិការណ៍ដែលគ្រាប់ឡុកឡាក់ទាំងពីរមានផលបូកស្មើនឹង $4$។ ¦ – Let $C$ be the event that the product of the two dice is $4$, and $B$ the event that their sum is $4$.
 l • គេបានគូមានលំដាប់ $(2,\ 2)$ គឺជាលទ្ធផលនៃព្រឹត្តិការណ៍ $B$ និង $C$ ដែលគេកំណត់សរសេរ $B\cap C$៖ $n(B\cap C)=1$។ ដូចនេះ ចំនួនលទ្ធផលនៃព្រឹត្តិការណ៍ $B\cup C$ គឺ៖ ¦ • The ordered pair $(2,\ 2)$ is an outcome of both $B$ and $C$, written $B\cap C$: $n(B\cap C)=1$. So the number of outcomes of the event $B\cup C$ is:
 L n(B\cup C)=n(B)+n(C)-n(B\cap C) ; =3+3-1=5
 box គេមានព្រឹត្តិការណ៍ $A$ និងព្រឹត្តិការណ៍ $B$ ¦ We have an event $A$ and an event $B$. || $n(A)$ ជាចំនួនលទ្ធផលកើតក្នុងព្រឹត្តិការណ៍ $A$ , $n(B)$ ជាចំនួនលទ្ធផលកើតក្នុងព្រឹត្តិការណ៍ $B$។ ¦ $n(A)$ is the number of outcomes of $A$ and $n(B)$ is the number of outcomes of $B$. || • បើ $A$ និង $B$ គ្មានលទ្ធផលណាមួយរួមគ្នាទេ នោះចំនួនលទ្ធផលដែលកើតក្នុងព្រឹត្តិការណ៍ “$A$ ឬ $B$” គឺ $n(A\cup B)=n(A)+n(B)$។ ¦ • If $A$ and $B$ have no outcome in common, the number of outcomes of “$A$ or $B$” is $n(A\cup B)=n(A)+n(B)$. || • បើ $A$ និង $B$ មានលទ្ធផលរួមគ្នា នោះចំនួនលទ្ធផលដែលកើតក្នុងព្រឹត្តិការណ៍ “$A$ ឬ $B$” គឺ $n(A\cup B)=n(A)+n(B)$ $-n(A\cap B)$។ ¦ • If $A$ and $B$ have outcomes in common, the number of outcomes of “$A$ or $B$” is $n(A\cup B)=n(A)+n(B)$ $-n(A\cap B)$.
@@ -244,7 +244,7 @@ do - សិស្សមួយក្រុមមានស្រី $2$ នាក�
 sum • គោលការណ៍ផលបូក ¦ • Addition principle || $m$ ជាចំនួនធាតុក្នុងព្រឹត្តិការណ៍ $A$ និង $n$ ជាចំនួនធាតុក្នុងព្រឹត្តិការណ៍ $B$ ¦ $m$ is the number of elements of the event $A$ and $n$ the number of elements of the event $B$. || + បើ $A$ និង $B$ គ្មានធាតុរួម នោះព្រឹត្តិការណ៍ $A$ ឬ $B$ មានធាតុ $m+n$។ ¦ + If $A$ and $B$ have no element in common, the event $A$ or $B$ has $m+n$ elements. || + បើ $A$ និង $B$ មាន $p$ ធាតុរួម នោះព្រឹត្តិការណ៍ $A$ ឬ $B$ មានធាតុ $m+n-p$។ ¦ + If $A$ and $B$ have $p$ elements in common, the event $A$ or $B$ has $m+n-p$ elements. || • គោលការណ៍ផលគុណ ¦ • Multiplication principle || បើ $m$ ជាចំនួនធាតុនៃព្រឹត្តិការណ៍ $A$ និង $n$ ជាចំនួនធាតុនៃព្រឹត្តិការណ៍ $B$ កើតឡើងបន្ទាប់ពីព្រឹត្តិការណ៍ $A$ កើតឡើង នោះព្រឹត្តិការណ៍ $A$ និង $B$ កើតឡើងមាន $m\times n$ របៀប។ ¦ If $m$ is the number of elements of the event $A$ and $n$ that of the event $B$, which happens after $A$, then $A$ and $B$ happen in $m\times n$ ways. || • ចម្លាស់នៃ $n$ ធាតុ គឺជាការតម្រៀប $n$ វត្ថុខុសៗគ្នាជាជួរមានលំដាប់។ ចំនួនចម្លាស់នៃ $n$ ធាតុ មាន $n!$ របៀប។ ¦ • A permutation of $n$ elements is an arrangement of $n$ different objects in a row in order. The number of permutations of $n$ elements is $n!$. || • ចម្លាស់នៃ $r$ ធាតុយកពី $n$ ធាតុ គឺជាការតម្រៀប $r$ វត្ថុខុសៗគ្នាជាជួរតាមលំដាប់ដែលធាតុនីមួយៗយកចេញពី $n$ ធាតុខុសគ្នា។ ចំនួនចម្លាស់នៃ $r$ ធាតុយកពី $n$ ធាតុមាន៖ ¦ • A permutation of $r$ elements taken from $n$ elements is an arrangement of $r$ different objects in a row in order, each taken from $n$ different elements. The number of permutations of $r$ elements taken from $n$ elements is: || $P(n,\ r)=n(n-1)(n-2)\dots$ $(n-r+1)$ || ឬ $P(n,\ r)=\frac{n!}{(n-r)!}$ $n\in\mathbb{N}$ , $r\in\mathbb{N}$ , $r\le n$។ ¦ or $P(n,\ r)=\frac{n!}{(n-r)!}$ $n\in\mathbb{N}$ , $r\in\mathbb{N}$ , $r\le n$. || • ចម្លាស់ច្រំដែលនៃ $r$ ធាតុយកពី $n$ ធាតុ គឺជាការតម្រៀប $r$ ធាតុដែលធាតុនីមួយៗអាចជាធាតុដដែលយកចេញពី $n$ ធាតុខុសគ្នា។ ចំនួនចម្លាស់ច្រំដែលនៃ $r$ ធាតុយកពី $n$ ធាតុមាន $n^r$។ ¦ • A permutation with repetition of $r$ elements taken from $n$ elements is an arrangement of $r$ elements taken from $n$ different elements, where an element may be used again. The number of permutations with repetition of $r$ elements taken from $n$ elements is $n^r$. || • ចំនួនចម្លាស់វង់នៃ $n$ ធាតុមាន $(n-1)!$។ ¦ • The number of circular permutations of $n$ elements is $(n-1)!$. || $n!=n(n-1)(n-2)\dots$ $3\times2\times1$ $=n(n-1)!$
 q
 * គេបោះគ្រាប់ឡុកឡាក់ $2$ គ្រាប់ខុសគ្នា។ រកចំនួនលទ្ធផលដែលអាចកើតឡើង បើលទ្ធផលនោះមានផលបូកស្មើនឹង $5$ ឬ $6$។ ¦ We throw $2$ different dice. Find the number of outcomes with the sum $5$ or $6$.
-* គេមានរថយន្តឈ្នួល $3$ ប្រភេទសម្រាប់បំរើសេវាធ្វើដំណើរទៅឬមកពីក្នុងភូមិនៅទីប្រជុំជនមួយ ដែលនៅក្បែរគ្នា។ ពេលធ្វើដំណើរទៅទីប្រជុំជន ពូសុខអាចជិះរថយន្តណាមួយ ឬក៏គាត់ដើរដោយខ្លួនឯង។ ហេតុដូចនេះ ពេលត្រឡប់មកផ្ទះវិញ គាត់សម្រេចចិត្តថាជិះរថយន្ត។ តើការធ្វើដំណើរទៅឬមករបស់គាត់មានប៉ុន្មានរបៀប? ¦ There are $3$ kinds of hired cars between a village and a town nearby. Uncle Sok can go to the town with any of the cars, or he can walk. For the way home he decides to take a car. In how many ways can he go there and come back?
+* គេមានរថយន្តឈ្នួល $3$ ប្រភេទសម្រាប់បំរើសេវាធ្វើដំណើរទៅឬមកពីក្នុងភូមិនៅទីប្រជុំជនមួយ ដែលនៅក្បែរគ្នា។ ពេលធ្វើដំណើរទៅទីប្រជុំជន ពូសុខអាចជិះរថយន្តណាមួយ ឬក៏គាត់ដើរដោយខ្លួនឯង។ ហេតុនេះ ពេលត្រឡប់មកផ្ទះវិញ គាត់សម្រេចចិត្តថាជិះរថយន្ត។ តើការធ្វើដំណើរទៅឬមករបស់គាត់មានប៉ុន្មានរបៀប? ¦ There are $3$ kinds of hired cars between a village and a town nearby. Uncle Sok can go to the town with any of the cars, or he can walk. For the way home he decides to take a car. In how many ways can he go there and come back?
 * មានបុរស $6$ នាក់ និងនារី $5$ នាក់ចាប់ដៃគូគ្នាវាយសី។ តើការចាប់ដៃគូស្រីប្រុសនេះមានប៉ុន្មានរបៀប? ¦ $6$ men and $5$ women form pairs to play badminton. In how many ways can a pair of a man and a woman be formed?
 * នៅថ្ងៃសម្រាកមួយ សូភីរៀបផែនការការងាររបស់ខ្លួន៖ ធ្វើកិច្ចការសាលារៀន បោកសម្លៀកបំពាក់ អានកាសែត ឬទស្សនាវដ្តី ស្រាវជ្រាវឯកសារតាមអ៊ិនធឺណែត។ តើការបំពេញផែនការនេះតាមលំដាប់មុនក្រោយមានប៉ុន្មានរបៀប? ¦ For a day off, Sophy plans her work: do homework, wash clothes, read a newspaper or magazine, look for documents on the internet. In how many orders can she carry out this plan?
 * រកចំនួនទាំងអស់នៃចំនួនដែលមានលេខ $4$ ខ្ទង់ដោយប្រើគ្រប់លេខរបស់ចំនួន $4129$។ ¦ How many numbers with $4$ digits can be made with all the digits of the number $4129$?
@@ -1549,7 +1549,7 @@ L \ov{AC}=\v{c}-\v{a} ; \ov{AB}=\v{b}-\v{a}
 @f3
 p តាមរូបគេបាន ¦ From the figure we get
 L \ov{AC}=\frac{m}{m+n}\ov{AB}
-p ដូចនេះ $\v{c}-\v{a}=\frac{m}{m+n}(\v{b}-\v{a})$ បំលែងសមភាពនេះ ¦ So $\v{c}-\v{a}=\frac{m}{m+n}(\v{b}-\v{a})$. Transform this equality:
+p ដូចនេះ $\v{c}-\v{a}=\frac{m}{m+n}(\v{b}-\v{a})$ បំប្លែងសមភាពនេះ ¦ So $\v{c}-\v{a}=\frac{m}{m+n}(\v{b}-\v{a})$. Transform this equality:
 l គេបាន $\v{c}=\frac{m\v{b}+n\v{a}}{m+n}$។ ¦ we get $\v{c}=\frac{m\v{b}+n\v{a}}{m+n}$.
 boxt ករណីពិសេស ¦ Special case || វ៉ិចទ័រទីតាំងនៃចំណុចកណ្តាលរបស់អង្កត់ $AB$ គឺ $\frac{\v{a}+\v{b}}{2}$។ ¦ The position vector of the midpoint of the segment $AB$ is $\frac{\v{a}+\v{b}}{2}$.
 do 2 ចំណុច $D(\v{d})$ ចែកអង្កត់ $AB$ ខាងក្រៅតាមផលធៀប $m:n$ ហើយ $A(\v{a})$ និង $B(\v{b})$ ជាវ៉ិចទ័រទីតាំង។ ¦ The point $D(\v{d})$ divides the segment $AB$ externally in the ratio $m:n$, with $A(\v{a})$ and $B(\v{b})$.
@@ -1636,7 +1636,7 @@ l $AB:\ \v{p}=(4,\ 0)+t(-4,\ 3)$ ដែល $t\in\mathbb{R}$។ ¦ $AB:\ \v{p}=(4
 do - កំណត់សមីការប៉ារ៉ាម៉ែត្រទម្រង់វ៉ិចទ័រនៃបន្ទាត់ $AB$ ក្នុងករណីនីមួយៗខាងក្រោម៖ ¦ Find the parametric equation in vector form of the line $AB$ in each case:
 - $A(4,\ -3)$ , $B(-2,\ 5)$
 - $A\left(-\frac{3}{2},\ -4\right)$ , $B(2,\ -4)$
-boxt ទ្រឹស្តីបទ ¦ Theorem || រកលក្ខខណ្ឌចាំបាច់ និងគ្រប់គ្រាន់ដែលចំណុច $C(\v{c})$ ស្ថិតនៅលើបន្ទាត់ $AB$ ហើយ $A(\v{a})$ និង $B(\v{b})$ ជាចំណុចពីរផ្សេងគ្នា ដែល $m$ និង $n$ ជាចំនួនពិត ដែល $\v{c}=m\v{a}+n\v{b}$ , $m+n=1$។ ¦ $A(\v{a})$ and $B(\v{b})$ are two different points. The necessary and sufficient condition for the point $C(\v{c})$ to be on the line $AB$ is that there are real numbers $m$ and $n$ with $\v{c}=m\v{a}+n\v{b}$ , $m+n=1$.
+boxt ទ្រឹស្តីបទ ¦ Theorem || លក្ខខណ្ឌចាំបាច់ និងគ្រប់គ្រាន់ដែលចំណុច $C(\v{c})$ ស្ថិតនៅលើបន្ទាត់ $AB$ ហើយ $A(\v{a})$ និង $B(\v{b})$ ជាចំណុចពីរផ្សេងគ្នា ដែល $m$ និង $n$ ជាចំនួនពិត ដែល $\v{c}=m\v{a}+n\v{b}$ , $m+n=1$។ ¦ $A(\v{a})$ and $B(\v{b})$ are two different points. The necessary and sufficient condition for the point $C(\v{c})$ to be on the line $AB$ is that there are real numbers $m$ and $n$ with $\v{c}=m\v{a}+n\v{b}$ , $m+n=1$.
 lab ans សម្រាយបញ្ជាក់ ¦ Proof || គេមាន $A(\v{a})$ និង $B(\v{b})$។ ¦ We have $A(\v{a})$ and $B(\v{b})$.
 p បើ $C(\v{c})$ ស្ថិតលើបន្ទាត់ $AB$ ហើយយើងបានដឹងរួចហើយនៅក្នុងករណីទូទៅ នោះមានចំនួនពិត $t_0$ ដែល ¦ If $C(\v{c})$ is on the line $AB$, we know from the general case that there is a real number $t_0$ with
 L \v{c}=\v{a}+t_0(\v{b}-\v{a})\quad(1)
@@ -1733,7 +1733,7 @@ k2 ដោយ $\ov{AH}=2\ov{OM}$ នោះ $AH\parallel OM$។ ¦ From $\ov{AH}=2
 // book: the midpoint of "the arc" BC
 p ដោយ $M$ ជាចំណុចកណ្តាលនៃអង្កត់ធ្នូ $BC$ របស់រង្វង់ផ្ចិត $O$ នោះ $OM\perp BC$ ¦ $M$ is the midpoint of the chord $BC$ of the circle with the centre $O$, so $OM\perp BC$
 l គេបាន៖ $AH\perp BC$ ¦ Then $AH\perp BC$
-p ដូចនេះ កម្ពស់ដែលបន្លាយពីកំពូល $A$ ទៅ $BC$ កាត់តាមចំណុច $H$។ ស្រាយដូចគ្នាដែរ កម្ពស់ដែលបន្លាយពីកំពូល $B$ ទៅ $AC$ និង $C$ ទៅ $AB$ ក៏កាត់គ្នាត្រង់ចំណុច $H$ ដែរ។ ¦ So the height from $A$ to $BC$ passes through $H$. In the same way, the heights from $B$ to $AC$ and from $C$ to $AB$ also pass through $H$.
+p ដូចនេះ កម្ពស់ដែលបន្លាយពីកំពូល $A$ ទៅ $BC$ កាត់តាមចំណុច $H$។ ស្រាយបញ្ជាក់ដូចគ្នាដែរ កម្ពស់ដែលបន្លាយពីកំពូល $B$ ទៅ $AC$ និង $C$ ទៅ $AB$ ក៏កាត់គ្នាត្រង់ចំណុច $H$ ដែរ។ ¦ So the height from $A$ to $BC$ passes through $H$. In the same way, the heights from $B$ to $AC$ and from $C$ to $AB$ also pass through $H$.
 p ដូចនេះ កម្ពស់ទាំងបីនៃត្រីកោណ $ABC$ ប្រសព្វគ្នាត្រង់ចំណុច $H$។ ¦ So the three heights of the triangle $ABC$ meet at the point $H$.
 do - តាង $D$ ជាចំណុចចែកជ្រុង $BC$ ខាងក្នុងនៃ $\Delta ABC$ តាមផលធៀប $m:n$។ បង្ហាញដោយប្រើវ៉ិចទ័រ ¦ The point $D$ divides the side $BC$ of $\Delta ABC$ internally in the ratio $m:n$. Show with vectors that
 // book: m AC² = n BD² + m CD² + (m + n) AD² (n AB² is missing)
@@ -1759,7 +1759,7 @@ h1 2.5 កម្លាំង ល្បឿន និងវ៉ិចទ័រក�
 goal កំណត់វ៉ិចទ័រកម្លាំង និងកម្លាំងផ្គួប។ ¦ Find force vectors and the sum of forces. || កំណត់វ៉ិចទ័រល្បឿន។ ¦ Find velocity vectors.
 key វ៉ិចទ័រកម្លាំង ¦ force vector || វ៉ិចទ័រល្បឿន ¦ velocity vector
 h3 ក វ៉ិចទ័រកម្លាំង ¦ Force vectors
-p គេប្រើវ៉ិចទ័រដើម្បីសំគាល់កម្លាំងដែលអនុវត្តត្រង់ចំណុចចាប់មួយ។ ¦ A vector is used to show a force that acts at a point.
+p គេប្រើវ៉ិចទ័រដើម្បីសម្គាល់កម្លាំងដែលអនុវត្តត្រង់ចំណុចចាប់មួយ។ ¦ A vector is used to show a force that acts at a point.
 p ទិសដៅនៃវ៉ិចទ័រនេះ គឺជាទិសដៅនៃកម្លាំង ហើយទំហំនៃវ៉ិចទ័រសមមាត្រទៅនឹងទំហំកម្លាំង។ វ៉ិចទ័របែបនេះ ហៅថា **វ៉ិចទ័រកម្លាំង**។ ¦ The direction of the vector is the direction of the force, and the length of the vector is proportional to the size of the force. Such a vector is called a **force vector**.
 p កម្លាំង $\v{f}$ និង $\v{g}$ មានចំណុចចាប់រួម $A$។ កម្លាំងផ្គួបនៃកម្លាំងទាំងពីរនេះ តាងដោយ $\v{f}+\v{g}$ ដែលមានចំណុចចាប់ $A$ ដែរ។ ¦ The forces $\v{f}$ and $\v{g}$ act at the same point $A$. The sum of these two forces is $\v{f}+\v{g}$ and also acts at $A$.
 p គេអាចសង់វ៉ិចទ័រកម្លាំងផ្គួប $\v{f}+\v{g}$ នេះតាមច្បាប់ប្រលេឡូក្រាម។ ¦ The vector $\v{f}+\v{g}$ can be drawn with the parallelogram rule.
@@ -1783,7 +1783,7 @@ ans តាង $B$ ជាទូក និងតាង $W$ ជាទឹក ហើ�
 l គេបាន $V_B=\sqrt{3^2+4^2}=5$ m/s ¦ We get $V_B=\sqrt{3^2+4^2}=5$ m/s
 l $\tan\alpha=\frac{4}{3}\Rightarrow\alpha=53.1^\circ$។ ¦ $\tan\alpha=\frac{4}{3}\Rightarrow\alpha=53.1^\circ$.
 p ដូចនេះ ល្បឿនពិតប្រាកដរបស់ទូកគឺ $5$ m/s ហើយទិសដៅរបស់ទូក គឺតាមមុំ $\alpha=53.1^\circ$។ ¦ So the true speed of the boat is $5$ m/s, and its direction makes the angle $\alpha=53.1^\circ$.
-do 1 ទឹកស្ទឹងមួយហូរដោយល្បឿន $2$ m/s ពីលិចទៅកើត។ យើងចែវទូកដោយល្បឿន $2$ m/s ពីត្បូងទៅជើង ហើយកែងទៅនឹងចរន្តទឹកស្ទឹង។ កំណត់ទិសដៅ និងល្បឿនពិតប្រាកដរបស់ទូក? ¦ The water of a river flows from west to east at $2$ m/s. We row a boat from south to north at $2$ m/s, at right angles to the current. Find the direction and the true speed of the boat.
+do 1 ទឹកស្ទឹងមួយហូរដោយល្បឿន $2$ m/s ពីទិសខាងលិចទៅកើត។ យើងចែវទូកដោយល្បឿន $2$ m/s ពីទិសខាងត្បូងទៅជើង ហើយកែងទៅនឹងចរន្តទឹកស្ទឹង។ កំណត់ទិសដៅ និងល្បឿនពិតប្រាកដរបស់ទូក? ¦ The water of a river flows from west to east at $2$ m/s. We row a boat from south to north at $2$ m/s, at right angles to the current. Find the direction and the true speed of the boat.
 @f23
 sum ការអនុវត្ត ¦ Applications || – វ៉ិចទ័រទីតាំងនៃចំណុច $P$ គឺ $\v{p}$ ដែលកំណត់ដោយ $P(\v{p})$។ ¦ – The position vector of the point $P$ is $\v{p}$, written $P(\v{p})$. || – វ៉ិចទ័រ $\v{a}$ និង $\v{b}$ ជាវ៉ិចទ័រទីតាំងនៃចំណុច $A$ និង $B$ រៀងគ្នា។ គេបាន $\ov{AB}=\v{b}-\v{a}$ ¦ – $\v{a}$ and $\v{b}$ are the position vectors of the points $A$ and $B$: $\ov{AB}=\v{b}-\v{a}$
 @f2
@@ -1813,7 +1813,7 @@ l $\v{p}=2\v{a}+2\v{b}$ , $\v{q}=-6\v{a}+6\v{b}$ , $\v{r}=6\v{a}$
 - $(2,\ 1)$
 - $(-8,\ 1)$
 - $(0,\ 0)$
-* រកចម្ងាយរវាងចំណុច $(5,\ 3)$ និងបន្ទាត់ $x+2y=6$។ រកសមីការរង្វង់មានផ្ចិត $(5,\ 3)$ និងបន្ទាត់ប៉ះ $x+2y=6$។ ¦ Find the distance between the point $(5,\ 3)$ and the line $x+2y=6$. Find the equation of the circle with the centre $(5,\ 3)$ and the tangent $x+2y=6$.
+* រកចម្ងាយរវាងចំណុច $(5,\ 3)$ និងបន្ទាត់ដែលមានសមីការ $x+2y=6$។ រកសមីការរង្វង់មានផ្ចិត $(5,\ 3)$ និងបន្ទាត់ប៉ះដែលមានសមីការ $x+2y=6$។ ¦ Find the distance between the point $(5,\ 3)$ and the line with the equation $x+2y=6$. Find the equation of the circle with the centre $(5,\ 3)$ and the tangent with the equation $x+2y=6$.
 @e7
 * បើយើងបង្កើតត្រីកោណពីរ $\Delta LMN$ និង $\Delta PQR$ ដោយភ្ជាប់រវាងចំណុចកណ្តាលនៃជ្រុងឆកោណ ដូចបង្ហាញក្នុងរូប នោះត្រីកោណទាំងពីរនេះ មានបារីសង់តែមួយ។ បង្ហាញដោយប្រើវ៉ិចទ័រទីតាំងនៃកំពូលឆកោណ។ ¦ If we make two triangles $\Delta LMN$ and $\Delta PQR$ by joining the midpoints of the sides of a hexagon as in the figure, the two triangles have the same centroid. Show this with the position vectors of the vertices of the hexagon.
 @e8
@@ -1824,13 +1824,13 @@ qc
 * គេឱ្យ $\ov{OA}=2\v{a}$ , $\ov{OB}=3\v{b}$ , $\ov{OC}=6\v{a}-6\v{b}$ និង $\ov{OD}=6\v{b}-4\v{a}$។ បង្ហាញថា ¦ Given $\ov{OA}=2\v{a}$ , $\ov{OB}=3\v{b}$ , $\ov{OC}=6\v{a}-6\v{b}$ and $\ov{OD}=6\v{b}-4\v{a}$. Show that
 - បីចំណុច $A$ , $B$ និង $C$ ស្ថិតនៅលើបន្ទាត់តែមួយ ¦ the three points $A$ , $B$ and $C$ are on one line
 - $AB\parallel OD$
-* គេឱ្យ $|\v{a}|=\sqrt{3}$ , $|\v{b}|=2$ និង $|\v{a}+\v{b}|=1$ រក ¦ Given $|\v{a}|=\sqrt{3}$ , $|\v{b}|=2$ and $|\v{a}+\v{b}|=1$, find
+* គេឱ្យ $|\v{a}|=\sqrt{3}$ , $|\v{b}|=2$ និង $|\v{a}+\v{b}|=1$។ ចូររក៖ ¦ Given $|\v{a}|=\sqrt{3}$ , $|\v{b}|=2$ and $|\v{a}+\v{b}|=1$. Find:
 - $\v{a}\cdot\v{b}$
 - $(\v{a}-\v{b})\cdot(\v{a}+2\v{b})$
 * គេឱ្យ $\ov{OP}=(1,\ 1)$ និង $\ov{OQ}=(1-\sqrt{3},\ 1+\sqrt{3})$ ¦ Given $\ov{OP}=(1,\ 1)$ and $\ov{OQ}=(1-\sqrt{3},\ 1+\sqrt{3})$
 - រកមុំដែលកើតឡើងដោយ $\ov{OP}$ និង $\ov{OQ}$។ ¦ Find the angle between $\ov{OP}$ and $\ov{OQ}$.
-- រកក្រឡាផ្ទៃនៃ $\Delta OPQ$។ ¦ Find the area of $\Delta OPQ$.
-* រកវ៉ិចទ័រណរម៉ាល់នៃបន្ទាត់ $\sqrt{3}x+y-1=0$ និង $x+\sqrt{3}y+2=0$ ហើយរកមុំដែលកើតឡើងដោយបន្ទាត់។ ¦ Find the normal vectors of the lines $\sqrt{3}x+y-1=0$ and $x+\sqrt{3}y+2=0$, then find the angle between the lines.
+- រកផ្ទៃក្រឡានៃ $\Delta OPQ$។ ¦ Find the area of $\Delta OPQ$.
+* រកវ៉ិចទ័រណរម៉ាល់នៃបន្ទាត់ $\sqrt{3}x+y-1=0$ និង $x+\sqrt{3}y+2=0$ ហើយរកមុំដែលកើតឡើងដោយបន្ទាត់ទាំងពីរ។ ¦ Find the normal vectors of the lines $\sqrt{3}x+y-1=0$ and $x+\sqrt{3}y+2=0$, then find the angle between the two lines.
 * វ៉ិចទ័រ $\v{p}$ និង $\v{q}$ ចល័ត ហើយ $|\v{p}\cdot\v{q}|\le|\v{p}||\v{q}|$ ពិត។ ប្រើវិសមភាពនេះដើម្បីបង្ហាញវិសមភាពខាងក្រោម ដោយសន្មតថា $\v{p}=(a,\ b)$ និង $\v{q}=(x,\ y)$៖ ¦ For any vectors $\v{p}$ and $\v{q}$ it is true that $|\v{p}\cdot\v{q}|\le|\v{p}||\v{q}|$. Take $\v{p}=(a,\ b)$ and $\v{q}=(x,\ y)$ and use this inequality to show:
 L (ax+by)^2\le(a^2+b^2)(x^2+y^2)
 * ចំណុច $P$ ផ្លាស់ទីនៅលើប្លង់ ដែលមានវ៉ិចទ័រល្បឿន $\v{v}=(2,\ 5)$។ ពេល $t=0$ ហើយ $P$ ស្ថិតនៅទីតាំងត្រង់ចំណុច $A(-6,\ -2)$ ហើយឯកតានៃរយៈពេលគឺ $1$ វិនាទី។ ¦ A point $P$ moves in the plane with the velocity vector $\v{v}=(2,\ 5)$. At $t=0$ the point $P$ is at $A(-6,\ -2)$. The unit of time is $1$ second.
@@ -1841,7 +1841,7 @@ L (ax+by)^2\le(a^2+b^2)(x^2+y^2)
 - បង្ហាញថា បីចំណុច $C$ , $E$ និង $F$ ស្ថិតនៅលើបន្ទាត់តែមួយ។ ¦ Show that the three points $C$ , $E$ and $F$ are on one line.
 * នៅក្នុង $\Delta ABC$ ដែលកំពូលទាំងបី $A(\v{a})$ , $B(\v{b})$ និង $C(\v{c})$ ហើយតាង $P(\v{p})$ ជាចំណុចចែក $AB$ ខាងក្នុងតាមផលធៀប $1:2$ និង $Q(\v{q})$ ជាចំណុចកណ្តាលនៃ $AC$ ហើយ $R(\v{r})$ ជាចំណុចចែក $BC$ ខាងក្រៅតាមផលធៀប $2:1$។ បង្ហាញថា $\v{q}=\frac{3}{4}\v{p}+\frac{1}{4}\v{r}$ និងបង្ហាញចំណុចទាំងបី $P$ , $Q$ និង $R$ ស្ថិតនៅលើបន្ទាត់តែមួយ។ ¦ $\Delta ABC$ has the vertices $A(\v{a})$ , $B(\v{b})$ and $C(\v{c})$. $P(\v{p})$ divides $AB$ internally in the ratio $1:2$, $Q(\v{q})$ is the midpoint of $AC$, and $R(\v{r})$ divides $BC$ externally in the ratio $2:1$. Show that $\v{q}=\frac{3}{4}\v{p}+\frac{1}{4}\v{r}$ and that the three points $P$ , $Q$ and $R$ are on one line.
 // book: S² = |a|²|b|² − (a·b), without the square
-* តាង $S$ ជាក្រឡាផ្ទៃប្រលេឡូក្រាម ដែលពីរវ៉ិចទ័រ $\v{a}$ និង $\v{b}$ មិនស្របគ្នា ដែលកើតឡើងដោយជ្រុងពីរ។ បង្ហាញថា $S^2=|\v{a}|^2|\v{b}|^2-(\v{a}\cdot\v{b})^2$។ ហើយបង្ហាញផងដែរថា $S=|a_1b_2-a_2b_1|$ ដោយតាង $\v{a}=(a_1,\ a_2)$ និង $\v{b}=(b_1,\ b_2)$។ ¦ $S$ is the area of the parallelogram whose two sides are the vectors $\v{a}$ and $\v{b}$, which are not parallel. Show that $S^2=|\v{a}|^2|\v{b}|^2-(\v{a}\cdot\v{b})^2$. Show also that $S=|a_1b_2-a_2b_1|$ with $\v{a}=(a_1,\ a_2)$ and $\v{b}=(b_1,\ b_2)$.
+* តាង $S$ ជាផ្ទៃក្រឡាប្រលេឡូក្រាម ដែលពីរវ៉ិចទ័រ $\v{a}$ និង $\v{b}$ មិនស្របគ្នា ដែលកើតឡើងដោយជ្រុងពីរ។ បង្ហាញថា $S^2=|\v{a}|^2|\v{b}|^2-(\v{a}\cdot\v{b})^2$។ ហើយបង្ហាញផងដែរថា $S=|a_1b_2-a_2b_1|$ ដោយតាង $\v{a}=(a_1,\ a_2)$ និង $\v{b}=(b_1,\ b_2)$។ ¦ $S$ is the area of the parallelogram whose two sides are the vectors $\v{a}$ and $\v{b}$, which are not parallel. Show that $S^2=|\v{a}|^2|\v{b}|^2-(\v{a}\cdot\v{b})^2$. Show also that $S=|a_1b_2-a_2b_1|$ with $\v{a}=(a_1,\ a_2)$ and $\v{b}=(b_1,\ b_2)$.
 * គេឱ្យ $\v{a}\ne\v{0}$ , $|\v{b}|=2|\v{a}|$ ហើយវ៉ិចទ័រ $\v{a}+\v{b}$ និង $5\v{a}-2\v{b}$ កែងគ្នា រកមុំដែលកើតឡើងដោយវ៉ិចទ័រ $\v{a}$ និង $\v{b}$។ ¦ Given $\v{a}\ne\v{0}$ , $|\v{b}|=2|\v{a}|$, and the vectors $\v{a}+\v{b}$ and $5\v{a}-2\v{b}$ are perpendicular. Find the angle between the vectors $\v{a}$ and $\v{b}$.
 // book: the point C "is not inside ΔABC"
 * $O$ ជាចំណុចគល់ និងពីរចំណុច $A(\v{a})$ និង $B(\v{b})$ មិនស្ថិតនៅលើបន្ទាត់តែមួយ។ បង្ហាញថាវ៉ិចទ័រទីតាំង $\v{c}$ នៃចំណុច $C$ ដែលស្ថិតនៅក្នុង $\Delta OAB$ គឺ $\v{c}=m\v{a}+n\v{b}$ , $m\gt0$ , $n\gt0$ , $m+n\lt1$។ ¦ The origin $O$ and the two points $A(\v{a})$ and $B(\v{b})$ are not on one line. Show that the position vector $\v{c}$ of a point $C$ inside $\Delta OAB$ is $\v{c}=m\v{a}+n\v{b}$ , $m\gt0$ , $n\gt0$ , $m+n\lt1$.
@@ -2272,7 +2272,7 @@ ex - រូបខាងក្រោមនេះជារូបឆ្លុះធ
 @f4
 p តាមនិយមន័យ និងឧទាហរណ៍គេអាចសន្និដ្ឋានដូចខាងក្រោម៖ ¦ From the definition and the examples we can conclude:
 boxt សន្និដ្ឋាន ¦ Conclusion || ចំពោះបំលែងឆ្លុះធៀបនឹងបន្ទាត់ ¦ For the reflection in a line: || – រូបភាពនៃអង្កត់មួយជាអង្កត់មួយទៀត ដែលអង្កត់ទាំងពីរមានប្រវែងស្មើគ្នា ហើយឆ្លុះគ្នាធៀបទៅនឹងអ័ក្សឆ្លុះ។ ¦ – The image of a segment is another segment of the same length, and the two are mirror images in the axis. || – រូបភាពនៃរូប $F$ មួយ ជារូប $F'$ មួយទៀតដែលប៉ុនគ្នានឹងរូប $F$។ ¦ – The image of a figure $F$ is another figure $F'$ congruent to $F$.
-do - ចូរគូសរូបឆ្លុះនៃចតុកោណញ្ញាយ $ABCD$ មួយធៀបនឹងបន្ទាត់ដេក $Y$។ ¦ Draw the image of a trapezium $ABCD$ under the reflection in a horizontal line $Y$.
+do - ចូរគូសរូបឆ្លុះនៃចតុកោណព្នាយ $ABCD$ មួយធៀបនឹងបន្ទាត់ដេក $Y$។ ¦ Draw the image of a trapezium $ABCD$ under the reflection in a horizontal line $Y$.
 h1 2.3 បំណកស្រាយបំលែងឆ្លុះក្នុងតម្រុយកូអរដោនេ ¦ Reflection with coordinates
 goal រកឃើញនូវលក្ខណៈគ្រឹះរបស់បំលែងឆ្លុះរូប។ ¦ Find the basic properties of the reflection of a figure. || គូសរូបឆ្លុះនៃរូបងាយៗក្នុងប្លង់តាមបំលែងឆ្លុះបន្ទាត់ដេក រឺឈរ។ ¦ Draw the images of simple figures under the reflection in a horizontal or vertical line.
 key បំលែងឆ្លុះរូប ¦ reflection of a figure || ឆ្លុះធៀប ¦ reflected in || មេដ្យាទ័រ ¦ perpendicular bisector
@@ -2345,7 +2345,7 @@ figs @h1 @h2 @h3
 * គូសរូបនីមួយៗ រួចគូសរូបភាពបំលែងឆ្លុះរបស់វាធៀបនឹងអ័ក្សអាប់ស៊ីស និងអ័ក្សអរដោនេ។ ¦ Draw each figure, then draw its images under the reflections in the $\ x$ axis and in the $\ y$ axis.
 - $\Delta MNP$ មានកំពូល $M(-8,\ 4)$ , $N(-3,\ 8)$ និង $P(-2,\ 2)$។ ¦ $\Delta MNP$ with the vertices $M(-8,\ 4)$ , $N(-3,\ 8)$ and $P(-2,\ 2)$.
 - ការេ $WXYZ$ មានកំពូល $W(-3,\ 2)$ , $X(1,\ -2)$ , $Y(-3,\ -6)$ និង $Z(-7,\ -2)$។ ¦ The square $WXYZ$ with the vertices $W(-3,\ 2)$ , $X(1,\ -2)$ , $Y(-3,\ -6)$ and $Z(-7,\ -2)$.
-- ចតុកោណញ្ញាយ $PQRS$ មានកំពូល $P(4,\ -2)$ , $Q(8,\ -2)$ , $R(8,\ 5)$ និង $S(2,\ 5)$។ ¦ The trapezium $PQRS$ with the vertices $P(4,\ -2)$ , $Q(8,\ -2)$ , $R(8,\ 5)$ and $S(2,\ 5)$.
+- ចតុកោណព្នាយ $PQRS$ មានកំពូល $P(4,\ -2)$ , $Q(8,\ -2)$ , $R(8,\ 5)$ និង $S(2,\ 5)$។ ¦ The trapezium $PQRS$ with the vertices $P(4,\ -2)$ , $Q(8,\ -2)$ , $R(8,\ 5)$ and $S(2,\ 5)$.
 * មានចតុកោណកែង $RECT$ ដែលមានកំពូល $R(-3,\ 3)$ , $E(3,\ 3)$ , $C(3,\ -3)$ និង $T(-3,\ -3)$។ ¦ The rectangle $RECT$ has the vertices $R(-3,\ 3)$ , $E(3,\ 3)$ , $C(3,\ -3)$ and $T(-3,\ -3)$.
 - ធ្វើបំលែងឆ្លុះ $RECT$ ធៀបនឹងអ័ក្សអាប់ស៊ីស។ ¦ Reflect $RECT$ in the $x$ axis.
 - ធ្វើបំលែងឆ្លុះ $RECT$ ធៀបនឹងអ័ក្សអរដោនេ។ ¦ Reflect $RECT$ in the $y$ axis.
@@ -2454,7 +2454,7 @@ L P'(4,\ 2)\ ,\ Q'(8,\ 2) ; R'(8,\ -5)\ ,\ S'(2,\ -5) ; P''(-4,\ -2)\ ,\ Q''(-8,
 - រូបទាំងបីត្រួតស៊ីគ្នា (មានតែឈ្មោះកំពូលប្តូរកន្លែង) ព្រោះ $RECT$ ជាការេ ដែលមានអ័ក្សទាំងពីរជាអ័ក្សឆ្លុះ ¦ The three figures coincide (only the names of the vertices change places), because $RECT$ is a square and both axes are its axes of symmetry
 *
 - $A'(-2,\ 6)$ , $B'(-5,\ 5)$
-- $AA'$ និង $BB'$ កែងនឹងអ័ក្សអរដោនេ នោះ $AA'\parallel BB'$ ហើយ $AA'=4$ , $BB'=10$ , $AB=A'B'=\sqrt{10}$។ ដូចនេះ $A'ABB'$ ជាចតុកោណញ្ញាយសមបាត ¦ $AA'$ and $BB'$ are perpendicular to the $y$ axis, so $AA'\parallel BB'$; $AA'=4$ , $BB'=10$ , $AB=A'B'=\sqrt{10}$. So $A'ABB'$ is an isosceles trapezium
+- $AA'$ និង $BB'$ កែងនឹងអ័ក្សអរដោនេ នោះ $AA'\parallel BB'$ ហើយ $AA'=4$ , $BB'=10$ , $AB=A'B'=\sqrt{10}$។ ដូចនេះ $A'ABB'$ ជាចតុកោណព្នាយសមបាត ¦ $AA'$ and $BB'$ are perpendicular to the $y$ axis, so $AA'\parallel BB'$; $AA'=4$ , $BB'=10$ , $AB=A'B'=\sqrt{10}$. So $A'ABB'$ is an isosceles trapezium
 `({tr,a1:three([-9,9],[-9,9],[['M',-8,4],['N',-3,8],['P',-2,2]],'Triangle MNP and its two images'),a2:three([-8,8],[-7,7],[['W',-3,2],['X',1,-2],['Y',-3,-6],['Z',-7,-2]],'Square WXYZ and its two images'),a3:three([-9,9],[-6,6],[['P',4,-2],['Q',8,-2],['R',8,5],['S',2,5]],'Trapezium PQRS and its two images')}));
 }
 
@@ -2730,10 +2730,10 @@ qc
 - បំលែងចាំងនៃ $P(x,\ y)$ ដែលមានផ្ចិតនៅត្រង់គល់ $O$ ផលធៀប $-1$។ ¦ dilation of $P(x,\ y)$ with the centre at the origin $O$ and the ratio $-1$.
 - បំលែងវិលនៃ $P(x,\ y)$ $180^\circ$ ពីគល់ $O$។ ¦ rotation of $P(x,\ y)$ by $180^\circ$ about the origin $O$.
 * តើសមីការនៃបន្ទាត់កាត់តាមចំណុចគល់ ហើយមានរូបភាពបំលែងកិល $\v{a}=(2,\ 3)$ នៃចំណុច $(1,\ 3)$។ ¦ What is the equation of the line through the origin and through the image of the point $(1,\ 3)$ under the translation $\v{a}=(2,\ 3)$?
-* មានចតុកោណញ្ញាយកែង $ABCD$ ដែលមានកំពូល $A(3,\ -2)$ , $B(7,\ -2)$ , $C(9,\ -7)$ និង $D(3,\ -7)$។ ¦ The right trapezium $ABCD$ has the vertices $A(3,\ -2)$ , $B(7,\ -2)$ , $C(9,\ -7)$ and $D(3,\ -7)$.
-- រករូបភាពនៃចតុកោណញ្ញាយកែងតាមបំលែងវិលផ្ចិត $O$ មុំ $90^\circ$។ ¦ Find its image under the rotation about $O$ by $90^\circ$.
+* មានចតុកោណព្នាយកែង $ABCD$ ដែលមានកំពូល $A(3,\ -2)$ , $B(7,\ -2)$ , $C(9,\ -7)$ និង $D(3,\ -7)$។ ¦ The right trapezium $ABCD$ has the vertices $A(3,\ -2)$ , $B(7,\ -2)$ , $C(9,\ -7)$ and $D(3,\ -7)$.
+- រករូបភាពនៃចតុកោណព្នាយកែងតាមបំលែងវិលផ្ចិត $O$ មុំ $90^\circ$។ ¦ Find its image under the rotation about $O$ by $90^\circ$.
 // book: this part has no letter
-- រករូបភាពនៃចតុកោណញ្ញាយកែងតាមបំលែងវិលផ្ចិត $O$ មុំ $-90^\circ$។ ¦ Find its image under the rotation about $O$ by $-90^\circ$.
+- រករូបភាពនៃចតុកោណព្នាយកែងតាមបំលែងវិលផ្ចិត $O$ មុំ $-90^\circ$។ ¦ Find its image under the rotation about $O$ by $-90^\circ$.
 * រូបភាពរបស់ត្រីកោណ $ABC$ តាមបំលែងវិលផ្ចិត $O$ មុំ $180^\circ$ និងកំពូលរបស់រូបភាពគឺ $A'(-4,\ 1)$ , $B'(-1,\ 4)$ និង $C'(-5,\ -8)$។ រកកូអរដោនេកំពូលមុនពេលធ្វើបំលែងវិល។ ¦ The triangle $ABC$ is rotated about $O$ by $180^\circ$. The vertices of the image are $A'(-4,\ 1)$ , $B'(-1,\ 4)$ and $C'(-5,\ -8)$. Find the coordinates of the vertices before the rotation.
 * ចតុកោណកែង $RECT$ មានកំពូល $R(-5,\ 4)$ , $E(-5,\ -2)$ , $C(-3,\ -2)$ និង $T(-3,\ 4)$។ ¦ The rectangle $RECT$ has the vertices $R(-5,\ 4)$ , $E(-5,\ -2)$ , $C(-3,\ -2)$ and $T(-3,\ 4)$.
 - សង់ចតុកោណកែង $R'E'C'T'$ ជារូបភាពនៃចតុកោណកែង $RECT$ តាមបំលែងវិលផ្ចិត $O$ មុំ $\theta=-90^\circ$។ ¦ Draw the rectangle $R'E'C'T'$, the image of the rectangle $RECT$ under the rotation about $O$ by $\theta=-90^\circ$.
@@ -2932,7 +2932,7 @@ goal ប្រាប់បានពីស្វ័យសត្យបន្ទា
 h3 ក ស្វ័យសត្យបន្ទាត់ ¦ The axiom of the line
 p គេយកអំបោះពីរសរសៃទៅពាក់សន្ធឹងពីលើម្ជុលបារាំងពីរ $A$ និង $B$ ដែលគេដោតជាប់នឹងបន្ទះក្តារមួយ។ គេឃើញថាអំបោះទាំងពីរសរសៃនេះត្រួតស៊ីគ្នា។ ¦ Two threads are stretched over two pins $A$ and $B$ that are fixed in a board. We see that the two threads lie exactly on each other.
 @th
-boxt ស្វ័យសត្យ ¦ Axiom || តាមពីរចំនុចផ្សេងគ្នា គេអាចគូសបន្ទាត់ត្រង់បានតែមួយគត់។ ¦ Through two different points we can draw one and only one straight line.
+boxt ស្វ័យសត្យ ¦ Axiom || តាមពីរចំណុចផ្សេងគ្នា គេអាចគូសបន្ទាត់ត្រង់បានតែមួយគត់។ ¦ Through two different points we can draw one and only one straight line.
 h3 ខ ស្វ័យសត្យប្លង់ ¦ The axiom of the plane
 p ជាងឈើម្នាក់ធ្វើតុមួយមានជើងបី។ ហើយគាត់យកតុនេះទៅដាក់លើផ្ទៃរាបមួយ គេសង្កេតឃើញថាតុមានលំនឹងល្អ។ ¦ A carpenter makes a table with three legs. The carpenter puts it on a flat surface, and we see that the table stands firmly.
 @t0
@@ -2959,13 +2959,13 @@ ans តាមការកំណត់នៃប្លង់ បន្ទាត់
 list ប្លង់ដែលមាន $A$ ជាមួយនឹង $\Delta$ ¦ the plane with $A$ and $\Delta$ || ប្លង់ដែលមាន $B$ ជាមួយនឹង $\Delta$ ¦ the plane with $B$ and $\Delta$ || ប្លង់ដែលមាន $C$ ជាមួយនឹង $\Delta$ ¦ the plane with $C$ and $\Delta$ || ប្លង់ដែលមាន $D$ ជាមួយនឹង $\Delta$ ¦ the plane with $D$ and $\Delta$
 do 2 គេមានបន្ទាត់បី $d_1,\ d_2$ និង $d_3$ ដែល $d_1\parallel d_2\parallel d_3$ នៅក្នុងប្លង់ $P$ មួយ និងបន្ទាត់ $d$ មិនឋិតក្នុងប្លង់ $P$ តែស្របទៅនឹងបន្ទាត់ទាំងបីខាងលើ។ តើតាមបន្ទាត់ $d_1,\ d_2$ និង $d_3$ គេអាចកំណត់បានប្លង់ប៉ុន្មាន ជាមួយនឹងបន្ទាត់ $d$? ¦ There are three lines $d_1,\ d_2$ and $d_3$ with $d_1\parallel d_2\parallel d_3$ in a plane $P$, and a line $d$ that is not in $P$ but is parallel to these three lines. How many planes can be determined by the lines $d_1,\ d_2$ and $d_3$ with the line $d$?
 h3 ឃ បន្ទាត់នៅក្នុងប្លង់ ¦ A line in a plane
-p ដៅចំណុចពីរ $A$ និង $B$ នៅលើប្លង់ក្តារខៀន ឬក្រដាសមួយ រួចយកបន្ទាត់ត្រង់មួយដាក់ឱ្យកាត់តាមពីរចំណុចនេះ យើងបានបន្ទាត់នេះឋិតជាប់នឹងផ្ទៃក្តារខៀន ឬក្រដាស។ គេថាបន្ទាត់នេះឋិតក្នុងប្លង់ក្តារខៀន ឬក្រដាស់។ ¦ Mark two points $A$ and $B$ on the plane of a blackboard or a sheet of paper, then lay a straight ruler through the two points: it lies against the surface of the board or the paper. We say that this line is in the plane of the board or the paper.
+p ដៅចំណុចពីរ $A$ និង $B$ នៅលើប្លង់ក្តារខៀន ឬក្រដាសមួយ រួចយកបន្ទាត់ត្រង់មួយដាក់ឱ្យកាត់តាមពីរចំណុចនេះ យើងបានបន្ទាត់នេះឋិតជាប់នឹងផ្ទៃក្តារខៀន ឬក្រដាស។ គេថាបន្ទាត់នេះឋិតក្នុងប្លង់ក្តារខៀន ឬក្រដាស។ ¦ Mark two points $A$ and $B$ on the plane of a blackboard or a sheet of paper, then lay a straight ruler through the two points: it lies against the surface of the board or the paper. We say that this line is in the plane of the board or the paper.
 @ln
 boxt លក្ខណៈ ¦ Property || បើបន្ទាត់មួយ និងប្លង់មួយមានចំណុចរួមពីរផ្សេងគ្នា នោះបន្ទាត់ស្ថិតក្នុងប្លង់នោះ។ ¦ If a line and a plane have two different points in common, the line is in that plane. || $\begin{rcases}A,\ B\in P\\A,\ B\in L\end{rcases}\Rightarrow L\subset P$
 ex - គេមានបួនចំណុច $A,\ B,\ C,\ D$ ក្នុងប្លង់ $P$ ដែលចំណុចបីៗមិនស្ថិតនៅលើបន្ទាត់តែមួយ។ តើតាមបួនចំណុចនេះ គេអាចគូសបានបន្ទាត់ដែលស្ថិតនៅក្នុងប្លង់ $P$ ប៉ុន្មាន? ¦ There are four points $A,\ B,\ C,\ D$ in the plane $P$, no three of them on one line. How many lines in the plane $P$ can be drawn through these four points?
 ans គេដឹងថាតាមពីរចំណុចផ្សេងគ្នា គេអាចគូសបន្ទាត់បានតែមួយគត់។ ¦ We know that through two different points exactly one line can be drawn.
 @six
-l ដូចនេះតាមបួនចំណុច $A,\ B,\ C,\ D$ មិនស្ថិតលើបន្ទាត់តែមួយ គេអាចគូសបានបន្ទាត់ចំនួន $6$ គឺ $AB,\ AC,\ AD,\ BC,\ BD,\ CD$។ ¦ So through the four points $A,\ B,\ C,\ D$, not on one line, $6$ lines can be drawn: $AB,\ AC,\ AD,\ BC,\ BD,\ CD$.
+l ដូចនេះតាមបួនចំណុច $A,\ B,\ C,\ D$ មិនស្ថិតលើបន្ទាត់តែមួយ គេអាចគូសបានបន្ទាត់ចំនួន $6$ គឺបន្ទាត់ $AB,\ AC,\ AD,\ BC,\ BD,\ CD$។ ¦ So through the four points $A,\ B,\ C,\ D$, not on one line, $6$ lines can be drawn: $AB,\ AC,\ AD,\ BC,\ BD,\ CD$.
 do - គេមានប្រាំចំណុច $A,\ B,\ C,\ D,\ E$ ក្នុងប្លង់ $P$ ដែលចំណុចបីៗ មិនស្ថិតនៅលើបន្ទាត់តែមួយ។ តើតាមប្រាំចំណុចនេះអាចគូសបានបន្ទាត់ដែលស្ថិតនៅក្នុងប្លង់ $P$ ប៉ុន្មាន? ¦ There are five points $A,\ B,\ C,\ D,\ E$ in the plane $P$, no three of them on one line. How many lines in the plane $P$ can be drawn through these five points?
 h3 ង ប្រសព្វរវាងប្លង់ និងប្លង់ ¦ The intersection of two planes
 p ការបើកសៀវភៅអាន ឬការធ្វើជញ្ជាំងផ្ទះអាចផ្តល់ជារូបភាព ប្លង់ពីរប្រសព្វគ្នាតាមបន្ទាត់មួយ។ ¦ An open book or the walls of a house give a picture of two planes that meet along a line.
@@ -2993,7 +2993,7 @@ p បន្ទាត់ $d_1$ និង $d_2$ ប្រសព្វគ្នា�
 p បន្ទាត់ពីរស្របគ្នានៅក្នុងប្លង់តែមួយ ¦ Two parallel lines are in one plane.
 p បន្ទាត់ $d_1$ និង $d_2$ គ្មានចំណុចរួមសោះ គេថាបន្ទាត់ $d_1$ ស្រប $d_2$។ កំណត់សរសេរ $d_1\parallel d_2$ ¦ The lines $d_1$ and $d_2$ have no common point; we say that $d_1$ is parallel to $d_2$. We write $d_1\parallel d_2$
 @l2
-p បន្ទាត់ពីរមិនប្រសព្វ និងមិនស្របគ្នា គឺមិនអាចនៅក្នុងប្លង់តែមួយ។ ¦ Two lines that do not meet and are not parallel cannot be in one plane.
+p បន្ទាត់ពីរមិនប្រសព្វ និងមិនស្របគ្នា គឺមិនអាចនៅក្នុងប្លង់តែមួយទេ។ ¦ Two lines that do not meet and are not parallel cannot be in one plane.
 l កំណត់សរសេរ $\begin{cases}d_1\cap d_2=\varnothing\\d_1\nparallel d_2\end{cases}$ ¦ We write $\begin{cases}d_1\cap d_2=\varnothing\\d_1\nparallel d_2\end{cases}$
 @l3
 h3 • មុំបង្កើតដោយបន្ទាត់ពីរក្នុងលំហ ¦ The angle made by two lines in space
@@ -3004,8 +3004,8 @@ ex - គេមានគូបមួយដូចក្នុងរូប។ ក�
 - $BA$ និង $CF$ ¦ $BA$ and $CF$
 @cu2
 ans
-- គេសង្កេតឃើញថា $BC$ និង $HG$ មិនឋិតក្នុងប្លង់តែមួយ។ ប៉ុន្តែ $HG$ ស្របនឹង $BD$។ $BD$ និង $BC$ នៅក្នុងប្លង់តែមួយ និងមុំដែលបង្កើតឡើងដោយបន្ទាត់ទាំងពីរនេះគឺ $45^\circ$។ ដូចនេះ មុំដែលបង្កើតឡើងដោយគូអង្កត់ $BC$ និង $HG$ គឺ $45^\circ$។ ¦ We see that $BC$ and $HG$ are not in one plane. But $HG$ is parallel to $BD$. $BD$ and $BC$ are in one plane, and the angle made by these two lines is $45^\circ$. So the angle made by the segments $BC$ and $HG$ is $45^\circ$.
-- ដូចសំណួរ ក. ដែរ គេបាន $CF\parallel BH$។ មុំដែលបង្កើតឡើងដោយគូអង្កត់ $BA$ និង $BH$ គឺ $90^\circ$។ ដូចនេះ មុំដែលបង្កើតឡើងដោយគូអង្កត់ $BA$ និង $CF$ គឺ $90^\circ$។ ¦ As in question a, $CF\parallel BH$. The angle made by the segments $BA$ and $BH$ is $90^\circ$. So the angle made by the segments $BA$ and $CF$ is $90^\circ$.
+- គេសង្កេតឃើញថា $BC$ និង $HG$ មិនឋិតក្នុងប្លង់តែមួយ។ ប៉ុន្តែ $HG$ ស្របនឹង $BD$។ $BD$ និង $BC$ នៅក្នុងប្លង់តែមួយ និងមុំដែលបង្កើតឡើងដោយបន្ទាត់ទាំងពីរនេះគឺ $45^\circ$។ ដូចនេះ មុំដែលបង្កើតឡើងដោយអង្កត់ $BC$ និង $HG$ គឺ $45^\circ$។ ¦ We see that $BC$ and $HG$ are not in one plane. But $HG$ is parallel to $BD$. $BD$ and $BC$ are in one plane, and the angle made by these two lines is $45^\circ$. So the angle made by the segments $BC$ and $HG$ is $45^\circ$.
+- ដូចសំណួរ ក. ដែរ គេបាន $CF\parallel BH$។ មុំដែលបង្កើតឡើងដោយអង្កត់ $BA$ និង $BH$ គឺ $90^\circ$។ ដូចនេះ មុំដែលបង្កើតឡើងដោយគូអង្កត់ $BA$ និង $CF$ គឺ $90^\circ$។ ¦ As in question a, $CF\parallel BH$. The angle made by the segments $BA$ and $BH$ is $90^\circ$. So the angle made by the segments $BA$ and $CF$ is $90^\circ$.
 do - គេឱ្យ $I,\ J,\ K$ ជាចំណុចកណ្តាលរៀងគ្នានៃជ្រុង $BC,\ AD$ និង $AC$ នៃតេត្រាអែត $ABCD$។ ¦ Let $I,\ J,\ K$ be the midpoints of the edges $BC,\ AD$ and $AC$ of the tetrahedron $ABCD$.
 @ij
 - បង្ហាញថាមុំ $\angle I$ និង $\angle J$ នៃត្រីកោណ $IJK$ គឺជាមុំដែលបង្កើតឡើងដោយបន្ទាត់ $IJ$ ជាមួយនឹងបន្ទាត់ $AB$ និង $CD$ រៀងគ្នា។ ¦ Show that the angles $\angle I$ and $\angle J$ of the triangle $IJK$ are the angles made by the line $IJ$ with the lines $AB$ and $CD$ in this order.
@@ -3019,7 +3019,7 @@ list បន្ទាត់នៅក្នុងប្លង់ ¦ The line is in
 @k3
 ex - ផ្ទះល្វែងមួយរាងប្រលេពីប៉ែតកែង ដូចបង្ហាញក្នុងរូប។ ប្រសិនបើគេជ្រើសរើសបន្ទាត់ $AB$ មួយ គេបាន៖ ¦ A flat has the shape of a rectangular box, as shown in the figure. If we choose the line $AB$, then:
 @ho
-list $AB$ កាត់ប្លង់ជញ្ជាំង $ACGE$ ត្រង់ $A$។ គេបាន $AB\cap ACGE=\{A\}$ ¦ $AB$ cuts the plane of the wall $ACGE$ at $A$: $AB\cap ACGE=\{A\}$ || $AB$ ស្របនឹងប្លង់ពិដាន $EFHG$ ¦ $AB$ is parallel to the plane of the ceiling $EFHG$ || $AB$ នៅក្នុងប្លង់ $ABDC$ ¦ $AB$ is in the plane $ABDC$
+list បន្ទាត់ $AB$ កាត់ប្លង់ជញ្ជាំង $ACGE$ ត្រង់ $A$។ គេបាន $AB\cap ACGE=\{A\}$ ¦ The line $AB$ cuts the plane of the wall $ACGE$ at $A$: $AB\cap ACGE=\{A\}$ || បន្ទាត់ $AB$ ស្របនឹងប្លង់ពិដាន $EFHG$ ¦ The line $AB$ is parallel to the plane of the ceiling $EFHG$ || បន្ទាត់ $AB$ នៅក្នុងប្លង់ $ABDC$ ¦ The line $AB$ is in the plane $ABDC$
 do 1 តាមបីចំណុច $A,\ B,\ C$ រត់មិនត្រង់គ្នា គេគូសអង្កត់ $AA'$ , $BB'$ និង $CC'$ ស្របគ្នាហើយប៉ុនគ្នា។ $K,\ L,\ M,\ N,\ P$ ជាចំណុចកណ្តាលរៀងគ្នានៃ $AB$ , $A'C'$ , $B'C'$ , $KL$ និង $KM$។ បង្ហាញថា ¦ Through three points $A,\ B,\ C$ not in a line, draw the segments $AA'$ , $BB'$ and $CC'$, parallel and of equal length. $K,\ L,\ M,\ N,\ P$ are the midpoints of $AB$ , $A'C'$ , $B'C'$ , $KL$ and $KM$ in this order. Show that
 - បន្ទាត់ $NP$ ប្រសព្វប្លង់ $AA'C'C$ ¦ the line $NP$ cuts the plane $AA'C'C$
 - បន្ទាត់ $NP$ ប្រសព្វប្លង់ $BB'C'C$ ¦ the line $NP$ cuts the plane $BB'C'C$
@@ -3036,7 +3036,7 @@ p បើប្លង់ពីរ $P$ និង $Q$ មិនត្រួតស�
 ex - គេមានប្រលេពីប៉ែតកែង $ABCDEFGH$ មួយ។ ¦ Here is a rectangular box $ABCDEFGH$.
 @bx
 - កំណត់ប្លង់ដែលស្របទៅនឹងប្លង់ $ABCD$ ¦ Determine the plane parallel to the plane $ABCD$.
-- កំណត់ប្រសព្វរវាងប្លង់ $ABCD$ និងប្លង់ $ACGE$ ¦ Determine the intersection of the plane $ABCD$ and the plane $ACGE$.
+- កំណត់បន្ទាត់ប្រសព្វរវាងប្លង់ $ABCD$ និងប្លង់ $ACGE$ ¦ Determine the line of intersection of the plane $ABCD$ and the plane $ACGE$.
 ans
 k1 តាមរូបគេសង្កេតឃើញថាប្លង់ដែលស្របទៅនឹងប្លង់ $ABCD$ គឺប្លង់ $EFGH$។ ¦ In the figure we see that the plane parallel to the plane $ABCD$ is the plane $EFGH$.
 L ABCD\cap EFGH=\varnothing ; \Rightarrow ABCD\parallel EFGH
@@ -3045,7 +3045,7 @@ k2 ប្លង់ $ABCD$ ប្រសព្វ និងប្លង់ $ACGE$ 
 L \begin{rcases}AC\subset ABCD\\AC\subset ACGE\end{rcases} ; \Leftrightarrow ABCD\cap ACGE=AC
 do - គេមានចតុមុខ $OABC$ ដូចក្នុងរូប។ $M,\ N,\ P$ នៅលើជ្រុង $OA$ , $OC$ , $OB$ រៀងគ្នា។ ¦ Here is a tetrahedron $OABC$ as in the figure. $M,\ N,\ P$ are on the edges $OA$ , $OC$ , $OB$ in this order.
 @oa
-p បើប្លង់ $ABC$ មិនស្របនឹងប្លង់ $MNP$ ¦ If the plane $ABC$ is not parallel to the plane $MNP$,
+p បើប្លង់ $ABC$ មិនស្របនឹងប្លង់ $MNP$ ទេ ¦ If the plane $ABC$ is not parallel to the plane $MNP$,
 - ចូរសង់ប្រសព្វរវាងប្លង់ $ABC$ និង $MNP$។ ¦ construct the intersection of the planes $ABC$ and $MNP$.
 - រកលក្ខខណ្ឌ $M,\ N,\ P$ ដើម្បីឱ្យប្លង់ $ABC\parallel MNP$។ ¦ Find the condition on $M,\ N,\ P$ for the planes $ABC\parallel MNP$.
 sum ដើម្បីតាងរូបក្នុងលំហ គេត្រូវស្គាល់ច្បាស់អំពីទ្រង់ទ្រាយដើម។ ¦ To show a figure in space, we must know its real shape well. || បន្ទាត់ស្របគ្នាក្នុងលំហ តាងដោយបន្ទាត់ស្របគ្នាក្នុងប្លង់ ¦ Parallel lines in space are shown by parallel lines in the plane. || អង្កត់ពីរដែលមានប្រវែងស្មើគ្នានៅក្នុងលំហអាចមិនចាំបាច់តាងដោយអង្កត់ពីរ ដែលមានប្រវែងស្មើគ្នានៅក្នុងប្លង់ទេ។ ¦ Two segments of equal length in space do not have to be shown by two segments of equal length in the plane. || តាមពីរចំណុចផ្សេងគ្នា គេអាចគូសបន្ទាត់ត្រង់បានតែមួយគត់។ ¦ Through two different points we can draw one and only one straight line. || តាមបីចំណុចមិនស្ថិតលើបន្ទាត់តែមួយ គេអាចគូសបានប្លង់តែមួយគត់ដែលកាត់តាមបីចំណុចនោះ។ ¦ Through three points not on one line we can draw one and only one plane that passes through these three points. || បន្ទាត់មួយ និងចំណុចមួយមិនស្ថិតលើបន្ទាត់តែមួយ កំណត់បានប្លង់មួយគត់។ ¦ A line and a point not on that line determine exactly one plane. || បន្ទាត់ពីរប្រសព្វគ្នា កំណត់បានប្លង់មួយ។ ¦ Two lines that intersect determine one plane. || បន្ទាត់ពីរស្របគ្នាកំណត់បានប្លង់មួយ ¦ Two parallel lines determine one plane. || បើបន្ទាត់មួយ និងប្លង់មួយមានចំណុចរួមពីរផ្សេងគ្នា នោះបន្ទាត់ទាំងមូលស្ថិតក្នុងប្លង់នោះ។ ¦ If a line and a plane have two different points in common, the whole line is in that plane. || បើប្លង់ពីរមានចំណុចរួមមួយ វាប្រសព្វគ្នាតាមបន្ទាត់មួយដែលកាត់តាមចំណុចរួមនោះ។ ¦ If two planes have a common point, they meet along a line that passes through that common point.
@@ -3059,7 +3059,7 @@ q
 - ប៉ុនគ្នាក្នុងប្លង់ ¦ equal in the plane
 - កាត់គ្នាក្នុងប្លង់ ¦ crossing in the plane
 - កែងគ្នាក្នុងប្លង់ ¦ perpendicular in the plane
-- ស្របពីរក្នុងប្លង់ ¦ parallel in the plane
+- ស្របគ្នាក្នុងប្លង់ ¦ parallel in the plane
 * មានប្លង់តែមួយគត់ដែលកាត់តាម ¦ There is exactly one plane that passes through
 - បន្ទាត់មួយ និងចំណុចមួយនៅលើបន្ទាត់នោះ ¦ a line and a point on that line
 - បួនចំណុចផ្សេងគ្នា ¦ four different points
@@ -3181,7 +3181,7 @@ q
 *
 l ចម្លើយ **ខ.** ពីរចំណុច (តាមស្វ័យសត្យបន្ទាត់ ចំណុចទាំងពីរផ្សេងគ្នា) ¦ Answer **b.** two points (axiom of the line, two different points)
 *
-l ចម្លើយ **ឃ.** ស្របពីរក្នុងប្លង់ ¦ Answer **d.** parallel in the plane
+l ចម្លើយ **ឃ.** ស្របគ្នាក្នុងប្លង់ ¦ Answer **d.** parallel in the plane
 *
 l ចម្លើយ **គ.** បន្ទាត់មួយ និងចំណុចមួយនៅក្រៅបន្ទាត់នោះ ¦ Answer **c.** a line and a point outside that line
 *
@@ -4208,9 +4208,9 @@ goal បង្ហាញសញ្ញាណស្វ៊ីតចំនួនពិ
 ex 1 គេមានចំនួនគត់រ៉ឺឡាទីបវិជ្ជមាន $1,\ 2,\ 3,\ 4,\ 5,\ \ldots$ ។ ¦ We have the positive integers $1,\ 2,\ 3,\ 4,\ 5,\ \ldots$
 p គេមានចំនួនគត់គូ $2,\ 4,\ 6,\ 8,\ 10,\ \ldots$ ។ ¦ We have the even numbers $2,\ 4,\ 6,\ 8,\ 10,\ \ldots$
 p គេមានចំនួនគត់សេសតូចជាង $16$ គឺ $1,\ 3,\ 5,\ 7,\ 9,\ 11,\ 13,\ 15$ ។ ¦ We have the odd numbers less than $16$: $1,\ 3,\ 5,\ 7,\ 9,\ 11,\ 13,\ 15$.
-p ចំនួនសនិទាន $1,\ \frac{1}{2},\ \frac{1}{3},\ \frac{1}{4},\ \frac{1}{5},\ \frac{1}{6}$ ។ ¦ The rational numbers $1,\ \frac{1}{2},\ \frac{1}{3},\ \frac{1}{4},\ \frac{1}{5},\ \frac{1}{6}$.
+p គេមានចំនួនសនិទាន $1,\ \frac{1}{2},\ \frac{1}{3},\ \frac{1}{4},\ \frac{1}{5},\ \frac{1}{6}$ ។ ¦ We have the rational numbers $1,\ \frac{1}{2},\ \frac{1}{3},\ \frac{1}{4},\ \frac{1}{5},\ \frac{1}{6}$.
 p ចំនួនដែលរៀបតាមលំដាប់នេះហៅថា **ស្វ៊ីតនៃចំនួនពិត**។ ស្វ៊ីតនៃចំនួនពិត $1,\ 2,\ 3,\ 4,\ 5,\ \ldots$ ហៅថាស្វ៊ីតអនន្តតួ។ ក្នុងស្វ៊ីតអនន្តតួ គេមិនអាចរាប់ចំនួនតួនៃស្វ៊ីតបានទេ។ ¦ Numbers arranged in an order like this are called a **sequence of real numbers**. The sequence of real numbers $1,\ 2,\ 3,\ 4,\ 5,\ \ldots$ is called an infinite sequence. In an infinite sequence we cannot count the number of terms.
-p ម្យ៉ាងទៀត ស្វ៊ីតនៃចំនួនពិត $1,\ 3,\ 5,\ 7,\ 9,\ 11,\ 13,\ 15$ និងស្វ៊ីតនៃចំនួន $1,\ \frac{1}{2},\ \frac{1}{3},\ \frac{1}{4},\ \frac{1}{5},\ \frac{1}{6}$ ហៅថា ស្វ៊ីតរាប់អស់។ ស្វ៊ីតរាប់អស់គឺជាស្វ៊ីតដែលគេរាប់ចំនួនតួបាន។ ក្នុងស្វ៊ីតរាប់អស់គេអាចស្គាល់ចំនួនតួនិងតួចុងក្រោយនៃស្វ៊ីត។ ¦ On the other hand, the sequence of real numbers $1,\ 3,\ 5,\ 7,\ 9,\ 11,\ 13,\ 15$ and the sequence of numbers $1,\ \frac{1}{2},\ \frac{1}{3},\ \frac{1}{4},\ \frac{1}{5},\ \frac{1}{6}$ are called finite sequences. A finite sequence is a sequence whose terms can be counted. In a finite sequence we can know the number of terms and the last term.
+p ម្យ៉ាងទៀត ស្វ៊ីតនៃចំនួនពិត $1,\ 3,\ 5,\ 7,\ 9,\ 11,\ 13,\ 15$ និងស្វ៊ីតនៃចំនួនសនិទាន $1,\ \frac{1}{2},\ \frac{1}{3},\ \frac{1}{4},\ \frac{1}{5},\ \frac{1}{6}$ ហៅថា ស្វ៊ីតរាប់អស់។ ស្វ៊ីតរាប់អស់គឺជាស្វ៊ីតដែលគេរាប់ចំនួនតួបាន។ ក្នុងស្វ៊ីតរាប់អស់គេអាចស្គាល់ចំនួនតួនិងតួចុងក្រោយនៃស្វ៊ីត។ ¦ On the other hand, the sequence of real numbers $1,\ 3,\ 5,\ 7,\ 9,\ 11,\ 13,\ 15$ and the sequence of rational numbers $1,\ \frac{1}{2},\ \frac{1}{3},\ \frac{1}{4},\ \frac{1}{5},\ \frac{1}{6}$ are called finite sequences. A finite sequence is a sequence whose terms can be counted. In a finite sequence we can know the number of terms and the last term.
 ex 2 គេមានអនុគមន៍ $f:\ \mathbb{N}\to\mathbb{R}$ , $n\mapsto f(n)=2n+1$ ¦ We have the function $f:\ \mathbb{N}\to\mathbb{R}$ , $n\mapsto f(n)=2n+1$
 p គេសង្កេតឃើញថា ¦ We see that
 l បើ $n=1$ នោះ $f(1)=2\times1+1=3$ ¦ if $n=1$ then $f(1)=2\times1+1=3$
@@ -4243,7 +4243,7 @@ L a_1=2=2\times1 ; a_2=4=2\times2 ; a_3=6=2\times3 ; a_4=8=2\times4,\ \ldots ; a
 p ដូចនេះ គេបានតួទី $n$ នៃស្វ៊ីតគឺ $a_n=2\times n$ ។ ¦ So the term number $n$ of the sequence is $a_n=2\times n$.
 p តាមធម្មតាគេច្រើនស្គាល់តួដំបូង និងតួបន្តបន្ទាប់នៃស្វ៊ីត។ ដើម្បីសរសេររូបមន្តតួទី $n$ នៃស្វ៊ីត គេពិនិត្យមើលតួនីមួយៗនៃស្វ៊ីត រួចរកមើលលំនាំគំរូរបស់វា។ តួនីមួយៗជាអនុគមន៍នៃចំនួនតួ។ ¦ Usually we know the first term and the terms that follow it. To write the formula of the term number $n$, we look at each term of the sequence and look for its pattern. Each term is a function of the number of the term.
 p តួទីមួយត្រូវនឹង $n=1$ តួទីពីរត្រូវនឹង $n=2$, …, តួទី $n$ ត្រូវនឹង $n=n$ ។ ¦ The first term corresponds to $n=1$, the second term to $n=2$, …, the term number $n$ to $n=n$.
-model 1 កំណត់តួទី $n$ នៃស្វ៊ីត $3,\ 5,\ 7,\ 9,\ 11,\ \ldots$ ចំពោះ $\forall n\in\mathbb{N}$ ។ ¦ Find the general term (term number $n$) of the sequence $3,\ 5,\ 7,\ 9,\ 11,\ \ldots$ for $\forall n\in\mathbb{N}$.
+model 1 កំណត់តួទី $n$ នៃស្វ៊ីត $3,\ 5,\ 7,\ 9,\ 11,\ \ldots$ ចំពោះគ្រប់ $n\in\mathbb{N}$ ។ ¦ Find the general term (term number $n$) of the sequence $3,\ 5,\ 7,\ 9,\ 11,\ \ldots$ for every $n\in\mathbb{N}$.
 ans គេសង្កេតឃើញថា៖ ¦ We see that:
 L a_1=3=2\times1+1 ; a_2=5=2\times2+1 ; a_3=7=2\times3+1 ; a_4=9=2\times4+1 ; a_5=11=2\times5+1,\ \ldots ; a_n=2n+1
 p ដូចនេះ គេបានតួទី $n$ នៃស្វ៊ីតគឺ $a_n=2n+1$ ។ ¦ So the term number $n$ of the sequence is $a_n=2n+1$.
@@ -4254,7 +4254,7 @@ p លើកទីពីរបាល់ធ្លាក់ពីកម្ពស់
 p ដូចនេះ កម្ពស់បាល់ជាបន្តបន្ទាប់គឺ៖ ¦ So the successive heights of the ball are:
 L 6,\ 6\times\left(\frac{2}{3}\right)^1,\ 6\times\left(\frac{2}{3}\right)^2, ; 6\times\left(\frac{2}{3}\right)^3,\ 6\times\left(\frac{2}{3}\right)^4,\ \ldots
 p ហើយតួទី $n$ គឺ $a_n=6\times\left(\frac{2}{3}\right)^{n-1}$ ។ ¦ and the term number $n$ is $a_n=6\times\left(\frac{2}{3}\right)^{n-1}$.
-do - កំណត់តួទី $n$ ចំពោះ $\forall n\in\mathbb{N}$ នៃស្វ៊ីតខាងក្រោម៖ ¦ Find the general term (term number $n$), for $\forall n\in\mathbb{N}$, of the sequences below:
+do - កំណត់តួទី $n$ ចំពោះគ្រប់ $n\in\mathbb{N}$ នៃស្វ៊ីតខាងក្រោម៖ ¦ Find the general term (term number $n$), for every $n\in\mathbb{N}$, of the sequences below:
 - $-1,\ 2,\ 7,\ 14,\ 23,\ \ldots$
 - $\frac{2}{3},\ \frac{3}{4},\ \frac{4}{5},\ \frac{5}{6},\ \ldots$
 h1 3 អថិរភាពនៃស្វ៊ីត ¦ Variation of a sequence
@@ -4263,13 +4263,13 @@ ex 1 គេឱ្យស្វ៊ីត $(a_n)_{n\in\mathbb{N}}$ ដែល $a_n=n
 p តាមលំដាប់តួនៃស្វ៊ីតគេសង្កេតឃើញថា ¦ From the order of the terms we see that
 l $1\lt2\lt3\lt4\lt5\lt6\lt\ldots$ ឬ ¦ $1\lt2\lt3\lt4\lt5\lt6\lt\ldots$ or
 l $a_1\lt a_2\lt a_3\lt a_4\lt\ldots\lt a_n\lt a_{n+1}\lt\ldots$
-p ដូចនេះបើ $a_1\lt a_2\lt a_3\lt a_4\lt\ldots\lt a_n\lt a_{n+1}\lt\ldots$ គេថាស្វ៊ីតនេះជាស្វ៊ីតកើន។ ¦ So if $a_1\lt a_2\lt a_3\lt a_4\lt\ldots\lt a_n\lt a_{n+1}\lt\ldots$ we say that the sequence is increasing.
+p ដូចនេះបើតួរបស់វាកើន $a_1\le a_2\le a_3\le a_4\le\ldots\le a_n\le a_{n+1}\le\ldots$ គេថាស្វ៊ីតនេះជាស្វ៊ីតកើន។ ¦ So if its terms go up, $a_1\le a_2\le a_3\le a_4\le\ldots\le a_n\le a_{n+1}\le\ldots$ , we say that the sequence is increasing.
 ex 2 គេឱ្យស្វ៊ីត $(a_n)_{n\in\mathbb{N}}$ ដែល $a_n=\frac{1}{n}$ ។ គេបានតួនៃស្វ៊ីតគឺ $1,\ \frac{1}{2},\ \frac{1}{3},\ \frac{1}{4},\ \frac{1}{5},\ \ldots$ ។ ¦ Given the sequence $(a_n)_{n\in\mathbb{N}}$ where $a_n=\frac{1}{n}$. Its terms are $1,\ \frac{1}{2},\ \frac{1}{3},\ \frac{1}{4},\ \frac{1}{5},\ \ldots$
 p តាមលំដាប់តួនៃស្វ៊ីត គេសង្កេតឃើញថា ¦ From the order of the terms we see that
 l $1\gt\frac{1}{2}\gt\frac{1}{3}\gt\frac{1}{4}\gt\frac{1}{5}\gt\ldots$ ឬ ¦ $1\gt\frac{1}{2}\gt\frac{1}{3}\gt\frac{1}{4}\gt\frac{1}{5}\gt\ldots$ or
 l $a_1\gt a_2\gt a_3\gt a_4\gt\ldots\gt a_n\gt a_{n+1}\gt\ldots$
-p ដូចនេះ បើ $a_1\gt a_2\gt a_3\gt a_4\gt\ldots\gt a_n\gt a_{n+1}\gt\ldots$ គេថាស្វ៊ីតនេះជាស្វ៊ីតចុះ។ ¦ So if $a_1\gt a_2\gt a_3\gt a_4\gt\ldots\gt a_n\gt a_{n+1}\gt\ldots$ we say that the sequence is decreasing.
-boxt និយមន័យ ¦ Definition || ស្វ៊ីត $(a_n)$ ជាស្វ៊ីតកើន លុះត្រាតែគ្រប់ចំនួនគត់ $n\in\mathbb{N}$ $a_{n+1}\gt a_n$ ។ ¦ The sequence $(a_n)$ is increasing if and only if for every whole number $n\in\mathbb{N}$, $a_{n+1}\gt a_n$. || ស្វ៊ីត $(a_n)$ ជាស្វ៊ីតចុះ លុះត្រាតែគ្រប់ចំនួនគត់ $n\in\mathbb{N}$ $a_{n+1}\lt a_n$ ។ ¦ The sequence $(a_n)$ is decreasing if and only if for every whole number $n\in\mathbb{N}$, $a_{n+1}\lt a_n$.
+p ដូចនេះ បើតួរបស់វា $a_1\ge a_2\ge a_3\ge a_4\ge\ldots\ge a_n\ge a_{n+1}\ge\ldots$ គេថាស្វ៊ីតនេះជាស្វ៊ីតចុះ។ ¦ So if its terms are $a_1\ge a_2\ge a_3\ge a_4\ge\ldots\ge a_n\ge a_{n+1}\ge\ldots$ , we say that the sequence is decreasing.
+boxt និយមន័យ ¦ Definition || ស្វ៊ីត $(a_n)$ ជាស្វ៊ីតកើន លុះត្រាតែចំពោះគ្រប់ចំនួនគត់ $n\in\mathbb{N}$ ; $a_{n+1}\ge a_n$ ។ ¦ The sequence $(a_n)$ is increasing if and only if for every whole number $n\in\mathbb{N}$ ; $a_{n+1}\ge a_n$. || ស្វ៊ីត $(a_n)$ ជាស្វ៊ីតចុះ លុះត្រាតែចំពោះគ្រប់ចំនួនគត់ $n\in\mathbb{N}$ ; $a_{n+1}\le a_n$ ។ ¦ The sequence $(a_n)$ is decreasing if and only if for every whole number $n\in\mathbb{N}$ ; $a_{n+1}\le a_n$.
 model -
 - បង្ហាញថាស្វ៊ីត $(a_n)$ ដែល $a_n=3n+1$ ជាស្វ៊ីតកើន។ ¦ Show that the sequence $(a_n)$ where $a_n=3n+1$ is increasing.
 - បង្ហាញថាស្វ៊ីត $(b_n)$ ដែល $b_n=12-2n$ ជាស្វ៊ីតចុះ។ ¦ Show that the sequence $(b_n)$ where $b_n=12-2n$ is decreasing.
@@ -4294,14 +4294,13 @@ p គេបានតួនៃស្វ៊ីតគឺ $\frac{1}{2},\ \frac{2}{3}
 p តាមលំដាប់តួនៃស្វ៊ីត គេសង្កេតឃើញថា ¦ From the order of the terms we see that
 l $\frac{1}{2}\lt\frac{2}{3}\lt\frac{3}{4}\lt\frac{4}{5}\lt\ldots$ ឬ ¦ $\frac{1}{2}\lt\frac{2}{3}\lt\frac{3}{4}\lt\frac{4}{5}\lt\ldots$ or
 l $a_1\lt a_2\lt a_3\lt a_4\lt\ldots\lt a_n\lt a_{n+1}\lt\ldots$
-p ដូចនេះបើ $a_1\lt a_2\lt a_3\lt a_4\lt\ldots\lt a_n\lt a_{n+1}\lt\ldots$ គេថាស្វ៊ីត $(a_n)_{n\in\mathbb{N}}$ នេះជាស្វ៊ីតម៉ូណូតូន។ ¦ So if $a_1\lt a_2\lt a_3\lt a_4\lt\ldots\lt a_n\lt a_{n+1}\lt\ldots$ we say that this sequence $(a_n)_{n\in\mathbb{N}}$ is monotonic.
+p ដូចនេះបើតួរបស់វាកើន $a_1\le a_2\le a_3\le a_4\le\ldots\le a_n\le a_{n+1}\le\ldots$ គេថាស្វ៊ីត $(a_n)_{n\in\mathbb{N}}$ នេះជាស្វ៊ីតម៉ូណូតូន។ ¦ So if its terms go up, $a_1\le a_2\le a_3\le a_4\le\ldots\le a_n\le a_{n+1}\le\ldots$ , we say that this sequence $(a_n)_{n\in\mathbb{N}}$ is monotonic.
 ex 2 គេឱ្យស្វ៊ីត $(a_n)_{n\in\mathbb{N}}$ ដែល $a_n=1+\frac{1}{n}$ ។ ¦ Given the sequence $(a_n)_{n\in\mathbb{N}}$ where $a_n=1+\frac{1}{n}$.
 p គេបានតួនៃស្វ៊ីតគឺ $2,\ \frac{3}{2},\ \frac{4}{3},\ \frac{5}{4},\ \ldots$ ។ តាមលំដាប់តួនៃស្វ៊ីតគេសង្កេតឃើញថា ¦ Its terms are $2,\ \frac{3}{2},\ \frac{4}{3},\ \frac{5}{4},\ \ldots$ From the order of the terms we see that
 l $2\gt\frac{3}{2}\gt\frac{4}{3}\gt\frac{5}{4}\gt\ldots$ ឬ ¦ $2\gt\frac{3}{2}\gt\frac{4}{3}\gt\frac{5}{4}\gt\ldots$ or
 l $a_1\gt a_2\gt a_3\gt a_4\gt\ldots\gt a_n\gt a_{n+1}\gt\ldots$
-// book: a_1 ≥ a_2 ≥ a_3 ≥ a_4 ≥ … ≥ a_n > a_{n+1} > …
-p ដូចនេះបើ $a_1\gt a_2\gt a_3\gt a_4\gt\ldots\gt a_n\gt a_{n+1}\gt\ldots$ គេថាស្វ៊ីតនេះជា ស្វ៊ីតម៉ូណូតូន។ ¦ So if $a_1\gt a_2\gt a_3\gt a_4\gt\ldots\gt a_n\gt a_{n+1}\gt\ldots$ we say that this sequence is monotonic.
-boxt និយមន័យ ¦ Definition || ស្វ៊ីត $(a_n)$ ជាស្វ៊ីតម៉ូណូតូន លុះត្រាតែ $a_1\lt a_2\lt a_3\lt a_4\lt\ldots\lt a_n\lt a_{n+1}\lt\ldots$ ឬ $a_1\gt a_2\gt a_3\gt a_4\gt\ldots\gt a_n\gt a_{n+1}\gt\ldots$ ¦ The sequence $(a_n)$ is monotonic if and only if $a_1\lt a_2\lt a_3\lt a_4\lt\ldots\lt a_n\lt a_{n+1}\lt\ldots$ or $a_1\gt a_2\gt a_3\gt a_4\gt\ldots\gt a_n\gt a_{n+1}\gt\ldots$
+p ដូចនេះបើតួរបស់វាចុះ $a_1\ge a_2\ge a_3\ge a_4\ge\ldots\ge a_n\ge a_{n+1}\ge\ldots$ គេថាស្វ៊ីតនេះជា ស្វ៊ីតម៉ូណូតូន។ ¦ So if its terms go down, $a_1\ge a_2\ge a_3\ge a_4\ge\ldots\ge a_n\ge a_{n+1}\ge\ldots$ , we say that this sequence is monotonic.
+boxt និយមន័យ ¦ Definition || ស្វ៊ីត $(a_n)$ ជាស្វ៊ីតម៉ូណូតូន បើតួរបស់វាកើន $a_1\le a_2\le a_3\le a_4\le\ldots\le a_n\le a_{n+1}\le\ldots$ ឬតួរបស់វាចុះ $a_1\ge a_2\ge a_3\ge a_4\ge\ldots\ge a_n\ge a_{n+1}\ge\ldots$ ។ ¦ The sequence $(a_n)$ is monotonic if its terms go up, $a_1\le a_2\le a_3\le a_4\le\ldots\le a_n\le a_{n+1}\le\ldots$ , or its terms go down, $a_1\ge a_2\ge a_3\ge a_4\ge\ldots\ge a_n\ge a_{n+1}\ge\ldots$
 note ស្វ៊ីតកើន ឬស្វ៊ីតចុះជាស្វ៊ីតម៉ូណូតូន។ ¦ An increasing sequence or a decreasing sequence is a monotonic sequence.
 model - បង្ហាញថាស្វ៊ីត $(a_n)_{n\in\mathbb{N}}$ ដែល $a_n=\frac{n}{n+1}$ ជាស្វ៊ីតម៉ូណូតូន។ ¦ Show that the sequence $(a_n)_{n\in\mathbb{N}}$ where $a_n=\frac{n}{n+1}$ is monotonic.
 ans **របៀបទី 1** ¦ **Method 1**
@@ -4315,7 +4314,7 @@ p **របៀបទី 2** ¦ **Method 2**
 p គេមាន $a_{n+1}=\frac{n+1}{(n+1)+1}=\frac{n+1}{n+2}$ ។ ¦ We have $a_{n+1}=\frac{n+1}{(n+1)+1}=\frac{n+1}{n+2}$.
 l គេបាន ¦ so
 L \dfrac{a_{n+1}}{a_n}=\dfrac{\;\frac{n+1}{n+2}\;}{\frac{n}{n+1}}=\dfrac{n+1}{n+2}\times\dfrac{n+1}{n} ; =\frac{n^2+2n+1}{n^2+2n}\gt1
-l ព្រោះ $\forall n\ge1$ , $n^2+2n+1\gt n^2+2n$ ¦ because $\forall n\ge1$ , $n^2+2n+1\gt n^2+2n$
+l ព្រោះ $\forall n\ge1$ ឬ $n^2+2n+1\gt n^2+2n$ ¦ because $\forall n\ge1$ or $n^2+2n+1\gt n^2+2n$
 l នោះ $a_{n+1}\gt a_n$ ។ ដូចនេះ ស្វ៊ីត $(a_n)_{n\in\mathbb{N}}$ ជាស្វ៊ីតម៉ូណូតូន។ ¦ so $a_{n+1}\gt a_n$. So the sequence $(a_n)_{n\in\mathbb{N}}$ is monotonic.
 do - តើស្វ៊ីតខាងក្រោម ស្វ៊ីតណាជាស្វ៊ីតម៉ូណូតូន។ ¦ Which of the sequences below are monotonic?
 - $1,\ \frac{1}{2},\ \frac{1}{3},\ \frac{1}{4},\ \frac{1}{5},\ \ldots,\ \frac{1}{n},\ \ldots$
@@ -4326,9 +4325,9 @@ h2 4.1 ស្វ៊ីតទាល់លើ ¦ Sequences bounded above
 ex 1 គេឱ្យស្វ៊ីត $2,\ 1,\ 0,\ -1,\ -2,\ -3,\ \ldots$ ។ ¦ Given the sequence $2,\ 1,\ 0,\ -1,\ -2,\ -3,\ \ldots$
 p គេសង្កេតឃើញថា $a_1=2\gt a_2=1\gt a_3=0\gt\ldots$ ។ ¦ We see that $a_1=2\gt a_2=1\gt a_3=0\gt\ldots$
 p គេថាស្វ៊ីតនេះជាស្វ៊ីតទាល់លើ។ ចំនួន $2$ ហៅថាគោលលើនៃស្វ៊ីត។ ¦ We say that this sequence is bounded above. The number $2$ is called an upper bound of the sequence.
-ex 2 រកគោលលើនៃស្វ៊ីត $(a_n)_{n\in\mathbb{N}}$ ដែល $a_n=3-2^n$ ។ ¦ Find an upper bound of the sequence $(a_n)_{n\in\mathbb{N}}$ where $a_n=3-2^n$.
+ex 2 រកចំនួនទាល់លើនៃស្វ៊ីត $(a_n)_{n\in\mathbb{N}}$ ដែល $a_n=3-2^n$ ។ ¦ Find an upper bound of the sequence $(a_n)_{n\in\mathbb{N}}$ where $a_n=3-2^n$.
 ans គេបាន $a_1=1\gt a_2=-1\gt a_3=-5\gt a_4=-13\gt\ldots$ គេថាស្វ៊ីតនេះជាស្វ៊ីតទាល់លើ។ ចំនួន $1$ ជាគោលលើនៃស្វ៊ីត។ ¦ We get $a_1=1\gt a_2=-1\gt a_3=-5\gt a_4=-13\gt\ldots$ We say that this sequence is bounded above. The number $1$ is an upper bound of the sequence.
-boxt និយមន័យ ¦ Definition || ស្វ៊ីត $(a_n)$ ជាស្វ៊ីតទាល់លើ លុះត្រាតែមានចំនួនពិត $M$ មួយដែលចំពោះ $\forall n\in\mathbb{N}$ , $a_n\le M$ ។ ចំនួន $M$ នេះហៅថា **គោលលើនៃស្វ៊ីត**។ ¦ The sequence $(a_n)$ is bounded above if and only if there is a real number $M$ such that for $\forall n\in\mathbb{N}$ , $a_n\le M$. This number $M$ is called an **upper bound of the sequence**.
+boxt និយមន័យ ¦ Definition || ស្វ៊ីត $(a_n)$ ជាស្វ៊ីតទាល់លើ បើមានចំនួនពិត $M$ មួយដែលចំពោះគ្រប់ $n\in\mathbb{N}$ , $a_n\le M$ ។ ចំនួន $M$ នេះហៅថា **គោលលើនៃស្វ៊ីត**។ ¦ The sequence $(a_n)$ is bounded above if there is a real number $M$ such that for every $n\in\mathbb{N}$ , $a_n\le M$. This number $M$ is called an **upper bound of the sequence**.
 model - រកគោលលើនៃស្វ៊ីត $(a_n)_{n\in\mathbb{N}}$ ដែល $a_n=\frac{n}{4n-1}$ ។ ¦ Find an upper bound of the sequence $(a_n)_{n\in\mathbb{N}}$ where $a_n=\frac{n}{4n-1}$.
 ans គេបាន $a_1=\frac{1}{3}\gt a_2=\frac{2}{7}\gt a_3=\frac{3}{11}\gt a_4=\frac{4}{15}\gt\ldots$ គេថាស្វ៊ីតនេះជាស្វ៊ីតទាល់លើ ដែលមានចំនួន $\frac{1}{3}$ ជាគោលលើនៃស្វ៊ីត។ ¦ We get $a_1=\frac{1}{3}\gt a_2=\frac{2}{7}\gt a_3=\frac{3}{11}\gt a_4=\frac{4}{15}\gt\ldots$ We say that this sequence is bounded above, with the number $\frac{1}{3}$ as an upper bound of the sequence.
 do -
@@ -4341,11 +4340,11 @@ p គេថាស្វ៊ីតនេះជាស្វ៊ីតទាល់ក
 ex 2 រកគោលក្រោមនៃស្វ៊ីត $(a_n)_{n\in\mathbb{N}}$ ដែល $a_n=2n-1$ ។ ¦ Find a lower bound of the sequence $(a_n)_{n\in\mathbb{N}}$ where $a_n=2n-1$.
 // book: a_4 = 9
 ans គេបាន $a_1=1\lt a_2=3\lt a_3=5\lt a_4=7\lt\ldots$ គេថាស្វ៊ីតនេះជាស្វ៊ីតទាល់ក្រោម។ ចំនួន $1$ ជាគោលក្រោមនៃស្វ៊ីត។ ¦ We get $a_1=1\lt a_2=3\lt a_3=5\lt a_4=7\lt\ldots$ We say that this sequence is bounded below. The number $1$ is a lower bound of the sequence.
-boxt និយមន័យ ¦ Definition || ស្វ៊ីត $(a_n)$ ជាស្វ៊ីតទាល់ក្រោម លុះត្រាតែមានចំនួនពិត $N$ ដែលចំពោះ $\forall n\in\mathbb{N}$ ផ្ទៀងផ្ទាត់ $a_n\ge N$ ។ ចំនួន $N$ ហៅថា**គោលក្រោមនៃស្វ៊ីត** ¦ The sequence $(a_n)$ is bounded below if and only if there is a real number $N$ such that $\forall n\in\mathbb{N}$ satisfies $a_n\ge N$. The number $N$ is called a **lower bound of the sequence**
+boxt និយមន័យ ¦ Definition || ស្វ៊ីត $(a_n)$ ជាស្វ៊ីតទាល់ក្រោម បើមានចំនួនពិត $N$ មួយដែលចំពោះគ្រប់ $n\in\mathbb{N}$ ផ្ទៀងផ្ទាត់ $a_n\ge N$ ។ ចំនួន $N$ ហៅថា**គោលក្រោមនៃស្វ៊ីត** ¦ The sequence $(a_n)$ is bounded below if there is a real number $N$ such that every $n\in\mathbb{N}$ satisfies $a_n\ge N$. The number $N$ is called a **lower bound of the sequence**
 model - រកគោលក្រោមនៃស្វ៊ីត $(a_n)_{n\in\mathbb{N}}$ ដែល $a_n=1+\frac{n}{3}$ ។ ¦ Find a lower bound of the sequence $(a_n)_{n\in\mathbb{N}}$ where $a_n=1+\frac{n}{3}$.
 ans គេបាន $a_1=\frac{4}{3}\lt a_2=\frac{5}{3}\lt a_3=\frac{6}{3}\lt a_4=\frac{7}{3}\lt\ldots$ គេថាស្វ៊ីតនេះជាស្វ៊ីតទាល់ក្រោមដែលមានចំនួន $\frac{4}{3}$ ជាគោលក្រោមនៃស្វ៊ីត។ ¦ We get $a_1=\frac{4}{3}\lt a_2=\frac{5}{3}\lt a_3=\frac{6}{3}\lt a_4=\frac{7}{3}\lt\ldots$ We say that this sequence is bounded below, with the number $\frac{4}{3}$ as a lower bound of the sequence.
 do -
-- រកគោលនៃស្វ៊ីត $(a_n)$ ដែល $a_n=n+2$ ។ ¦ Find a bound of the sequence $(a_n)$ where $a_n=n+2$.
+- រកគោលក្រោមនៃស្វ៊ីត $(a_n)$ ដែល $a_n=n+2$ ។ ¦ Find a lower bound of the sequence $(a_n)$ where $a_n=n+2$.
 - រកគោលក្រោមនៃស្វ៊ីត $(a_n)_{n\in\mathbb{N}}$ ដែល $a_n=2n+1$ ។ ¦ Find a lower bound of the sequence $(a_n)_{n\in\mathbb{N}}$ where $a_n=2n+1$.
 h2 4.3 ស្វ៊ីតទាល់ ¦ Bounded sequences
 ex 1 គេឱ្យស្វ៊ីត $\frac{1}{2},\ \frac{2}{3},\ \frac{3}{4},\ \frac{4}{5},\ \ldots$ ។ តាមលំដាប់តួនៃស្វ៊ីត គេសង្កេតឃើញថា $\frac{1}{2}$ ជាគោលក្រោមនៃស្វ៊ីត និង $1$ ជាគោលលើនៃស្វ៊ីត ព្រោះកាលណា $n$ ខិតជិតអនន្ត $\frac{n+1}{n+2}$ ខិតជិត $1$ ដែល $1$ ជាគោលលើនៃស្វ៊ីត។ គេបានស្វ៊ីតនេះទាល់លើផង និងទាល់ក្រោមផង។ ¦ Given the sequence $\frac{1}{2},\ \frac{2}{3},\ \frac{3}{4},\ \frac{4}{5},\ \ldots$ From the order of the terms we see that $\frac{1}{2}$ is a lower bound of the sequence and $1$ is an upper bound of the sequence, because when $n$ gets close to infinity $\frac{n+1}{n+2}$ gets close to $1$, where $1$ is an upper bound of the sequence. This sequence is bounded above and also bounded below.
@@ -4438,8 +4437,8 @@ l ស្វ៊ីតនេះជាស្វ៊ីតចុះ។ ដូចន�
 k2 
 L \frac{a_{n+1}}{a_n}=\frac{2^{n+1}}{n+1}\times\frac{n}{2^n}=\frac{2n}{n+1}
 l បើ $n\ge2$ នោះ $2n\gt n+1$ នាំឱ្យ $a_{n+1}\gt a_n$ ¦ If $n\ge2$ then $2n\gt n+1$, hence $a_{n+1}\gt a_n$
-l ប៉ុន្តែ $a_1=\frac{2}{1}=2$ និង $a_2=\frac{4}{2}=2$ គឺ $a_1=a_2$ ¦ But $a_1=\frac{2}{1}=2$ and $a_2=\frac{4}{2}=2$, that is $a_1=a_2$
-l ដូចនេះ តាមនិយមន័យ (សញ្ញា $\lt$) ស្វ៊ីតនេះ**មិនម៉ូណូតូន**ពី $n=1$ ទេ តែវាជាស្វ៊ីតកើន នោះម៉ូណូតូន ចាប់ពី $n=2$ ។ ¦ So by the definition (sign $\lt$) this sequence is **not monotonic** from $n=1$, but it is increasing, and so monotonic, from $n=2$ on.
+l បើ $n=1$ នោះ $a_1=\frac{2}{1}=2$ និង $a_2=\frac{4}{2}=2$ គឺ $a_1=a_2$ ¦ If $n=1$ then $a_1=\frac{2}{1}=2$ and $a_2=\frac{4}{2}=2$, that is $a_1=a_2$
+l គេបាន $a_{n+1}\ge a_n$ ចំពោះគ្រប់ $n\ge1$ គឺស្វ៊ីតនេះជាស្វ៊ីតកើន។ ដូចនេះ វា**ជាស្វ៊ីតម៉ូណូតូន**។ ¦ We get $a_{n+1}\ge a_n$ for every $n\ge1$, so this sequence is increasing. So it **is monotonic**.
 k3 
 l $a_1=1\gt a_2=-\frac{1}{2}$ តែ $a_2=-\frac{1}{2}\lt a_3=\frac{1}{3}$ ¦ $a_1=1\gt a_2=-\frac{1}{2}$ but $a_2=-\frac{1}{2}\lt a_3=\frac{1}{3}$
 l ស្វ៊ីតនេះមិនកើន ហើយមិនចុះ។ ដូចនេះ វា**មិនមែនជាស្វ៊ីតម៉ូណូតូន**ទេ។ ¦ This sequence is neither increasing nor decreasing. So it is **not monotonic**.
@@ -4615,7 +4614,7 @@ p ដូចនេះ ប្រាក់បៀវត្សក្នុងឆ្�
 L a_{10}=a_7+(10-7)d ; a_{10}=60+3\times5
 l $a_{10}=75$ លានរៀល។ ¦ $a_{10}=75$ million riels.
 do -
-- គេឱ្យស្វ៊ីតនព្វន្តមួយដែល $U_0=2$ , $U_1=9$ និង $U_2=16$ ។ កំណត់តួទី $5$ និងគណនា $U_5$ ។ ¦ Given an arithmetic sequence with $U_0=2$ , $U_1=9$ and $U_2=16$. Find term number $5$ and calculate $U_5$.
+- គេឱ្យស្វ៊ីតនព្វន្តមួយដែល $U_0=2$ និង $U_1=9$ ។ កំណត់តួទី $5$ និងគណនា $U_5$ ។ ¦ Given an arithmetic sequence with $U_0=2$ and $U_1=9$. Find term number $5$ and calculate $U_5$.
 - សៀវភៅមួយក្បាលមាន $100$ ទំព័រចុះលេខទំព័រពី $1$ ដល់ $100$ ។ រកចំនួនទំព័រដែលមានលេខខាងចុង $5$ ។ ¦ A book has $100$ pages, numbered from $1$ to $100$. Find how many pages have a number ending in $5$.
 h1 3 ផលបូកតួនៃស្វ៊ីតនព្វន្ត ¦ Sum of the terms of an arithmetic sequence
 // book: U_2 and U_3, and U_3 and U_4
@@ -4625,7 +4624,7 @@ L U_1+U_6=U_1+U_1+5d ; =2U_1+5d\quad(1) ; U_2+U_5=U_1+d+U_1+4d ; =2U_1+5d\quad(2
 p គេបាន $U_1+U_6=U_2+U_5=U_3+U_4$ ។ ¦ So $U_1+U_6=U_2+U_5=U_3+U_4$.
 p ជាទូទៅ បើគេមានស្វ៊ីតនព្វន្ត ¦ In general, if we have an arithmetic sequence
 @f1
-p គេបានផលបូកតួចុងស្មើ និងផលបូកតួស្មើចម្ងាយពីតួចុង ¦ the sum of the end terms equals the sum of the terms equally far from the end terms:
+p គេបានផលបូកតួចុងស្មើនឹងផលបូកតួស្មើចម្ងាយពីតួចុង ¦ the sum of the end terms equals the sum of the terms equally far from the end terms:
 L U_1+U_n=U_2+U_{n-1} ; =U_3+U_{n-2}=\ldots
 p គេប្រើលក្ខណៈនេះដើម្បីគណនាផលបូកតួនៃស្វ៊ីតនព្វន្ត ¦ We use this property to calculate the sum of the terms of an arithmetic sequence
 @f4
@@ -4664,8 +4663,8 @@ do 1
 - គណនាផលបូក $(-6)+(-1)+4+9+\ldots+64$ ។ ¦ Calculate the sum $(-6)+(-1)+4+9+\ldots+64$.
 // book: 2, 9, 16, 25, …
 - គណនាផលបូក $25$ តួដំបូងនៃស្វ៊ីតនព្វន្ត $2,\ 9,\ 16,\ 23,\ \ldots$ ¦ Calculate the sum of the first $25$ terms of the arithmetic sequence $2,\ 9,\ 16,\ 23,\ \ldots$
-do 2 គេមានការងាររដូវក្តៅ $2$ សំរាប់រយៈពេល $3$ ខែឬ $12$ សប្តាហ៍។ ការងារ $A$ ទទួលបានប្រាក់បៀវត្ស $325\,000$ រៀលក្នុងមួយខែ ហើយដំឡើង $100\,000$ រៀលរៀងរាល់ខែ។ ការងារ $B$ ទទួលបានប្រាក់បៀវត្ស $80\,000$ រៀលក្នុងមួយសប្តាហ៍ ហើយដំឡើង $3\,000$ រៀលរៀងរាល់សប្តាហ៍។ ¦ There are $2$ summer jobs for a period of $3$ months or $12$ weeks. Job $A$ pays $325\,000$ riels a month and rises by $100\,000$ riels every month. Job $B$ pays $80\,000$ riels a week and rises by $3\,000$ riels every week.
-p តើគេគួរជ្រើសរើសយកការងារណាប្រសើរជាង? ¦ Which job is better to choose?
+do 2 គេមានការងាររដូវក្តៅ $2$ សម្រាប់រយៈពេល $3$ ខែឬ $12$ សប្តាហ៍។ ការងារ $A$ ទទួលបានប្រាក់បៀវត្ស $325\,000$ រៀលក្នុងមួយខែ ហើយដំឡើង $100\,000$ រៀលរៀងរាល់ខែ។ ការងារ $B$ ទទួលបានប្រាក់បៀវត្ស $80\,000$ រៀលក្នុងមួយសប្តាហ៍ ហើយដំឡើង $3\,000$ រៀលរៀងរាល់សប្តាហ៍។ ¦ There are $2$ summer jobs for a period of $3$ months or $12$ weeks. Job $A$ pays $325\,000$ riels a month and rises by $100\,000$ riels every month. Job $B$ pays $80\,000$ riels a week and rises by $3\,000$ riels every week.
+p តើគេគួរជ្រើសរើសយកការងារណាមួយប្រសើរជាង? ¦ Which job is better to choose?
 q
 * សរសេររូបមន្តតួទី $n$ នៃស្វ៊ីតនព្វន្តខាងក្រោម៖ ¦ Write the formula of the term number $n$ of the arithmetic sequences below:
 - $4,\ 15,\ 26,\ 37,\ \ldots$
@@ -4699,7 +4698,7 @@ p តើក្នុងចំណោម $121$ តួនៃស្វ៊ីតទ�
 - $100+95+90+85+\ldots-20$
 - $-193-189-185-\ldots-21-17$
 - $5\frac{1}{4}+4\frac{1}{2}+3\frac{3}{4}+\ldots-3$
-* អ្នកជិះកង់ម្នាក់ធ្វើដំណើរតាមផ្លូវ $A$ បានចម្ងាយ $15$ គីឡូម៉ែតក្នុង $1$ ថ្ងៃ។ ប្រាំថ្ងៃក្រោយមក ទើបអ្នកជិះកង់ទីពីរចាប់ផ្តើមធ្វើដំណើរតាមផ្លូវ $A$ ដូចគ្នាដោយថ្ងៃទីមួយ គាត់ជិះកង់បានចម្ងាយ $14$ គីឡូម៉ែតក្នុង $1$ ថ្ងៃ ហើយថ្ងៃបន្តបន្ទាប់មកទៀតគាត់ត្រូវជិះកើនបានចម្ងាយ $2$ គីឡូម៉ែតក្នុង $1$ ថ្ងៃជារៀងរាល់ថ្ងៃដើម្បីឱ្យទាន់អ្នកជិះកង់ទីមួយ $A$ ។ តើអ្នកជិះកង់ទីពីរត្រូវចំណាយរយៈពេលអស់ប៉ុន្មានថ្ងៃ ដើម្បីជិះទៅទាន់អ្នកជិះកង់ទីមួយ? ¦ A cyclist travels along road $A$ and covers $15$ kilometres in $1$ day. Only five days later a second cyclist starts to travel along the same road $A$. On the first day the second cyclist covers $14$ kilometres in $1$ day, and on the following days must ride $2$ kilometres more in $1$ day, every day, to catch up with the first cyclist $A$. How many days does the second cyclist need to catch up with the first cyclist?
+* អ្នកជិះកង់ម្នាក់ធ្វើដំណើរតាមផ្លូវ $A$ បានចម្ងាយ $15$ គីឡូម៉ែតក្នុង $1$ ថ្ងៃ។ ប្រាំបីថ្ងៃក្រោយមក ទើបអ្នកជិះកង់ទីពីរចាប់ផ្តើមធ្វើដំណើរតាមផ្លូវ $A$ ដូចគ្នាដោយថ្ងៃទីមួយ គាត់ជិះកង់បានចម្ងាយ $14$ គីឡូម៉ែតក្នុង $1$ ថ្ងៃ ហើយថ្ងៃបន្តបន្ទាប់មកទៀតគាត់ត្រូវជិះកើនបានចម្ងាយ $2$ គីឡូម៉ែតក្នុង $1$ ថ្ងៃជារៀងរាល់ថ្ងៃដើម្បីឱ្យទាន់អ្នកជិះកង់ទីមួយ $A$ ។ តើអ្នកជិះកង់ទីពីរត្រូវចំណាយរយៈពេលអស់ប៉ុន្មានថ្ងៃ ដើម្បីជិះទៅទាន់អ្នកជិះកង់ទីមួយ? ¦ A cyclist travels along road $A$ and covers $15$ kilometres in $1$ day. Only eight days later a second cyclist starts to travel along the same road $A$. On the first day the second cyclist covers $14$ kilometres in $1$ day, and on the following days must ride $2$ kilometres more in $1$ day, every day, to catch up with the first cyclist $A$. How many days does the second cyclist need to catch up with the first cyclist?
 * សាលប្រជុំមួយរាងចតុកោណព្នាយ ហើយតាមជ្រុងទ្រេតនៃសាលប្រជុំនោះ គេរៀបកៅអីជា $15$ ជួរដែលជួរមុខគេបង្អស់រៀបបាន $25$ កៅអី ហើយជួរទីពីររៀបបាន $27$ កៅអី ជួរទីបីរៀបបាន $29$ កៅអី។ គេរៀបកៅអីតាមលំនាំខាងលើរហូតដល់ជួរខាងក្រោយ។ គណនាកៅអីសម្រាប់អង្គុយទាំងអស់ដែលមានក្នុងសាលប្រជុំ។ ¦ A meeting hall has the shape of a trapezium. Along the slanting sides of the hall, chairs are placed in $15$ rows: the very front row has $25$ chairs, the second row $27$ chairs and the third row $29$ chairs. The chairs are placed following this pattern up to the back row. Calculate how many chairs there are to sit on in the meeting hall.
 @f3
 `({f1,f2,f3,f4,f5}));
@@ -4812,16 +4811,16 @@ L -17=-193+(n-1)\times4 ; n-1=44\ \Rightarrow\ n=45 ; S_{45}=\frac{45}{2}(-193-1
 k4 $U_1=5\frac{1}{4}=\frac{21}{4}$ , $d=\frac{9}{2}-\frac{21}{4}=-\frac{3}{4}$ ¦ $U_1=5\frac{1}{4}=\frac{21}{4}$ , $d=\frac{9}{2}-\frac{21}{4}=-\frac{3}{4}$
 L -3=\frac{21}{4}+(n-1)\left(-\frac{3}{4}\right) ; n-1=11\ \Rightarrow\ n=12 ; S_{12}=\frac{12}{2}\left(\frac{21}{4}-3\right) ; =6\times\frac{9}{4}=\frac{27}{2}=13\frac{1}{2}
 *
-p តាង $n$ ជាចំនួនថ្ងៃដែលអ្នកទីពីរជិះ។ អ្នកទីមួយជិះបាន $n+5$ ថ្ងៃ ¦ Let $n$ be the number of days the second cyclist rides. The first cyclist rides $n+5$ days
-l ចម្ងាយអ្នកទីមួយ៖ $15(n+5)$ ¦ Distance of the first cyclist: $15(n+5)$
+p តាង $n$ ជាចំនួនថ្ងៃដែលអ្នកទីពីរជិះ។ អ្នកទីមួយជិះបាន $n+8$ ថ្ងៃ ¦ Let $n$ be the number of days the second cyclist rides. The first cyclist rides $n+8$ days
+l ចម្ងាយអ្នកទីមួយ៖ $15(n+8)$ ¦ Distance of the first cyclist: $15(n+8)$
 l ចម្ងាយអ្នកទីពីរ ជាផលបូកស្វ៊ីតនព្វន្ត $14,\ 16,\ 18,\ \ldots$៖ ¦ Distance of the second cyclist, the sum of the arithmetic sequence $14,\ 16,\ 18,\ \ldots$:
 L S_n=\frac{n}{2}[2\times14+(n-1)\times2] ; =n^2+13n
 l អ្នកទីពីរទៅទាន់ កាលណា ¦ The second cyclist catches up when
-L n^2+13n\ge15(n+5) ; n^2-2n-75\ge0 ; n\ge1+\sqrt{76}\approx9.7
+L n^2+13n=15(n+8) ; n^2-2n-120=0 ; (n-12)(n+10)=0
+l ដោយ $n\gt0$ គេបាន $n=12$ ¦ Since $n\gt0$ we get $n=12$
 l ផ្ទៀងផ្ទាត់៖ ¦ Check:
-l $n=9$៖ $S_9=198\lt15\times14=210$ ¦ $n=9$: $S_9=198\lt15\times14=210$
-l $n=10$៖ $S_{10}=230\gt15\times15=225$ ¦ $n=10$: $S_{10}=230\gt15\times15=225$
-l ដូចនេះ អ្នកទីពីរទៅទាន់អ្នកទីមួយនៅ**ថ្ងៃទី $10$** នៃដំណើររបស់គាត់។ ¦ So the second cyclist catches up with the first on **day $10$** of the ride.
+L S_{12}=12^2+13\times12=300 ; 15\times(12+8)=300
+l ដូចនេះ អ្នកទីពីរត្រូវចំណាយពេល **$12$ ថ្ងៃ** ដើម្បីជិះទៅទាន់អ្នកទីមួយ។ ¦ So the second cyclist needs **$12$ days** to catch up with the first.
 *
 p ចំនួនកៅអីតាមជួរ $25,\ 27,\ 29,\ \ldots$ ជាស្វ៊ីតនព្វន្តដែល $U_1=25$ , $d=2$ , $n=15$ ¦ The numbers of chairs in the rows, $25,\ 27,\ 29,\ \ldots$, form an arithmetic sequence with $U_1=25$ , $d=2$ , $n=15$
 L U_{15}=25+14\times2=53 ; S_{15}=\frac{15}{2}(25+53) ; =\frac{15}{2}\times78=585
@@ -5114,7 +5113,7 @@ k3 លោតចុះ $120\ \text{m}$ ; យឺតឡើង $\frac{1}{3}\times120
 l បើរាល់លើក ការយឺតឡើងស្មើ $\frac{1}{3}$ នៃការធ្លាក់មុន ហើយការធ្លាក់ស្មើ $\frac{2}{3}$ នៃការយឺតឡើង នោះប្រវែងចុះ និងប្រវែងឡើង ជាស្វ៊ីតធរណីមាត្រដែល ¦ If each time the way up is $\frac{1}{3}$ of the fall before it, and the fall is $\frac{2}{3}$ of the way up, then the lengths down and the lengths up are geometric sequences with
 L q=\frac{1}{3}\times\frac{2}{3}=\frac{2}{9} ; S=\dfrac{120}{1-\frac{2}{9}}+\dfrac{40}{1-\frac{2}{9}} ; =160\times\frac{9}{7}=\frac{1440}{7}
 l ដូចនេះ ប្រវែងសរុបគឺ $\frac{1440}{7}\approx205.7\ \text{m}$ ។ ¦ So the total length is $\frac{1440}{7}\approx205.7\ \text{m}$.
-p សំគាល់៖ អត្ថបទអាចយល់ម្យ៉ាងទៀត៖ ក្រោយការយឺតឡើងដំបូង $40\ \text{m}$ ចលនានីមួយៗស្មើ $\frac{2}{3}$ នៃចលនាមុន។ ពេលនោះ ¦ Note: the text can also be understood in another way: after the first way up of $40\ \text{m}$, every movement is $\frac{2}{3}$ of the movement before it. Then
+p សម្គាល់៖ អត្ថបទអាចយល់ម្យ៉ាងទៀត៖ ក្រោយការយឺតឡើងដំបូង $40\ \text{m}$ ចលនានីមួយៗស្មើ $\frac{2}{3}$ នៃចលនាមុន។ ពេលនោះ ¦ Note: the text can also be understood in another way: after the first way up of $40\ \text{m}$, every movement is $\frac{2}{3}$ of the movement before it. Then
 L S=120+\dfrac{40}{1-\frac{2}{3}}=120+120 ; =240\ \text{m}
 q
 *
@@ -5320,7 +5319,7 @@ L \boxed{\frac{a^m}{a^n}=a^{m-n}}\quad(a\ne0)
 box ផលចែកនៃស្វ័យគុណដែលមានគោលដូចគ្នា ជាស្វ័យគុណដែលមាននិទស្សន្តជាផលសងនៃនិទស្សន្តតំណាំងចែក និងនិទស្សន្តតួចែករបស់វា។ ¦ The quotient of powers with the same base is a power whose exponent is the exponent of the dividend minus the exponent of the divisor.
 ex -
 L \frac{8^7}{8^3}=8^{7-3}=8^4
-box បើ $a$ និង $b$ ជាចំនួនពិត ហើយ $m$ និង $n$ ជាចំនួនគត់ គេបាន ¦ If $a$ and $b$ are real numbers and $m$ and $n$ are whole numbers, then || **ក.** $a^m\times a^n=a^{m+n}$ ¦ **a.** $a^m\times a^n=a^{m+n}$ || **ខ.** $(a^m)^n=a^{mn}$ ¦ **b.** $(a^m)^n=a^{mn}$ || **គ.** $(ab)^n=a^nb^n$ ¦ **c.** $(ab)^n=a^nb^n$ || **ឃ.** $\left(\frac{a}{b}\right)^n=\frac{a^n}{b^n}$ , $(b\ne0)$ ¦ **d.** $\left(\frac{a}{b}\right)^n=\frac{a^n}{b^n}$ , $(b\ne0)$ || **ង.** $\frac{a^m}{a^n}=a^{m-n}$ , $(a\ne0)$ ¦ **e.** $\frac{a^m}{a^n}=a^{m-n}$ , $(a\ne0)$
+box បើ $a$ និង $b$ ជាចំនួនពិត ហើយ $m$ និង $n$ ជាចំនួនគត់រ៉ឺឡាទីប គេបាន ¦ If $a$ and $b$ are real numbers and $m$ and $n$ are integers, then || **ក.** $a^m\times a^n=a^{m+n}$ ¦ **a.** $a^m\times a^n=a^{m+n}$ || **ខ.** $(a^m)^n=a^{mn}$ ¦ **b.** $(a^m)^n=a^{mn}$ || **គ.** $(ab)^n=a^nb^n$ ¦ **c.** $(ab)^n=a^nb^n$ || **ឃ.** $\left(\frac{a}{b}\right)^n=\frac{a^n}{b^n}$ , $(b\ne0)$ ¦ **d.** $\left(\frac{a}{b}\right)^n=\frac{a^n}{b^n}$ , $(b\ne0)$ || **ង.** $\frac{a^m}{a^n}=a^{m-n}$ , $(a\ne0)$ ¦ **e.** $\frac{a^m}{a^n}=a^{m-n}$ , $(a\ne0)$
 model - សម្រួល ¦ Simplify
 - $(-2)^3(-2)^7$
 - $(3^5)^7$
@@ -5409,13 +5408,13 @@ l – ឫសគូបនៃចំនួនអវិជ្ជមានជាច�
 box ឫសគូបនៃចំនួនពិត $a$ មានតែមួយគត់គឺ $\sqrt[3]{a}$ ¦ A real number $a$ has exactly one cube root, $\sqrt[3]{a}$
 ex - ឫសគូបនៃ $27$ គឺ $\sqrt[3]{27}=3$ និង ឫសគូបនៃ $-1$ គឺ $\sqrt[3]{-1}=-1$។ ¦ The cube root of $27$ is $\sqrt[3]{27}=3$ and the cube root of $-1$ is $\sqrt[3]{-1}=-1$.
 p ដូចគ្នាដែរ គេអាចគណនាឫសទី $4$ ឫសទី $5$ នៃ $a$ គឺ ¦ In the same way we can calculate the $4$th root and the $5$th root of $a$:
-l – បើ $x$ ជាឫសទី $4$ នៃ $a$ នោះ $x^4=a$ ; $x=\sqrt[4]{a}$ ¦ – If $x$ is a $4$th root of $a$, then $x^4=a$ ; $x=\sqrt[4]{a}$
+l – បើ $x$ ជាឫសទី $4$ នៃចំនួនវិជ្ជមាន $a$ នោះ $x^4=a$ ; $x=\sqrt[4]{a}$ និង $x=-\sqrt[4]{a}$ ¦ – If $x$ is a $4$th root of the positive number $a$, then $x^4=a$ ; $x=\sqrt[4]{a}$ and $x=-\sqrt[4]{a}$
 l – បើ $x$ ជាឫសទី $5$ នៃ $a$ នោះ $x^5=a$ ; $x=\sqrt[5]{a}$ ¦ – If $x$ is the $5$th root of $a$, then $x^5=a$ ; $x=\sqrt[5]{a}$
 ex 1 យើងទាញបាន $\sqrt{a^2}=|a|$ ¦ We get $\sqrt{a^2}=|a|$
 ex 2
 L \sqrt[3]{2^3}=\sqrt[3]{8}=2 ; \sqrt[3]{(-2)^3}=\sqrt[3]{-8}=-2
 l យើងទាញបាន $\sqrt[3]{a^3}=a$ ¦ We get $\sqrt[3]{a^3}=a$
-box $a$ ជាចំនួនពិត និង $n\ge2$ ជាចំនួនគត់រ៉ឺឡាទីបវិជ្ជមាន គេបាន ¦ $a$ is a real number and $n\ge2$ is a positive integer. Then || **ក.** $\sqrt[n]{a^n}=|a|$ បើ $n$ គូ ¦ **a.** $\sqrt[n]{a^n}=|a|$ if $n$ is even || **ខ.** $\sqrt[n]{a^n}=a$ បើ $n$ សេស ¦ **b.** $\sqrt[n]{a^n}=a$ if $n$ is odd
+box $a$ ជាចំនួនពិត និង $n\ge2$ ជាចំនួនគត់រ៉ឺឡាទីបវិជ្ជមាន គេបាន ¦ $a$ is a real number and $n\ge2$ is a positive integer. Then || **ក.** $\sqrt[n]{a^n}=|a|$ បើ $n$ ជាចំនួនគត់គូ ¦ **a.** $\sqrt[n]{a^n}=|a|$ if $n$ is an even whole number || **ខ.** $\sqrt[n]{a^n}=a$ បើ $n$ ជាចំនួនគត់សេស ¦ **b.** $\sqrt[n]{a^n}=a$ if $n$ is an odd whole number
 model - គណនា ¦ Calculate
 - ឫសការេនៃ $\frac{9}{25}$ ¦ the square roots of $\frac{9}{25}$
 // book: the cube root of ³√−125
@@ -5664,11 +5663,11 @@ L 84\,000(1+i)^{20}=49\,000\,000 ; (1+i)^{20}=\frac{49\,000\,000}{84\,000}
 l $(1+i)^{20}=\frac{49\,000}{84}$ (លើកឫសទី $20$) ¦ $(1+i)^{20}=\frac{49\,000}{84}$ (take the $20$th root)
 l $1+i=1.375$ ឬ $i=0.375$ ¦ $1+i=1.375$ or $i=0.375$
 p ដូចនេះ ក្នុងមួយឆ្នាំអ្នកវិនិយោគទុនទទួលបានអត្រាការប្រាក់ចំណេញ $37.5\%$។ ¦ So the investor got a yearly rate of profit of $37.5\%$.
-model 2 នៅឆ្នាំ $1996$ មានសិស្សប្រឡងជាប់សញ្ញាប័ត្រមធ្យមសិក្សាទុតិយភូមិចំនួន $3\,405$ នាក់ ហើយចំនួននេះមានការកើនឡើង $30\%$ ជារៀងរាល់ឆ្នាំ។ ¦ In $1996$, $3\,405$ students passed the upper secondary school examination, and this number grew by $30\%$ every year.
+model 2 នៅឆ្នាំ $1996$ មានសិស្សប្រឡងជាប់សញ្ញាបត្រមធ្យមសិក្សាទុតិយភូមិចំនួន $3\,405$ នាក់ ហើយចំនួននេះមានការកើនឡើង $30\%$ ជារៀងរាល់ឆ្នាំ។ ¦ In $1996$, $3\,405$ students passed the upper secondary school examination, and this number grew by $30\%$ every year.
 - ចូរសរសេរសមីការដែលបង្ហាញចំនួនសិស្សប្រឡងជាប់នៅឆ្នាំ $1996$។ ¦ Write the equation that shows the number of students who passed in $1996$.
-- តើនៅឆ្នាំ $2006$ មានសិស្សប៉ុន្មាននាក់បានប្រឡងជាប់សញ្ញាប័ត្រមធ្យមសិក្សាទុតិយភូមិ។ ¦ How many students passed the upper secondary school examination in $2006$?
+- តើនៅឆ្នាំ $2006$ មានសិស្សប៉ុន្មាននាក់បានប្រឡងជាប់សញ្ញាបត្រមធ្យមសិក្សាទុតិយភូមិ? ¦ How many students passed the upper secondary school examination in $2006$?
 ans
-k1 សមីការសិស្សប្រឡងជាប់សញ្ញាប័ត្រនៅឆ្នាំ $1996$ ¦ The equation of the students who passed the examination in $1996$
+k1 សមីការសិស្សប្រឡងជាប់សញ្ញាបត្រនៅឆ្នាំ $1996$ ¦ The equation of the students who passed the examination in $1996$
 p ប្រើរូបមន្ត $y=C(1+r)^t$ ដែល ¦ Use the formula $y=C(1+r)^t$, where
 l $C=3405$ ចំនួនសិស្សប្រឡងជាប់ ¦ $C=3405$ is the number of students who passed
 l $r=30\%=0.30$ អត្រាសិស្សប្រឡងជាប់ ¦ $r=30\%=0.30$ is the rate for the students who pass
@@ -5691,10 +5690,10 @@ L y=50\,000(1-0.10)^7 ; =23\,914.85
 p ដូចនេះ ក្នុងរយៈពេល $7$ ឆ្នាំក្រោយ តម្លៃត្រាក់ទ័រនៅសល់ត្រឹមតែ $23\,914.85$ ដុល្លារ។ ¦ So $7$ years later the tractor is worth only $23\,914.85$ dollars.
 do -
 - ពូស៊ុយបានយកប្រាក់មួយចំនួនទៅផ្ញើនៅធនាគារមួយ ដោយទទួលបានអត្រាការប្រាក់ $9\%$ ក្នុងមួយឆ្នាំ។ រយៈពេល $5$ ឆ្នាំក្រោយមក គាត់បានដកប្រាក់ពីធនាគារនោះវិញ ដោយទទួលបានប្រាក់សរុបចំនួន $1000$ ដុល្លារ។ តើពូស៊ុយមានប្រាក់ដើមចំនួនប៉ុន្មាន? ¦ Uncle Suy put some money in a bank at an interest rate of $9\%$ a year. After $5$ years he took the money out and received $1000$ dollars in total. How much money did Uncle Suy start with?
-- មនុស្សម្នាក់មានអាយុ $20$ ឆ្នាំ បានយកប្រាក់ $1\,000$ ដុល្លារ ទៅផ្ញើនៅធនាគារមួយ ដោយទទួលបានអត្រាការប្រាក់ $12\%$ ក្នុងមួយឆ្នាំ។ តើគាត់មានប្រាក់សរុបចំនួនប៉ុន្មាន បើបច្ចុប្បន្នគាត់មានអាយុ $60$ ឆ្នាំ ¦ A person aged $20$ put $1\,000$ dollars in a bank at an interest rate of $12\%$ a year. How much money is there in total now that this person is $60$?
+- មនុស្សម្នាក់មានអាយុ $20$ ឆ្នាំ បានយកប្រាក់ $1\,000$ ដុល្លារ ទៅផ្ញើនៅធនាគារមួយ ដោយទទួលបានអត្រាការប្រាក់ $12\%$ ក្នុងមួយឆ្នាំ។ តើគាត់មានប្រាក់សរុបចំនួនប៉ុន្មាន បើបច្ចុប្បន្នគាត់មានអាយុ $60$ ឆ្នាំ? ¦ A person aged $20$ put $1\,000$ dollars in a bank at an interest rate of $12\%$ a year. How much money is there in total now that this person is $60$?
 - មនុស្សម្នាក់បានទិញរថយន្តថ្មីមួយគ្រឿងម៉ាកតូយ៉ូតាកាម៉ារី ក្នុងតម្លៃ $3900$ ដុល្លារ។ រថយន្តនោះចុះថ្លៃ $14\%$ ជារៀងរាល់ឆ្នាំ។ រកតម្លៃរថយន្តក្នុងរយៈពេល $10$ ឆ្នាំក្រោយ។ ¦ A person bought a new Toyota Camry for $3900$ dollars. The car loses $14\%$ of its value every year. Find its value $10$ years later.
 q
-* គណនាតម្លៃនៃកន្សោម៖ ¦ Calculate the value of the expressions:
+* គណនាតម្លៃនៃកន្សោមខាងក្រោម៖ ¦ Calculate the value of the following expressions:
 - $\sqrt{16}$
 - $\sqrt{225}$
 - $\sqrt{144}$
@@ -5708,7 +5707,7 @@ q
 - $\sqrt[8]{56}=k$
 - $a=\sqrt[28]{500h}$
 - $b=\sqrt[x]{y}$
-* សម្រួលកន្សោម ¦ Simplify the expressions
+* សម្រួលកន្សោមខាងក្រោម៖ ¦ Simplify the following expressions:
 - $\sqrt[4]{625}$
 - $\sqrt[5]{-1}$
 - $-\sqrt[5]{-32}$
@@ -5717,7 +5716,7 @@ q
 - $\sqrt[4]{(7b)^4}$
 - $\sqrt[7]{y^7}$
 - $\sqrt[5]{(x-2)^5}$
-* រកដែនកំណត់នៃអនុគមន៍ ¦ Find the domain of the functions
+* រកដែនកំណត់នៃអនុគមន៍ខាងក្រោម៖ ¦ Find the domain of the following functions:
 - $f(x)=\sqrt{x}$
 - $f(x)=\sqrt[3]{x}$
 - $f(x)=\sqrt{2x+8}$
@@ -5734,14 +5733,14 @@ q
 - $\sqrt{3a}\cdot\sqrt{10b}$
 - $\sqrt{x-a}\cdot\sqrt{x+a}$
 - $\sqrt{\frac{6}{x}}\cdot\sqrt{\frac{y}{5}}$
-* សម្រួលកន្សោម ¦ Simplify the expressions
+* សម្រួលកន្សោមខាងក្រោម៖ ¦ Simplify the following expressions:
 - $\frac{2}{3}\sqrt{4.5}+\frac{3}{2}\sqrt[3]{16}+\frac{1}{4}\sqrt{72}$
 - $x\sqrt[3]{2y}-\sqrt[3]{16x^3y}+\frac{x}{3}\sqrt[3]{54y}$
-* ប្រៀបធៀប ¦ Compare
+* ប្រៀបធៀបកន្សោមខាងក្រោម៖ ¦ Compare the following expressions:
 - $5\sqrt[3]{2}$ និង $2\sqrt[3]{31}$ ¦ $5\sqrt[3]{2}$ and $2\sqrt[3]{31}$
 - $\sqrt[3]{2}$ និង $\sqrt[12]{45}$ ¦ $\sqrt[3]{2}$ and $\sqrt[12]{45}$
 - $\sqrt[6]{5}$ និង $\sqrt[8]{8}$ ¦ $\sqrt[6]{5}$ and $\sqrt[8]{8}$
-* សម្រួលកន្សោម ¦ Simplify the expressions
+* សម្រួលកន្សោមខាងក្រោម៖ ¦ Simplify the following expressions:
 - $\frac{\sqrt[3]{c^3+3c^2d+3cd^2+d^3}}{\sqrt{c^2-d^2}\cdot\sqrt{c^2-d^2}}$
 - $\frac{\sqrt{x}}{\sqrt{x}-\sqrt{x+1}}$
 - $\small\frac{\sqrt{p}}{\sqrt{3q^2+4pq+p^2}}\cdot\frac{\sqrt{p+3q}}{\sqrt{p^2+6pq+8q^2}}$ , $\small\div\frac{1}{\sqrt{p^2+3pq+2q^2}}$
@@ -5752,7 +5751,7 @@ q
 - $(a^5t^3)^{\frac{1}{2}}$
 - $(x^3y^3)^{\frac{1}{4}}$
 - $(x^3y^5)^{\frac{1}{4}}$
-* ដោះស្រាយសមីការ ¦ Solve the equations
+* ដោះស្រាយសមីការខាងក្រោម៖ ¦ Solve the following equations:
 - $2^x=32$
 - $(x+1)^{x^2-4x+3}=1$
 - $(2-\sqrt{3})^x+(2+\sqrt{3})^x=2$
@@ -5761,14 +5760,14 @@ q
 - $3(4^x)+2(9^x)-5(6^x)=0$
 - $3^{(3^x)}=1$
 - $\left(\sqrt{2+\sqrt{3}}\right)^x+\left(\sqrt{2-\sqrt{3}}\right)^x=4$
-* ដោះស្រាយវិសមីការ ¦ Solve the inequalities
+* ដោះស្រាយវិសមីការខាងក្រោម៖ ¦ Solve the following inequalities:
 - $2^x>1$
 - $3^x\le1$
 - $2^{2x}\le\frac{1}{16}$
 - $16^x\lt8^{x+1}$
 - $32^{5x+2}\ge16^{5x}$
 - $4^{3x-1}>\frac{1}{256}$
-* ដោះស្រាយវិសមីការ ¦ Solve the inequalities
+* ដោះស្រាយវិសមីការខាងក្រោម៖ ¦ Solve the following inequalities:
 - $16^x>0.125$
 - $2^x>-8$
 - $27^x\cdot3^{1-x}\lt\frac{1}{3}$
@@ -5776,7 +5775,7 @@ q
 - $3^x\le\sqrt[3]{9}$
 - $\left(\dfrac{1}{2}\right)^x>\sqrt[3]{\frac{1}{4}}$
 * មីងសយបានយកប្រាក់មួយចំនួនទៅផ្ញើនៅធនាគារមួយ ដោយទទួលបានអត្រាការប្រាក់ $6\%$ ក្នុងមួយឆ្នាំ។ រយៈពេល $7$ ឆ្នាំក្រោយមក គាត់បានដកប្រាក់ពីធនាគារនោះវិញ ដោយទទួលបានប្រាក់សរុប ចំនួន $300$ ដុល្លារ។ តើមីងសយមានប្រាក់ដើមចំនួនប៉ុន្មាន? ¦ Aunt Say put some money in a bank at an interest rate of $6\%$ a year. After $7$ years she took the money out and received $300$ dollars in total. How much money did Aunt Say start with?
-* មនុស្សម្នាក់មានអាយុ $30$ ឆ្នាំ បានយកប្រាក់ $50\,000$ រៀល ទៅផ្ញើនៅធនាគារមួយ ដោយទទួលបានអត្រាការប្រាក់ $4\%$ ក្នុងមួយឆ្នាំ។ តើគាត់មានប្រាក់សរុបចំនួនប៉ុន្មានបើបច្ចុប្បន្នគាត់មានអាយុ $65$ ឆ្នាំ។ ¦ A person aged $30$ put $50\,000$ riels in a bank at an interest rate of $4\%$ a year. How much money is there in total now that this person is $65$?
+* មនុស្សម្នាក់មានអាយុ $30$ ឆ្នាំ បានយកប្រាក់ $50\,000$ រៀល ទៅផ្ញើនៅធនាគារមួយ ដោយទទួលបានអត្រាការប្រាក់ $4\%$ ក្នុងមួយឆ្នាំ។ តើគាត់មានប្រាក់សរុបចំនួនប៉ុន្មានបើបច្ចុប្បន្នគាត់មានអាយុ $65$ ឆ្នាំ? ¦ A person aged $30$ put $50\,000$ riels in a bank at an interest rate of $4\%$ a year. How much money is there in total now that this person is $65$?
 * មនុស្សម្នាក់បានទិញរថយន្តថ្មីមួយគ្រឿងក្នុងតម្លៃ $45\,000$ ដុល្លារ។ រថយន្តនោះចុះថ្លៃ $15\%$ ជារៀងរាល់ឆ្នាំ។ រកតម្លៃរថយន្តក្នុងរយៈពេល $7$ ឆ្នាំក្រោយ។ ¦ A person bought a new car for $45\,000$ dollars. The car loses $15\%$ of its value every year. Find its value $7$ years later.
 `({f1,f2,f3,g1,g2}));
 }
@@ -6070,10 +6069,10 @@ p ហេតុនេះ $g^{-1}(x)=\sqrt{x}$ ជាអនុគមន៍ច្�
 do - កំណត់អនុគមន៍ច្រាសនៃ $f(x)=\frac{x-1}{x}$ និង $g(x)=\sqrt{x}-3$។ ¦ Find the inverse functions of $f(x)=\frac{x-1}{x}$ and $g(x)=\sqrt{x}-3$.
 h2 1.2 ក្រាបនៃអនុគមន៍ច្រាស ¦ The graph of an inverse function
 @a1
-p $f$ និង $f^{-1}$ ជាអនុគមន៍ច្រាសគ្នា បើ $M(a,\ b)\in f$ នោះ $M'(b,\ a)\in f^{-1}$ សង់ចំណុច $A(a,\ a)$ និង $B(b,\ b)$ ¦ $f$ and $f^{-1}$ are inverse functions. If $M(a,\ b)\in f$, then $M'(b,\ a)\in f^{-1}$. Draw the points $A(a,\ a)$ and $B(b,\ b)$
+p $f$ និង $f^{-1}$ ជាអនុគមន៍ច្រាសគ្នា បើ $M(a,\ b)\in f$ នោះ $M'(b,\ a)\in f^{-1}$ ដៅចំណុច $A(a,\ a)$ និង $B(b,\ b)$ ¦ $f$ and $f^{-1}$ are inverse functions. If $M(a,\ b)\in f$, then $M'(b,\ a)\in f^{-1}$. Mark the points $A(a,\ a)$ and $B(b,\ b)$
 p គេបានការេ $AMBM'$។ ¦ We get the square $AMBM'$.
-p $(AB)$ ជាបន្ទាត់មានសមីការ $y=x$ ព្រោះវាកាត់តាមចំណុចដែលមានអាប់ស៊ីសស្មើនឹងអរដោនេ។ ¦ $(AB)$ is the line with the equation $y=x$, because it passes through points whose abscissa is equal to the ordinate.
-p $M(a,\ b)$ ឆ្លុះគ្នានឹង $M'(b,\ a)$ ធៀបនឹងបន្ទាត់ $(AB)$ ¦ $M(a,\ b)$ and $M'(b,\ a)$ are symmetric about the line $(AB)$
+p $AB$ ជាបន្ទាត់មានសមីការ $y=x$ ព្រោះវាកាត់តាមចំណុចដែលមានអាប់ស៊ីសស្មើនឹងអរដោនេ។ ¦ $AB$ is the line with the equation $y=x$, because it passes through points whose abscissa is equal to the ordinate.
+p $M(a,\ b)$ ឆ្លុះគ្នានឹង $M'(b,\ a)$ ធៀបនឹងបន្ទាត់ $AB$ ¦ $M(a,\ b)$ and $M'(b,\ a)$ are symmetric about the line $AB$
 p ដូចនេះក្រាបនៃអនុគមន៍ច្រាស $f^{-1}$ ត្រូវឆ្លុះនឹងក្រាបនៃអនុគមន៍ $f$ ធៀបនឹងបន្ទាត់ $y=x$។ ¦ So the graph of the inverse function $f^{-1}$ is symmetric to the graph of $f$ about the line $y=x$.
 box បើអនុគមន៍ពីរ $f(x)$ និង $g(x)$ ច្រាសគ្នា នោះក្រាបនៃអនុគមន៍ទាំងពីរឆ្លុះគ្នាធៀបនឹងបន្ទាត់ $y=x$។ ¦ If two functions $f(x)$ and $g(x)$ are inverse to each other, their graphs are symmetric about the line $y=x$.
 model 1 គេឱ្យអនុគមន៍ $f(x)=\sqrt{x}$ ដែល $x\ge0$។ ចូរកំណត់អនុគមន៍ច្រាសនៃ $f$ រួចសង់ក្រាបរបស់វា។ ¦ Take the function $f(x)=\sqrt{x}$, where $x\ge0$. Find the inverse function of $f$, then draw its graph.
@@ -6096,7 +6095,7 @@ h1 2 អនុគមន៍លោការីត ¦ Logarithmic functions
 h2 2.1 សញ្ញាណនៃអនុគមន៍លោការីត ¦ The idea of a logarithmic function
 p បើគេមានសមីការ $x^2=3$ , $(x\ge0)$ នោះគេទាញបាន $x=\sqrt{3}$ ¦ From the equation $x^2=3$ , $(x\ge0)$ we get $x=\sqrt{3}$
 p ជាទូទៅ បើគេមានសមីការ $y^2=x$ , $(x\ge0)$ , $(y\ge0)$ នោះគេទាញបាន $y=\sqrt{x}$ ឬ $f(x)=\sqrt{x}$ ហៅថា អនុគមន៍ឫសការេ វាជាអនុគមន៍ច្រាសនៃអនុគមន៍ការេ។ ¦ In general, from the equation $y^2=x$ , $(x\ge0)$ , $(y\ge0)$ we get $y=\sqrt{x}$ or $f(x)=\sqrt{x}$, called the square root function. It is the inverse of the square function.
-p ដូចគ្នាដែរ បើគេមានសមីការអិចស្ប៉ូណង់ស្យែល $2^x=3$ គេប្រើសញ្ញា $\log_23$ ដើម្បីសំគាល់ឱ្យតម្លៃនៃ $x$ គឺ $x=\log_23$ ¦ In the same way, for the exponential equation $2^x=3$ we use the sign $\log_23$ for the value of $x$: $x=\log_23$
+p ដូចគ្នាដែរ បើគេមានសមីការអិចស្ប៉ូណង់ស្យែល $2^x=3$ គេប្រើសញ្ញា $\log_23$ ដើម្បីសម្គាល់ឱ្យតម្លៃនៃ $x$ គឺ $x=\log_23$ ¦ In the same way, for the exponential equation $2^x=3$ we use the sign $\log_23$ for the value of $x$: $x=\log_23$
 l $\log_23$ អានថា លោការីតគោល $2$ នៃ $3$ ¦ $\log_23$ is read “the logarithm to base $2$ of $3$”
 p បើ $2^x=y$ $(y>0)$ នោះគេបាន $x=\log_2y$ ¦ If $2^x=y$ $(y>0)$, then $x=\log_2y$
 p $x=\log_2y$ ឬ $f(x)=\log_2x$ ហៅថា អនុគមន៍លោការីតគោល $2$ វាជាអនុគមន៍ច្រាសនៃអនុគមន៍អិចស្ប៉ូណង់ស្យែល $2^x$។ ¦ $x=\log_2y$ or $f(x)=\log_2x$ is called the logarithmic function to base $2$. It is the inverse of the exponential function $2^x$.
@@ -6181,13 +6180,13 @@ p តារាងតម្លៃត្រូវគ្នានៃ $x$ និង 
 tab $x$ | $-2$ | $-1$ | $0$ | $1$ | $2$ ;; $y=2^x$ | $0.25$ | $0.50$ | $1$ | $2$ | $4$
 tab $x$ | $0.25$ | $0.50$ | $1$ | $2$ | $4$ ;; $y=\log_2x$ | $-2$ | $-1$ | $0$ | $1$ | $2$
 @c1
-p យើងសង្កេតឃើញថា តម្លៃ $x$ កើន គេបានតម្លៃត្រូវគ្នានៃ $y=\log_2x$ កើន ហើយក្រាបនៃ $y=\log_2x$ កាត់អ័ក្ស $(Ox)$ ត្រង់ចំណុច $(1,\ 0)$។ ដោយអនុគមន៍ $y=\log_2x$ និង $y=2^x$ ជាអនុគមន៍ច្រាស ដូច្នេះក្រាបរបស់វាឆ្លុះគ្នាធៀបនឹងបន្ទាត់ $y=x$។ ¦ We see that when $x$ increases, the value of $y=\log_2x$ increases, and the graph of $y=\log_2x$ cuts the axis $(Ox)$ at the point $(1,\ 0)$. The functions $y=\log_2x$ and $y=2^x$ are inverse to each other, so their graphs are symmetric about the line $y=x$.
+p យើងសង្កេតឃើញថា តម្លៃ $x$ កើន គេបានតម្លៃត្រូវគ្នានៃ $y=\log_2x$ កើន ហើយក្រាបនៃ $y=\log_2x$ កាត់អ័ក្ស $(Ox)$ ត្រង់ចំណុច $(1,\ 0)$។ ដោយអនុគមន៍ $y=\log_2x$ និង $y=2^x$ ជាអនុគមន៍ច្រាសគ្នា ដូច្នេះក្រាបរបស់វាឆ្លុះគ្នាធៀបនឹងបន្ទាត់ $y=x$។ ¦ We see that when $x$ increases, the value of $y=\log_2x$ increases, and the graph of $y=\log_2x$ cuts the axis $(Ox)$ at the point $(1,\ 0)$. The functions $y=\log_2x$ and $y=2^x$ are inverse to each other, so their graphs are symmetric about the line $y=x$.
 ex 2 គណនាតម្លៃលេខ និងសង់ក្រាបនៃអនុគមន៍ $y=\log_{\frac{1}{2}}x$។ ¦ Calculate values and draw the graph of the function $y=\log_{\frac{1}{2}}x$.
 p តារាងតម្លៃត្រូវគ្នានៃ $x$ និង $y$ ¦ Table of values of $x$ and $y$
 tab $x$ | $-2$ | $-1$ | $0$ | $1$ | $2$ ;; $y=\left(\frac{1}{2}\right)^x$ | $4$ | $2$ | $1$ | $0.5$ | $0.25$
 tab $x$ | $0.25$ | $0.5$ | $1$ | $2$ | $4$ ;; $\footnotesize y=\log_{\frac{1}{2}}x$ | $2$ | $1$ | $0$ | $-1$ | $-2$
 @c2
-p យើងសង្កេតឃើញថា តម្លៃ $x$ កើន គេបានតម្លៃត្រូវគ្នានៃ $y=\log_{\frac{1}{2}}x$ ចុះ ហើយក្រាបនៃ $y=\log_{\frac{1}{2}}x$ កាត់អ័ក្ស $(Ox)$ ត្រង់ចំណុច $(1,\ 0)$។ ដោយអនុគមន៍ $y=\log_{\frac{1}{2}}x$ និង $y=\left(\frac{1}{2}\right)^x$ ជាអនុគមន៍ច្រាស ដូច្នេះក្រាបរបស់វា ឆ្លុះគ្នាធៀបនឹងបន្ទាត់ $y=x$។ ¦ We see that when $x$ increases, the value of $y=\log_{\frac{1}{2}}x$ decreases, and the graph of $y=\log_{\frac{1}{2}}x$ cuts the axis $(Ox)$ at the point $(1,\ 0)$. The functions $y=\log_{\frac{1}{2}}x$ and $y=\left(\frac{1}{2}\right)^x$ are inverse to each other, so their graphs are symmetric about the line $y=x$.
+p យើងសង្កេតឃើញថា តម្លៃ $x$ កើន គេបានតម្លៃត្រូវគ្នានៃ $y=\log_{\frac{1}{2}}x$ ចុះ ហើយក្រាបនៃ $y=\log_{\frac{1}{2}}x$ កាត់អ័ក្ស $(Ox)$ ត្រង់ចំណុច $(1,\ 0)$។ ដោយអនុគមន៍ $y=\log_{\frac{1}{2}}x$ និង $y=\left(\frac{1}{2}\right)^x$ ជាអនុគមន៍ច្រាសគ្នា ដូច្នេះក្រាបរបស់វា ឆ្លុះគ្នាធៀបនឹងបន្ទាត់ $y=x$។ ¦ We see that when $x$ increases, the value of $y=\log_{\frac{1}{2}}x$ decreases, and the graph of $y=\log_{\frac{1}{2}}x$ cuts the axis $(Ox)$ at the point $(1,\ 0)$. The functions $y=\log_{\frac{1}{2}}x$ and $y=\left(\frac{1}{2}\right)^x$ are inverse to each other, so their graphs are symmetric about the line $y=x$.
 box អនុគមន៍ $y=a^x$ និង $y=\log_ax$ ដែល $a>0$ , $a\ne1$ មានក្រាបដូចខាងក្រោម៖ ¦ The functions $y=a^x$ and $y=\log_ax$, where $a>0$ , $a\ne1$, have the graphs below:
 row @d1 @d2
 p យើងសង្កេតឃើញថា អនុគមន៍ $y=\log_ax$ មានក្រាប៖ ¦ We see that the function $y=\log_ax$ has these properties of its graph:
@@ -6225,15 +6224,14 @@ l $\log_3(5x+7)=2\Leftrightarrow5x+7=3^2$ (តាមនិយមន័យលោ�
 l $5x+7=9$ នាំឱ្យ $x=\frac{2}{5}$ ¦ $5x+7=9$, so $x=\frac{2}{5}$
 p ដូចនេះ សមីការមានឫស $x=\frac{2}{5}$។ ¦ So the root of the equation is $x=\frac{2}{5}$.
 ex 2 ដោះស្រាយសមីការ $\log x+\log(x+3)=1$ និងផ្ទៀងផ្ទាត់។ ¦ Solve the equation $\log x+\log(x+3)=1$ and check.
-// book: the 0 of the first x > 0 is missing
-p សមីការមានន័យលុះត្រាតែ $\begin{cases}x>0\\x+3>0\end{cases}$ ឬ $\begin{cases}x>0\\x>-3\end{cases}$ ឬ $(x>0)$ ¦ The equation is defined if and only if $\begin{cases}x>0\\x+3>0\end{cases}$ or $\begin{cases}x>0\\x>-3\end{cases}$ or $(x>0)$
+p សមីការមានន័យលុះត្រាតែ $\begin{cases}x>0\\x+3>0\end{cases}$ ឬ $\begin{cases}x>0\\x>-3\end{cases}$ នាំឱ្យ $x>0$ ¦ The equation is defined if and only if $\begin{cases}x>0\\x+3>0\end{cases}$ or $\begin{cases}x>0\\x>-3\end{cases}$ so $x>0$
 p សមីការ $\log x+\log(x+3)=1$ $\ x\in(0,\ +\infty)$ ¦ The equation $\log x+\log(x+3)=1$ $\ x\in(0,\ +\infty)$
 l $\log[x(x+3)]=1$ តាមលក្ខណៈលោការីតនៃផលគុណ ¦ $\log[x(x+3)]=1$, by the property of the logarithm of a product
 l $x(x+3)=10^1$ សរសេរជារាងអិចស្ប៉ូណង់ស្យែល ¦ $x(x+3)=10^1$, written in exponential form
 l $x^2+3x-10=0$ ជារាងសមីការដឺក្រេទីពីរ ¦ $x^2+3x-10=0$, a quadratic equation
 l $(x+5)(x-2)=0$ ដាក់ជាផលគុណកត្តា ¦ $(x+5)(x-2)=0$, factorised
 L x=-5 ; x=2
-lab ans ផ្ទៀងផ្ទាត់ ¦ Check || ចំពោះ $x=-5$ មិនយក ព្រោះមិនផ្ទៀងផ្ទាត់លក្ខខណ្ឌនៃសមីការ $x\in\,]0,\ +\infty[$ ¦ $x=-5$ is rejected, because it does not satisfy the condition of the equation $x\in\,]0,\ +\infty[$
+lab ans ផ្ទៀងផ្ទាត់ ¦ Check || ចំពោះ $x=-5$ មិនយក ព្រោះមិនផ្ទៀងផ្ទាត់លក្ខខណ្ឌនៃសមីការ $x\in(0,\ +\infty)$ ¦ $x=-5$ is rejected, because it does not satisfy the condition of the equation $x\in(0,\ +\infty)$
 p ចំពោះ $x=2$ ផ្ទៀងផ្ទាត់លក្ខខណ្ឌ $x\in(0,\ +\infty)$ ¦ $x=2$ satisfies the condition $x\in(0,\ +\infty)$
 p ដូចនេះ សមីការមានឫស $x=2$។ ¦ So the root of the equation is $x=2$.
 model - ដោះស្រាយសមីការ ¦ Solve the equations
@@ -6249,7 +6247,7 @@ l $x^2-5x=36$ ជារាងសមីការដឺក្រេទី $2$ ¦ $
 l $x^2-5x-36=0$ ឬ $(x+4)(x-9)=0\Rightarrow x=-4$ , $x=9$ ¦ $x^2-5x-36=0$ or $(x+4)(x-9)=0\Rightarrow x=-4$ , $x=9$
 l ចំពោះ $x=-4$ មិនយក ព្រោះមិនផ្ទៀងផ្ទាត់លក្ខខណ្ឌខាងលើ ¦ $x=-4$ is rejected, because it does not satisfy the condition above
 l ដូចនេះ សមីការមានឫស $x=9$។ ¦ So the root of the equation is $x=9$.
-k2 $3\log_5x-\log_54=\log_516$
+k2 $3\log_5x-\log_54=\log_516$ សមីការមានន័យកាលណា $x>0$ ¦ $3\log_5x-\log_54=\log_516$ is defined when $x>0$
 l $\log_5x^3-\log_54=\log_516$ ព្រោះ $3\log_5x=\log_5x^3$ ¦ $\log_5x^3-\log_54=\log_516$, because $3\log_5x=\log_5x^3$
 l $\log_5\frac{x^3}{4}=\log_516$ តាមលក្ខណៈ $\log_a\left(\frac{x}{y}\right)=\log_ax-\log_ay$ ¦ $\log_5\frac{x^3}{4}=\log_516$, by the property $\log_a\left(\frac{x}{y}\right)=\log_ax-\log_ay$
 l $x^3=64$ តាមលក្ខណៈនៃសមភាពរបស់អនុគមន៍លោការីត ¦ $x^3=64$, by the equality property of the logarithmic function
@@ -6286,7 +6284,7 @@ model - ដោះស្រាយវិសមីការខាងក្រោម
 - $\log_{\frac{1}{2}}12\lt\log_{\frac{1}{2}}(5x-3)$
 ans ដោះស្រាយវិសមីការខាងក្រោម៖ ¦ Solve the following inequalities:
 k1 $\log_9x>\frac{3}{2}$ វិសមីការមានន័យកាលណា $x>0$ ¦ $\log_9x>\frac{3}{2}$ is defined when $x>0$
-l $\log_9x>\frac{3}{2}$ សមមូល $x>9^{\frac{3}{2}}$ បំលែងវិសមីការលោការីត ទៅជាវិសមីការអិចស្ប៉ូណង់ស្យែល ¦ $\log_9x>\frac{3}{2}$ is equivalent to $x>9^{\frac{3}{2}}$: change the logarithmic inequality into an exponential one
+l $\log_9x>\frac{3}{2}$ សមមូល $x>9^{\frac{3}{2}}$ បំប្លែងវិសមីការលោការីត ទៅជាវិសមីការអិចស្ប៉ូណង់ស្យែល ¦ $\log_9x>\frac{3}{2}$ is equivalent to $x>9^{\frac{3}{2}}$: change the logarithmic inequality into an exponential one
 l $x>(3^2)^{\frac{3}{2}}$ ព្រោះ $9=3^2$ ¦ $x>(3^2)^{\frac{3}{2}}$, because $9=3^2$
 l $x>3^3$ ស្វ័យគុណនៃស្វ័យគុណ ¦ $x>3^3$, the power of a power
 L x>27
@@ -6294,7 +6292,7 @@ l ដូចនេះ វិសមីការមានសំណុំឫស $x\i
 k2 $\log_8(3x-1)\lt\log_8(x+5)$ វិសមីការមានន័យកាលណា $\begin{cases}3x-1>0\\x+5>0\end{cases}$ ឬ $x>\frac{1}{3}$ ¦ $\log_8(3x-1)\lt\log_8(x+5)$ is defined when $\begin{cases}3x-1>0\\x+5>0\end{cases}$ or $x>\frac{1}{3}$
 l $\log_8(3x-1)\lt\log_8(x+5)$ នាំឱ្យ $3x-1\lt x+5$ ¦ $\log_8(3x-1)\lt\log_8(x+5)$, so $3x-1\lt x+5$
 l $2x\lt6$ ឬ $x\lt3$ ¦ $2x\lt6$ or $x\lt3$
-p បកស្រាយតាមក្រាភិច ¦ Shown on a graph
+p បកស្រាយតាមក្រាហ្វិក ¦ Shown on a graph
 @n1
 l ដូចនេះ វិសមីការមានចម្លើយ $x\in\left(\frac{1}{3},\ 3\right)$។ ¦ So the solution is $x\in\left(\frac{1}{3},\ 3\right)$.
 k3 $\log_{\frac{1}{2}}12\lt\log_{\frac{1}{2}}(5x-3)$ វិសមីការមានន័យកាលណា $5x-3>0$ ឬ $x>\frac{3}{5}$ ¦ $\log_{\frac{1}{2}}12\lt\log_{\frac{1}{2}}(5x-3)$ is defined when $5x-3>0$ or $x>\frac{3}{5}$
@@ -6309,7 +6307,7 @@ do - ដោះស្រាយវិសមីការខាងក្រោម៖
 - $\log(x^2-6)>\log x$
 h1 4 អនុវត្តន៍លើអនុគមន៍លោការីត ¦ Applications of logarithmic functions
 h2 4.1 តម្លៃកើនតាមឆ្នាំ ¦ A value that grows year by year
-p មនុស្សម្នាក់បានយកប្រាក់ចំនួន $2\,925\,000$ ៛ ទៅផ្ញើនៅធនាគារដោយទទួលបានអត្រាការប្រាក់ $10\%$ ក្នុងមួយឆ្នាំ។ ធនាគារទូទាត់ការប្រាក់ មួយឆមាសម្តង។ តើរយៈពេលប៉ុន្មានឆ្នាំ ទើបធ្វើឱ្យប្រាក់របស់គាត់កើនដល់ $3\,705\,000$ ៛។ ¦ A person put $2\,925\,000$ ៛ in a bank at an interest rate of $10\%$ a year. The bank pays the interest every half-year. After how many years does the money grow to $3\,705\,000$ ៛?
+p មនុស្សម្នាក់បានយកប្រាក់ចំនួន $2\,925\,000$ ៛ ទៅផ្ញើនៅធនាគារដោយទទួលបានអត្រាការប្រាក់ $10\%$ ក្នុងមួយឆ្នាំ។ ធនាគារទូទាត់ការប្រាក់ មួយឆមាសម្តង។ តើរយៈពេលប៉ុន្មានឆ្នាំ ទើបធ្វើឱ្យប្រាក់របស់គាត់កើនដល់ $3\,705\,000$ ៛? ¦ A person put $2\,925\,000$ ៛ in a bank at an interest rate of $10\%$ a year. The bank pays the interest every half-year. After how many years does the money grow to $3\,705\,000$ ៛?
 ans តាមរូបមន្ត $A=P\left(1+\frac{r}{n}\right)^{nt}$ , $P=2\,925\,000$ ៛ , $r=\frac{10}{100}=0.10$ , $A=3\,705\,000$ ៛ ¦ By the formula $A=P\left(1+\frac{r}{n}\right)^{nt}$ , $P=2\,925\,000$ ៛ , $r=\frac{10}{100}=0.10$ , $A=3\,705\,000$ ៛
 p គេបាន ¦ We get
 L 3\,705\,000=2\,925\,000\left(1+\frac{0.10}{2}\right)^{2t}
@@ -6319,10 +6317,10 @@ L 1.26667=1.05^{2t} ; \log1.26667=\log1.05^{2t} ; \log1.26667=2t\log1.05
 l នាំឱ្យ $t=\frac{\log1.26667}{2\log1.05}\approx2.42$ ¦ so $t=\frac{\log1.26667}{2\log1.05}\approx2.42$
 p ដូចនេះ ដើម្បីឱ្យប្រាក់របស់គាត់កើនដល់ $3\,705\,000$ ៛ គាត់ត្រូវប្រើពេលអស់ប្រហែល $2.42$ ឆ្នាំ។ ¦ So it takes about $2.42$ years for the money to grow to $3\,705\,000$ ៛.
 h2 4.2 តម្លៃថយតាមឆ្នាំ ¦ A value that falls year by year
-p បើយើងសង្កេតលើរបស់មួយចំនួនដែលយើងជួបប្រទះរាល់ថ្ងៃ យើងឃើញថា មានរបស់ខ្លះឡើងថ្លៃជារៀងរាល់ថ្ងៃដូចជា ដី ផ្ទះ ជាដើម។ល។ ទន្ទឹមនឹងរបស់ដែលកើនតម្លៃរហូតដូចនេះ ក៏មានរបស់ខ្លះចុះថ្លៃរហូតដែរដូចជា រថយន្ត ម៉ូតូ។ល។ ឧទាហរណ៍ បើយើងទិញរថយន្តថ្មីមួយគ្រឿងតម្លៃ $20000$ ដុល្លារ ហើយតម្លៃរថយន្តនេះនឹងចុះថ្លៃ $15\%$ ជារៀងរាល់ឆ្នាំ នោះតារាងតម្លៃរថយន្តចំនួន $4$ ឆ្នាំក្រោយ បង្ហាញដូចតារាងខាងក្រោម៖ ¦ If we look at the things we meet every day, we see that some of them become more expensive day by day, such as land and houses. Beside the things that keep growing in value, others keep losing value, such as cars and motorbikes. For example, if we buy a new car for $20000$ dollars and it loses $15\%$ of its value every year, its value over the next $4$ years is shown in this table:
-th ចំនួនឆ្នាំទិញរថយន្ត ¦ Years since the car was bought | តម្លៃរថយន្តជាដុល្លារ ¦ Value of the car in dollars ;; $0$ | $20000$ ;; $1$ | $17000$ ;; $2$ | $14450$ ;; $3$ | $12282.5$ ;; $4$ | $10440.13$
+p បើយើងសង្កេតលើរបស់មួយចំនួនដែលយើងជួបប្រទះរាល់ថ្ងៃ យើងឃើញថា មានរបស់ខ្លះឡើងថ្លៃជារៀងរាល់ថ្ងៃដូចជា ដី ផ្ទះ ជាដើម។ល។ ទន្ទឹមនឹងរបស់ដែលកើនតម្លៃរហូតដូចនេះ ក៏មានរបស់ខ្លះចុះថ្លៃរហូតដែរដូចជា រថយន្ត ម៉ូតូ។ល។ ឧទាហរណ៍ បើយើងទិញរថយន្តថ្មីមួយគ្រឿងតម្លៃ $20\,000$ ដុល្លារ ហើយតម្លៃរថយន្តនេះនឹងចុះថ្លៃ $15\%$ ជារៀងរាល់ឆ្នាំ នោះតារាងតម្លៃរថយន្តចំនួន $4$ ឆ្នាំក្រោយ បង្ហាញដូចតារាងខាងក្រោម៖ ¦ If we look at the things we meet every day, we see that some of them become more expensive day by day, such as land and houses. Beside the things that keep growing in value, others keep losing value, such as cars and motorbikes. For example, if we buy a new car for $20\,000$ dollars and it loses $15\%$ of its value every year, its value over the next $4$ years is shown in this table:
+th ចំនួនឆ្នាំទិញរថយន្ត ¦ Years since the car was bought | តម្លៃរថយន្តជាដុល្លារ ¦ Value of the car in dollars ;; $0$ | $20\,000$ ;; $1$ | $17\,000$ ;; $2$ | $14\,450$ ;; $3$ | $12\,282.5$ ;; $4$ | $10\,440.13$
 p យើងសង្កេតឃើញថា តម្លៃរថយន្តមានការថយចុះជារៀងរាល់ឆ្នាំ ទៅតាមអត្រាភាគរយកំណត់របស់វា។ ¦ We see that the value of the car falls every year at a fixed percentage rate.
-ex - មនុស្សម្នាក់បានផឹកតែទឹកកកក្រូចឆ្មាមួយកែវ ដែលមានសារជាតិស្ករចំណុះ $130$ មីលីក្រាម។ បើស្កររលាយចូលក្នុងសារពាង្គកាយក្នុងអត្រា $11\%$ ក្នុងមួយម៉ោង។ តើរយៈពេលប៉ុន្មានម៉ោង ទើបសារជាតិស្កររលាយចូលក្នុងរាងកាយអស់ពាក់កណ្តាលនៃបរិមាណស្ករដែលមាន។ ¦ A person drank a glass of iced lemon tea that contains $130$ milligrams of sugar. The sugar is absorbed by the body at a rate of $11\%$ an hour. After how many hours has the body absorbed half of the sugar?
+ex - មនុស្សម្នាក់បានផឹកតែទឹកកកក្រូចឆ្មារមួយកែវ ដែលមានសារជាតិស្ករចំណុះ $130$ មីលីក្រាម។ បើស្កររលាយចូលក្នុងសារពាង្គកាយក្នុងអត្រា $11\%$ ក្នុងមួយម៉ោង។ តើរយៈពេលប៉ុន្មានម៉ោង ទើបសារជាតិស្កររលាយចូលក្នុងរាងកាយអស់ពាក់កណ្តាលនៃបរិមាណស្ករដែលមាន? ¦ A person drank a glass of iced lemon tea that contains $130$ milligrams of sugar. The sugar is absorbed by the body at a rate of $11\%$ an hour. After how many hours has the body absorbed half of the sugar?
 ans ប្រើរូបមន្ត $y=a(1-r)^t$ ដោយ $y=\frac{130}{2}=65$ , $r=\frac{11}{100}=0.11$ , $a=130$ ¦ Use the formula $y=a(1-r)^t$ with $y=\frac{130}{2}=65$ , $r=\frac{11}{100}=0.11$ , $a=130$
 p គេបាន $65=130(1-0.11)^t$ ¦ We get $65=130(1-0.11)^t$
 l $0.89^t=0.5$ ឬ $\log0.89^t=\log0.5$ ¦ $0.89^t=0.5$ or $\log0.89^t=\log0.5$
@@ -6331,10 +6329,10 @@ l $t=\frac{\log0.5}{\log0.89}$ ឬ $t\approx5.9480$ ¦ $t=\frac{\log0.5}{\log0.8
 p ដូចនេះ ដើម្បីឱ្យស្ករជ្រាបចូលក្នុងរាងកាយអស់ពាក់កណ្តាល គេត្រូវប្រើពេលប្រហែល $6$ ម៉ោង។ ¦ So it takes about $6$ hours for the body to absorb half of the sugar.
 do -
 - ពូសៅបានយកប្រាក់ចំនួន $2\,000\,000$ ៛ ទៅផ្ញើនៅធនាគារដោយទទួលបានអត្រាការប្រាក់ $6\%$ ក្នុងមួយឆ្នាំ។ តើរយៈពេលប៉ុន្មានឆ្នាំ ទើបប្រាក់របស់គាត់កើនឡើងពីរដង? ¦ Uncle Sao put $2\,000\,000$ ៛ in a bank at an interest rate of $6\%$ a year. After how many years does his money double?
-- គ្រឹះស្ថានបោះពុម្ព និងចែកផ្សាយបានទិញកុំព្យូទ័រមួយគ្រឿងថ្លៃ $3\,000$ ដុល្លារ។ បើគេគិតប្រាក់រំលោះ $20\%$ ជារៀងរាល់ឆ្នាំ។ រកតម្លៃកុំព្យូទ័រក្នុងរយៈពេល $3$ ឆ្នាំក្រោយ។ ¦ A publishing house bought a computer for $3\,000$ dollars. It is depreciated by $20\%$ every year. Find the value of the computer $3$ years later.
-- តាមការស្រង់ស្ថិតិនាឆ្នាំ $2000$ ប្រទេសចិនមានប្រជាជន $1.26$ ពាន់លាននាក់ ដែលជាចំនួនច្រើនជាងគេបំផុតនៅលើពិភពលោក។ ប្រទេសដែលមានចំនួនប្រជាជនច្រើនបន្ទាប់ពីប្រទេសចិន គឺប្រទេសឥណ្ឌា ដែលមានចំនួន $1.01$ ពាន់លាននាក់។ ចំនួនប្រជាជននៃប្រទេសឥណ្ឌា និងប្រទេសចិន អាចគណនាតាមសមីការ $I(t)=1.01e^{0.015t}$ និង $C(t)=1.26e^{0.009t}$ (គេកំណត់ $e=2.7183$) តាមសមីការគំរូទាំងពីរ តើនៅឆ្នាំណាដែលប្រទេសឥណ្ឌាកើនចំនួនប្រជាជនច្រើនជាងប្រទេសចិន។ ¦ According to the statistics of the year $2000$, China had $1.26$ billion people, the largest number in the world. The country with the next largest population was India, with $1.01$ billion people. The populations of India and China can be calculated with the equations $I(t)=1.01e^{0.015t}$ and $C(t)=1.26e^{0.009t}$ (take $e=2.7183$). According to these two models, in which year does the population of India become larger than that of China?
-boxt មេរៀនសង្ខេប I. អនុគមន៍អិចស្ប៉ូណង់ស្យែល ¦ Summary of the lesson I. Exponential functions || **1. ស្វ័យគុណ** បើ $\underbrace{a\cdot a\cdot a\ldots\cdot a}_{n\text{ factors}}=a^n$ ដែល $n\in\mathbb{N}$ ¦ **1. Powers** $\underbrace{a\cdot a\cdot a\ldots\cdot a}_{n\text{ factors}}=a^n$, where $n\in\mathbb{N}$ || – បើ $a$ និង $b$ ជាចំនួនពិត ហើយ $m$ និង $n$ ជាចំនួនគត់ គេបាន ¦ – If $a$ and $b$ are real numbers and $m$ and $n$ are whole numbers, then || **ក.** $a^m\times a^n=a^{m+n}$ ¦ **a.** $a^m\times a^n=a^{m+n}$ || **ខ.** $(a^m)^n=a^{mn}$ ¦ **b.** $(a^m)^n=a^{mn}$ || **គ.** $(ab)^n=a^nb^n$ ¦ **c.** $(ab)^n=a^nb^n$ || **ឃ.** $\left(\frac{a}{b}\right)^n=\frac{a^n}{b^n}$ , $(b\ne0)$ ¦ **d.** $\left(\frac{a}{b}\right)^n=\frac{a^n}{b^n}$ , $(b\ne0)$ || **ង.** $\frac{a^m}{a^n}=a^{m-n}$ , $(a\ne0)$ ¦ **e.** $\frac{a^m}{a^n}=a^{m-n}$ , $(a\ne0)$ || – ដើម្បីសម្រួលក្នុងការសរសេរ គេកំណត់ដូចតទៅ ¦ – To make writing easier, we define || **ក.** $a^0=1$ , $(a\ne0)$ ¦ **a.** $a^0=1$ , $(a\ne0)$ || **ខ.** $\frac{1}{a^n}=a^{-n}$ , $(a\ne0)$ , $n\in\mathbb{N}$ ¦ **b.** $\frac{1}{a^n}=a^{-n}$ , $(a\ne0)$ , $n\in\mathbb{N}$ || **2. ឫសទី** $n$ ¦ **2. The** $n$**th root** || – បើ $a$ ជាចំនួនពិត ¦ – If $a$ is a real number || **ក.** $\sqrt[n]{a^n}=|a|$ បើ $n$ គូ ¦ **a.** $\sqrt[n]{a^n}=|a|$ if $n$ is even || **ខ.** $\sqrt[n]{a^n}=a$ បើ $n$ សេស ¦ **b.** $\sqrt[n]{a^n}=a$ if $n$ is odd || – លក្ខណៈឫសទី $n$ ¦ – Properties of the $n$th root || **ក.** $\sqrt[n]{a}\cdot\sqrt[n]{b}=\sqrt[n]{ab}$ ¦ **a.** $\sqrt[n]{a}\cdot\sqrt[n]{b}=\sqrt[n]{ab}$ || **ខ.** $\sqrt[n]{\frac{a}{b}}=\dfrac{\sqrt[n]{a}}{\sqrt[n]{b}}$ , $b\ne0$ ¦ **b.** $\sqrt[n]{\frac{a}{b}}=\dfrac{\sqrt[n]{a}}{\sqrt[n]{b}}$ , $b\ne0$ || **គ.** $\sqrt[n]{a^m}=a^{\frac{m}{n}}$ ¦ **c.** $\sqrt[n]{a^m}=a^{\frac{m}{n}}$ || **ឃ.** $\sqrt[n]{\sqrt[k]{a}}=\sqrt[nk]{a}$ ¦ **d.** $\sqrt[n]{\sqrt[k]{a}}=\sqrt[nk]{a}$ || **ង.** $\sqrt[nk]{a^{mk}}=\sqrt[n]{a^m}$ ¦ **e.** $\sqrt[nk]{a^{mk}}=\sqrt[n]{a^m}$ || – បើ $a>0$ , $a\ne1$ $\ a^x=a^y$ សមមូល $x=y$ ¦ – If $a>0$ , $a\ne1$: $\ a^x=a^y$ is equivalent to $x=y$ || – អនុគមន៍អិចស្ប៉ូណង់ស្យែល កំណត់ដោយ $f(x)=a^x$ , $x\in\mathbb{R}$ , $a>0$ និង $a\ne1$ ¦ – An exponential function is defined by $f(x)=a^x$ , $x\in\mathbb{R}$ , $a>0$ and $a\ne1$ || – បើ $P$ ប្រាក់ដើម $i$ អត្រាការប្រាក់ប្រចាំឆ្នាំ $n$ ជាចំនួនឆ្នាំ ចំនួនប្រាក់សរុបគឺ $A=P(1+i)^n$ ¦ – If $P$ is the starting money, $i$ the yearly interest rate and $n$ the number of years, the total is $A=P(1+i)^n$
-// book: a ≠ L, and the last property has the letter ឃ again
+- គ្រឹះស្ថានបោះពុម្ព និងចែកផ្សាយបានទិញកុំព្យូទ័រមួយគ្រឿងថ្លៃ $3\,000$ ដុល្លារ។ បើគេគិតប្រាក់រំលស់ $20\%$ ជារៀងរាល់ឆ្នាំ ចូររកតម្លៃកុំព្យូទ័រក្នុងរយៈពេល $3$ ឆ្នាំក្រោយ។ ¦ A publishing house bought a computer for $3\,000$ dollars. If it is depreciated by $20\%$ every year, find the value of the computer $3$ years later.
+- តាមការស្រង់ស្ថិតិនាឆ្នាំ $2000$ ប្រទេសចិនមានប្រជាជន $1.26$ ពាន់លាននាក់ ដែលជាចំនួនច្រើនជាងគេបំផុតនៅលើពិភពលោក។ ប្រទេសដែលមានចំនួនប្រជាជនច្រើនបន្ទាប់ពីប្រទេសចិន គឺប្រទេសឥណ្ឌា ដែលមានចំនួន $1.01$ ពាន់លាននាក់។ ចំនួនប្រជាជននៃប្រទេសឥណ្ឌា និងប្រទេសចិន អាចគណនាតាមសមីការ $I(t)=1.01e^{0.015t}$ និង $C(t)=1.26e^{0.009t}$ (គេកំណត់ $e=2.7183$) តាមសមីការគំរូទាំងពីរ តើនៅឆ្នាំណាដែលប្រទេសឥណ្ឌាកើនចំនួនប្រជាជនច្រើនជាងប្រទេសចិន? ¦ According to the statistics of the year $2000$, China had $1.26$ billion people, the largest number in the world. The country with the next largest population was India, with $1.01$ billion people. The populations of India and China can be calculated with the equations $I(t)=1.01e^{0.015t}$ and $C(t)=1.26e^{0.009t}$ (take $e=2.7183$). According to these two models, in which year does the population of India become larger than that of China?
+boxt មេរៀនសង្ខេប I. អនុគមន៍អិចស្ប៉ូណង់ស្យែល ¦ Summary of the lesson I. Exponential functions || **1. ស្វ័យគុណ** បើ $\underbrace{a\cdot a\cdot a\ldots\cdot a}_{n\text{ factors}}=a^n$ ដែល $n\in\mathbb{N}$ ¦ **1. Powers** $\underbrace{a\cdot a\cdot a\ldots\cdot a}_{n\text{ factors}}=a^n$, where $n\in\mathbb{N}$ || – បើ $a$ និង $b$ ជាចំនួនពិត ហើយ $m$ និង $n$ ជាចំនួនគត់រ៉ឺឡាទីប គេបាន ¦ – If $a$ and $b$ are real numbers and $m$ and $n$ are integers, then || **ក.** $a^m\times a^n=a^{m+n}$ ¦ **a.** $a^m\times a^n=a^{m+n}$ || **ខ.** $(a^m)^n=a^{mn}$ ¦ **b.** $(a^m)^n=a^{mn}$ || **គ.** $(ab)^n=a^nb^n$ ¦ **c.** $(ab)^n=a^nb^n$ || **ឃ.** $\left(\frac{a}{b}\right)^n=\frac{a^n}{b^n}$ , $(b\ne0)$ ¦ **d.** $\left(\frac{a}{b}\right)^n=\frac{a^n}{b^n}$ , $(b\ne0)$ || **ង.** $\frac{a^m}{a^n}=a^{m-n}$ , $(a\ne0)$ ¦ **e.** $\frac{a^m}{a^n}=a^{m-n}$ , $(a\ne0)$ || – ដើម្បីសម្រួលក្នុងការសរសេរ គេកំណត់ដូចតទៅ ¦ – To make writing easier, we define || **ក.** $a^0=1$ , $(a\ne0)$ ¦ **a.** $a^0=1$ , $(a\ne0)$ || **ខ.** $\frac{1}{a^n}=a^{-n}$ , $(a\ne0)$ , $n\in\mathbb{N}$ ¦ **b.** $\frac{1}{a^n}=a^{-n}$ , $(a\ne0)$ , $n\in\mathbb{N}$ || **2. ឫសទី** $n$ ¦ **2. The** $n$**th root** || – បើ $a$ ជាចំនួនពិត ¦ – If $a$ is a real number || **ក.** $\sqrt[n]{a^n}=|a|$ បើ $n$ ជាចំនួនគត់គូ ¦ **a.** $\sqrt[n]{a^n}=|a|$ if $n$ is an even whole number || **ខ.** $\sqrt[n]{a^n}=a$ បើ $n$ ជាចំនួនគត់សេស ¦ **b.** $\sqrt[n]{a^n}=a$ if $n$ is an odd whole number || – លក្ខណៈឫសទី $n$ ¦ – Properties of the $n$th root || **ក.** $\sqrt[n]{a}\cdot\sqrt[n]{b}=\sqrt[n]{ab}$ ¦ **a.** $\sqrt[n]{a}\cdot\sqrt[n]{b}=\sqrt[n]{ab}$ || **ខ.** $\sqrt[n]{\frac{a}{b}}=\dfrac{\sqrt[n]{a}}{\sqrt[n]{b}}$ , $b\ne0$ ¦ **b.** $\sqrt[n]{\frac{a}{b}}=\dfrac{\sqrt[n]{a}}{\sqrt[n]{b}}$ , $b\ne0$ || **គ.** $\sqrt[n]{a^m}=a^{\frac{m}{n}}$ ¦ **c.** $\sqrt[n]{a^m}=a^{\frac{m}{n}}$ || **ឃ.** $\sqrt[n]{\sqrt[k]{a}}=\sqrt[nk]{a}$ ¦ **d.** $\sqrt[n]{\sqrt[k]{a}}=\sqrt[nk]{a}$ || **ង.** $\sqrt[nk]{a^{mk}}=\sqrt[n]{a^m}$ ¦ **e.** $\sqrt[nk]{a^{mk}}=\sqrt[n]{a^m}$ || – បើ $a>0$ , $a\ne1$ $\ a^x=a^y$ សមមូល $x=y$ ¦ – If $a>0$ , $a\ne1$: $\ a^x=a^y$ is equivalent to $x=y$ || – អនុគមន៍អិចស្ប៉ូណង់ស្យែល កំណត់ដោយ $f(x)=a^x$ , $x\in\mathbb{R}$ , $a>0$ និង $a\ne1$ ¦ – An exponential function is defined by $f(x)=a^x$ , $x\in\mathbb{R}$ , $a>0$ and $a\ne1$ || – បើ $P$ ប្រាក់ដើម $i$ អត្រាការប្រាក់ប្រចាំឆ្នាំ $n$ ជាចំនួនឆ្នាំ ចំនួនប្រាក់សរុបគឺ $A=P(1+i)^n$ ¦ – If $P$ is the starting money, $i$ the yearly interest rate and $n$ the number of years, the total is $A=P(1+i)^n$
+// book: the last property has the letter ឃ again
 boxt មេរៀនសង្ខេប II. អនុគមន៍លោការីត ¦ Summary of the lesson II. Logarithmic functions || – បើ $(a,\ b)$ ផ្ទៀងផ្ទាត់ $f(x)$ ហើយ $(b,\ a)$ ផ្ទៀងផ្ទាត់ $f^{-1}(x)$ នោះ $f^{-1}(x)$ ជាអនុគមន៍ច្រាសនៃអនុគមន៍ $f(x)$។ ¦ – If $(a,\ b)$ satisfies $f(x)$ and $(b,\ a)$ satisfies $f^{-1}(x)$, then $f^{-1}(x)$ is the inverse function of $f(x)$. || – បើអនុគមន៍ពីរច្រាសគ្នា នោះក្រាបនៃអនុគមន៍ទាំងពីរឆ្លុះគ្នាធៀបនឹងបន្ទាត់ $y=x$។ ¦ – If two functions are inverse to each other, their graphs are symmetric about the line $y=x$. || – បើ $a^x=y$ នោះ $x=\log_ay$ , $y>0$ , $a>0$ , $a\ne1$ ហើយ $f(x)=a^x$ មានអនុគមន៍ច្រាស $f^{-1}(x)=\log_ax$។ ¦ – If $a^x=y$, then $x=\log_ay$ , $y>0$ , $a>0$ , $a\ne1$, and $f(x)=a^x$ has the inverse function $f^{-1}(x)=\log_ax$. || – លក្ខណៈលោការីត៖ ចំពោះគ្រប់ $x>0$ , $y>0$ , $a>0$ , $a\ne1$ និង $b>0$ , $b\ne1$ គេបាន៖ ¦ – Properties of logarithms: for all $x>0$ , $y>0$ , $a>0$ , $a\ne1$ and $b>0$ , $b\ne1$: || **ក.** $\log_a(xy)=\log_ax+\log_ay$ $\ (x,y>0)$ ¦ **a.** $\log_a(xy)=\log_ax+\log_ay$ $\ (x,y>0)$ || **ខ.** $\log_a\left(\frac{x}{y}\right)=\log_ax-\log_ay$ ¦ **b.** $\log_a\left(\frac{x}{y}\right)=\log_ax-\log_ay$ || **គ.** $\log_ax^n=n\log_ax$ ¦ **c.** $\log_ax^n=n\log_ax$ || **ឃ.** $\log_ab=\frac{1}{\log_ba}$ ¦ **d.** $\log_ab=\frac{1}{\log_ba}$ || **ង.** $\log_aa=1$ ¦ **e.** $\log_aa=1$ || **ច.** $\log_a1=0$ ¦ **f.** $\log_a1=0$ || **ឆ.** $\log_ax=\frac{\log_bx}{\log_ba}$ ¦ **g.** $\log_ax=\frac{\log_bx}{\log_ba}$ || **ជ.** $\log_aa^x=x$ ¦ **h.** $\log_aa^x=x$ || **ឈ.** $a^{\log_ax}=x$ ¦ **i.** $a^{\log_ax}=x$
 q
 * រកសមីការនៃអនុគមន៍ច្រាសរបស់អនុគមន៍ខាងក្រោម៖ ¦ Find the equation of the inverse of each function:
@@ -6354,7 +6352,7 @@ q
 - $y=\log_{1.5}x$
 - $y=\log_{0.5}x$
 - $y=\log_{0.3}x$
-* បំលែងជាទម្រង់លោការីត ¦ Change into logarithmic form
+* បំប្លែងជាទម្រង់លោការីត ¦ Change into logarithmic form
 - $10^4=10000$
 - $8^{\frac{1}{3}}=2$
 - $16^{\frac{1}{4}}=2$
@@ -6391,8 +6389,8 @@ q
 - $\log_512\lt\log_5(5x-3)$
 - $\log(x^2-2x+3)\ge0$
 - $\log_8(3x-1)\lt\log_8(x+5)$
-* ពូសេងយកប្រាក់ $4\,000\,000$ ៛ ទៅធ្វើវិនិយោគទុន ដោយទទួលបានអត្រាការប្រាក់ $6\%$ ក្នុងមួយឆ្នាំ។ តើប៉ុន្មានឆ្នាំក្រោយ ទើបប្រាក់របស់គាត់កើនឡើងពីរដង។ ¦ Uncle Seng invests $4\,000\,000$ ៛ at a rate of $6\%$ a year. After how many years does his money double?
-* មីងសុខាបានទិញរថយន្តថ្មីមួយគ្រឿងថ្លៃ $38500$ ដុល្លារ។ បើរថយន្តចុះថ្លៃក្នុងអត្រា $15\%$ ក្នុងមួយឆ្នាំ។ តើរយៈពេល $7$ ឆ្នាំក្រោយ រថយន្តគាត់នៅសល់ថ្លៃប៉ុន្មាន? ¦ Aunt Sokha bought a new car for $38500$ dollars. The car loses $15\%$ of its value a year. What is her car worth $7$ years later?
+* ពូសេងយកប្រាក់ $4\,000\,000$ ៛ ទៅធ្វើវិនិយោគទុន ដោយទទួលបានអត្រាការប្រាក់ $6\%$ ក្នុងមួយឆ្នាំ។ តើប៉ុន្មានឆ្នាំក្រោយ ទើបប្រាក់របស់គាត់កើនឡើងពីរដង? ¦ Uncle Seng invests $4\,000\,000$ ៛ at a rate of $6\%$ a year. After how many years does his money double?
+* មីងសុខាបានទិញរថយន្តថ្មីមួយគ្រឿងថ្លៃ $38\,500$ ដុល្លារ។ បើរថយន្តចុះថ្លៃក្នុងអត្រា $15\%$ ក្នុងមួយឆ្នាំ។ តើរយៈពេល $7$ ឆ្នាំក្រោយ រថយន្តគាត់នៅសល់ថ្លៃប៉ុន្មាន? ¦ Aunt Sokha bought a new car for $38\,500$ dollars. The car loses $15\%$ of its value a year. What is her car worth $7$ years later?
 qc
 * ដោះស្រាយសមីការអិចស្ប៉ូណង់ស្យែល ¦ Solve the exponential equations
 - $3^{x^2}=81^{x-1}$
@@ -6424,8 +6422,8 @@ qc
 - $x\cdot\log_{0.1}(x^2+x+1)\ge0$
 - $\log_{\frac{x}{5}}(x^2-8x+16)\le0$
 - $\log_{x-\tfrac{9}{2}}\frac{x+4}{2x-6}\le\log_{x-\tfrac{9}{2}}(x-5)$
-* មនុស្សម្នាក់បានយកប្រាក់ទៅផ្ញើនៅធនាគារអេស៊ីលីដា ដោយទទួលបានអត្រាការប្រាក់ $4\%$ ក្នុងមួយឆ្នាំ។ បើគាត់វិនិយោគប្រាក់នេះតាំងពីឆ្នាំ $1996$ មក តើបច្ចុប្បន្ននេះឆ្នាំ $2007$ គាត់មានប្រាក់សរុបទាំងអស់ប៉ុន្មាននៅធនាគារ។ ¦ A person put money in the ACLEDA bank at an interest rate of $4\%$ a year. The money has been there since $1996$. Now, in $2007$, how much money is there in total in the bank?
-* គេឱ្យអនុគមន៍ $f(x)=a^x$ និងអនុគមន៍ច្រាស $f^{-1}(x)=\log_ax$ ដែល $a$ ជាចំនួនវិជ្ជមាន។ ¦ Take the function $f(x)=a^x$ and its inverse function $f^{-1}(x)=\log_ax$, where $a$ is a positive number.
+* មនុស្សម្នាក់បានយកប្រាក់ទៅផ្ញើនៅធនាគារអេស៊ីលីដា ដោយទទួលបានអត្រាការប្រាក់ $4\%$ ក្នុងមួយឆ្នាំ។ បើគាត់វិនិយោគប្រាក់នេះតាំងពីឆ្នាំ $1996$ មក តើបច្ចុប្បន្ននេះឆ្នាំ $2007$ គាត់មានប្រាក់សរុបទាំងអស់ប៉ុន្មាននៅធនាគារ? ¦ A person put money in the ACLEDA bank at an interest rate of $4\%$ a year. The money has been there since $1996$. Now, in $2007$, how much money is there in total in the bank?
+* គេឱ្យអនុគមន៍ $f(x)=a^x$ និងអនុគមន៍ច្រាស $f^{-1}(x)=\log_ax$ ដែល $a$ ជាចំនួនពិតវិជ្ជមាន និង $a\ne1$ ។ ¦ Take the function $f(x)=a^x$ and its inverse function $f^{-1}(x)=\log_ax$, where $a$ is a positive real number and $a\ne1$.
 - រកតម្លៃ $a$ ដើម្បីឱ្យក្រាបនៃអនុគមន៍ $f(x)$ និង $f^{-1}(x)$ កាត់គ្នា។ ¦ Find the values of $a$ for which the graphs of $f(x)$ and $f^{-1}(x)$ cut each other.
 - រកគ្រប់ចំណុចដែលក្រាបនៃអនុគមន៍ទាំងពីរកាត់គ្នា (ក្នុងសំណួរ ក)។ ¦ Find all the points where the two graphs cut each other (in question a).
 `({a1,b1,b2,c1,c2,d1,d2,e1,e2,h1,h2,n1,n2,u1:['fig',()=>`<div style="padding-bottom:12px;font-size:92%">${tex(`\\log_ax^n=\\underbrace{\\log_ax+\\log_ax+\\ldots+\\log_ax}_{n\\text{ ${one('តួ','terms')}}}`)}</div>`]}));
@@ -6633,9 +6631,9 @@ l $P=4\,000\,000$ ៛ , $A=2P=8\,000\,000$ ៛ , $i=0.06$ ¦ $P=4\,000\,000$ ៛
 L 4\,000\,000(1.06)^t=8\,000\,000 ; 1.06^t=2 ; t=\frac{\log2}{\log1.06}\approx11.9
 l ដូចនេះ ប្រហែល $12$ ឆ្នាំក្រោយ ប្រាក់កើនឡើងពីរដង។ ¦ So the money doubles after about $12$ years.
 *
-p $C=38500$ , $r=0.15$ , $t=7$
-L y=38500(1-0.15)^7 ; =38500(0.85)^7\approx12342.22
-l ដូចនេះ $7$ ឆ្នាំក្រោយ រថយន្តនៅសល់តម្លៃប្រហែល $12342.22$ ដុល្លារ។ ¦ So $7$ years later the car is worth about $12342.22$ dollars.
+p $C=38\,500$ , $r=0.15$ , $t=7$
+L y=38\,500(1-0.15)^7 ; =38\,500(0.85)^7\approx12\,342.22
+l ដូចនេះ $7$ ឆ្នាំក្រោយ រថយន្តនៅសល់តម្លៃប្រហែល $12\,342.22$ ដុល្លារ។ ¦ So $7$ years later the car is worth about $12\,342.22$ dollars.
 qc
 *
 k1 $3^{x^2}=3^{4(x-1)}$
@@ -6809,10 +6807,10 @@ g3=GR('The graph of y = sin(x + π/2) is the graph of y = sin x moved to the lef
 g5=GR('Graph of y = 2 cos x',[-1.35,1.45],[-2.7,2.8],[[x=>2*cos(x),-1.2,1.2]],[['−π',1],['−π/2',1,-9],['π/2',1,9],['π',1]],[1,2,-1,-2],{u:98,v:26,pr:0,f:(g,X,Y)=>g.l(X(-1),Y(0),X(-1),Y(-2),1.2,1).l(X(1),Y(0),X(1),Y(-2),1.2,1).dot(X(-1),Y(-2)).dot(X(1),Y(-2)).t(X(0)+12,Y(-2.6),'y′',14)}),
 g6=GR('The graph of y = cos(x − π/2) is the graph of y = cos x moved to the right by π/2',[-1.1,2.3],[-1.7,1.7],[[cos,-.5,1.5],[x=>cos(x-PI/2),0,2]],[['−π',1],['−π/2',0,-5],['π/2',0,-9],['π',1,8],['3π/2',1,0]],[[1],[-1]],{u:94,v:46,pr:1,f:(g,X,Y)=>g.l(X(.5),Y(0),X(.5),Y(1),1.2,1).l(X(1),Y(0),X(1),Y(-1),1.2,1).l(X(1.5),Y(0),X(1.5),Y(-1),1.2,1).a(X(.02),Y(1.28),X(.5),Y(1.28),4,0,11).t(X(1.42),Y(.86),'y = cos(x − π/2)',14).t(X(.8),Y(-1.4),'y = cos x',14)}),
 TN=(k=1)=>x=>k*tan(x),
-g7=GR('Graph of y = tan x between −π/2 and π/2, and dashed on the next intervals',[-1.55,1.65],[-2.8,2.8],[[tan,-.5,.5],[tan,-1.5,-.5,1],[tan,.5,1.5,1]],[['−π/2',0,-14],['π/2',0,11]],[],{u:92,v:27,va:[-1.5,-.5,.5,1.5],od:-11,f:(g,X,Y)=>g.t(X(0)+13,Y(-2.7),'y′',14)}),
+g7=GR('Graph of y = tan x on three intervals with the tangent line at O',[-1.6,1.75],[-2.8,3.1],[[tan,-1.5,-.5],[tan,-.5,.5],[tan,.5,1.5],[x=>x,-.5,.5]],[['−π',1,-9],['−π/2',0,-14],['π/2',0,-11],['π',0,9],['3π/2',0,12]],[],{u:92,v:27,vd:[-1.5,-.5,.5,1.5],od:-11,f:(g,X,Y)=>g.t(X(1),Y(2.75),'y = tan x',14)}),
 g8=GR('Graph of y = ½ tan x with the points at −π/4 and π/4',[-.8,.85],[-2.4,2.4],[[TN(.5),-.5,.5]],[['−π/4',1],'π/4'],[],{u:140,v:30,vd:[-.5,.5],dr:[['−π/4',-.5],['π/4',.5]],pr:1,od:-10}),
 g9=GR('Graph of y = tan(π/6 − x): it cuts the axis x at −5π/6, π/6 and 7π/6',[-1.6,1.85],[-2.7,2.9],[[-4/3,-1/3],[-1/3,2/3],[2/3,5/3]].map(([a,b])=>[x=>tan(PI/6-x),a,b]),[['−4π/3',1,-15],['−π/3',1,-14],['5π/3',0,11],['2π/3',0,12],['−5π/6',0,-4],['π/6',0,6],['7π/6',1,8]],[],{u:93,v:26,va:['−4π/3','−π/3','2π/3','5π/3']}),
-g10=GR('Graph of y = cot x on (0, π), and dashed on (−π, 0)',[-1.2,1.3],[-2.7,2.9],[[x=>1/tan(x),0,1],[x=>1/tan(x),-1,0,1]],[['−π/2',0,-6],['π/2',0,-4]],[],{u:108,v:27,va:[-1,1],od:10}),
+g10=GR('Graph of y = cot x on (−π, 0), (0, π) and the start of the next intervals',[-1.6,1.75],[-2.7,3.1],[[-1.55,-1],[-1,0],[0,1],[1,1.6]].map(([a,b])=>[x=>1/tan(x),a,b]),[['−π',1,-13],['−π/2',0,-9],['π/2',0,-7],['π',1,-9],['3π/2',0,-6]],[],{u:92,v:27,vd:[-1,1],od:9,f:(g,X,Y)=>g.t(X(.55),Y(2.75),'y = cot x',14)}),
 e12=DW('Right triangle with the height p, the longest side 1 and the angle β at the base',170,150,g=>g.p('M40 12V130H146Z',2).p('M40 121h9v9',1.3).t(24,76,'p').t(106,64,'1').p('M120 130A26 26 0 0 1 128.6 110.6',1.3).t(110,122,'β',14)),
 e13=DW('Triangle PQR with PQ = 12, QR = 5, PR = 13; S on the line QR beyond R',230,190,g=>g.p('M30 24V162L87.5 162Z',2).l(87.5,162,205,162,2).t(30,16,'P').t(24,180,'Q').t(88,180,'R').t(206,180,'S').t(15,98,'12',14).t(72,86,'13',14).t(58,178,'5',14));
 chapter('g11-unit-circle','3.1',_`អនុគមន៍ត្រីកោណមាត្រ ¦ Trigonometric functions`,['g11-tangent-function','g11-radian-angles','g11-quadrant-signs','g11-related-angles','g11-sine-waves'],MD`
@@ -6820,7 +6818,7 @@ h1 1 រង្វាស់មុំ ¦ Measures of angles
 h2 1.1 ការកំណត់មុំមានទិសដៅ ¦ Oriented angles
 goal បំលែងមុំពីដឺក្រេទៅរ៉ាដ្យង់ និងពីរ៉ាដ្យង់ទៅដឺក្រេ ¦ Change angles from degrees to radians and from radians to degrees || ប្រើលក្ខណៈមុំផ្គុំក្នុងការគណនាអនុគមន៍ត្រីកោណមាត្រ ¦ Use the properties of related angles to calculate trigonometric functions || សង់ក្រាបនៃអនុគមន៍ត្រីកោណមាត្រ។ ¦ Draw the graphs of trigonometric functions.
 ex 1 ក្នុងរង្វង់ត្រីកោណមាត្រគេប្រើវ៉ិចទ័រ $\ov{OP_0}$ និង $\ov{OP}$ មកកំណត់មុំ។ ¦ In the trigonometric circle the vectors $\ov{OP_0}$ and $\ov{OP}$ are used to define an angle.
-p $\ov{OP_0}$ ជាវ៉ិចទ័រហ្នឹងឋិតនៅផ្នែកវិជ្ជមាននៃអ័ក្ស $\ov{OX}$ ហៅថាវ៉ិចទ័រគល់។ $\ov{OP}$ ជាវ៉ិចទ័រចល័តជុំវិញគល់ $O$ ហៅថាវ៉ិចទ័រចុង។ ¦ $\ov{OP_0}$ is a fixed vector on the positive part of the axis $\ov{OX}$, called the initial vector. $\ov{OP}$ is a vector that moves around the origin $O$, called the terminal vector.
+p $\ov{OP_0}$ ជាវ៉ិចទ័រនឹងឋិតនៅផ្នែកវិជ្ជមាននៃអ័ក្ស $\ov{Ox}$ ហៅថាវ៉ិចទ័រគល់។ $\ov{OP}$ ជាវ៉ិចទ័រចល័តជុំវិញគល់ $O$ ហៅថាវ៉ិចទ័រចុង។ ¦ $\ov{OP_0}$ is a fixed vector on the positive part of the axis $\ov{Ox}$, called the initial vector. $\ov{OP}$ is a vector that moves around the origin $O$, called the terminal vector.
 @c1
 p វ៉ិចទ័រ $\ov{OP_0}$ និង $\ov{OP}$ បង្កើតបានមុំតាមករណីដូចខាងក្រោម៖ ¦ The vectors $\ov{OP_0}$ and $\ov{OP}$ make an angle in these cases:
 list ក្នុងករណីវ៉ិចទ័រ $\ov{OP}$ វិលច្រាសនឹងទិសដៅនៃទ្រនិចនាឡិកា មុំដែលបង្កើតបានជាមុំវិជ្ជមាន។ (រូប ក) $(\ov{OP_0},\ \ov{OP})=30^\circ$។ ¦ When the vector $\ov{OP}$ turns against the direction of the hands of a clock, the angle is positive. (Figure a) $(\ov{OP_0},\ \ov{OP})=30^\circ$. || ក្នុងករណីវ៉ិចទ័រ $\ov{OP}$ វិលស្របនឹងទិសដៅនៃទ្រនិចនាឡិកា មុំដែលបង្កើតបានជាមុំអវិជ្ជមាន។ (រូប ខ) $(\ov{OP_0},\ \ov{OP})=-30^\circ$។ ¦ When the vector $\ov{OP}$ turns in the direction of the hands of a clock, the angle is negative. (Figure b) $(\ov{OP_0},\ \ov{OP})=-30^\circ$.
@@ -6829,6 +6827,7 @@ ex 2 តាមទិសដៅវិជ្ជមាន បើ $\ov{OP}$ វិល
 // book: P₀ stands at the top of the circles, beside the axis y
 row @t1 @t2 @t3
 p បើ $\alpha$ ជាមុំកំណត់ដោយវ៉ិចទ័រ $\ov{OP_0}$ និង $\ov{OP}$ នោះ $\ov{OP_0}$ និង $\ov{OP}$ ក៏កំណត់មុំដែលមានរង្វាស់ផ្សេងៗគ្នាដូចខាងក្រោម៖ ¦ If $\alpha$ is the angle defined by the vectors $\ov{OP_0}$ and $\ov{OP}$, then $\ov{OP_0}$ and $\ov{OP}$ also define angles with these different measures:
+// new printing (2020): this table is hidden under the grey box
 tab $\alpha+360^\circ$ | $\alpha-360^\circ$ ;; $\alpha+2\times360^\circ$ | $\alpha-2\times360^\circ$ ;; $\alpha+3\times360^\circ$ | $\alpha-3\times360^\circ$
 // book: P₀ stands beside P at the end of the moving vector, and the axis x is labelled y
 @c3
@@ -6866,14 +6865,14 @@ p ក្នុងរង្វង់ត្រីកោណមាត្រដែល
 L \sin\theta=\frac{OQ}{OP}=\frac{y}{r} ; \cos\theta=\frac{OP'}{OP}=\frac{x}{r} ; \tan\theta=\frac{\sin\theta}{\cos\theta}=\frac{y}{x} ; \cot\theta=\frac{\cos\theta}{\sin\theta}=\frac{x}{y}
 @d1
 box គេបានស៊ីនុស កូស៊ីនុស តង់សង់ និងកូតង់សង់ ជាអនុគមន៍ត្រីកោណមាត្រ ¦ The sine, the cosine, the tangent and the cotangent are the trigonometric functions
-note អ័ក្ស $\ov{y'y}$ ហៅថាអ័ក្សស៊ីនុស ហើយអ័ក្ស $\ov{x'x}$ អ័ក្សកូស៊ីនុស ហើយអ័ក្ស $\ov{u'u}$ ជាអ័ក្សតង់សង់ និងអ័ក្ស $\ov{v'v}$ ជាអ័ក្សកូតង់សង់។ ¦ The axis $\ov{y'y}$ is called the axis of sines, the axis $\ov{x'x}$ the axis of cosines, the axis $\ov{u'u}$ is the axis of tangents and the axis $\ov{v'v}$ is the axis of cotangents.
+note អ័ក្ស $\ov{y'y}$ ហៅថាអ័ក្សស៊ីនុស ហើយអ័ក្ស $\ov{x'x}$ ជាអ័ក្សកូស៊ីនុស ហើយអ័ក្ស $\ov{u'u}$ ជាអ័ក្សតង់សង់ និងអ័ក្ស $\ov{v'v}$ ជាអ័ក្សកូតង់សង់។ ¦ The axis $\ov{y'y}$ is called the axis of sines, the axis $\ov{x'x}$ the axis of cosines, the axis $\ov{u'u}$ is the axis of tangents and the axis $\ov{v'v}$ is the axis of cotangents.
 ex - គណនាតម្លៃអនុគមន៍ត្រីកោណមាត្រនៃមុំ $\frac{\pi}{2}$ , $\frac{\pi}{6}$។ ¦ Calculate the values of the trigonometric functions of the angles $\frac{\pi}{2}$ , $\frac{\pi}{6}$.
 @d2
 p $B$ ជាចំណុចប្រសព្វរវាងរង្វង់និងអ័ក្ស $\ov{y'y}$ តាមទិសដៅវិជ្ជមាន។ ¦ $B$ is the point where the circle meets the positive part of the axis $\ov{y'y}$.
 p ដូចនេះ $B$ ជាចំណុចដែលត្រូវនឹងតម្លៃ $\frac{\pi}{2}$។ តាមរូបភាពនេះគេបាន $\sin\frac{\pi}{2}=1$ , $\cos\frac{\pi}{2}=0$។ ¦ So $B$ is the point for the value $\frac{\pi}{2}$. From the figure, $\sin\frac{\pi}{2}=1$ , $\cos\frac{\pi}{2}=0$.
 l $\cot\frac{\pi}{2}=\frac{\cos\frac{\pi}{2}}{\sin\frac{\pi}{2}}=\frac{0}{1}=0$
 l $\tan\frac{\pi}{2}=\frac{\sin\frac{\pi}{2}}{\cos\frac{\pi}{2}}$ មិនអាចកំណត់បានព្រោះ $\cos\frac{\pi}{2}=0$។ ¦ $\tan\frac{\pi}{2}=\frac{\sin\frac{\pi}{2}}{\cos\frac{\pi}{2}}$ is not defined because $\cos\frac{\pi}{2}=0$.
-p ក្នុងត្រីកោណកែង $OPQ$ គេបាន $\widehat{AOP}=\frac{\pi}{6}$ ហើយ $PQ=\frac{1}{2}$។ ¦ In the right triangle $OPQ$, $\widehat{AOP}=\frac{\pi}{6}$ and $PQ=\frac{1}{2}$.
+p ក្នុងត្រីកោណកែង $OPQ$ គេបាន $\angle AOP=\frac{\pi}{6}$ ហើយ $PQ=\frac{1}{2}$។ ¦ In the right triangle $OPQ$, $\angle AOP=\frac{\pi}{6}$ and $PQ=\frac{1}{2}$.
 p ដូចនេះ ¦ So
 L \sin\frac{\pi}{6}=\frac{1}{2} ; \cos\frac{\pi}{6}=\sqrt{1-\frac{1}{4}}=\frac{\sqrt{3}}{2} ; \tan\frac{\pi}{6}=\frac{\sin\frac{\pi}{6}}{\cos\frac{\pi}{6}}=\frac{\frac{1}{2}}{\frac{\sqrt{3}}{2}}=\frac{1}{\sqrt{3}}=\frac{\sqrt{3}}{3} ; \cot\frac{\pi}{6}=\frac{\cos\frac{\pi}{6}}{\sin\frac{\pi}{6}}=\frac{\frac{\sqrt{3}}{2}}{\frac{1}{2}}=\sqrt{3}
 box គេបានតារាងតម្លៃអនុគមន៍ត្រីកោណមាត្រនៃមុំខ្លះដូចខាងក្រោម៖ ¦ This is the table of the values of the trigonometric functions of some angles:
@@ -6901,8 +6900,8 @@ p គេបានតារាងសង្ខេបដូចខាងក្រោ
 th អនុ \ កាដ្រង់ ¦ function \ quadrant | $I$ | $II$ | $III$ | $IV$ ;; $\sin\alpha$ | $+$ | $+$ | $-$ | $-$ ;; $\cos\alpha$ | $+$ | $-$ | $-$ | $+$ ;; $\tan\alpha$ | $+$ | $-$ | $+$ | $-$ ;; $\cot\alpha$ | $+$ | $-$ | $+$ | $-$
 model - តើមុំ $x$ នៅក្នុងកាដ្រង់ណាដែលផ្ទៀងផ្ទាត់វិសមីការ $\begin{cases}\sin x\lt0\\\cos x\lt0\end{cases}$។ ¦ In which quadrant is the angle $x$ that satisfies the inequalities $\begin{cases}\sin x\lt0\\\cos x\lt0\end{cases}$?
 ans គេបាន $\sin x\lt0$ និង $\cos x\lt0\Rightarrow x$ នៅកាដ្រង់ទី $III$។ ដូចនេះ $x$ នៅកាដ្រង់ទី $III$។ ¦ $\sin x\lt0$ and $\cos x\lt0\Rightarrow x$ is in quadrant $III$. So $x$ is in quadrant $III$.
-do 1 តើក្នុងកាដ្រង់ណាដែលគេអាចរកមុំផ្ទៀងផ្ទាត់វិសមីការ $\begin{cases}\cos x\gt0\\\tan x\gt0\end{cases}$។ ¦ In which quadrant are there angles that satisfy the inequalities $\begin{cases}\cos x\gt0\\\tan x\gt0\end{cases}$?
-do 2 តើក្នុងកាដ្រង់ណាដែល $\tan x$ និង $\cot x$ មានសញ្ញាដូចគ្នា។ ¦ In which quadrants do $\tan x$ and $\cot x$ have the same sign?
+do 1 តើក្នុងកាដ្រង់ណាដែលគេអាចរកមុំផ្ទៀងផ្ទាត់វិសមីការ $\begin{cases}\cos x\gt0\\\tan x\gt0\end{cases}$ ? ¦ In which quadrant are there angles that satisfy the inequalities $\begin{cases}\cos x\gt0\\\tan x\gt0\end{cases}$?
+do 2 តើក្នុងកាដ្រង់ណាដែល $\tan x$ និង $\cot x$ មានសញ្ញាដូចគ្នា ? ¦ In which quadrants do $\tan x$ and $\cot x$ have the same sign?
 h1 3 លក្ខណៈនៃអនុគមន៍ត្រីកោណមាត្រ ¦ Properties of the trigonometric functions
 h2 3.1 ទំនាក់ទំនងសំខាន់ៗ ¦ Important relations
 p នៅលើរង្វង់ត្រីកោណមាត្រ $\theta$ ជារង្វាស់មុំ $(\ov{OA},\ \ov{OP})$ គេបាន $\cos\theta=OQ$ , $\sin\theta=OR$។ ក្នុងត្រីកោណកែង $OPQ$ តាមទ្រឹស្តីបទពីតាករ គេបាន ¦ On the trigonometric circle, $\theta$ is the measure of the angle $(\ov{OA},\ \ov{OP})$, so $\cos\theta=OQ$ , $\sin\theta=OR$. In the right triangle $OPQ$, Pythagoras' theorem gives
@@ -6943,7 +6942,6 @@ h3 ក មុំផ្ទុយគ្នា $\theta$ និង $-\theta$ ¦ Oppo
 p មុំពីរផ្ទុយគ្នាកាលណាផលបូករង្វាស់វាស្មើនឹងសូន្យតាម $2\pi$។ ¦ Two angles are opposite when the sum of their measures is zero modulo $2\pi$.
 @o1
 p ក្នុងរង្វង់ត្រីកោណមាត្រគេមាន $(\ov{OA},\ \ov{OP})=\theta$ និង $(\ov{OA},\ \ov{OP'})=\theta'$ ហើយ $\theta+\theta'=0$ តាម $2\pi$ នាំឱ្យ $\theta'=-\theta$ តាម $2\pi$។ ¦ In the trigonometric circle $(\ov{OA},\ \ov{OP})=\theta$ and $(\ov{OA},\ \ov{OP'})=\theta'$, and $\theta+\theta'=0$ modulo $2\pi$, so $\theta'=-\theta$ modulo $2\pi$.
-// book: P′(cos(−θ)sin(−θ))
 p គេបានកូអរដោនេនៃចំណុច $P$ និង $P'$ គឺ $P(\cos\theta,\ \sin\theta)$ និង $P'(\cos(-\theta),\ \sin(-\theta))$។ ដោយ $P$ និង $P'$ ឆ្លុះគ្នាធៀបនឹងអ័ក្សអាប់ស៊ីស គេបាន ¦ The coordinates of the points $P$ and $P'$ are $P(\cos\theta,\ \sin\theta)$ and $P'(\cos(-\theta),\ \sin(-\theta))$. As $P$ and $P'$ are mirror images in the axis of abscissas, we get
 L \sin(-\theta)=-\sin\theta ; \cos(-\theta)=\cos\theta
 p ដូចនេះ៖ ¦ So:
@@ -6986,7 +6984,6 @@ do 1 ដោយស្គាល់ $\sin47^\circ=0.7314$ គណនា $\cos43^\cir
 do 2 រកតម្លៃលេខនៃកន្សោម ¦ Find the values of the expressions
 L A=\sin(-x)+\sin(\pi-x) ; +\cos(\pi-x)+\sin\left(\frac{\pi}{2}-x\right) ; B=\sin\left(\frac{5\pi}{2}-x\right)+\cos(3\pi-x) ; C=\tan\frac{5\pi}{6}+\cot\frac{7\pi}{4}+\frac{1}{\tan\frac{\pi}{3}}
 h3 ឃ មុំដែលមានផលសងស្មើ $\pi$ ¦ Angles that differ by $\pi$
-// book: P′cos(π + θ) , sin(π + θ)
 p ក្នុងរង្វង់ត្រីកោណមាត្រគេមាន $(\ov{OA},\ \ov{OP})=\theta$ និង $(\ov{OA},\ \ov{OP'})=\pi+\theta$ គេបាន កូអរដោនេនៃចំណុច $P(\cos\theta,\ \sin\theta)$ និងកូអរដោនេនៃចំណុច $P'(\cos(\pi+\theta),\ \sin(\pi+\theta))$។ ¦ In the trigonometric circle $(\ov{OA},\ \ov{OP})=\theta$ and $(\ov{OA},\ \ov{OP'})=\pi+\theta$. The coordinates of the points are $P(\cos\theta,\ \sin\theta)$ and $P'(\cos(\pi+\theta),\ \sin(\pi+\theta))$.
 @o4
 p ចំណុច $P$ និង $P'$ ឆ្លុះគ្នាធៀបនឹងគល់ $O$ ¦ The points $P$ and $P'$ are mirror images in the origin $O$
@@ -6998,7 +6995,6 @@ ex -
 // book: tan 7π/2
 L \sin210^\circ=\sin(180^\circ+30^\circ) ; =-\sin30^\circ=-\frac{1}{2} ; \tan\frac{7\pi}{6}=\tan\left(\pi+\frac{\pi}{6}\right)=\tan\frac{\pi}{6}=\frac{\sqrt{3}}{3} ; A=2\cos(\pi-2x)+\sin(\pi+y) ; -2\cos(\pi-2x)-\sin(\pi+y) ; \small=-2\cos2x-\sin y+2\cos2x+\sin y=0
 h3 ង មុំដែលមានផលសងស្មើ $\frac{\pi}{2}$ ¦ Angles that differ by $\frac{\pi}{2}$
-// book: (OA, OP) = π/2 + θ
 p ក្នុងរង្វង់ត្រីកោណមាត្រគេមាន $(\ov{OA},\ \ov{OP})=\theta$ និង $(\ov{OA},\ \ov{OP'})=\frac{\pi}{2}+\theta=\frac{\pi}{2}-(-\theta)$។ ¦ In the trigonometric circle $(\ov{OA},\ \ov{OP})=\theta$ and $(\ov{OA},\ \ov{OP'})=\frac{\pi}{2}+\theta=\frac{\pi}{2}-(-\theta)$.
 @o5
 p ធ្នូ $AP'$ ជាធ្នូបំពេញនៃធ្នូដែលមានរង្វាស់ $(-\theta)$ តាម $2\pi$។ ¦ The arc $AP'$ is the complement of the arc with the measure $(-\theta)$ modulo $2\pi$.
@@ -7022,47 +7018,43 @@ ex - អនុគមន៍ $y=\sin2x$ មានដែនកំណត់ $D=\math
 p $y=\frac{4}{\cos x}$ កំណត់បានកាលណា $\cos x\ne0$ , $x\ne(2k+1)\frac{\pi}{2}$ ¦ $y=\frac{4}{\cos x}$ is defined when $\cos x\ne0$ , $x\ne(2k+1)\frac{\pi}{2}$
 p អនុគមន៍ $y=\tan(x-1)$ កំណត់បានកាលណា $x-1\ne(2k+1)\frac{\pi}{2}$ , $x\ne1+(2k+1)\frac{\pi}{2}$ , $k\in\mathbb{Z}$។ ¦ The function $y=\tan(x-1)$ is defined when $x-1\ne(2k+1)\frac{\pi}{2}$ , $x\ne1+(2k+1)\frac{\pi}{2}$ , $k\in\mathbb{Z}$.
 h3 ខ ខួបនៃអនុគមន៍ ¦ The period of a function
-boxt និយមន័យ ¦ Definition || $f$ ជាអនុគមន៍មានដែនកំណត់ $D$។ $f$ ជាអនុគមន៍មានខួប $p$ លុះត្រាតែ $p$ ជាចំនួនវិជ្ជមានតូចបំផុត ដែល $\forall x\in D$ ៖ $f(x+p)=f(x)$។ ពីនិយមន័យនេះ គេអាចសរសេរទាញបាន ¦ $f$ is a function with the domain $D$. $f$ is a function with the period $p$ if and only if $p$ is the smallest positive number such that $\forall x\in D$: $f(x+p)=f(x)$. From this definition we can write || $f(x)=f(x+p)=f[(x+p)+p]$ $=f(x+2p)=\ldots$ || $f(x)=f(x-p)=f[(x-p)-p]$ $=f(x-2p)=\ldots$
-box $\forall k\in\mathbb{Z}$ , $\forall x\in D$ , $f(x+kp)=f(x)$
-// book: sin2[(x + π)] = sin x
+boxt និយមន័យ ¦ Definition || $f$ ជាអនុគមន៍មានដែនកំណត់ $D$។ $f$ ជាអនុគមន៍មានខួប $p$ លុះត្រាតែ $p$ ជាចំនួនវិជ្ជមានតូចបំផុត ដែលគ្រប់ $x\in D$ ៖ $f(x+p)=f(x)$។ ពីនិយមន័យនេះ គេអាចសរសេរទាញបាន ¦ $f$ is a function with the domain $D$. $f$ is a function with the period $p$ if and only if $p$ is the smallest positive number such that for every $x\in D$: $f(x+p)=f(x)$. From this definition we can write || $f(x)=f(x+p)=f[(x+p)+p]$ $=f(x+2p)=\ldots$ || $f(x)=f(x-p)=f[(x-p)-p]$ $=f(x-2p)=\ldots$
+box គ្រប់ $k\in\mathbb{Z}$ , គ្រប់ $x\in D$ , $f(x+kp)=f(x)$ ¦ For every $k\in\mathbb{Z}$ and every $x\in D$ , $f(x+kp)=f(x)$
 p អនុគមន៍ស៊ីនុសនិងកូស៊ីនុសមានខួប $2\pi$ ព្រោះ $2\pi$ ជាចំនួនវិជ្ជមានតូចបំផុតដែល $\sin(x+2\pi)=\sin x$ និង $\cos(x+2\pi)=\cos x$ ¦ The sine and cosine functions have the period $2\pi$, because $2\pi$ is the smallest positive number with $\sin(x+2\pi)=\sin x$ and $\cos(x+2\pi)=\cos x$
 note អនុគមន៍ $y=\sin2x$ និង $y=\cos2x$ មានខួប $\pi$ ព្រោះ ¦ The functions $y=\sin2x$ and $y=\cos2x$ have the period $\pi$, because
-// book: cos2[(x + π)] with the 2 as an exponent
 L \sin[2(x+\pi)]=\sin(2x+2\pi)=\sin2x ; \cos[2(x+\pi)]=\cos(2x+2\pi)=\cos2x
 box អនុគមន៍ $y=\sin ax$ និង $y=\cos ax$ មានខួប $p=\frac{2\pi}{|a|}$។ ¦ The functions $y=\sin ax$ and $y=\cos ax$ have the period $p=\frac{2\pi}{|a|}$.
-// book: ∀x ∈ R , ∀x ∈ Z
-p អនុគមន៍តង់សង់និងអនុគមន៍កូតង់សង់មានខួប $\pi$ ព្រោះ $\forall x\in\mathbb{R}$ , $\forall k\in\mathbb{Z}$ , $\tan(x+\pi)=\tan x$ នាំឱ្យ $\tan(x+k\pi)=\tan x$ និង $\cot(x+\pi)=\cot x$ នាំឱ្យ $\cot(x+k\pi)=\cot x$។ ជាទូទៅអនុគមន៍ $y=\tan ax$ និង $y=\cot ax$ មានខួប $T=\frac{\pi}{|a|}$។ ¦ The tangent and cotangent functions have the period $\pi$, because $\forall x\in\mathbb{R}$ , $\forall k\in\mathbb{Z}$ , $\tan(x+\pi)=\tan x$ gives $\tan(x+k\pi)=\tan x$, and $\cot(x+\pi)=\cot x$ gives $\cot(x+k\pi)=\cot x$. In general the functions $y=\tan ax$ and $y=\cot ax$ have the period $T=\frac{\pi}{|a|}$.
+// book: for every x ∈ R , for every x ∈ Z
+p អនុគមន៍តង់សង់និងអនុគមន៍កូតង់សង់មានខួប $\pi$ ព្រោះគ្រប់ $x\in\mathbb{R}$ , គ្រប់ $k\in\mathbb{Z}$ , $\tan(x+\pi)=\tan x$ នាំឱ្យ $\tan(x+k\pi)=\tan x$ និង $\cot(x+\pi)=\cot x$ នាំឱ្យ $\cot(x+k\pi)=\cot x$។ ជាទូទៅអនុគមន៍ $y=\tan ax$ និង $y=\cot ax$ មានខួប $p=\frac{\pi}{|a|}$។ ¦ The tangent and cotangent functions have the period $\pi$, because for every $x\in\mathbb{R}$ and every $k\in\mathbb{Z}$ , $\tan(x+\pi)=\tan x$ gives $\tan(x+k\pi)=\tan x$, and $\cot(x+\pi)=\cot x$ gives $\cot(x+k\pi)=\cot x$. In general the functions $y=\tan ax$ and $y=\cot ax$ have the period $p=\frac{\pi}{|a|}$.
 ex -
-// book: T = 8π
-l $y=\sin\frac{1}{2}x$ មានខួប $T=4\pi$ ¦ $y=\sin\frac{1}{2}x$ has the period $T=4\pi$
-l $y=\cos(-3x)$ មានខួប $T=\frac{2\pi}{|{-3}|}=\frac{2\pi}{3}$ ¦ $y=\cos(-3x)$ has the period $T=\frac{2\pi}{|{-3}|}=\frac{2\pi}{3}$
-l អនុគមន៍ $y=3\tan\frac{1}{2}x$ មានខួប $T=2\pi$ ¦ The function $y=3\tan\frac{1}{2}x$ has the period $T=2\pi$
-l $y=\cot5x$ មានខួប $T=\frac{\pi}{5}$។ ¦ $y=\cot5x$ has the period $T=\frac{\pi}{5}$.
+// book: p = 8π
+l $y=\sin\frac{1}{2}x$ មានខួប $p=4\pi$ ¦ $y=\sin\frac{1}{2}x$ has the period $p=4\pi$
+l $y=\cos(-3x)$ មានខួប $p=\frac{2\pi}{|{-3}|}=\frac{2\pi}{3}$ ¦ $y=\cos(-3x)$ has the period $p=\frac{2\pi}{|{-3}|}=\frac{2\pi}{3}$
+l អនុគមន៍ $y=3\tan\frac{1}{2}x$ មានខួប $p=2\pi$ ¦ The function $y=3\tan\frac{1}{2}x$ has the period $p=2\pi$
+l $y=\cot5x$ មានខួប $p=\frac{\pi}{5}$។ ¦ $y=\cot5x$ has the period $p=\frac{\pi}{5}$.
 h3 គ ភាពគូនិងភាពសេស ¦ Even and odd functions
 boxt និយមន័យ ¦ Definition || – $f$ ជាអនុគមន៍ដែលមានដែនកំណត់ $D$។ $f$ ជាអនុគមន៍គូ លុះត្រាតែគ្រប់ $x\in D$ , $-x\in D$ , $f(-x)=f(x)$ ¦ – $f$ is a function with the domain $D$. $f$ is an even function if and only if for all $x\in D$ , $-x\in D$ , $f(-x)=f(x)$ || – $f$ ជាអនុគមន៍មានដែនកំណត់ $D$។ $f$ ជាអនុគមន៍សេសលុះត្រាតែគ្រប់ $x\in D$ , $-x\in D$ , $f(-x)=-f(x)$ ¦ – $f$ is a function with the domain $D$. $f$ is an odd function if and only if for all $x\in D$ , $-x\in D$ , $f(-x)=-f(x)$
 ex - $y=x-\sin x$ មានដែនកំណត់ $D=\mathbb{R}$។ គ្រប់តម្លៃ $x\in D$ , $-x\in D$ ហើយ ¦ $y=x-\sin x$ has the domain $D=\mathbb{R}$. For every value $x\in D$ , $-x\in D$ and
 L f(-x)=-x-\sin(-x) ; =-(x-\sin x)=-f(x)
 p ដូចនេះ $y=x-\sin x$ ជាអនុគមន៍សេស។ ¦ So $y=x-\sin x$ is an odd function.
 p $y=\tan x\cot^3x$ មានដែនកំណត់ $D=\mathbb{R}-\left\{\frac{k\pi}{2}\right\}$ $k\in\mathbb{Z}$ គ្រប់តម្លៃ $x\in D$ , $-x\in D$ ហើយ ¦ $y=\tan x\cot^3x$ has the domain $D=\mathbb{R}-\left\{\frac{k\pi}{2}\right\}$ $k\in\mathbb{Z}$. For every value $x\in D$ , $-x\in D$ and
-// book: tan(−x)cot3−(x) = tan0cot3(−x) = tan x cot3x
 L f(-x)=\tan(-x)\cot^3(-x) ; =-\tan x\cot^3(-x) ; =\tan x\cot^3x=f(x)
 p ដូចនេះ $y=\tan x\cot^3x$ ជាអនុគមន៍គូ។ ¦ So $y=\tan x\cot^3x$ is an even function.
 lab note លក្ខណៈ ¦ Properties
 list ក្រាបនៃអនុគមន៍សេសមានគល់តម្រុយជាផ្ចិតឆ្លុះ។ ¦ The graph of an odd function has the origin as its centre of symmetry. || ក្រាបនៃអនុគមន៍គូមានអ័ក្សអរដោនេជាអ័ក្សឆ្លុះ។ ¦ The graph of an even function has the axis of ordinates as its axis of symmetry.
 h2 4.1 អថេរភាពនិងក្រាបនៃអនុគមន៍ $y=\sin x$ ¦ Variation and graph of the function $y=\sin x$
 p **ដែនកំណត់៖** $y=\sin x$ ជាអនុគមន៍ កំណត់ចំពោះគ្រប់ $x\in\mathbb{R}$។ ¦ **Domain:** $y=\sin x$ is a function defined for all $x\in\mathbb{R}$.
-p **ខួប៖** ជាអនុគមន៍ខួប ដែលមានខួប $p=2\pi$ ដោយ $\sin(x+2\pi)=\sin x$ យើងសិក្សាអនុគមន៍ $y=\sin x$ លើ $[-\pi,\ \pi]$ ហើយក្រាបនៃអនុគមន៍ $y=\sin x$ លើចន្លោះ $[(2k-1)\pi,\ (2k+1)\pi]$ បានដោយរំកិលមែកលើ $[-\pi,\ \pi]$ ចំនួន $2\pi$ តាមអ័ក្ស $(x'x)$។ ¦ **Period:** it is a periodic function with the period $p=2\pi$. As $\sin(x+2\pi)=\sin x$, we study the function $y=\sin x$ on $[-\pi,\ \pi]$. The graph of $y=\sin x$ on the interval $[(2k-1)\pi,\ (2k+1)\pi]$ is found by sliding the branch on $[-\pi,\ \pi]$ by $2\pi$ along the axis $(x'x)$.
+p **ខួប៖** $y=\sin x$ ជាអនុគមន៍ខួប ដែលមានខួប $p=2\pi$ ដោយ $\sin(x+2\pi)=\sin x$ យើងសិក្សាអនុគមន៍ $y=\sin x$ លើ $[-\pi,\ \pi]$ ហើយក្រាបនៃអនុគមន៍ $y=\sin x$ លើចន្លោះ $[(2k-1)\pi,\ (2k+1)\pi]$ បានដោយរំកិលមែកលើ $[-\pi,\ \pi]$ ចំនួន $2\pi$ តាមអ័ក្ស $(x'x)$។ ¦ **Period:** $y=\sin x$ is a periodic function with the period $p=2\pi$. As $\sin(x+2\pi)=\sin x$, we study the function $y=\sin x$ on $[-\pi,\ \pi]$. The graph of $y=\sin x$ on the interval $[(2k-1)\pi,\ (2k+1)\pi]$ is found by sliding the branch on $[-\pi,\ \pi]$ by $2\pi$ along the axis $(x'x)$.
 p **ភាពសេស៖** គេដឹងថា $\sin(-x)=-\sin x$។ ដូចនេះអនុគមន៍ $y=\sin x$ ជាអនុគមន៍សេស។ ក្រាបនៃអនុគមន៍ $y=\sin x$ មានគល់តម្រុយជាផ្ចិតឆ្លុះ។ ដូចនេះសិក្សាអនុគមន៍ $y=\sin x$ តែលើ $[0,\ \pi]$ រួចធ្វើបំលែងឆ្លុះធៀបនឹង $O$ បានមែកលើ $[-\pi,\ 0]$។ ¦ **Odd function:** we know that $\sin(-x)=-\sin x$. So $y=\sin x$ is an odd function and its graph has the origin as its centre of symmetry. So we study $y=\sin x$ only on $[0,\ \pi]$, and a reflection in $O$ gives the branch on $[-\pi,\ 0]$.
 p **ទិសដៅអថេរភាព៖** គេសង្កេតឃើញថា កាលណា $x$ កើនពី $0$ ទៅ $\frac{\pi}{2}$ នោះតម្លៃ $\sin x$ កើនពី $0$ ទៅ $1$។ បើ $x$ កើនពី $\frac{\pi}{2}$ ទៅ $\pi$ តម្លៃ $\sin x$ ចុះពី $1$ ទៅ $0$។ ¦ **Variation:** when $x$ increases from $0$ to $\frac{\pi}{2}$, $\sin x$ increases from $0$ to $1$. When $x$ increases from $\frac{\pi}{2}$ to $\pi$, $\sin x$ decreases from $1$ to $0$.
 p គេបានតារាងអថេរភាពដូចខាងក្រោម ¦ This is the table of variation
 @v1
 p ក្រាប $y=\sin x$ លើ $[-\pi,\ \pi]$ ¦ Graph of $y=\sin x$ on $[-\pi,\ \pi]$
-// book: −π/2 is written above the axis without its minus sign
 @g1
 p ក្រាបនេះហៅថា ស៊ីនុសសូអ៊ីត ¦ This graph is called a sinusoid
 ex - សិក្សាអថេរភាពនិងសង់ក្រាបនៃអនុគមន៍ $y=2\sin x$ លើចន្លោះ $[0,\ 2\pi]$។ ¦ Study the variation of the function $y=2\sin x$ on the interval $[0,\ 2\pi]$ and draw its graph.
-p **ដែនកំណត់** អនុគមន៍ $y=2\sin x$ មានដែនកំណត់ $D=\mathbb{R}$។ អនុគមន៍ $y=2\sin x$ មានខួប $T=2\pi$។ ¦ **Domain** The function $y=2\sin x$ has the domain $D=\mathbb{R}$. It has the period $T=2\pi$.
-p **ភាពគូ និងសេស** $x\in D$ , $-x\in D$ ហើយ ¦ **Even or odd** $x\in D$ , $-x\in D$ and
+p **ដែនកំណត់** អនុគមន៍ $y=2\sin x$ មានដែនកំណត់ $D=\mathbb{R}$។ អនុគមន៍ $y=2\sin x$ មានខួប $p=2\pi$។ ¦ **Domain** The function $y=2\sin x$ has the domain $D=\mathbb{R}$. It has the period $p=2\pi$.
+p **ភាពគូ និងភាពសេស** $x\in D$ , $-x\in D$ ហើយ ¦ **Even or odd** $x\in D$ , $-x\in D$ and
 L f(-x)=2\sin(-x)=-2\sin x=-f(x)
 p ដូចនេះ $y=2\sin x$ ជាអនុគមន៍សេស។ ¦ So $y=2\sin x$ is an odd function.
 p គេបានតារាងអថេរភាពដូចខាងក្រោម ¦ This is the table of variation
@@ -7074,13 +7066,12 @@ ans ក្រាបនៃអនុគមន៍ $y=\sin\left(x+\frac{\pi}{2}\righ
 // book: the origin and the right end of the axis are labelled x′
 @g3
 do 1 សិក្សាអថេរភាពនិងសង់ក្រាបនៃអនុគមន៍ $y=\sin2x$ ¦ Study the variation of the function $y=\sin2x$ and draw its graph
-do 2 ប្រើក្រាប $y=\sin x$ សង់ក្រាប $y=\sin\left(x-\frac{\pi}{3}\right)$។ ¦ Use the graph of $y=\sin x$ to draw the graph of $y=\sin\left(x-\frac{\pi}{3}\right)$.
+do 2 ប្រើក្រាបនៃ $y=\sin x$ សង់ក្រាបនៃ $y=\sin\left(x-\frac{\pi}{3}\right)$។ ¦ Use the graph of $y=\sin x$ to draw the graph of $y=\sin\left(x-\frac{\pi}{3}\right)$.
 h2 4.2 អថេរភាពនិងក្រាបនៃអនុគមន៍ $y=\cos x$ ¦ Variation and graph of the function $y=\cos x$
 p **ដែនកំណត់៖** កូស៊ីនុសជាអនុគមន៍ កំណត់ចំពោះគ្រប់ $x\in\mathbb{R}$។ ¦ **Domain:** the cosine is a function defined for all $x\in\mathbb{R}$.
-// book: [2k − 1)π; (2k + 1)π]
 p **ខួប៖** $y=\cos x$ ជាអនុគមន៍ ដែលមានខួប $p=2\pi$។ យើងសិក្សាអនុគមន៍ $y=\cos x$ លើចន្លោះ $[(2k-1)\pi;\ (2k+1)\pi]$ ; $k\in\mathbb{Z}$ បានដោយរំកិលមែកលើ $[-\pi;\ \pi]$ ចំនួន $2\pi$ តាម $(x'x)$។ ¦ **Period:** $y=\cos x$ is a function with the period $p=2\pi$. We study the function $y=\cos x$ on the interval $[(2k-1)\pi;\ (2k+1)\pi]$ ; $k\in\mathbb{Z}$ by sliding the branch on $[-\pi;\ \pi]$ by $2\pi$ along $(x'x)$.
 p **ភាពគូ៖** គេដឹងថា $\cos(-x)=\cos x$។ ដូចនេះ $y=\cos x$ ជាអនុគមន៍គូ។ ¦ **Even function:** we know that $\cos(-x)=\cos x$. So $y=\cos x$ is an even function.
-p ក្រាបនៃ $y=\cos x$ មានអ័ក្សអរដោនេជាអ័ក្សឆ្លុះ។ ដូចនេះយើងសិក្សាតែលើ $[0,\ \pi]$ ហើយមែកលើ $[-\pi,\ 0]$ បានដោយធ្វើបំលែងឆ្លុះធៀបនឹងអ័ក្សអរដោនេនៃមែកលើ $[0,\ \pi]$ ¦ The graph of $y=\cos x$ has the axis of ordinates as its axis of symmetry. So we study it only on $[0,\ \pi]$, and the branch on $[-\pi,\ 0]$ is the mirror image in the axis of ordinates of the branch on $[0,\ \pi]$
+p ក្រាបនៃ $y=\cos x$ មានអ័ក្សអរដោនេជាអ័ក្សឆ្លុះ។ ដូចនេះយើងសិក្សាអនុគមន៍ $y=\cos x$ តែលើ $[0,\ \pi]$ រួចធ្វើបំលែងឆ្លុះធៀបនឹងអ័ក្សអរដោនេ បានមែកលើ $[-\pi,\ 0]$។ ¦ The graph of $y=\cos x$ has the axis of ordinates as its axis of symmetry. So we study $y=\cos x$ only on $[0,\ \pi]$, and a reflection in the axis of ordinates gives the branch on $[-\pi,\ 0]$.
 p **ទិសដៅអថេរភាព** គេសង្កេតឃើញថា កាលណា $x$ កើនពី $0$ ទៅ $\frac{\pi}{2}$ តម្លៃ $\cos x$ ចុះពី $1$ ទៅ $0$។ ¦ **Variation** When $x$ increases from $0$ to $\frac{\pi}{2}$, $\cos x$ decreases from $1$ to $0$.
 p បើ $x$ កើនពី $\frac{\pi}{2}$ ទៅ $\pi$ នោះតម្លៃ $\cos x$ ចុះពី $0$ ទៅ $-1$។ ¦ When $x$ increases from $\frac{\pi}{2}$ to $\pi$, $\cos x$ decreases from $0$ to $-1$.
 p គេបានតារាងអថេរភាពដូចខាងក្រោម ¦ This is the table of variation
@@ -7088,7 +7079,7 @@ p គេបានតារាងអថេរភាពដូចខាងក្រ
 p សង់ក្រាប $y=\cos x$ តាមតារាងអថេរភាព ¦ Graph of $y=\cos x$ from the table of variation
 @g4
 ex - សិក្សាអថេរភាពនិងសង់ក្រាបនៃអនុគមន៍ $y=2\cos x$។ ¦ Study the variation of the function $y=2\cos x$ and draw its graph.
-p **ដែនកំណត់** អនុគមន៍ $y=2\cos x$ មានដែនកំណត់ $D=\mathbb{R}$។ អនុគមន៍ $y=2\cos x$ មានខួប $T=2\pi$។ $x\in D$ , $-x\in D$ ហើយ ¦ **Domain** The function $y=2\cos x$ has the domain $D=\mathbb{R}$. It has the period $T=2\pi$. $x\in D$ , $-x\in D$ and
+p **ដែនកំណត់** អនុគមន៍ $y=2\cos x$ មានដែនកំណត់ $D=\mathbb{R}$។ អនុគមន៍ $y=2\cos x$ មានខួប $p=2\pi$។ $x\in D$ , $-x\in D$ ហើយ ¦ **Domain** The function $y=2\cos x$ has the domain $D=\mathbb{R}$. It has the period $p=2\pi$. $x\in D$ , $-x\in D$ and
 L f(-x)=2\cos(-x)=2\cos x=f(x)
 p ដូចនេះ $y=2\cos x$ ជាអនុគមន៍គូ។ ¦ So $y=2\cos x$ is an even function.
 p តារាងអថេរភាព ¦ Table of variation
@@ -7100,12 +7091,10 @@ ans គេបានក្រាបនៃអនុគមន៍ $y=\cos\left(x-\fr
 @g6
 do - សិក្សាអថេរភាពនិងសង់ក្រាបនៃអនុគមន៍ $y=\cos2x$ និង $y=\cos\left(x-\frac{\pi}{6}\right)$ ¦ Study the variation of the functions $y=\cos2x$ and $y=\cos\left(x-\frac{\pi}{6}\right)$ and draw their graphs
 h2 4.3 អថេរភាពនិងក្រាបនៃអនុគមន៍ $y=\tan x$ ¦ Variation and graph of the function $y=\tan x$
-// book: R \ (π/2 + kπ) with round brackets
-p **ដែនកំណត់៖** គេដឹងថា $\tan x=\frac{\sin x}{\cos x}$។ អនុគមន៍តង់សង់កំណត់ចំពោះគ្រប់ $x\in\mathbb{R}$ ខុសពី $\frac{\pi}{2}+k\pi$ $(k\in\mathbb{Z})$ ឬ $x\in\mathbb{R}\setminus\left\{\frac{\pi}{2}+k\pi\right\}$។ ¦ **Domain:** we know that $\tan x=\frac{\sin x}{\cos x}$. The tangent function is defined for all $x\in\mathbb{R}$ different from $\frac{\pi}{2}+k\pi$ $(k\in\mathbb{Z})$, or $x\in\mathbb{R}\setminus\left\{\frac{\pi}{2}+k\pi\right\}$.
-p **ខួប៖** $y=\tan x$ ជាអនុគមន៍ដែលមានខួប $p=\pi$។ យើងសិក្សាអនុគមន៍លើ $y=\tan x$។ ¦ **Period:** $y=\tan x$ is a function with the period $p=\pi$. We study the function $y=\tan x$.
-p លើចន្លោះ $\left((2k-1)\frac{\pi}{2},\ (2k+1)\frac{\pi}{2}\right)$ , $k\in\mathbb{Z}$ បានដោយរំកិលមែកលើ $\left(-\frac{\pi}{2},\ \frac{\pi}{2}\right)$ ចំនួន $\pi$ តាម $(x'x)$។ ¦ On the interval $\left((2k-1)\frac{\pi}{2},\ (2k+1)\frac{\pi}{2}\right)$ , $k\in\mathbb{Z}$, the graph is found by sliding the branch on $\left(-\frac{\pi}{2},\ \frac{\pi}{2}\right)$ by $\pi$ along $(x'x)$.
+p **ដែនកំណត់៖** គេដឹងថា $\tan x=\frac{\sin x}{\cos x}$។ អនុគមន៍តង់សង់កំណត់ចំពោះគ្រប់ $x\in\mathbb{R}$ ខុសពី $\frac{\pi}{2}+k\pi$ $(k\in\mathbb{Z})$ ឬ $x\in\mathbb{R}-\left\{\frac{\pi}{2}+k\pi\right\}$ , $k\in\mathbb{Z}$។ ¦ **Domain:** we know that $\tan x=\frac{\sin x}{\cos x}$. The tangent function is defined for all $x\in\mathbb{R}$ different from $\frac{\pi}{2}+k\pi$ $(k\in\mathbb{Z})$, or $x\in\mathbb{R}-\left\{\frac{\pi}{2}+k\pi\right\}$ , $k\in\mathbb{Z}$.
+p **ខួប៖** $y=\tan x$ ជាអនុគមន៍ដែលមានខួប $p=\pi$។ យើងសិក្សាអនុគមន៍ $y=\tan x$ ¦ **Period:** $y=\tan x$ is a function with the period $p=\pi$. We study the function $y=\tan x$
+p លើចន្លោះ $\left((2k-1)\frac{\pi}{2},\ (2k+1)\frac{\pi}{2}\right)$ , $k\in\mathbb{Z}$ បានដោយរំកិលមែកលើ $\left(-\frac{\pi}{2},\ \frac{\pi}{2}\right)$ ចំនួន $\pi$ តាម $(x'x)$។ ¦ on the interval $\left((2k-1)\frac{\pi}{2},\ (2k+1)\frac{\pi}{2}\right)$ , $k\in\mathbb{Z}$, by sliding the branch on $\left(-\frac{\pi}{2},\ \frac{\pi}{2}\right)$ by $\pi$ along $(x'x)$.
 p **ភាពសេស៖** គេដឹងថាគ្រប់ $x\ne\frac{\pi}{2}+k\pi$ , $k\in\mathbb{Z}$ នាំឱ្យ $\tan(-x)=-\tan x$។ ដូចនេះ $y=\tan x$ ជាអនុគមន៍សេស។ ក្រាបនៃ $y=\tan x$ មានគល់តម្រុយជាផ្ចិតឆ្លុះ។ ដូចនេះ យើងសិក្សាតែលើ $\left[0,\ \frac{\pi}{2}\right)$ ហើយមែកលើ $\left(-\frac{\pi}{2},\ 0\right]$ បានដោយធ្វើបំលែងឆ្លុះធៀបនឹង $O$ នៃមែកលើ $\left[0,\ \frac{\pi}{2}\right)$។ ¦ **Odd function:** we know that for all $x\ne\frac{\pi}{2}+k\pi$ , $k\in\mathbb{Z}$, $\tan(-x)=-\tan x$. So $y=\tan x$ is an odd function and its graph has the origin as its centre of symmetry. So we study it only on $\left[0,\ \frac{\pi}{2}\right)$, and the branch on $\left(-\frac{\pi}{2},\ 0\right]$ is the mirror image in $O$ of the branch on $\left[0,\ \frac{\pi}{2}\right)$.
-// book: [0, π/2]
 p **ទិសដៅអថេរភាព** គេសង្កេតឃើញថាអនុគមន៍ $y=\tan x$ កើនលើចន្លោះ $\left[0,\ \frac{\pi}{2}\right)$។ ¦ **Variation** The function $y=\tan x$ increases on the interval $\left[0,\ \frac{\pi}{2}\right)$.
 p គេបានតារាងអថេរភាពដូចខាងក្រោម ¦ This is the table of variation
 @v5
@@ -7113,8 +7102,8 @@ p សង់ក្រាប ¦ Graph
 @g7
 ex - សិក្សាអថេរភាពនិងសង់ក្រាបនៃអនុគមន៍ $y=\frac{1}{2}\tan x$។ ¦ Study the variation of the function $y=\frac{1}{2}\tan x$ and draw its graph.
 p **ដែនកំណត់៖** អនុគមន៍ $y=\frac{1}{2}\tan x$ មានដែនកំណត់ $D=\mathbb{R}-\left\{\frac{\pi}{2}+k\pi\right\}$ $(k\in\mathbb{Z})$។ ¦ **Domain:** the function $y=\frac{1}{2}\tan x$ has the domain $D=\mathbb{R}-\left\{\frac{\pi}{2}+k\pi\right\}$ $(k\in\mathbb{Z})$.
-p **ខួប៖** អនុគមន៍ $y=\frac{1}{2}\tan x$ មានខួប $T=\pi$។ ¦ **Period:** the function $y=\frac{1}{2}\tan x$ has the period $T=\pi$.
-p គេដឹងថាគ្រប់ $x\ne\frac{\pi}{2}+k\pi$ , $k\in\mathbb{Z}$ នាំឱ្យ $\frac{1}{2}\tan(-x)=-\frac{1}{2}\tan x=-f(x)$ ជាអនុគមន៍សេស។ ¦ We know that for all $x\ne\frac{\pi}{2}+k\pi$ , $k\in\mathbb{Z}$, $\frac{1}{2}\tan(-x)=-\frac{1}{2}\tan x=-f(x)$: it is an odd function.
+p **ខួប៖** អនុគមន៍ $y=\frac{1}{2}\tan x$ មានខួប $p=\pi$។ ¦ **Period:** the function $y=\frac{1}{2}\tan x$ has the period $p=\pi$.
+p គេដឹងថាគ្រប់ $x\ne\frac{\pi}{2}+k\pi$ , $k\in\mathbb{Z}$ នាំឱ្យ $f(-x)=\frac{1}{2}\tan(-x)=-\frac{1}{2}\tan x=-f(x)$។ ដូចនេះ $y=\frac{1}{2}\tan x$ ជាអនុគមន៍សេស។ ¦ We know that for all $x\ne\frac{\pi}{2}+k\pi$ , $k\in\mathbb{Z}$, $f(-x)=\frac{1}{2}\tan(-x)=-\frac{1}{2}\tan x=-f(x)$. So $y=\frac{1}{2}\tan x$ is an odd function.
 p តារាងអថេរភាព ¦ Table of variation
 @v6
 p សង់ក្រាប ¦ Graph
@@ -7131,17 +7120,14 @@ do - សង់ក្រាបនៃអនុគមន៍ $y=\frac{1}{2}\tan2x$ �
 h2 4.4 អថេរភាពនិងក្រាបនៃអនុគមន៍ $y=\cot x$ ¦ Variation and graph of the function $y=\cot x$
 p **ដែនកំណត់៖** គេដឹងថា $\cot x=\frac{\cos x}{\sin x}$។ ¦ **Domain:** we know that $\cot x=\frac{\cos x}{\sin x}$.
 p ដូចនេះ អនុគមន៍កូតង់សង់កំណត់និងជាប់ចំពោះគ្រប់ $x\ne k\pi$ $(k\in\mathbb{Z})$ ¦ So the cotangent function is defined and continuous for all $x\ne k\pi$ $(k\in\mathbb{Z})$
-p **ខួប៖** $y=\cot x$ ជាអនុគមន៍ដែលមានខួប $p=\pi$។ យើងសិក្សាអនុគមន៍លើ $y=\cot x$។ ¦ **Period:** $y=\cot x$ is a function with the period $p=\pi$. We study the function $y=\cot x$.
-// book: (kπ, (k + π)π)
-p លើចន្លោះ $(k\pi,\ (k+1)\pi)$ $(k\in\mathbb{Z})$ បានដោយរំកិលមែកលើ $(0,\ \pi)$ ចំនួន $\pi$ តាម $(x'x)$។ ¦ On the interval $(k\pi,\ (k+1)\pi)$ $(k\in\mathbb{Z})$, the graph is found by sliding the branch on $(0,\ \pi)$ by $\pi$ along $(x'x)$.
+p **ខួប៖** $y=\cot x$ ជាអនុគមន៍ដែលមានខួប $p=\pi$។ យើងសិក្សាអនុគមន៍ $y=\cot x$ ¦ **Period:** $y=\cot x$ is a function with the period $p=\pi$. We study the function $y=\cot x$
+p លើចន្លោះ $(k\pi,\ (k+1)\pi)$ $(k\in\mathbb{Z})$ បានដោយរំកិលមែកលើ $(0,\ \pi)$ ចំនួន $\pi$ តាម $(x'x)$។ ¦ on the interval $(k\pi,\ (k+1)\pi)$ $(k\in\mathbb{Z})$, by sliding the branch on $(0,\ \pi)$ by $\pi$ along $(x'x)$.
 p **ភាពសេស៖** ដោយ $\cot(-x)=-\cot x$ នាំឱ្យ $y=\cot x$ ជាអនុគមន៍សេស។ ក្រាបនៃ $y=\cot x$ មានគល់ $O$ ជាផ្ចិតឆ្លុះ ¦ **Odd function:** $\cot(-x)=-\cot x$, so $y=\cot x$ is an odd function. The graph of $y=\cot x$ has the origin $O$ as its centre of symmetry
-// book: [0, π/2]
 p យើងសិក្សាអនុគមន៍ $y=\cot x$ លើចន្លោះ $\left(0,\ \frac{\pi}{2}\right]$។ ¦ We study the function $y=\cot x$ on the interval $\left(0,\ \frac{\pi}{2}\right]$.
 p **ទិសដៅអថេរភាព៖** អនុគមន៍ $y=\cot x$ ចុះលើចន្លោះ $\left(0,\ \frac{\pi}{2}\right]$។ ¦ **Variation:** the function $y=\cot x$ decreases on the interval $\left(0,\ \frac{\pi}{2}\right]$.
 p គេបានតារាងអថេរភាពដូចខាងក្រោម ¦ This is the table of variation
 @v8
 p សង់ក្រាប ¦ Graph
-// book: a 1 stands above π/2 on the axis x
 @g10
 do 1 សង់ក្រាបនៃអនុគមន៍ $y=\frac{1}{2}\cot x$។ ¦ Draw the graph of the function $y=\frac{1}{2}\cot x$.
 q
@@ -7174,7 +7160,7 @@ l $C=\frac{\sin^2\alpha-\cos^2\alpha}{\sin^2\alpha-2\cos^2\alpha}$ ដោយស�
 - $y=\tan\frac{1}{4}x$
 - $y=\cot\frac{1}{3}x$
 - $\small y=\sin2x+\cos x$
-* រកភាពគូនិងសេសនៃអនុគមន៍ត្រីកោណមាត្រខាងក្រោម៖ ¦ Find out if these trigonometric functions are even or odd:
+* រកភាពគូនិងភាពសេសនៃអនុគមន៍ត្រីកោណមាត្រខាងក្រោម៖ ¦ Find out if these trigonometric functions are even or odd:
 - $y=x-\sin2x$
 - $y=x^2\cos^2x$
 - $y=\tan x\cos^2x$
@@ -7190,7 +7176,7 @@ l $C=\frac{\sin^2\alpha-\cos^2\alpha}{\sin^2\alpha-2\cos^2\alpha}$ ដោយស�
 - $y=\sin\left(x+\frac{\pi}{3}\right)$
 - $y=2+\sin x$
 - $y=1-\sin x$
-* ដោយប្រើក្រាប $y=\cos x$ សង់ក្រាបនៃអនុគមន៍៖ ¦ Use the graph of $y=\cos x$ to draw the graphs of these functions:
+* ដោយប្រើក្រាប $y=\cos x$ សង់ក្រាបនៃអនុគមន៍ខាងក្រោម៖ ¦ Use the graph of $y=\cos x$ to draw the graphs of these functions:
 - $y=\cos\left(x+\frac{\pi}{2}\right)$
 - $y=2-\cos x$
 - $y=\cos x+2$
@@ -7201,8 +7187,8 @@ l $C=\frac{\sin^2\alpha-\cos^2\alpha}{\sin^2\alpha-2\cos^2\alpha}$ ដោយស�
 - $\sin(180^\circ+\beta)$
 * តាមរូបខាងស្តាំនេះ $QRS$ ជាបន្ទាត់ត្រង់ ហើយ $PQ=12\text{cm}$ , $QR=5\text{cm}$ និង $RP=13\text{cm}$។ ¦ In the figure $QRS$ is a straight line, and $PQ=12\text{cm}$ , $QR=5\text{cm}$ and $RP=13\text{cm}$.
 @e13
-- ចូរពន្យល់ថាហេតុអ្វីបានជា $\widehat{PQR}$ ជាមុំកែង។ ¦ Explain why $\widehat{PQR}$ is a right angle.
-- ទាញរកតម្លៃ $\widehat{QPR}$ និង $\cos\widehat{PRS}$។ ¦ From this find the values of $\widehat{QPR}$ and $\cos\widehat{PRS}$.
+- ចូរពន្យល់ថាហេតុអ្វីបានជា $\angle PQR$ ជាមុំកែង ? ¦ Explain why $\angle PQR$ is a right angle.
+- ទាញរកតម្លៃនៃ $\angle QPR$ និង $\cos\angle PRS$។ ¦ From this find the values of $\angle QPR$ and $\cos\angle PRS$.
 * បង្ហាញថា $\cos\theta\left(\frac{1}{1-\sin\theta}-\frac{1}{1+\sin\theta}\right)$ អាចសរសេរក្នុងទម្រង់ $k\tan\theta$ និងរកតម្លៃនៃ $k$។ ¦ Show that $\cos\theta\left(\frac{1}{1-\sin\theta}-\frac{1}{1+\sin\theta}\right)$ can be written in the form $k\tan\theta$, and find the value of $k$.
 `({c1,c2,t1,t2,t3,c3,r1,r2,d1,d2,s1,s2,s3,i1,i2,o1,o2,o3,o4,o5,v1,v2,v3,v4,v5,v6,v7,v8,g1,g2,g3,g4,g5,g6,g7,g8,g9,g10,e12,e13}));
 }
@@ -7290,7 +7276,7 @@ L \tan226^\circ=\tan(180^\circ+46^\circ) ; =\tan46^\circ=\cot44^\circ ; \cos406^
 p គេបាន ¦ We get
 L \frac{2\cot44^\circ\sin44^\circ}{\cos44^\circ}-\tan18^\circ\cot18^\circ ; =2\cot44^\circ\tan44^\circ-1 ; =2-1=1
 *
-l ដែនកំណត់ $D=\mathbb{R}$ , ខួប $T=\frac{2\pi}{2}=\pi$ ¦ Domain $D=\mathbb{R}$ , period $T=\frac{2\pi}{2}=\pi$
+l ដែនកំណត់ $D=\mathbb{R}$ , ខួប $p=\frac{2\pi}{2}=\pi$ ¦ Domain $D=\mathbb{R}$ , period $p=\frac{2\pi}{2}=\pi$
 l $f(-x)=\sin(-2x)=-\sin2x=-f(x)$ ជាអនុគមន៍សេស ¦ $f(-x)=\sin(-2x)=-\sin2x=-f(x)$: an odd function
 p សិក្សាលើ $\left[0,\ \frac{\pi}{2}\right]$ រួចធ្វើបំលែងឆ្លុះធៀបនឹង $O$ និងរំកិល $\pi$ តាម $(x'x)$។ ¦ Study it on $\left[0,\ \frac{\pi}{2}\right]$, reflect in $O$ and slide by $\pi$ along $(x'x)$.
 @v1
@@ -7300,12 +7286,12 @@ p រំកិលក្រាប $y=\sin x$ ពីឆ្វេងទៅស្ត
 @g2
 *
 p **(1)** $y=\cos2x$ ¦ **(1)** $y=\cos2x$
-l ដែនកំណត់ $D=\mathbb{R}$ , ខួប $T=\frac{2\pi}{2}=\pi$ ¦ Domain $D=\mathbb{R}$ , period $T=\frac{2\pi}{2}=\pi$
+l ដែនកំណត់ $D=\mathbb{R}$ , ខួប $p=\frac{2\pi}{2}=\pi$ ¦ Domain $D=\mathbb{R}$ , period $p=\frac{2\pi}{2}=\pi$
 l $f(-x)=\cos(-2x)=\cos2x=f(x)$ ជាអនុគមន៍គូ ¦ $f(-x)=\cos(-2x)=\cos2x=f(x)$: an even function
 @v3
 @g3
 p **(2)** $y=\cos\left(x-\frac{\pi}{6}\right)$ ¦ **(2)** $y=\cos\left(x-\frac{\pi}{6}\right)$
-l ដែនកំណត់ $D=\mathbb{R}$ , ខួប $T=2\pi$ ¦ Domain $D=\mathbb{R}$ , period $T=2\pi$
+l ដែនកំណត់ $D=\mathbb{R}$ , ខួប $p=2\pi$ ¦ Domain $D=\mathbb{R}$ , period $p=2\pi$
 l តាង $X=x-\frac{\pi}{6}$ នោះ $x=X+\frac{\pi}{6}$ , $y=\cos X$ ¦ Let $X=x-\frac{\pi}{6}$, then $x=X+\frac{\pi}{6}$ , $y=\cos X$
 @v4
 p រំកិលក្រាប $y=\cos x$ ពីឆ្វេងទៅស្តាំចំនួន $\frac{\pi}{6}$។ ¦ Slide the graph of $y=\cos x$ from left to right by $\frac{\pi}{6}$.
@@ -7313,14 +7299,14 @@ p រំកិលក្រាប $y=\cos x$ ពីឆ្វេងទៅស្ត
 *
 p **(1)** $y=\frac{1}{2}\tan2x$ ¦ **(1)** $y=\frac{1}{2}\tan2x$
 l កំណត់បានកាលណា $2x\ne\frac{\pi}{2}+k\pi$ , $x\ne\frac{\pi}{4}+\frac{k\pi}{2}$ , $k\in\mathbb{Z}$ ¦ It is defined when $2x\ne\frac{\pi}{2}+k\pi$ , $x\ne\frac{\pi}{4}+\frac{k\pi}{2}$ , $k\in\mathbb{Z}$
-l ខួប $T=\frac{\pi}{2}$ ជាអនុគមន៍សេស កើនលើ $\left(-\frac{\pi}{4},\ \frac{\pi}{4}\right)$ ¦ Period $T=\frac{\pi}{2}$, an odd function, increasing on $\left(-\frac{\pi}{4},\ \frac{\pi}{4}\right)$
+l ខួប $p=\frac{\pi}{2}$ ជាអនុគមន៍សេស កើនលើ $\left(-\frac{\pi}{4},\ \frac{\pi}{4}\right)$ ¦ Period $p=\frac{\pi}{2}$, an odd function, increasing on $\left(-\frac{\pi}{4},\ \frac{\pi}{4}\right)$
 @g5
 p **(2)** $y=\tan\left(x-\frac{\pi}{6}\right)$ ¦ **(2)** $y=\tan\left(x-\frac{\pi}{6}\right)$
 l កំណត់បានកាលណា $x-\frac{\pi}{6}\ne\frac{\pi}{2}+k\pi$ , $x\ne\frac{2\pi}{3}+k\pi$ , $k\in\mathbb{Z}$ ¦ It is defined when $x-\frac{\pi}{6}\ne\frac{\pi}{2}+k\pi$ , $x\ne\frac{2\pi}{3}+k\pi$ , $k\in\mathbb{Z}$
 p រំកិលក្រាប $y=\tan x$ ពីឆ្វេងទៅស្តាំចំនួន $\frac{\pi}{6}$។ ¦ Slide the graph of $y=\tan x$ from left to right by $\frac{\pi}{6}$.
 @g6
 *
-l $D=\mathbb{R}-\{k\pi\}$ , $k\in\mathbb{Z}$ ; ខួប $T=\pi$ ជាអនុគមន៍សេស ¦ $D=\mathbb{R}-\{k\pi\}$ , $k\in\mathbb{Z}$ ; period $T=\pi$, an odd function
+l $D=\mathbb{R}-\{k\pi\}$ , $k\in\mathbb{Z}$ ; ខួប $p=\pi$ ជាអនុគមន៍សេស ¦ $D=\mathbb{R}-\{k\pi\}$ , $k\in\mathbb{Z}$ ; period $p=\pi$, an odd function
 l ចុះលើ $(0,\ \pi)$៖ $x=\frac{\pi}{4}$ នោះ $y=\frac{1}{2}$ ; $x=\frac{\pi}{2}$ នោះ $y=0$ ¦ Decreasing on $(0,\ \pi)$: $x=\frac{\pi}{4}$ gives $y=\frac{1}{2}$ ; $x=\frac{\pi}{2}$ gives $y=0$
 @g7
 q
@@ -7370,12 +7356,12 @@ k4
 l ដោយ $1-\cos^2\theta=\sin^2\theta$ ¦ As $1-\cos^2\theta=\sin^2\theta$
 L \frac{\cos\theta(2\sin\theta-1)}{2\sin^2\theta-\sin\theta}=\frac{\cos\theta(2\sin\theta-1)}{\sin\theta(2\sin\theta-1)} ; =\frac{\cos\theta}{\sin\theta}=\frac{1}{\tan\theta}
 *
-- $T=\frac{2\pi}{\frac{2}{3}}=3\pi$
-- $T=\frac{2\pi}{\frac{1}{4}}=8\pi$
-- $T=\frac{2\pi}{\frac{1}{4}}=8\pi$
-- $T=\frac{\pi}{\frac{1}{4}}=4\pi$
-- $T=\frac{\pi}{\frac{1}{3}}=3\pi$
-- $\sin2x$ មានខួប $\pi$ និង $\cos x$ មានខួប $2\pi$ ដូចនេះ $T=2\pi$ ¦ $\sin2x$ has the period $\pi$ and $\cos x$ has the period $2\pi$, so $T=2\pi$
+- $p=\frac{2\pi}{\frac{2}{3}}=3\pi$
+- $p=\frac{2\pi}{\frac{1}{4}}=8\pi$
+- $p=\frac{2\pi}{\frac{1}{4}}=8\pi$
+- $p=\frac{\pi}{\frac{1}{4}}=4\pi$
+- $p=\frac{\pi}{\frac{1}{3}}=3\pi$
+- $\sin2x$ មានខួប $\pi$ និង $\cos x$ មានខួប $2\pi$ ដូចនេះ $p=2\pi$ ¦ $\sin2x$ has the period $\pi$ and $\cos x$ has the period $2\pi$, so $p=2\pi$
 *
 k1 $f(-x)=-x-\sin(-2x)=-(x-\sin2x)=-f(x)$
 l ជាអនុគមន៍សេស ¦ an odd function
@@ -7393,13 +7379,13 @@ k6
 L f(-x)=\cos(-x)+\sin\left(-\frac{x}{2}\right)\sin(-x)+5(-x)^2 ; =\cos x+\sin\frac{x}{2}\sin x+5x^2=f(x)
 l ជាអនុគមន៍គូ ¦ an even function
 *
-k1 $y=-\sin\frac{x}{3}$៖ ខួប $T=6\pi$ ជាអនុគមន៍សេស ¦ $y=-\sin\frac{x}{3}$: period $T=6\pi$, an odd function
+k1 $y=-\sin\frac{x}{3}$៖ ខួប $p=6\pi$ ជាអនុគមន៍សេស ¦ $y=-\sin\frac{x}{3}$: period $p=6\pi$, an odd function
 @a1
-k2 $y=-\sin\theta+1$៖ ខួប $T=2\pi$ , $0\le y\le2$ ¦ $y=-\sin\theta+1$: period $T=2\pi$ , $0\le y\le2$
+k2 $y=-\sin\theta+1$៖ ខួប $p=2\pi$ , $0\le y\le2$ ¦ $y=-\sin\theta+1$: period $p=2\pi$ , $0\le y\le2$
 @a2
 k3 $y=\cos\left(\theta+\frac{\pi}{4}\right)$៖ រំកិលក្រាប $y=\cos\theta$ ទៅឆ្វេង $\frac{\pi}{4}$ ¦ $y=\cos\left(\theta+\frac{\pi}{4}\right)$: slide the graph of $y=\cos\theta$ to the left by $\frac{\pi}{4}$
 @a3
-k4 $y=3\tan\theta$៖ ខួប $T=\pi$ ជាអនុគមន៍សេស , $\theta=\frac{\pi}{4}$ នោះ $y=3$ ¦ $y=3\tan\theta$: period $T=\pi$, an odd function , $\theta=\frac{\pi}{4}$ gives $y=3$
+k4 $y=3\tan\theta$៖ ខួប $p=\pi$ ជាអនុគមន៍សេស , $\theta=\frac{\pi}{4}$ នោះ $y=3$ ¦ $y=3\tan\theta$: period $p=\pi$, an odd function , $\theta=\frac{\pi}{4}$ gives $y=3$
 @a4
 *
 k1 រំកិលក្រាប $y=\sin x$ ពីស្តាំទៅឆ្វេងចំនួន $\frac{\pi}{3}$ តាមអ័ក្ស $(x'x)$ ¦ Slide the graph of $y=\sin x$ from right to left by $\frac{\pi}{3}$ along the axis $(x'x)$
@@ -7423,11 +7409,11 @@ l $\beta$ ជាមុំស្រួច នោះ $\cos\beta=\sqrt{1-\sin^2\bet
 *
 k1 
 L PQ^2+QR^2=12^2+5^2=169 ; RP^2=13^2=169
-l $PQ^2+QR^2=RP^2$ តាមទ្រឹស្តីបទពីតាករច្រាស $\widehat{PQR}=90^\circ$ ជាមុំកែង។ ¦ $PQ^2+QR^2=RP^2$: by the converse of Pythagoras' theorem $\widehat{PQR}=90^\circ$ is a right angle.
+l $PQ^2+QR^2=RP^2$ តាមទ្រឹស្តីបទពីតាករច្រាស $\angle PQR=90^\circ$ ជាមុំកែង។ ¦ $PQ^2+QR^2=RP^2$: by the converse of Pythagoras' theorem $\angle PQR=90^\circ$ is a right angle.
 k2 
-L \tan\widehat{QPR}=\frac{QR}{PQ}=\frac{5}{12} ; \widehat{QPR}\approx22.6^\circ
-l $QRS$ ជាបន្ទាត់ត្រង់ នោះ $\widehat{PRS}=180^\circ-\widehat{PRQ}$ ¦ $QRS$ is a straight line, so $\widehat{PRS}=180^\circ-\widehat{PRQ}$
-L \cos\widehat{PRS}=-\cos\widehat{PRQ} ; =-\frac{QR}{RP}=-\frac{5}{13}
+L \tan\angle QPR=\frac{QR}{PQ}=\frac{5}{12} ; \angle QPR\approx22.6^\circ
+l $QRS$ ជាបន្ទាត់ត្រង់ នោះ $\angle PRS=180^\circ-\angle PRQ$ ¦ $QRS$ is a straight line, so $\angle PRS=180^\circ-\angle PRQ$
+L \cos\angle PRS=-\cos\angle PRQ ; =-\frac{QR}{RP}=-\frac{5}{13}
 *
 L \cos\theta\left(\frac{1}{1-\sin\theta}-\frac{1}{1+\sin\theta}\right) ; =\cos\theta\cdot\frac{1+\sin\theta-1+\sin\theta}{1-\sin^2\theta} ; =\cos\theta\cdot\frac{2\sin\theta}{\cos^2\theta}=2\tan\theta
 l ដូចនេះ $k=2$។ ¦ So $k=2$.
@@ -7446,7 +7432,7 @@ e13=DW('Triangle ABC with its three angles marked',200,130,g=>{g.p('M98 22L22 10
 chapter('g11-addition-formulas','3.2',_`រូបមន្តត្រីកោណមាត្រ ¦ Trigonometric formulas`,['g11-sum-product','g11-half-angle','g11-triangle-identities'],MD`
 h1 1 រូបមន្តផលបូកនិងផលដក ¦ Addition and subtraction formulas
 h2 1.1 គណនា $\cos(\alpha-\beta)$ និង $\cos(\alpha+\beta)$ ¦ Calculating $\cos(\alpha-\beta)$ and $\cos(\alpha+\beta)$
-goal ស្រាយបញ្ជាក់ រូបមន្តផលបូក មុំឌុបនិងរូបមន្តបំលែង ¦ Prove the addition, double-angle and transformation formulas || ដោះស្រាយចំណោទត្រីកោណមាត្រ។ ¦ Solve trigonometry problems.
+goal ស្រាយបញ្ជាក់ រូបមន្តផលបូក មុំឌុបនិងរូបមន្តបំប្លែង ¦ Prove the addition, double-angle and transformation formulas || ដោះស្រាយចំណោទត្រីកោណមាត្រ។ ¦ Solve trigonometry problems.
 ex 1 ប្រៀបធៀបកន្សោម $\cos(60^\circ-30^\circ)$ និង $\cos60^\circ-\cos30^\circ$។ គេបាន ¦ Compare the expressions $\cos(60^\circ-30^\circ)$ and $\cos60^\circ-\cos30^\circ$. We get
 L \cos(60^\circ-30^\circ)=\cos30^\circ=\frac{\sqrt{3}}{2}=0.866
 l និង $\cos60^\circ-\cos30^\circ=\frac{1}{2}-\frac{\sqrt{3}}{2}$ $=\frac{1}{2}(1-\sqrt{3})=-0.366$។ ¦ and $\cos60^\circ-\cos30^\circ=\frac{1}{2}-\frac{\sqrt{3}}{2}$ $=\frac{1}{2}(1-\sqrt{3})=-0.366$.
@@ -7524,7 +7510,7 @@ p ដូចនេះ ¦ So
 L \frac{\tan3\theta-\tan\theta}{1+\tan\theta\tan3\theta}+\cot\left(\frac{\pi}{2}+2\theta\right) ; =\tan2\theta-\tan2\theta=0
 do 1 គណនា $\tan(a+b+c)$ ដោយប្រើរូបមន្ត $\tan(\alpha+\beta)$ ¦ Calculate $\tan(a+b+c)$ with the formula of $\tan(\alpha+\beta)$
 do 2 ផ្ទៀងផ្ទាត់សមភាព $\frac{1-\tan\theta}{1+\tan\theta}=\tan\left(\frac{\pi}{4}-\theta\right)$។ ¦ Verify the equality $\frac{1-\tan\theta}{1+\tan\theta}=\tan\left(\frac{\pi}{4}-\theta\right)$.
-h1 2 អនុវត្តរូបមន្តផលបូក ¦ Using the addition formulas
+h1 2 អនុវត្តន៍រូបមន្តផលបូក ¦ Using the addition formulas
 h2 2.1 រូបមន្តមុំឌុប ¦ Double-angle formulas
 k1 គេឱ្យ $\alpha=\beta$ ជំនួស $\beta$ ដោយ $\alpha$ ក្នុងរូបមន្ត $\sin(\alpha+\beta)$ គេបាន៖ ¦ Let $\alpha=\beta$. Replacing $\beta$ by $\alpha$ in the formula of $\sin(\alpha+\beta)$ gives:
 L \sin2\alpha=\sin(\alpha+\alpha) ; =\sin\alpha\cos\alpha+\cos\alpha\sin\alpha=2\sin\alpha\cos\alpha
@@ -7589,8 +7575,8 @@ p ដូចនេះ $\sin\alpha=\frac{4}{5}$។ ¦ So $\sin\alpha=\frac{4}{5}$.
 // book: cos α/2 = −√((1 + cos α)/2) = … = −√5/5, but α/2 is between π/4 and π/2
 L \sin\frac{\alpha}{2}=\sqrt{\frac{1-\cos\alpha}{2}}=\sqrt{\frac{1+\frac{3}{5}}{2}} ; =\sqrt{\frac{4}{5}}=\frac{2\sqrt{5}}{5} ; \cos\frac{\alpha}{2}=\sqrt{\frac{1+\cos\alpha}{2}}=\sqrt{\frac{1-\frac{3}{5}}{2}} ; =\sqrt{\frac{1}{5}}=\frac{\sqrt{5}}{5}
 do - គណនា $\tan\frac{\alpha}{2}$ ដោយស្គាល់ $\tan\alpha=\frac{24}{7}$ និង $180^\circ\lt\alpha\lt270^\circ$។ ¦ Calculate $\tan\frac{\alpha}{2}$ if $\tan\alpha=\frac{24}{7}$ and $180^\circ\lt\alpha\lt270^\circ$.
-h1 3 រូបមន្តបំលែង ¦ Transformation formulas
-h2 3.1 បំលែងពីផលគុណទៅជាផលបូក ¦ From products to sums
+h1 3 រូបមន្តបំប្លែង ¦ Transformation formulas
+h2 3.1 បំប្លែងពីផលគុណទៅជាផលបូកនិងផលដក ¦ From products to sums and differences
 p តាមរូបមន្តផលបូកនិងផលដកខាងក្រោម៖ ¦ Take the addition and subtraction formulas:
 l $\cos(\alpha-\beta)=\cos\alpha\cos\beta+\sin\alpha\sin\beta$ $(1)$
 l $\cos(\alpha+\beta)=\cos\alpha\cos\beta-\sin\alpha\sin\beta$ $(2)$
@@ -7610,14 +7596,12 @@ p គេបាន ¦ We get
 L \cos75^\circ\cos45^\circ ; =\frac{1}{2}[\cos(75^\circ+45^\circ)+\cos(75^\circ-45^\circ)] ; =\frac{1}{2}(\cos120^\circ+\cos30^\circ) ; =\frac{1}{2}\left(-\frac{1}{2}+\frac{\sqrt{3}}{2}\right)=\frac{\sqrt{3}-1}{4}
 ex 2
 L \sin\frac{5\pi}{12}\sin\frac{\pi}{4} ; \small=\frac{1}{2}\left[\cos\left(\frac{5\pi}{12}-\frac{\pi}{4}\right)-\cos\left(\frac{5\pi}{12}+\frac{\pi}{4}\right)\right] ; =\frac{1}{2}\left(\cos\frac{\pi}{6}-\cos\frac{2\pi}{3}\right) ; =\frac{1}{2}\left[\frac{\sqrt{3}}{2}-\left(-\frac{1}{2}\right)\right]=\frac{\sqrt{3}+1}{4}
-h2 3.2 បំលែងពីផលបូកទៅជាផលគុណ ¦ From sums to products
+h2 3.2 បំប្លែងពីផលបូកទៅជាផលគុណ ¦ From sums to products
 p តាង $\alpha+\beta=p$ , $\alpha-\beta=q$ គេទាញបាន $\alpha=\frac{p+q}{2}$ និង $\beta=\frac{p-q}{2}$។ ជំនួស $\alpha$ និង $\beta$ ទៅក្នុងរូបមន្តខាងលើ គេបាន ¦ Let $\alpha+\beta=p$ , $\alpha-\beta=q$. Then $\alpha=\frac{p+q}{2}$ and $\beta=\frac{p-q}{2}$. Put $\alpha$ and $\beta$ into the formulas above:
 boxt រូបមន្ត ¦ Formulas || $\cos p+\cos q=2\cos\frac{p+q}{2}\cos\frac{p-q}{2}$ || $\cos p-\cos q=-2\sin\frac{p+q}{2}\sin\frac{p-q}{2}$ || $\sin p+\sin q=2\sin\frac{p+q}{2}\cos\frac{p-q}{2}$ || $\sin p-\sin q=2\sin\frac{p-q}{2}\cos\frac{p+q}{2}$
 p ដូចគ្នាដែរគេបាន ¦ In the same way
 L \tan p+\tan q=\frac{\sin p}{\cos p}+\frac{\sin q}{\cos q} ; =\frac{\sin p\cos q+\sin q\cos p}{\cos p\cos q}=\frac{\sin(p+q)}{\cos p\cos q}
-// book: tan p − sin q
 p ជំនួស $q$ ដោយ $-q$ គេបាន $\tan p-\tan q=\frac{\sin(p-q)}{\cos p\cos q}$។ ¦ Replacing $q$ by $-q$ gives $\tan p-\tan q=\frac{\sin(p-q)}{\cos p\cos q}$.
-// book: cot p − cot q = sin(p − q)/(sin p sin q), here and in the box
 p ធ្វើតាមវិធីដូចខាងលើ គេបាន $\cot p+\cot q=\frac{\sin(p+q)}{\sin p\sin q}$ និង $\cot p-\cot q=\frac{\sin(q-p)}{\sin p\sin q}$។ ¦ The same method gives $\cot p+\cot q=\frac{\sin(p+q)}{\sin p\sin q}$ and $\cot p-\cot q=\frac{\sin(q-p)}{\sin p\sin q}$.
 boxt ដូចនេះ ¦ So || $\tan p+\tan q=\frac{\sin(p+q)}{\cos p\cos q}$ || $\tan p-\tan q=\frac{\sin(p-q)}{\cos p\cos q}$ || $\cot p+\cot q=\frac{\sin(p+q)}{\sin p\sin q}$ || $\cot p-\cot q=\frac{\sin(q-p)}{\sin p\sin q}$
 ex 1
@@ -7655,7 +7639,7 @@ p តាមសមភាព $2\cos2\theta-\cos\theta+2=0$ គណនា $\tan\frac
 - $\small\cos^2(\alpha+\beta)+\cos^2(\alpha-\beta)-\cos2\alpha\cos2\beta$
 - $\frac{\sin\alpha+\sin3\alpha+\sin5\alpha}{\cos\alpha+\cos3\alpha+\cos5\alpha}$
 - $\small\frac{\sin\alpha+\sin3\alpha+\sin5\alpha+\sin7\alpha}{\cos\alpha+\cos3\alpha+\cos5\alpha+\cos7\alpha}$
-// book: b … sin(π/3 − a) ; d … = −√2 sin(a + π/4)
+// book: d … = −√2 sin(a + π/4)
 * ចូរបង្ហាញសមភាពខាងក្រោម៖ ¦ Prove these equalities:
 - $\small\sin3a=4\sin a\sin\left(\frac{\pi}{3}+a\right)\sin\left(\frac{\pi}{3}-a\right)$
 - $\small\cos3a=4\cos a\cos\left(\frac{\pi}{3}+a\right)\cos\left(\frac{\pi}{3}-a\right)$
@@ -7766,7 +7750,6 @@ k1
 L 4\sin a\sin\left(\frac{\pi}{3}+a\right)\sin\left(\frac{\pi}{3}-a\right) ; =2\sin a\left(\cos2a-\cos\frac{2\pi}{3}\right) ; =2\sin a\left(1-2\sin^2a+\frac{1}{2}\right) ; =3\sin a-4\sin^3a=\sin3a
 k2 
 L 4\cos a\cos\left(\frac{\pi}{3}+a\right)\cos\left(\frac{\pi}{3}-a\right) ; =2\cos a\left(\cos\frac{2\pi}{3}+\cos2a\right) ; =2\cos a\left(-\frac{1}{2}+2\cos^2a-1\right) ; =4\cos^3a-3\cos a=\cos3a
-p ក្នុងសៀវភៅ កត្តាចុងក្រោយជា $\sin\left(\frac{\pi}{3}-a\right)$ ដែលមិនពិត។ ¦ The book prints $\sin\left(\frac{\pi}{3}-a\right)$ as the last factor, which is not true.
 k3 
 L 4\sin\left(\alpha+\frac{\pi}{3}\right)\sin\left(\alpha-\frac{\pi}{3}\right) ; =2\left(\cos\frac{2\pi}{3}-\cos2\alpha\right) ; =2\left(-\frac{1}{2}-1+2\sin^2\alpha\right) ; =4\sin^2\alpha-3
 k4 
@@ -7866,10 +7849,9 @@ list កាលណា $|a|\gt 1$ សមីការ $\cos x=a$ គ្មានច
 p ក្នុងរង្វង់ត្រីកោណមាត្រដែលមានផ្ចិត $O$ និង $A$ ជាចំណុចគល់នៃធ្នូ ហើយ $(\ov{OA},\ \ov{ON})=\alpha$ ដែល $\cos\alpha=OP=a$ (ដូចរូបខាងក្រោម)។ ¦ On the trigonometric circle with centre $O$, let $A$ be the origin of the arcs and $(\ov{OA},\ \ov{ON})=\alpha$ with $\cos\alpha=OP=a$ (as in the picture below).
 @f3
 p ម៉្យាងវិញទៀត $a=OP=\cos(-\alpha)$ ដែល $-\alpha$ ជារង្វាស់នៃមុំ $(\ov{OA},\ \ov{OM})$។ គេបាន៖ ¦ On the other hand $a=OP=\cos(-\alpha)$, where $-\alpha$ is a measure of the angle $(\ov{OA},\ \ov{OM})$. We get:
-list បើ $a\notin[-1,\ 1]$ សមីការ $\cos x=a$ គ្មានចម្លើយ។ ¦ If $a\notin[-1,\ 1]$ the equation $\cos x=a$ has no solution. || បើ $a=1$ ឬ $\cos x=1$ នោះចុងធ្នូត្រួតស៊ីគ្នានឹងចំណុច $A$ ជាចម្លើយនៃសមីការ។ ដូចនេះ $x=2k\pi$ $(k\in\mathbb{Z})$។ ¦ If $a=1$, that is $\cos x=1$, the arcs whose end coincides with the point $A$ are the solutions. So $x=2k\pi$ $(k\in\mathbb{Z})$. || បើ $a=-1$ ឬ $\cos x=-1$ នោះចុងធ្នូត្រួតស៊ីគ្នានឹងចំណុច $A'$ ជាចម្លើយនៃសមីការ។ ដូចនេះ $x=\pi+2k\pi$ $(k\in\mathbb{Z})$ ¦ If $a=-1$, that is $\cos x=-1$, the arcs whose end coincides with the point $A'$ are the solutions. So $x=\pi+2k\pi$ $(k\in\mathbb{Z})$ || បើ $a\in\left]-1,\ 1\right[$ មាន $\alpha$ តែមួយគត់ដែល $\cos\alpha=a=\cos x$។ ¦ If $a\in\left]-1,\ 1\right[$ there is exactly one $\alpha$ with $\cos\alpha=a=\cos x$.
+list បើ $a\notin[-1,\ 1]$ សមីការ $\cos x=a$ គ្មានចម្លើយ។ ¦ If $a\notin[-1,\ 1]$ the equation $\cos x=a$ has no solution. || បើ $a=1$ ឬ $\cos x=1$ នោះចុងធ្នូត្រួតស៊ីគ្នានឹងចំណុច $A$ ជាចម្លើយនៃសមីការ។ ដូចនេះ $x=2k\pi$ $(k\in\mathbb{Z})$។ ¦ If $a=1$, that is $\cos x=1$, the arcs whose end coincides with the point $A$ are the solutions. So $x=2k\pi$ $(k\in\mathbb{Z})$. || បើ $a=-1$ ឬ $\cos x=-1$ នោះចុងធ្នូត្រួតស៊ីគ្នានឹងចំណុច $A'$ ជាចម្លើយនៃសមីការ។ ដូចនេះ $x=\pi+2k\pi$ $(k\in\mathbb{Z})$ ¦ If $a=-1$, that is $\cos x=-1$, the arcs whose end coincides with the point $A'$ are the solutions. So $x=\pi+2k\pi$ $(k\in\mathbb{Z})$ || បើ $a\in(-1,\ 1)$ មាន $\alpha$ តែមួយគត់ដែល $\cos\alpha=a=\cos x$។ ¦ If $a\in(-1,\ 1)$ there is exactly one $\alpha$ with $\cos\alpha=a=\cos x$.
 p ដោះស្រាយសមីការ $\cos x=a$ គឺដោះស្រាយសមីការ $\cos x=\cos\alpha$។ តាមលក្ខណៈ $(I)$ គេបាន៖ ¦ To solve the equation $\cos x=a$ is to solve the equation $\cos x=\cos\alpha$. From property $(I)$ we get:
 boxt ចម្លើយ ¦ Solutions || ចម្លើយនៃសមីការ $\cos x=\cos\alpha$ មានពីរគឺ $x=\alpha+2k\pi$ ឬ $x=-\alpha+2k\pi$ $(k\in\mathbb{Z})$ ¦ The equation $\cos x=\cos\alpha$ has two solutions: $x=\alpha+2k\pi$ or $x=-\alpha+2k\pi$ $(k\in\mathbb{Z})$
-// book: if a = 0 then α = 0
 note
 p 1. បើ $a=0$ នោះ $\alpha=\frac{\pi}{2}$។ ចម្លើយរបស់សមីការ $\cos x=0$ គឺ $x=\frac{\pi}{2}+k\pi$ $(k\in\mathbb{Z})$។ ¦ 1. If $a=0$ then $\alpha=\frac{\pi}{2}$. The solution of the equation $\cos x=0$ is $x=\frac{\pi}{2}+k\pi$ $(k\in\mathbb{Z})$.
 p 2. តាមលក្ខណៈមុំពីរដែលមានកូស៊ីនុសដូចគ្នា លុះត្រាតែមុំទាំងពីរស្មើគ្នា ឬផ្ទុយគ្នានោះ គេអាចដោះស្រាយសមីការ $\cos u(x)=\cos v(x)$ $\Leftrightarrow u(x)=\pm v(x)+2k\pi$ , $(k\in\mathbb{Z})$ ដែល $u(x)$ និង $v(x)$ ជាអនុគមន៍នៃ $x$។ ¦ 2. Two angles have the same cosine if and only if they are equal or opposite, so we can solve the equation $\cos u(x)=\cos v(x)$ $\Leftrightarrow u(x)=\pm v(x)+2k\pi$ , $(k\in\mathbb{Z})$ where $u(x)$ and $v(x)$ are functions of $x$.
@@ -7898,7 +7880,6 @@ ans
 L 1+3\cos x+\cos 2x ; =\cos 3x+2\sin x\cdot\sin 2x ; 3\cos x+2\cos^2x ; =\cos 3x+\cos x-\cos 3x ; \Leftrightarrow 2\cos x+2\cos^2x=0
 l $2\cos x(1+\cos x)=0$ $\Leftrightarrow\cos x=0$ ឬ $\cos x=-1$។ ¦ $2\cos x(1+\cos x)=0$ $\Leftrightarrow\cos x=0$ or $\cos x=-1$.
 p ដូចនេះ សមីការមានឫស $x=\frac{\pi}{2}+k\pi$ , $x=\pi+k2\pi$ $(k\in\mathbb{Z})$។ ¦ So the equation has the roots $x=\frac{\pi}{2}+k\pi$ , $x=\pi+k2\pi$ $(k\in\mathbb{Z})$.
-// book: the parts are lettered ក ខ ឃ ង
 do - ដោះស្រាយសមីការខាងក្រោម៖ ¦ Solve the following equations:
 - $\cos\left(3x-\frac{\pi}{6}\right)=-1$
 - $\cos\left(3x+\frac{\pi}{3}\right)=\cos\left(x-\frac{\pi}{6}\right)$
@@ -7914,7 +7895,7 @@ list កាលណា $|a|\gt 1$ សមីការ $\sin x=a$ គ្មានច
 p ក្នុងរង្វង់ត្រីកោណមាត្រដែលមានផ្ចិត $O$ និង $A$ ជាចំណុចគល់នៃធ្នូ ហើយ $(\ov{OA},\ \ov{OM})=\alpha$ ដែល $\sin\alpha=OQ=a$ (ដូចរូបខាងក្រោម)។ ¦ On the trigonometric circle with centre $O$, let $A$ be the origin of the arcs and $(\ov{OA},\ \ov{OM})=\alpha$ with $\sin\alpha=OQ=a$ (as in the picture below).
 @f5
 p ម៉្យាងទៀត $OQ=\sin(\pi-\alpha)=a$ ដែល $\pi-\alpha$ ជារង្វាស់នៃមុំ $(\ov{OA},\ \ov{OM'})$។ គេបាន ¦ On the other hand $OQ=\sin(\pi-\alpha)=a$, where $\pi-\alpha$ is a measure of the angle $(\ov{OA},\ \ov{OM'})$. We get
-list បើ $a\notin[-1,\ 1]$ សមីការ $\sin x=a$ គ្មានចម្លើយ។ ¦ If $a\notin[-1,\ 1]$ the equation $\sin x=a$ has no solution. || បើ $a=1$ ឬ $\sin x=1$ នោះធ្នូទាំងឡាយណាដែលមានចុងត្រង់ចំណុច $B$ ជាចម្លើយនៃសមីការ។ ¦ If $a=1$, that is $\sin x=1$, all the arcs that end at the point $B$ are solutions of the equation. || បើ $a=-1$ ឬ $\sin x=-1$ នោះធ្នូទាំងឡាយដែលមានចុងត្រង់ចំណុច $B'$ ជាចម្លើយនៃសមីការ។ ដូចនេះ $\sin x=-1$ $\Leftrightarrow x=-\frac{\pi}{2}+2k\pi$ , $(k\in\mathbb{Z})$។ ¦ If $a=-1$, that is $\sin x=-1$, all the arcs that end at the point $B'$ are solutions of the equation. So $\sin x=-1$ $\Leftrightarrow x=-\frac{\pi}{2}+2k\pi$ , $(k\in\mathbb{Z})$. || បើ $a\in\left]-1,\ 1\right[$ មាន $\alpha$ តែមួយគត់ក្នុងចន្លោះ $\left(-\frac{\pi}{2},\ \frac{\pi}{2}\right)$ ដែល $\sin\alpha=a=\sin x$។ ¦ If $a\in\left]-1,\ 1\right[$ there is exactly one $\alpha$ in the interval $\left(-\frac{\pi}{2},\ \frac{\pi}{2}\right)$ with $\sin\alpha=a=\sin x$.
+list បើ $a\notin[-1,\ 1]$ សមីការ $\sin x=a$ គ្មានចម្លើយ។ ¦ If $a\notin[-1,\ 1]$ the equation $\sin x=a$ has no solution. || បើ $a=1$ ឬ $\sin x=1$ នោះធ្នូទាំងឡាយណាដែលមានចុងត្រង់ចំណុច $B$ ជាចម្លើយនៃសមីការ។ ¦ If $a=1$, that is $\sin x=1$, all the arcs that end at the point $B$ are solutions of the equation. || បើ $a=-1$ ឬ $\sin x=-1$ នោះធ្នូទាំងឡាយដែលមានចុងត្រង់ចំណុច $B'$ ជាចម្លើយនៃសមីការ។ ដូចនេះ $\sin x=-1$ $\Leftrightarrow x=-\frac{\pi}{2}+2k\pi$ , $(k\in\mathbb{Z})$។ ¦ If $a=-1$, that is $\sin x=-1$, all the arcs that end at the point $B'$ are solutions of the equation. So $\sin x=-1$ $\Leftrightarrow x=-\frac{\pi}{2}+2k\pi$ , $(k\in\mathbb{Z})$. || បើ $a\in(-1,\ 1)$ មាន $\alpha$ តែមួយគត់ក្នុងចន្លោះ $\left(-\frac{\pi}{2},\ \frac{\pi}{2}\right)$ ដែល $\sin\alpha=a=\sin x$។ ¦ If $a\in(-1,\ 1)$ there is exactly one $\alpha$ in the interval $\left(-\frac{\pi}{2},\ \frac{\pi}{2}\right)$ with $\sin\alpha=a=\sin x$.
 // book: property (1)
 p ដោះស្រាយសមីការ $\sin x=a$ សមមូលនឹង $\sin x=\sin\alpha$។ តាមលក្ខណៈ $(II)$ គេបាន៖ ¦ Solving the equation $\sin x=a$ is equivalent to solving $\sin x=\sin\alpha$. From property $(II)$ we get:
 boxt ចម្លើយ ¦ Solutions || សមីការ $\sin x=\sin\alpha$ មានចម្លើយពីរគឺ $x=\alpha+2k\pi$ ឬ $x=\pi-\alpha+2k\pi$ $(k\in\mathbb{Z})$ ¦ The equation $\sin x=\sin\alpha$ has two solutions: $x=\alpha+2k\pi$ or $x=\pi-\alpha+2k\pi$ $(k\in\mathbb{Z})$
@@ -8002,16 +7983,15 @@ ex 1 ដោះស្រាយវិសមីការ $\sin x-\frac{1}{2}\ge 0$�
 p វិសមីការអាចសរសេរ $\sin x\ge\frac{1}{2}$ តែ $\sin\frac{\pi}{6}=\frac{1}{2}=\sin\frac{5\pi}{6}$ ¦ The inequality can be written $\sin x\ge\frac{1}{2}$, but $\sin\frac{\pi}{6}=\frac{1}{2}=\sin\frac{5\pi}{6}$
 @f7
 p នៅលើរង្វង់ត្រីកោណមាត្រ គេមានចំណុច $M$ និង $M'$ ដែលធ្នូ $\overset{\frown}{AM}=\frac{\pi}{6}$ និងធ្នូ $\overset{\frown}{AM'}=\frac{5\pi}{6}$។ ¦ On the trigonometric circle take the points $M$ and $M'$ with the arcs $\overset{\frown}{AM}=\frac{\pi}{6}$ and $\overset{\frown}{AM'}=\frac{5\pi}{6}$.
-p គេសង្កេតឃើញថាស៊ីនុសនៃមួយចំនួនធំជាង ឬស្មើ $\frac{1}{2}$ លុះត្រាតែរូបភាពនៃចំនួននោះនៅលើធ្នូ $\overset{\frown}{MBM'}$ រួមទាំងចំណុច $M$ និង $M'$។ ¦ We see that the sine of a number is greater than or equal to $\frac{1}{2}$ if and only if the image of the number is on the arc $\overset{\frown}{MBM'}$, the points $M$ and $M'$ included.
+p គេសង្កេតឃើញថាស៊ីនុសនៃមួយចំនួនធំជាង ឬស្មើនឹង $\frac{1}{2}$ លុះត្រាតែរូបភាពនៃចំនួននោះនៅលើធ្នូ $\overset{\frown}{MBM'}$ រួមទាំងចំណុច $M$ និង $M'$។ ¦ We see that the sine of a number is greater than or equal to $\frac{1}{2}$ if and only if the image of the number is on the arc $\overset{\frown}{MBM'}$, the points $M$ and $M'$ included.
 p ដូចនេះចម្លើយនៃវិសមីការ $\sin x-\frac{1}{2}\ge 0$ គឺ $\frac{\pi}{6}+2k\pi\le x\le\frac{5\pi}{6}+2k\pi$ $(k\in\mathbb{Z})$។ ¦ So the solution of the inequality $\sin x-\frac{1}{2}\ge 0$ is $\frac{\pi}{6}+2k\pi\le x\le\frac{5\pi}{6}+2k\pi$ $(k\in\mathbb{Z})$.
 ex 2 ដោះស្រាយវិសមីការ $2\cos x+1\lt 0$។ ¦ Solve the inequality $2\cos x+1\lt 0$.
 p វិសមីការអាចសរសេរ $\cos x\lt-\frac{1}{2}$ តែ $\cos\frac{2\pi}{3}=-\frac{1}{2}=\cos\frac{4\pi}{3}$។ ¦ The inequality can be written $\cos x\lt-\frac{1}{2}$, but $\cos\frac{2\pi}{3}=-\frac{1}{2}=\cos\frac{4\pi}{3}$.
 @f8
 p នៅលើរង្វង់ត្រីកោណមាត្រ គេមានចំណុច $M$ និង $M'$ ដែលធ្នូ $\overset{\frown}{AM}=\frac{2\pi}{3}$ និងធ្នូ $\overset{\frown}{AM'}=\frac{4\pi}{3}$។ គេសង្កេតឃើញថាកូស៊ីនុសនៃមួយចំនួនតូចជាង $-\frac{1}{2}$ លុះត្រាតែរូបភាពនៃចំនួននោះនៅលើធ្នូ $\overset{\frown}{MA'M'}$ លើកលែងចំណុច $M$ និង $M'$។ ¦ On the trigonometric circle take the points $M$ and $M'$ with the arcs $\overset{\frown}{AM}=\frac{2\pi}{3}$ and $\overset{\frown}{AM'}=\frac{4\pi}{3}$. We see that the cosine of a number is less than $-\frac{1}{2}$ if and only if the image of the number is on the arc $\overset{\frown}{MA'M'}$, without the points $M$ and $M'$.
-// book: … < 4π/3 + 3kπ
 p ដូចនេះចម្លើយនៃវិសមីការ $2\cos x+1\lt 0$ គឺ $\frac{2\pi}{3}+2k\pi\lt x\lt\frac{4\pi}{3}+2k\pi$ $(k\in\mathbb{Z})$។ ¦ So the solution of the inequality $2\cos x+1\lt 0$ is $\frac{2\pi}{3}+2k\pi\lt x\lt\frac{4\pi}{3}+2k\pi$ $(k\in\mathbb{Z})$.
 @f9
-// book: the equation cos x ≤ a has no root when a > 1 or a < −1 (for a > 1 every x is a solution)
+// book: the inequality cos x ≤ a has no root when a > 1 or a < −1 (for a > 1 every x is a solution)
 p ជាទូទៅ វិសមីការ $\cos x\le a$ គ្មានឫសកាលណា $a\lt-1$ ហើយមានចម្លើយ បើ $-1\le a\le 1$ ¦ In general, the inequality $\cos x\le a$ has no root when $a\lt-1$, and it has solutions if $-1\le a\le 1$
 l ចម្លើយ $\alpha+2k\pi\le x\le 2\pi-\alpha+2k\pi$ $(k\in\mathbb{Z})$ ¦ Solution: $\alpha+2k\pi\le x\le 2\pi-\alpha+2k\pi$ $(k\in\mathbb{Z})$
 @f10
@@ -8021,12 +8001,10 @@ l ចម្លើយ $-\alpha+2k\pi\le x\le\alpha+2k\pi$ $(k\in\mathbb{Z})$ ¦ S
 lab note ករណីពិសេស ¦ Special case || វិសមីការ $\sin x\gt 0$ មានចម្លើយ $2k\pi\lt x\lt\pi+2k\pi$ $(k\in\mathbb{Z})$ ¦ The inequality $\sin x\gt 0$ has the solution $2k\pi\lt x\lt\pi+2k\pi$ $(k\in\mathbb{Z})$
 ex 3 ដោះស្រាយវិសមីការ $\tan x\ge-1$។ ¦ Solve the inequality $\tan x\ge-1$.
 p ដោយ $\tan\left(-\frac{\pi}{4}\right)=-1=\tan\frac{3\pi}{4}$។ ¦ We have $\tan\left(-\frac{\pi}{4}\right)=-1=\tan\frac{3\pi}{4}$.
-// book: in the picture both points are called M′
 @f11
 p នៅលើរង្វង់ត្រីកោណមាត្រ គេមានចំណុច $M$ និង $M'$ ដែល $\overset{\frown}{AM}=\frac{-\pi}{4}$ , $\overset{\frown}{AM'}=\frac{3\pi}{4}$។ គេសង្កេតឃើញថាតង់សង់នៃមួយចំនួនធំជាង ឬស្មើ $-1$ លុះត្រាតែរូបភាពនៃចំនួននោះនៅលើធ្នូ $\overset{\frown}{MAB}$ ឬ $\overset{\frown}{M'A'B'}$។ ¦ On the trigonometric circle take the points $M$ and $M'$ with $\overset{\frown}{AM}=\frac{-\pi}{4}$ , $\overset{\frown}{AM'}=\frac{3\pi}{4}$. We see that the tangent of a number is greater than or equal to $-1$ if and only if the image of the number is on the arc $\overset{\frown}{MAB}$ or $\overset{\frown}{M'A'B'}$.
-// book: the inequality tan x = −1
+// book: … ≤ x < 3π/4 + kπ (new printing; the old one had π/2)
 p ដូចនេះ វិសមីការ $\tan x\ge-1$ មានចម្លើយ $\frac{-\pi}{4}+k\pi\le x\lt\frac{\pi}{2}+k\pi$ , $k\in\mathbb{Z}$។ ¦ So the inequality $\tan x\ge-1$ has the solution $\frac{-\pi}{4}+k\pi\le x\lt\frac{\pi}{2}+k\pi$ , $k\in\mathbb{Z}$.
-// book: −π/2 + kπ ≤ x and x ≤ π/2 + kπ, where tan x does not exist
 p ជាទូទៅគេបាន $\tan x\le a$ មានចម្លើយ $-\frac{\pi}{2}+k\pi\lt x\le\alpha+k\pi$ ¦ In general, $\tan x\le a$ has the solution $-\frac{\pi}{2}+k\pi\lt x\le\alpha+k\pi$
 @f12
 p $\tan x\ge a$ មានចម្លើយ $\alpha+k\pi\le x\lt\frac{\pi}{2}+k\pi$ $(k\in\mathbb{Z})$ ¦ $\tan x\ge a$ has the solution $\alpha+k\pi\le x\lt\frac{\pi}{2}+k\pi$ $(k\in\mathbb{Z})$
@@ -8034,7 +8012,7 @@ p $\tan x\ge a$ មានចម្លើយ $\alpha+k\pi\le x\lt\frac{\pi}{2}+k\
 note ដំណោះស្រាយវិសមីការ $\cot x$ ដូចគ្នានឹងដំណោះស្រាយវិសមីការ $\tan x$ ដែរ។ ¦ Inequalities with $\cot x$ are solved like inequalities with $\tan x$.
 p ជាទូទៅដើម្បីដោះស្រាយវិសមីការដែលមានរាង $\sin x\ge a$ , $\cos x\lt a$ , $\tan x\gt a$ , $\cot x\lt a$ …… គេត្រូវ ¦ In general, to solve an inequality of the form $\sin x\ge a$ , $\cos x\lt a$ , $\tan x\gt a$ , $\cot x\lt a$ …… we must
 list រក $\alpha$ ដែល $\sin\alpha=a$ , $\cos\alpha=a$ , $\tan\alpha=a$ , $\cot\alpha=a$ ¦ find $\alpha$ with $\sin\alpha=a$ , $\cos\alpha=a$ , $\tan\alpha=a$ , $\cot\alpha=a$ || ដៅចុងធ្នូតាមតម្លៃ $\alpha$ រួចបកស្រាយដោយប្រើរង្វង់ត្រីកោណមាត្រ។ ¦ mark the ends of the arcs for the value $\alpha$, then interpret with the trigonometric circle. || ទាញរកសំណុំចម្លើយ ¦ find the set of solutions
-p របៀបបំលែងអង្គទី $1$ នៃវិសមីការគឺមានរបៀបដូចសមីការត្រីកោណមាត្រដែរ គេយករូបមន្តត្រីកោណមាត្រមកប្រើ។ ¦ Side $1$ of the inequality is transformed as for trigonometric equations, with the trigonometric formulas.
+p របៀបបំប្លែងអង្គទី $1$ នៃវិសមីការគឺមានរបៀបដូចសមីការត្រីកោណមាត្រដែរ គេយករូបមន្តត្រីកោណមាត្រមកប្រើ។ ¦ Side $1$ of the inequality is transformed as for trigonometric equations, with the trigonometric formulas.
 model 1 ដោះស្រាយវិសមីការ $\sin\left(x-\frac{\pi}{3}\right)\gt\sin x$។ ¦ Solve the inequality $\sin\left(x-\frac{\pi}{3}\right)\gt\sin x$.
 ans វិសមីការអាចសរសេរ $\sin x-\sin\left(x-\frac{\pi}{3}\right)\lt 0$ ¦ The inequality can be written $\sin x-\sin\left(x-\frac{\pi}{3}\right)\lt 0$
 L 2\sin\dfrac{x-x+\frac{\pi}{3}}{2}\cos\dfrac{x+x-\frac{\pi}{3}}{2}\lt 0 ; 2\sin\frac{\pi}{6}\cos\left(x-\frac{\pi}{6}\right)\lt 0 ; \cos\left(x-\frac{\pi}{6}\right)\lt 0 ; \frac{\pi}{2}+2k\pi\lt x-\frac{\pi}{6}\lt\pi+\frac{\pi}{2}+2k\pi
@@ -8055,10 +8033,10 @@ do - ដោះស្រាយវិសមីការខាងក្រោម ¦
 - $\sin\left(\frac{\pi}{2}-x\right)\lt\cos\left(\frac{\pi}{2}+\frac{x}{2}\right)$
 - $\cot x\lt\frac{\sqrt3}{3}$
 boxt មេរៀនសង្ខេប ¦ Summary of the lesson || **រូបមន្តផលបូក និងផលដក** ¦ **Sum and difference formulas** || $\cos(\alpha+\beta)=\cos\alpha\cos\beta-\sin\alpha\sin\beta$ || $\cos(\alpha-\beta)=\cos\alpha\cos\beta+\sin\alpha\sin\beta$ || $\sin(\alpha+\beta)=\sin\alpha\cos\beta+\sin\beta\cos\alpha$ || $\sin(\alpha-\beta)=\sin\alpha\cos\beta-\sin\beta\cos\alpha$ || $\tan(\alpha+\beta)=\frac{\tan\alpha+\tan\beta}{1-\tan\alpha\tan\beta}$ || $\tan(\alpha-\beta)=\frac{\tan\alpha-\tan\beta}{1+\tan\alpha\tan\beta}$ || **រូបមន្តមុំឌុប៖** ¦ **Double-angle formulas:** || $\sin 2\alpha=2\sin\alpha\cos\alpha$ || $\cos 2\alpha=\cos^2\alpha-\sin^2\alpha$ $=1-2\sin^2\alpha=2\cos^2\alpha-1$ || **រូបមន្តកន្លះមុំ៖** ¦ **Half-angle formulas:** || $\sin\alpha=2\sin\frac{\alpha}{2}\cos\frac{\alpha}{2}$ || $\cos^2\frac{\alpha}{2}=\frac{1+\cos\alpha}{2}$ , $\tan\frac{\alpha}{2}=\frac{\sin\alpha}{1+\cos\alpha}$ || $\sin^2\frac{\alpha}{2}=\frac{1-\cos\alpha}{2}$ , $\tan^2\frac{\alpha}{2}=\frac{1-\cos\alpha}{1+\cos\alpha}$ || បើ $\tan\frac{\alpha}{2}=t$ គេបាន $\cos\alpha=\frac{1-t^2}{1+t^2}$ , $\sin\alpha=\frac{2t}{1+t^2}$ , $\tan\alpha=\frac{2t}{1-t^2}$ ¦ If $\tan\frac{\alpha}{2}=t$ we get $\cos\alpha=\frac{1-t^2}{1+t^2}$ , $\sin\alpha=\frac{2t}{1+t^2}$ , $\tan\alpha=\frac{2t}{1-t^2}$
-// book: "from products to products"; cot p − cot q = sin(p − q)/(sin p sin q)
-boxt រូបមន្តបំលែង៖ បំលែងពីផលគុណទៅផលបូក ¦ Transformation formulas: from products to sums || $\sin\alpha\sin\beta=\frac{1}{2}[\cos(\alpha-\beta)-\cos(\alpha+\beta)]$ || $\cos\alpha\cos\beta=\frac{1}{2}[\cos(\alpha+\beta)+\cos(\alpha-\beta)]$ || $\sin\alpha\cos\beta=\frac{1}{2}[\sin(\alpha+\beta)+\sin(\alpha-\beta)]$ || $\sin\beta\cos\alpha=\frac{1}{2}[\sin(\alpha+\beta)-\sin(\alpha-\beta)]$ || **បំលែងពីផលបូកទៅផលគុណ** ¦ **From sums to products** || $\cos p+\cos q=2\cos\frac{p+q}{2}\cos\frac{p-q}{2}$ || $\cos p-\cos q=-2\sin\frac{p+q}{2}\sin\frac{p-q}{2}$ || $\sin p+\sin q=2\sin\frac{p+q}{2}\cos\frac{p-q}{2}$ || $\sin p-\sin q=2\sin\frac{p-q}{2}\cos\frac{p+q}{2}$ || $\tan p+\tan q=\frac{\sin(p+q)}{\cos p\cos q}$ || $\cot p+\cot q=\frac{\sin(p+q)}{\sin p\sin q}$ || $\tan p-\tan q=\frac{\sin(p-q)}{\cos p\cos q}$ || $\cot p-\cot q=\frac{\sin(q-p)}{\sin p\sin q}$
+// book: cot p − cot q = sin(p − q)/(sin p sin q)
+boxt រូបមន្តបំប្លែង៖ បំប្លែងពីផលគុណទៅផលបូកនិងផលដក ¦ Transformation formulas: from products to sums and differences || $\sin\alpha\sin\beta=\frac{1}{2}[\cos(\alpha-\beta)-\cos(\alpha+\beta)]$ || $\cos\alpha\cos\beta=\frac{1}{2}[\cos(\alpha+\beta)+\cos(\alpha-\beta)]$ || $\sin\alpha\cos\beta=\frac{1}{2}[\sin(\alpha+\beta)+\sin(\alpha-\beta)]$ || $\sin\beta\cos\alpha=\frac{1}{2}[\sin(\alpha+\beta)-\sin(\alpha-\beta)]$ || **បំប្លែងពីផលបូកទៅផលគុណ** ¦ **From sums to products** || $\cos p+\cos q=2\cos\frac{p+q}{2}\cos\frac{p-q}{2}$ || $\cos p-\cos q=-2\sin\frac{p+q}{2}\sin\frac{p-q}{2}$ || $\sin p+\sin q=2\sin\frac{p+q}{2}\cos\frac{p-q}{2}$ || $\sin p-\sin q=2\sin\frac{p-q}{2}\cos\frac{p+q}{2}$ || $\tan p+\tan q=\frac{\sin(p+q)}{\cos p\cos q}$ || $\cot p+\cot q=\frac{\sin(p+q)}{\sin p\sin q}$ || $\tan p-\tan q=\frac{\sin(p-q)}{\cos p\cos q}$ || $\cot p-\cot q=\frac{\sin(q-p)}{\sin p\sin q}$
 boxt សមីការ ¦ Equations || សមីការ $\cos x=\cos\alpha$ មានចម្លើយពីរគឺ៖ $x=\alpha+2k\pi$ និង $x=-\alpha+2k\pi$ $(k\in\mathbb{Z})$ ¦ The equation $\cos x=\cos\alpha$ has two solutions: $x=\alpha+2k\pi$ and $x=-\alpha+2k\pi$ $(k\in\mathbb{Z})$ || $\cos u(x)=\cos v(x)$ $\Leftrightarrow u(x)=\pm v(x)+2k\pi$ , $(k\in\mathbb{Z})$ ដែល $u(x)$ និង $v(x)$ ជាអនុគមន៍នៃ $x$។ ¦ $\cos u(x)=\cos v(x)$ $\Leftrightarrow u(x)=\pm v(x)+2k\pi$ , $(k\in\mathbb{Z})$ where $u(x)$ and $v(x)$ are functions of $x$. || សមីការ $\sin x=\sin\alpha$ មានចម្លើយពីរគឺ៖ $x=\alpha+2k\pi$ និង $x=\pi-\alpha+2k\pi$ $(k\in\mathbb{Z})$ ¦ The equation $\sin x=\sin\alpha$ has two solutions: $x=\alpha+2k\pi$ and $x=\pi-\alpha+2k\pi$ $(k\in\mathbb{Z})$ || $\sin v(x)=\sin u(x)$ $\Leftrightarrow u(x)=v(x)+2k\pi$ និង $u(x)=\pi-v(x)+2k\pi$ $(k\in\mathbb{Z})$ ¦ $\sin v(x)=\sin u(x)$ $\Leftrightarrow u(x)=v(x)+2k\pi$ and $u(x)=\pi-v(x)+2k\pi$ $(k\in\mathbb{Z})$ || សមីការ $\tan x=\tan\alpha$ មានចម្លើយ $x=\alpha+k\pi$ , $(k\in\mathbb{Z})$ ¦ The equation $\tan x=\tan\alpha$ has the solution $x=\alpha+k\pi$ , $(k\in\mathbb{Z})$ || $\tan u(x)=\tan v(x)$ $\Leftrightarrow u(x)=v(x)+k\pi$ $(k\in\mathbb{Z})$ ដែល $u(x)$ និង $v(x)$ ជាអនុគមន៍នៃ $x$។ ¦ $\tan u(x)=\tan v(x)$ $\Leftrightarrow u(x)=v(x)+k\pi$ $(k\in\mathbb{Z})$ where $u(x)$ and $v(x)$ are functions of $x$. || សមីការ $\cot x=\cot\alpha$ មានចម្លើយ $x=\alpha+k\pi$ , $(k\in\mathbb{Z})$ ¦ The equation $\cot x=\cot\alpha$ has the solution $x=\alpha+k\pi$ , $(k\in\mathbb{Z})$ || $\cot u(x)=\cot v(x)$ $\Leftrightarrow u(x)=v(x)+k\pi$ , $(k\in\mathbb{Z})$ ដែល $u(x)$ និង $v(x)$ ជាអនុគមន៍នៃ $x$។ ¦ $\cot u(x)=\cot v(x)$ $\Leftrightarrow u(x)=v(x)+k\pi$ , $(k\in\mathbb{Z})$ where $u(x)$ and $v(x)$ are functions of $x$.
-// book: sin x ≤ a: … ≤ α + 2kπ ; cos x ≤ a: … ≤ −α + 2kπ ; tan x ≤ a: −π/2 + kπ ≤ x ; tan x ≥ a: … ≤ x ≤ kπ
+// book: sin x ≤ a: … ≤ α + 2kπ ; sin x ≥ a: … ≤ −α + 2kπ ; cos x ≥ a: −α + 2kπ < x
 boxt វិសមីការ ¦ Inequalities || $\sin x\le a$ មានសំណុំចម្លើយ $\pi-\alpha+2k\pi\le x\le 2\pi+\alpha+2k\pi$ $(k\in\mathbb{Z})$ ¦ $\sin x\le a$ has the set of solutions $\pi-\alpha+2k\pi\le x\le 2\pi+\alpha+2k\pi$ $(k\in\mathbb{Z})$ || $\sin x\ge a$ មានសំណុំចម្លើយ $\alpha+2k\pi\le x\le\pi-\alpha+2k\pi$ $(k\in\mathbb{Z})$ ¦ $\sin x\ge a$ has the set of solutions $\alpha+2k\pi\le x\le\pi-\alpha+2k\pi$ $(k\in\mathbb{Z})$ || $\cos x\le a$ មានសំណុំចម្លើយ $\alpha+2k\pi\le x\le 2\pi-\alpha+2k\pi$ $(k\in\mathbb{Z})$ ¦ $\cos x\le a$ has the set of solutions $\alpha+2k\pi\le x\le 2\pi-\alpha+2k\pi$ $(k\in\mathbb{Z})$ || $\cos x\ge a$ មានសំណុំចម្លើយ $-\alpha+2k\pi\le x\le\alpha+2k\pi$ $(k\in\mathbb{Z})$ ¦ $\cos x\ge a$ has the set of solutions $-\alpha+2k\pi\le x\le\alpha+2k\pi$ $(k\in\mathbb{Z})$ || $\tan x\le a$ មានសំណុំចម្លើយ $-\frac{\pi}{2}+k\pi\lt x\le\alpha+k\pi$ $(k\in\mathbb{Z})$ ¦ $\tan x\le a$ has the set of solutions $-\frac{\pi}{2}+k\pi\lt x\le\alpha+k\pi$ $(k\in\mathbb{Z})$ || $\tan x\ge a$ មានសំណុំចម្លើយ $\alpha+k\pi\le x\lt\frac{\pi}{2}+k\pi$ $(k\in\mathbb{Z})$។ ¦ $\tan x\ge a$ has the set of solutions $\alpha+k\pi\le x\lt\frac{\pi}{2}+k\pi$ $(k\in\mathbb{Z})$.
 q
 * ដោះស្រាយសមីការខាងក្រោម៖ ¦ Solve the following equations:
@@ -8113,11 +8091,11 @@ q
 * គេឱ្យ $\Delta ABC$ មានមុំបំពេញលក្ខខណ្ឌ $\tan B+\tan C=2\cot\frac{A}{2}$។ បង្ហាញថា $\Delta ABC$ ជាត្រីកោណសមបាត។ ¦ The angles of $\Delta ABC$ satisfy the condition $\tan B+\tan C=2\cot\frac{A}{2}$. Show that $\Delta ABC$ is an isosceles triangle.
 @f15
 qc
-* អង្កត់ធ្នូ $AB$ ចែករង្វង់មួយដែលមានកាំស្មើនឹង $2\text{ cm}$ ជាពីរអង្កត់។ គេដឹងថា $AB$ ស្កាត់ធ្នូដែលមានមុំផ្ចិត $=60^\circ$។ ¦ The chord $AB$ divides a circle of radius $2\text{ cm}$ into two segments. $AB$ cuts off an arc whose central angle is $=60^\circ$.
+* អង្កត់ធ្នូ $AB$ ចែករង្វង់មួយដែលមានកាំស្មើនឹង $2\text{ cm}$ ជាពីរអង្កត់។ គេដឹងថា $AB$ ស្កាត់ធ្នូដែលមានមុំផ្ចិត $=60^\circ$។ គណនា ¦ The chord $AB$ divides a circle of radius $2\text{ cm}$ into two segments. $AB$ cuts off an arc whose central angle is $=60^\circ$. Calculate
 @f16
-- ក្រឡាផ្ទៃចម្រៀកថាស $AOB$។ ¦ Find the area of the sector $AOB$.
-- ក្រឡាផ្ទៃត្រីកោណ $AOB$។ ¦ Find the area of the triangle $AOB$.
-- ក្រឡាផ្ទៃអង្កត់ថាសតូច (ផ្នែកតូច) ¦ Find the area of the small segment (the small part)
+- ផ្ទៃក្រឡាចម្រៀកថាស $AOB$។ ¦ the area of the sector $AOB$.
+- ផ្ទៃក្រឡាត្រីកោណ $AOB$។ ¦ the area of the triangle $AOB$.
+- ផ្ទៃក្រឡាអង្កត់ថាសតូច (ផ្នែកតូច)។ ¦ the area of the small segment (the small part)
 * គណនា ¦ Calculate
 - $\sin 960^\circ$
 - $\cos 1215^\circ$
@@ -8969,7 +8947,7 @@ p ដូចនេះ $\begin{vmatrix}a_1&b_1&c_1\\a_2&b_2&c_2\\a_3&b_3&c_3\end{v
 L \small=a_1\begin{vmatrix}b_2&c_2\\b_3&c_3\end{vmatrix}-b_1\begin{vmatrix}a_2&c_2\\a_3&c_3\end{vmatrix}+c_1\begin{vmatrix}a_2&b_2\\a_3&b_3\end{vmatrix}
 p ហៅថាវិធីពន្លាតមីន័រតាមជួរដេកទី $1$ ព្រោះ $a_1,\ b_1,\ c_1$ ជាធាតុស្ថិតនៅជួរដេកទី $1$ ¦ This is called expansion by minors along row $1$, because $a_1,\ b_1,\ c_1$ are the elements of row $1$
 // book: the minor of the element C₁
-p $\begin{vmatrix}b_2&c_2\\b_3&c_3\end{vmatrix}$ មីន័រនៃធាតុ $a_1$ , $\begin{vmatrix}a_2&c_2\\a_3&c_3\end{vmatrix}$ មីន័រធាតុ $b_1$ , $\begin{vmatrix}a_2&b_2\\a_3&b_3\end{vmatrix}$ មីន័រនៃធាតុ $c_1$។ ¦ $\begin{vmatrix}b_2&c_2\\b_3&c_3\end{vmatrix}$ is the minor of the element $a_1$ , $\begin{vmatrix}a_2&c_2\\a_3&c_3\end{vmatrix}$ the minor of the element $b_1$ , $\begin{vmatrix}a_2&b_2\\a_3&b_3\end{vmatrix}$ the minor of the element $c_1$.
+p $\begin{vmatrix}b_2&c_2\\b_3&c_3\end{vmatrix}$ មីន័រនៃធាតុ $a_1$ , $\begin{vmatrix}a_2&c_2\\a_3&c_3\end{vmatrix}$ មីន័រនៃធាតុ $b_1$ , $\begin{vmatrix}a_2&b_2\\a_3&b_3\end{vmatrix}$ មីន័រនៃធាតុ $c_1$។ ¦ $\begin{vmatrix}b_2&c_2\\b_3&c_3\end{vmatrix}$ is the minor of the element $a_1$ , $\begin{vmatrix}a_2&c_2\\a_3&c_3\end{vmatrix}$ the minor of the element $b_1$ , $\begin{vmatrix}a_2&b_2\\a_3&b_3\end{vmatrix}$ the minor of the element $c_1$.
 p មីន័រនៃធាតុ $a_1$ បានពីការលុបជួរឈរនិងជួរដេកដែលមានធាតុ $a_1$ ¦ The minor of the element $a_1$ is obtained by striking out the column and the row that contain the element $a_1$
 @c1
 p មីន័រនៃធាតុ $b_1$ បានពីការលុបជួរឈរ និងជួរដេកដែលមានធាតុ $b_1$ ¦ The minor of the element $b_1$ is obtained by striking out the column and the row that contain the element $b_1$
@@ -9045,7 +9023,7 @@ q
 - $\begin{vmatrix}-1&1&2\\4&1&0\\3&6&-2\end{vmatrix}$
 - $\begin{vmatrix}1&-1&1\\4&3&1\\0&5&2\end{vmatrix}$
 - $\begin{vmatrix}3&-1&1\\0&4&1\\5&-2&-3\end{vmatrix}$
-* បរិមាត្រចតុកោណកែងមួយមានប្រវែង $86\text{ cm}$។ គេដឹងថាប្រវែងទទឹង $2$ ដងលើសប្រវែងបណ្តោយ $2\text{ cm}$។ រកវិមាត្រនៃចតុកោណដោយប្រើការដោះស្រាយតាមវិធីក្រាម័រ។ ¦ The perimeter of a rectangle is $86\text{ cm}$. $2$ times the width is $2\text{ cm}$ more than the length. Find the dimensions of the rectangle with Cramer's method.
+* បរិមាត្រចតុកោណកែងមួយមានប្រវែង $86\text{ cm}$។ គេដឹងថាប្រវែងទទឹង $2$ ដងលើសប្រវែងបណ្តោយ $2\text{ cm}$។ រកវិមាត្រនៃចតុកោណកែងដោយប្រើការដោះស្រាយតាមវិធីក្រាម័រ។ ¦ The perimeter of a rectangle is $86\text{ cm}$. $2$ times the width is $2\text{ cm}$ more than the length. Find the dimensions of the rectangle with Cramer's method.
 * គេលក់ផ្លែពុទ្រា $50\text{ kg}$ ក្នុង $1\text{ kg}$ មានតម្លៃ $3500$ ៛។ ប៉ុន្តែដោយពុទ្រានេះមានផ្លែធំ និងផ្លែតូច នោះផ្លែតូចគេលក់តែ $3000$ ៛ ក្នុង $1\text{ kg}$ និងផ្លែធំលក់ថ្លៃ $5000$ ៛ ក្នុង $1\text{ kg}$។ តើផ្លែពុទ្រាធំមានប៉ុន្មានគីឡូក្រាម និងតូចប៉ុន្មានគីឡូក្រាម? ¦ $50\text{ kg}$ of jujubes are sold; $1\text{ kg}$ costs $3500$ riels. But there are large and small fruits: the small ones are sold at only $3000$ riels for $1\text{ kg}$ and the large ones at $5000$ riels for $1\text{ kg}$. How many kilograms of large jujubes and how many of small ones are there?
 * គេដឹងថាផលបូកនៃបីចំនួនស្មើនឹង $20$ ចំនួនទី $1$ ស្មើនឹងផលបូកនៃចំនួនទី $2$ និងទី $3$ ស្មើនឹង $3$ ដងចំនួនទី $1$។ រកចំនួននីមួយៗ ¦ The sum of three numbers is $20$; number $1$ is equal to the sum of numbers $2$ and $3$, equal to $3$ times number $1$. Find each number
 * បរិមាត្រត្រីកោណមួយមានប្រវែង $18\text{ m}$។ គេដឹងថាជ្រុងដែលវែងជាងគេស្មើនឹង $2$ ដងជ្រុងដែលខ្លីជាងគេ។ ជ្រុងមួយទៀតជាមធ្យមនព្វន្តនៃជ្រុងដែលវែងជាងគេនិងជ្រុងខ្លីជាងគេ។ រកប្រវែងជ្រុងនីមួយៗនៃត្រីកោណ។ ¦ The perimeter of a triangle is $18\text{ m}$. The longest side is $2$ times the shortest side. The other side is the arithmetic mean of the longest and the shortest side. Find the length of each side of the triangle.
